@@ -45,6 +45,8 @@ export async function generateMetadata({ params }) {
 
   const isoDate = parseDateToISO(article.date);
 
+  // All articles are now original content, no need to block indexing
+
   return {
     title: article.title,
     description: article.excerpt || `Lee el artículo completo sobre ${article.title} en AldiaDeTodo.`,
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }) {
           alt: article.title,
         },
       ],
-      authors: [article.author || 'AldiaDeTodo'],
+      authors: [article.author || 'Nestor Abanto Huaman'],
       publishedTime: isoDate,
     },
     twitter: {
@@ -104,8 +106,6 @@ export default async function ArticleDetailPage({ params }) {
     excerpt: dbArticle.content.replace(/<[^>]+>/g, '').substring(0, 150) + "..."
   };
   const htmlContent = dbArticle.content;
-  const isNews = dbArticle.isNews;
-
   const isoDate = parseDateToISO(article.date);
 
   const jsonLd = {
@@ -118,7 +118,7 @@ export default async function ArticleDetailPage({ params }) {
     description: article.excerpt,
     author: [{
         '@type': 'Person',
-        name: article.author || 'AldiaDeTodo',
+        name: article.author || 'Nestor Abanto Huaman',
         url: 'https://aldiadetodo.com'
     }],
     publisher: {
@@ -243,11 +243,11 @@ export default async function ArticleDetailPage({ params }) {
         <div className="flex justify-between items-center border-b border-slate-100 pb-10 mb-12">
             <div className="flex items-center space-x-5">
                 <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-900 font-black text-xl font-outfit shadow-sm">
-                    {article.author ? article.author[0] : "A"}
+                    {article.author ? article.author[0] : "N"}
                 </div>
                 <div>
-                    <p className="text-sm font-black text-slate-900 uppercase tracking-widest font-inter">{article.author || "Redacción Aldia"}</p>
-                    <p className="text-xs text-slate-400 font-medium">{isNews ? "Corresponsal Global" : "Editor Senior"}</p>
+                    <p className="text-sm font-black text-slate-900 uppercase tracking-widest font-inter">{article.author || "Nestor Abanto Huaman"}</p>
+                    <p className="text-xs text-slate-400 font-medium">Editor Senior</p>
                 </div>
             </div>
             <div className="flex items-center gap-4">
@@ -263,54 +263,13 @@ export default async function ArticleDetailPage({ params }) {
 
         {/* Content / Summary - Premium Editorial Design */}
         <div className="prose prose-lg prose-indigo max-w-none text-slate-800 leading-relaxed space-y-10 font-medium">
-            {/* If it's a News Item, show as a "Teaser" with high-end typography */}
-            {isNews && (
-                <div className="relative">
-                    <div 
-                        className="font-inter text-xl md:text-2xl leading-relaxed text-slate-700 first-letter:text-7xl first-letter:font-black first-letter:text-slate-900 first-letter:mr-4 first-letter:float-left first-letter:mt-1 first-letter:font-outfit"
-                        dangerouslySetInnerHTML={{ __html: htmlContent }} 
-                    />
-                    <div className="h-32 w-full bg-gradient-to-b from-transparent via-white/50 to-white absolute bottom-0"></div>
-                </div>
-            )}
-
-            {!isNews && <div className="animate-in fade-in duration-1000" dangerouslySetInnerHTML={{ __html: htmlContent }} />}
+            <div className="animate-in fade-in duration-1000" dangerouslySetInnerHTML={{ __html: htmlContent }} />
         </div>
 
-        {/* "Read Full Article" Call-to-Action */}
-        {isNews && article.link && (
-            <div className="mt-12 p-12 bg-slate-50 rounded-[40px] border border-slate-100 text-center relative overflow-hidden group shadow-inner">
-                <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 opacity-80"></div>
-                
-                <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-6 font-outfit">
-                    Sigue la cobertura completa
-                </h3>
-                <p className="text-slate-500 mb-10 max-w-lg mx-auto leading-relaxed">
-                    Este reportaje continúa con más detalles, multimedia y seguimiento en vivo en <strong>{article.source || "la fuente oficial"}</strong>.
-                </p>
-
-                <a 
-                    href={article.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="inline-flex items-center px-10 py-5 bg-slate-900 text-white text-base font-black uppercase tracking-widest rounded-3xl hover:bg-indigo-600 transition-all shadow-2xl shadow-slate-950/20 active:scale-95 group"
-                >
-                    Ir a la fuente original
-                    <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
-                
-                <p className="mt-10 text-[9px] text-slate-400 font-black uppercase tracking-[0.4em]">
-                    Verificado • {article.source || "REDACCIÓN"}
-                </p>
-            </div>
-        )}
-
-        {/* Related Content / Footer Ad — Only show on original content */}
-        {!isNews && (
+        {/* Related Content / Footer Ad */}
         <div className="mt-20 pt-12 border-t border-slate-100">
              <AdsBanner slot="5566778899" format="horizontal" label="Más de AldiaDeTodo" />
         </div>
-        )}
 
         {/* Navigation */}
         <div className="mt-12 flex justify-center">

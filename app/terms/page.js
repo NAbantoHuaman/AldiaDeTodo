@@ -41,12 +41,12 @@ export default function TermsPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Contenido de terceros</h2>
-          <p className="mb-4">
-            Nuestro sitio puede incluir contenido de noticias proveniente de fuentes externas (RSS). Este contenido pertenece a sus respectivos propietarios y es utilizado con fines informativos. AldiaDeTodo proporciona enlaces a las fuentes originales cuando corresponde.
-          </p>
-        </section>
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4 font-outfit">4. Enlaces a Terceros</h2>
+            <p className="text-slate-600 leading-relaxed mb-4">
+            Podemos incluir enlaces a sitios de terceros. Estos enlaces se proporcionan para su conveniencia y no significan que respaldemos dichos sitios.
+            </p>
+          </section>
 
         <section>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Publicidad</h2>

@@ -5,7 +5,7 @@ const AdsBanner = ({ slot, format = "auto", label = "Publicidad", responsive = "
   // ⚠️ CONFIGURACIÓN:
   // - SHOW_REAL_ADS: true para producción (inyecta scripts de Google)
   // - SHOW_DEV_MOCKUP: true para ver los espacios grises durante el diseño
-  const SHOW_REAL_ADS = false; 
+  const SHOW_REAL_ADS = true; 
   const SHOW_DEV_MOCKUP = false; // <--- Cambiar a true si necesitas ver dónde irán los anuncios
   
   // TU ID DE CLIENTE (Obtenido de Google AdSense, formato: ca-pub-XXXXXXXXXXXXXXXX)

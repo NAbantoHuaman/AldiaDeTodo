@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import NewsTicker from "@/components/NewsTicker";
-import VerticalsBar from "@/components/VerticalsBar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from "next/script";
-import { getFinanceData, getSportsData } from "@/lib/externalData";
 
 import "./globals.css";
 
@@ -60,8 +57,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const financeData = await getFinanceData();
-  const sportsData = await getSportsData();
 
   return (
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -79,9 +74,7 @@ export default async function RootLayout({
       >
         <GoogleAnalytics gaId="G-SNE0YWHNQ4" />
         <Navbar />
-        <NewsTicker financeData={financeData} sportsData={sportsData} />
-        <VerticalsBar />
-        <div className="flex-grow pt-4">
+        <div className="flex-grow pt-16 md:pt-20 px-4 md:px-0">
           {children}
         </div>
         <Footer />

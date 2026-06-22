@@ -4,10 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar, Bookmark, Share2 } from 'lucide-react';
 import ArticleShareButton from './ArticleShareButton';
-import { isNewsContent, getArticleBaseUrl } from '@/lib/articleHelpers';
 
 const ArticleCard = ({ article, variant = "default", priority = false }) => {
-  const baseUrl = getArticleBaseUrl(article);
+  const baseUrl = "articulos";
 
   if (variant === "compact") {
     return (

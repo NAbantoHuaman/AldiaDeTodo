@@ -47,7 +47,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-slate-400 text-base leading-relaxed mb-10 max-w-sm">
-              Potenciando el conocimiento humano a través de artículos de élite sobre crecimiento, finanzas y tecnología. Excelencia en cada palabra.
+              Artículos prácticos sobre crecimiento personal, finanzas y tecnología para tu día a día.
             </p>
             <div className="flex gap-4">
               {[
@@ -84,7 +84,7 @@ const Footer = () => {
 
           {/* Links Column 2 */}
           <div className="md:col-span-2 lg:col-span-2">
-            <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Ecosistema</h3>
+            <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Enlaces</h3>
             <ul className="space-y-4">
               <li><Link href="/guias" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Guías</Link></li>
               <li><Link href="/privacidad" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Privacidad</Link></li>
@@ -97,10 +97,10 @@ const Footer = () => {
           {/* Newsletter Column */}
           <div className="md:col-span-4 lg:col-span-3">
             <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Newsletter</h3>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">Suscríbete para recibir nuestra curaduría semanal de artículos premium.</p>
+            <p className="text-slate-400 text-sm mb-6 leading-relaxed">Suscríbete para recibir nuestros mejores artículos.</p>
             {nlStatus === "success" ? (
               <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-emerald-400 text-xs font-black uppercase tracking-widest text-center animate-in fade-in zoom-in-95 duration-500">
-                ✓ Sincronizado correctamente
+                ✓ Suscrito correctamente
               </div>
             ) : (
               <form onSubmit={handleNewsletter} className="flex flex-col gap-3">
@@ -117,7 +117,7 @@ const Footer = () => {
                   disabled={nlStatus === "sending"}
                   className="bg-white text-slate-950 px-6 py-4 rounded-2xl hover:bg-indigo-400 hover:text-white font-black text-xs uppercase tracking-widest transition-all shadow-xl active:scale-95 disabled:opacity-50"
                 >
-                  {nlStatus === "sending" ? "Analizando..." : "Unirme ahora"}
+                  {nlStatus === "sending" ? "Enviando..." : "Suscribirme"}
                 </button>
               </form>
             )}
@@ -129,10 +129,7 @@ const Footer = () => {
         
         {/* Bottom Bar */}
         <div className="border-t border-slate-900 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em]">© 2026 AldiaDeTodo • Excelencia Editorial</p>
-          <div className="flex gap-8">
-             <span className="text-slate-600 text-[10px] font-medium uppercase tracking-widest italic">Digital Hub v4.0.1</span>
-          </div>
+          <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em]">© 2026 AldiaDeTodo • Todos los derechos reservados</p>
         </div>
       </div>
     </footer>

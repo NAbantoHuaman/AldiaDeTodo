@@ -29,8 +29,7 @@ export default async function sitemap() {
       changeFrequency: 'daily',
       priority: 0.9,
     },
-    // Removed /noticias — contains RSS scraped content
-    // Removed /horoscopo, /deportes, /tiempo, /finanzas — API data pages with noindex
+    // Removed /horoscopo, /deportes, /tiempo, /finanzas — Low value API widgets
     {
       url: `${BASE_URL}/categoria`,
       lastModified: SITE_LAUNCH_DATE,
@@ -127,9 +126,8 @@ export default async function sitemap() {
     priority: 0.9,
   }));
 
-  // Dynamic article pages from database (ORIGINAL content only — exclude news)
+  // Dynamic article pages from database (ORIGINAL content only)
   const articles = await prisma.article.findMany({
-    where: { isNews: false },
     select: { slug: true, updatedAt: true },
   });
 
@@ -140,25 +138,12 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  // Category pages — only include categories that have original articles (not news categories)
+  // Category pages
   const categories = await prisma.category.findMany({
-    where: {
-      articles: {
-        some: { isNews: false }
-      }
-    },
     select: { name: true },
   });
 
-  // Exclude news-only categories from sitemap
-  const NEWS_ONLY_CATEGORIES = [
-    'Actualidad', 'Política', 'Mundo', 'Noticias', 
-    'Deportes', 'Entretenimiento', 'Economía', 'Negocios', 
-    'Internacional', 'Perú', 'Ciencia'
-  ];
-
   const categoryPages = categories
-    .filter(cat => !NEWS_ONLY_CATEGORIES.includes(cat.name))
     .map((cat) => ({
       url: `${BASE_URL}/categoria/${encodeURIComponent(cat.name.toLowerCase().replace(/\s+/g, '-'))}`,
       lastModified: SITE_LAUNCH_DATE,

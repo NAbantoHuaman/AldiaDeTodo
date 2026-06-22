@@ -32,7 +32,7 @@ const Navbar = () => {
 
   return (
     <div className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
-      scrolled ? 'top-0 px-0 py-0' : 'top-8 px-4 py-3'
+      scrolled ? 'top-0 px-0 py-0' : 'top-4 px-4 py-3'
     }`}>
       <nav className={`max-w-7xl mx-auto transition-all duration-500 ${
         scrolled ? 'bg-white/95 shadow-2xl shadow-slate-300/50 border-b border-slate-100' : 'bg-white/50 backdrop-blur-sm rounded-[32px]'

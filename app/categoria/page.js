@@ -52,8 +52,17 @@ function toSlug(name) {
 
 export default async function CategoriesPage() {
   const categories = await prisma.category.findMany({
+    where: {
+      articles: {
+        some: { isNews: false }
+      }
+    },
     include: {
-      _count: { select: { articles: true } },
+      _count: { 
+        select: { 
+          articles: { where: { isNews: false } } 
+        } 
+      },
     },
     orderBy: { name: 'asc' },
   });

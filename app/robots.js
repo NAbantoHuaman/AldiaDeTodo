@@ -5,12 +5,12 @@ export default function robots() {
         // AdSense crawler — block ALL non-original content paths
         userAgent: 'Mediapartners-Google',
         allow: ['/', '/guias/', '/articulos/'],
-        disallow: ['/noticias/', '/api/', '/data/', '/redaccion/', '/horoscopo', '/deportes', '/tiempo', '/finanzas'],
+        disallow: ['/api/'],
       },
       {
         userAgent: '*',
         allow: ['/', '/guias/', '/articulos/'],
-        disallow: ['/noticias/', '/api/', '/data/', '/redaccion/', '/horoscopo', '/deportes', '/tiempo', '/finanzas'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: 'https://aldiadetodo.com/sitemap.xml',

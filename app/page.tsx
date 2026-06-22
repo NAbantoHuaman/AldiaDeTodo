@@ -4,10 +4,6 @@ import ArticleCard from "../components/ArticleCard";
 import AdsBanner from "../components/AdsBanner";
 import prisma from "../lib/prisma";
 import { parseSpanishDate } from "../lib/dateUtils";
-import { getWeatherData, getHoroscopeData, getSportsData } from "../lib/externalData";
-import WeatherWidget from "../components/WeatherWidget";
-import HoroscopeWidget from "../components/HoroscopeWidget";
-import SportsWidget from "../components/SportsWidget";
 import { ArrowRight, ChevronRight, TrendingUp, Terminal, Heart, Sparkles, Code, Brain, BookOpen } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
@@ -33,13 +29,9 @@ export const metadata = {
 };
 
 export default async function Home() {
-  // 1. Fetch Dynamic Widgets Data
-  const weatherData = await getWeatherData("Cajamarca");
-  const horoscopeData = await getHoroscopeData();
-  const sportsData = await getSportsData();
-
-  // 2. Fetch DB Articles
+  // 1. Fetch DB Articles
   const dbArticles = await prisma.article.findMany({
+    where: { isNews: false },
     include: { category: true }
   });
 
@@ -52,7 +44,7 @@ export default async function Home() {
     excerpt: a.content.replace(/<[^>]+>/g, '').substring(0, 150) + "..."
   }));
 
-  const evergreenArticles = allStatic.filter((a: any) => a.category !== "Noticias" && !a.isNews);
+  const evergreenArticles = allStatic.filter((a: any) => !a.isNews);
   const featuredOriginal = evergreenArticles[0];
   const latestArticles = evergreenArticles.slice(1, 5);
   const sidebarOriginals = evergreenArticles.slice(5, 13);
@@ -167,22 +159,8 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Right: News + Widgets (4 cols) */}
+        {/* Right: Widgets (4 cols) */}
         <aside className="lg:col-span-4 space-y-12">
-          
-          <div className="animate-in fade-in slide-in-from-right-4 duration-700 delay-200">
-            <WeatherWidget data={weatherData} />
-          </div>
-
-          <div className="animate-in fade-in slide-in-from-right-4 duration-700 delay-400">
-            <SportsWidget data={sportsData} />
-          </div>
-
-
-
-          <div className="animate-in fade-in slide-in-from-right-4 duration-700 delay-600">
-            <HoroscopeWidget data={horoscopeData} />
-          </div>
 
           {/* Guías Destacadas — Contenido Original */}
           <div className="bg-white p-8 rounded-[40px] border border-slate-100 shadow-sm">

@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Clock, ArrowRight } from 'lucide-react';
-import { getArticleBaseUrl } from '@/lib/articleHelpers';
 
 const FeaturedArticle = ({ article }) => {
-  const baseUrl = getArticleBaseUrl(article);
+  const baseUrl = "articulos";
 
   return (
     <Link href={`/${baseUrl}/${article.slug}`} className="relative block w-full h-[600px] rounded-[48px] overflow-hidden cursor-pointer group shadow-2xl shadow-slate-900/10">

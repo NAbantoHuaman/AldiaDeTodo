@@ -19,7 +19,7 @@ export default function AcercaPage() {
         </div>
         <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-4 font-outfit tracking-tight">Sobre AldiaDeTodo</h1>
         <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-          Somos un refugio digital para mentes inquietas. Creemos que una buena idea, presentada con claridad, puede transformar una vida.
+          Somos un espacio digital dedicado a compartir ideas prácticas. Creemos que una buena idea, explicada con claridad, puede ser de mucha ayuda.
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function AcercaPage() {
           <Compass className="w-8 h-8 text-indigo-600 mb-5 mx-auto" strokeWidth={1.5} />
           <h3 className="font-bold text-xl mb-3 text-gray-900">Nuestra Misión</h3>
           <p className="text-gray-600 leading-relaxed">
-            Democratizar el acceso al crecimiento personal, las finanzas prácticas y la salud mental a través de contenido gratuito, accesible y de alta calidad en español.
+            Compartir información sobre crecimiento personal, finanzas prácticas y salud mental a través de contenido gratuito y accesible en español.
           </p>
         </div>
         <div className="relative p-8 bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden text-center">
@@ -38,7 +38,7 @@ export default function AcercaPage() {
           <Eye className="w-8 h-8 text-amber-500 mb-5 mx-auto" strokeWidth={1.5} />
           <h3 className="font-bold text-xl mb-3 text-gray-900">Nuestra Visión</h3>
           <p className="text-gray-600 leading-relaxed">
-            Convertirnos en la plataforma de referencia en habla hispana para quien busca mejorar su vida, sus finanzas y su bienestar emocional, un artículo a la vez.
+            Convertirnos en un sitio web de referencia en habla hispana para quien busca ideas útiles sobre sus finanzas y su bienestar emocional.
           </p>
         </div>
         <div className="relative p-8 bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden text-center">
@@ -46,7 +46,7 @@ export default function AcercaPage() {
           <ShieldCheck className="w-8 h-8 text-emerald-500 mb-5 mx-auto" strokeWidth={1.5} />
           <h3 className="font-bold text-xl mb-3 text-gray-900">Nuestros Valores</h3>
           <p className="text-gray-600 leading-relaxed">
-            Verdad, utilidad, claridad y estética en cada palabra. No publicamos contenido vacío ni clickbait. Cada artículo busca aportar valor real a tu día.
+            Honestidad, utilidad y claridad. No publicamos clickbait. Cada artículo busca aportar valor real a tu día.
           </p>
         </div>
       </div>
@@ -59,10 +59,7 @@ export default function AcercaPage() {
             <strong>AldiaDeTodo</strong> nació con una idea simple: que la información que transforma vidas no debería estar detrás de un muro de pago ni escondida en libros que pocos leen.
           </p>
           <p>
-            Cada día seleccionamos, creamos y curamos contenido sobre <strong>productividad</strong>, <strong>finanzas personales</strong>, <strong>salud mental</strong>, <strong>relaciones</strong> y <strong>crecimiento personal</strong>. Nuestros artículos son escritos por un equipo editorial apasionado que investiga, verifica y presenta la información de manera clara, práctica y directa.
-          </p>
-          <p>
-            Además, ofrecemos una sección de noticias de actualidad curada de las mejores fuentes del mundo para que estés siempre informado sin tener que buscar en decenas de sitios.
+            Escribimos artículos sobre <strong>productividad</strong>, <strong>finanzas personales</strong>, <strong>salud mental</strong>, <strong>relaciones</strong> y <strong>crecimiento personal</strong>. Nuestro equipo investiga y presenta la información de manera clara y directa.
           </p>
         </div>
       </div>
@@ -88,8 +85,8 @@ export default function AcercaPage() {
             <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <span className="text-xl font-black text-emerald-600">CE</span>
             </div>
-            <h4 className="font-bold text-gray-900">Curaduría Editorial</h4>
-            <p className="text-sm text-gray-500 mt-1">Selección y verificación de fuentes informativas internacionales</p>
+            <h4 className="font-bold text-gray-900">Edición y Revisión</h4>
+            <p className="text-sm text-gray-500 mt-1">Revisión de los artículos antes de publicarlos</p>
           </div>
           <div className="bg-white p-6 rounded-xl border border-gray-100 text-center">
             <div className="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -105,10 +102,10 @@ export default function AcercaPage() {
       <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12 mb-16">
         <div className="flex items-center gap-3 mb-8">
           <BookOpen className="w-7 h-7 text-indigo-600" />
-          <h2 className="text-3xl font-black text-gray-900 font-outfit">Nuestra Metodología Editorial</h2>
+          <h2 className="text-3xl font-black text-gray-900 font-outfit">Cómo Trabajamos</h2>
         </div>
         <p className="text-gray-700 text-lg leading-relaxed mb-8">
-          Cada artículo original publicado en AldiaDeTodo sigue un proceso editorial estricto para garantizar calidad, veracidad y utilidad práctica:
+          Cada artículo original publicado en AldiaDeTodo sigue un proceso para garantizar calidad y utilidad práctica:
         </p>
         <div className="space-y-4">
           {[
@@ -144,7 +141,7 @@ export default function AcercaPage() {
           <ul className="space-y-3 list-none pl-0">
             <li className="flex items-start gap-3">
               <CheckCircle className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
-              <span><strong>Transparencia:</strong> Identificamos claramente las fuentes de nuestras noticias y distinguimos entre contenido original y contenido curado de fuentes externas.</span>
+              <span><strong>Transparencia:</strong> Distinguimos entre contenido original y referencias externas.</span>
             </li>
             <li className="flex items-start gap-3">
               <CheckCircle className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
@@ -160,7 +157,7 @@ export default function AcercaPage() {
             </li>
             <li className="flex items-start gap-3">
               <CheckCircle className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
-              <span><strong>Atribución:</strong> Siempre damos crédito a las fuentes originales y enlazamos al contenido de origen cuando curamos noticias externas.</span>
+              <span><strong>Atribución:</strong> Siempre damos crédito a las fuentes originales y enlazamos al contenido de origen cuando es necesario.</span>
             </li>
           </ul>
         </div>
@@ -177,8 +174,8 @@ export default function AcercaPage() {
           <p className="text-gray-600 text-sm mt-1">Guías en profundidad</p>
         </div>
         <div className="text-center p-6 bg-gray-50 rounded-xl">
-          <p className="text-3xl font-bold text-indigo-600">24/7</p>
-          <p className="text-gray-600 text-sm mt-1">Noticias en vivo</p>
+          <p className="text-3xl font-bold text-indigo-600">50+</p>
+          <p className="text-gray-600 text-sm mt-1">Guías detalladas</p>
         </div>
         <div className="text-center p-6 bg-gray-50 rounded-xl">
           <p className="text-3xl font-bold text-indigo-600">100%</p>
@@ -194,7 +191,7 @@ export default function AcercaPage() {
         </div>
         <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
           <p>
-            AldiaDeTodo nació a principios de 2026 con una premisa clara: <strong>la información de calidad debe ser accesible para todos</strong>. Inspirados por la falta de contenido profundo y práctico en español sobre temas de crecimiento personal y finanzas, decidimos crear un espacio donde la excelencia editorial fuera la norma, no la excepción.
+            AldiaDeTodo nació a principios de 2026 con una idea clara: <strong>la información útil debe ser accesible para todos</strong>. Inspirados por la falta de contenido directo y práctico en español sobre crecimiento personal y finanzas, decidimos crear un espacio con artículos de alta calidad.
           </p>
           <p>
             Desde entonces, hemos publicado más de 40 artículos originales y 4 guías extensas sobre temas que impactan directamente la vida de nuestros lectores. Nuestro compromiso es seguir creciendo, publicando más contenido de valor y mejorando la experiencia de lectura cada día.

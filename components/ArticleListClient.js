@@ -134,8 +134,8 @@ export default function ArticleListClient({ initialArticles, categories }) {
         <p className="text-center text-gray-500 py-12">No hay artículos con estos filtros. Prueba cambiando la categoría o la fecha.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {visibleArticles.map(article => (
-            <ArticleCard key={article.id} article={article} />
+          {visibleArticles.map((article, index) => (
+            <ArticleCard key={article.id} article={article} priority={index < 6} />
           ))}
         </div>
       )}
