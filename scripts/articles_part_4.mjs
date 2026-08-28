@@ -1,82 +1,114 @@
-export const articlesPart4 = [
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+const articles = [
   {
-    title: "Los nuevos hábitos de consumo y la gestión del tiempo durante mega-eventos globales",
-    slug: "habitos-consumo-gestion-tiempo-mega-eventos",
-    date: "08 Jun 2026",
-    time: "15:00",
-    image: "/images/articulos/consumo_mundial.png",
-    category: "Productividad",
-    author: "Redacción Aldia",
-    isNews: false,
+    title: "Desconexión estratégica: El impacto biológico del uso de pantallas en la fatiga mental",
+    slug: "desconexion-estrategica-impacto-biologico-pantallas-fatiga-mental",
+    categoryId: 10, // Salud
+    image: "/images/desconexion-estrategica.png",
     content: `
-      <p class="lead-text text-xl text-slate-600 italic mb-8 border-l-4 border-cyan-500 pl-4">Un Mundial detiene el planeta, pero la economía no puede parar. ¿Cómo concilian las empresas y los individuos la hiper-distracción del evento deportivo del año con las exigencias del trabajo moderno remoto e híbrido? La clave está en la flexibilidad asíncrona y la economía de la atención.</p>
+      <p class="lead-text text-xl text-gray-600 italic mb-8 border-l-4 border-indigo-500 pl-4">No estás cansado porque trabajaste duro; estás exhausto porque tus ojos y tu cerebro han procesado millones de píxeles luminosos a alta velocidad durante diez horas seguidas. Entender la biología detrás de la "fatiga de pantalla" es el primer paso para combatirla.</p>
       
-      <p class="mb-6">Durante el verano de 2026, el mayor desafío de las corporaciones y los trabajadores independientes no es el mercado, la IA o la inflación: es la enorme disrupción que causan 104 partidos de fútbol distribuidos a lo largo del día laboral, dependiendo de la zona horaria en la que te encuentres. Con partidos jugándose en diferentes usos horarios de Norteamérica, la gestión del tiempo se convierte en un deporte extremo.</p>
-      
-      <p class="mb-6">Sin embargo, la cultura laboral post-pandemia ha proporcionado la solución perfecta: el trabajo asíncrono y los nuevos hábitos de consumo "a la carta". En lugar de luchar contra la distracción, la sociedad productiva ha aprendido a integrarla como un mecanismo de recompensa.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">El Surgimiento de la Jornada Laboral Líquida</h3>
-      
-      <p class="mb-6">La métrica de éxito ya no son las horas pasadas frente al escritorio entre las 9 y las 5, sino los resultados entregados al final del sprint semanal. Las empresas vanguardistas en 2026 han instituido explícitamente "bloques de bloqueo" en los calendarios corporativos durante los partidos clave. Saben que forzar una reunión de ventas durante un partido eliminatorio de alta tensión resultará en presentismo improductivo (empleados físicamente presentes pero cognitivamente ausentes).</p>
-      
-      <p class="mb-6">La <strong>jornada laboral líquida</strong> permite a los profesionales fragmentar su día: cuatro horas de trabajo profundo por la mañana temprano, un bloque de dos horas de desconexión para ver el deporte e interactuar socialmente, y otro bloque de alta concentración por la noche. Sorprendentemente, los estudios iniciales de productividad indican que este nivel de autonomía, sumado a las endorfinas y el alivio de estrés que proporciona el entretenimiento deportivo, está aumentando la eficiencia neta.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Economía de Pantallas Múltiples y Micro-Consumo</h3>
-      
-      <p class="mb-6">A nivel de consumo, los hábitos han cambiado dramáticamente. Ver un partido "entero" de principio a fin sin apartar la mirada de la pantalla principal es casi una práctica obsoleta. El consumo en 2026 es fundamentalmente multi-dispositivo y fragmentado.</p>
-      
-      <p class="mb-6">En la sala de estar moderna, la pantalla grande reproduce el partido principal. Simultáneamente, el usuario tiene una tablet donde interactúa con mapas de calor y estadísticas predictivas generadas por IA (mencionadas anteriormente), y el smartphone para el debate de la comunidad en redes sociales y apuestas de micro-eventos (por ejemplo, "¿quién sacará el próximo córner?").</p>
-      
-      <blockquote class="border-l-4 border-cyan-600 pl-6 py-4 my-8 bg-slate-50 rounded-r-2xl italic text-slate-700">
-        "La atención plena ya no significa enfocarse en un solo canal; significa dominar la orquestación consciente del flujo de información en múltiples pantallas, sabiendo desconectar en el pitazo final." 
-        <br><span class="font-bold text-slate-900 mt-2 block">— Experto en Productividad y Economía de la Atención.</span>
+      <h2>El costo neurológico de la luz azul</h2>
+      <p>Nuestra evolución biológica no nos preparó para mirar fuentes de luz intensa a treinta centímetros de nuestra cara durante la mayor parte del día. La luz azul de alta energía visible (HEV) emitida por pantallas de computadoras y teléfonos inteligentes penetra hasta la retina. Si bien la luz azul natural del sol regula nuestro ciclo circadiano, la exposición artificial prolongada engaña al cerebro haciéndole creer que es perpetuamente mediodía.</p>
+      <p>Esto suprime de manera agresiva la producción de melatonina, la hormona clave para inducir el sueño reparador. Pero más allá del sueño, la exposición constante hiperestimula el córtex visual. Tu cerebro debe procesar constantemente el parpadeo imperceptible de la pantalla, el resplandor y el desplazamiento rápido de imágenes y texto, lo que consume enormes cantidades de glucosa, el combustible primario del cerebro.</p>
+      <p>Esta es la base fisiológica de la "niebla mental" que experimentamos a las 4 de la tarde. No es falta de café, es el agotamiento de los recursos metabólicos del córtex prefrontal debido al estrés visual crónico.</p>
+
+      <h2>La tiranía de la atención dividida</h2>
+      <p>A este estrés visual se suma el estrés atencional. El diseño de las interfaces modernas está optimizado para capturar y fragmentar tu atención mediante notificaciones, colores de alerta (insignias rojas) y bucles de recompensa variable (deslizamiento infinito). Cada vez que tu atención cambia de escribir un informe a revisar un correo electrónico, ocurre lo que los neurocientíficos llaman "costo de cambio de tarea" (task-switch cost).</p>
+      <p>El cerebro tiene que purgar la información de la primera tarea de la memoria de trabajo y cargar las reglas y el contexto de la nueva. Esto tarda milisegundos, pero cuando se hace cientos de veces al día, el costo neuroquímico es masivo. Aumenta la producción de cortisol (la hormona del estrés) y agota los niveles de dopamina, dejándonos ansiosos pero desmotivados.</p>
+
+      <h2>¿Qué es la Desconexión Estratégica?</h2>
+      <p>La solución no es retirarse a una cabaña en el bosque (lo cual es poco práctico para la mayoría), sino implementar la "Desconexión Estratégica": pausas estructuradas y deliberadas diseñadas específicamente para contrarrestar el impacto biológico de la tecnología.</p>
+      <p>A diferencia de un descanso tradicional (que a menudo implica cambiar la pantalla de la computadora por la pantalla del teléfono para ver redes sociales), una desconexión estratégica requiere una privación sensorial específica o un cambio radical de estímulo.</p>
+
+      <blockquote>
+        "Descansar de mirar una hoja de cálculo brillante mirando un feed de Instagram brillante no es un descanso para tu cerebro; es solo cambiar la fuente de fatiga."
       </blockquote>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">El Reto de la Disciplina Personal</h3>
-      
-      <p class="mb-6">Pero la flexibilidad absoluta exige una disciplina de hierro. El riesgo de la jornada líquida es que las barreras entre el trabajo, el ocio y el descanso se difuminen por completo, provocando un <em>burnout</em> silencioso. La sobreestimulación dopaminérgica constante de alertas de gol, notificaciones de trabajo y redes sociales fatiga el córtex prefrontal.</p>
-      
-      <p class="mb-6">Los gurús de la productividad recomiendan encarecidamente utilizar losmega-eventos como ejercicios de "ayuno de dopamina intercalado". Esto significa que si vas a ver un partido de 2 horas intensas en múltiples pantallas, el bloque de trabajo siguiente debe realizarse en aislamiento total (sin smartphone, notificaciones bloqueadas y música ambiental). Gestionar nuestra atención como si fuera una divisa limitada es la principal habilidad de supervivencia profesional en este verano cargado de emociones.</p>
+
+      <h2>Protocolos prácticos de recuperación</h2>
+      <p>Para mitigar este desgaste, puedes implementar los siguientes protocolos basados en la fisiología ocular y cerebral:</p>
+      <ul>
+        <li><strong>La Regla 20-20-20:</strong> Cada 20 minutos, aparta la mirada de la pantalla y enfoca un objeto a 20 pies (aprox. 6 metros) de distancia durante 20 segundos. Esto relaja los músculos ciliares del ojo, que se contraen dolorosamente durante el enfoque a corta distancia.</li>
+        <li><strong>El bloqueo de luz azul por diseño:</strong> Más allá de los filtros de software (como Night Shift o f.lux), utiliza gafas con bloqueo de luz azul real o invierte en monitores e-ink (tinta electrónica) para tareas intensivas de lectura.</li>
+        <li><strong>El "Paseo Sin Podcast":</strong> La recuperación cognitiva requiere la red de modo por defecto del cerebro (DMN). Realizar una caminata de 15 minutos sin escuchar música, podcasts ni mirar el teléfono permite al cerebro procesar la información residual y limpiar los desechos metabólicos acumulados.</li>
+        <li><strong>El santuario matutino:</strong> La primera hora de vigilia establece el tono neuroquímico del día. Exponer los ojos a la luz solar natural antes que a la luz de la pantalla ancla el ritmo circadiano y regula la producción de cortisol de manera saludable.</li>
+      </ul>
+
+      <h2>El retorno de la inversión de la desconexión</h2>
+      <p>Implementar la desconexión estratégica puede parecer contraintuitivo cuando hay plazos ajustados y una montaña de trabajo. La falsa sensación de urgencia nos hace creer que no podemos permitirnos apartar la vista 15 minutos.</p>
+      <p>Sin embargo, la investigación es clara: el tiempo invertido en recuperación neurobiológica se amortiza con creces en la calidad del enfoque posterior. Un cerebro descansado comete menos errores, toma decisiones más rápidas y encuentra soluciones creativas con mayor facilidad. Proteger tu biología no es una distracción del trabajo; es la base misma que permite un trabajo de alto nivel y una vida sin agotamiento crónico.</p>
     `
   },
   {
-    title: "La tecnología de inmersión total: Cómo viviremos los eventos en la nueva era digital",
-    slug: "tecnologia-inmersion-total-nueva-era-digital",
-    date: "05 Jun 2026",
-    time: "20:00",
-    image: "/images/articulos/inmersion_vr.png",
-    category: "Tecnología",
-    author: "Redacción Aldia",
-    isNews: false,
+    title: "Economía de la atención: Técnicas avanzadas para recuperar el control de tu enfoque",
+    slug: "economia-atencion-tecnicas-avanzadas-recuperar-control-enfoque",
+    categoryId: 5, // Tecnología / Productividad
+    image: "/images/economia-atencion.png",
     content: `
-      <p class="lead-text text-xl text-slate-600 italic mb-8 border-l-4 border-purple-500 pl-4">El concepto de "ver la televisión" ha muerto. En 2026, el estadio ha sido digitalizado, teletransportado y reconstruido directamente en tu sala de estar gracias a los visores de Computación Espacial y la renderización volumétrica en tiempo real. La inmersión es total.</p>
+      <p class="lead-text text-xl text-gray-600 italic mb-8 border-l-4 border-indigo-500 pl-4">En el siglo XXI, el petróleo, los datos y el oro han pasado a un segundo plano frente a un recurso mucho más valioso y finito: la atención humana. Comprender cómo operan los ingenieros de Silicon Valley para secuestrar tu concentración es la única manera de desarrollar un sistema de defensa efectivo.</p>
       
-      <p class="mb-6">El mayor avance tecnológico de consumo masivo que se ha estrenado durante el Mundial no está en los botines de los jugadores ni en los balones inteligentes con microchips. Está en la forma en que los espectadores a miles de kilómetros de distancia experimentan el partido. Las cámaras de transmisión planas 2D están siendo complementadas (y eventualmente reemplazadas) por redes de cámaras de video volumétrico de 360 grados ubicadas a nivel del césped.</p>
-      
-      <p class="mb-6">A través de visores de realidad mixta ligeros y de alta resolución (como las últimas generaciones de los dispositivos de Apple, Meta y competidores asiáticos), el fanático ya no es un observador externo asomado a una ventana rectangular; se convierte en una entidad presente de forma fantasmal dentro de la cancha.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Telepresencia y el "Asiento Virtual"</h3>
-      
-      <p class="mb-6">El modelo de negocio de las entradas también ha mutado. Hoy puedes comprar un ticket virtual de primera fila o incluso "a pie de campo". Al ponerte el visor, tu cerebro se engaña de manera asombrosa gracias al audio espacial y a la fidelidad óptica a 120 fotogramas por segundo. Puedes girar la cabeza para ver a la defensa alineándose a tu izquierda o escuchar al entrenador gritando instrucciones a pocos metros a tu derecha.</p>
-      
-      <p class="mb-6">Más impresionante aún es la función del "Punto de Vista del Jugador" (Player POV). Al sincronizar el seguimiento esquelético por IA con los motores de renderizado 3D similares a los utilizados en la industria de los videojuegos, el espectador puede presionar un botón y, literalmente, ver el tiro libre desde la perspectiva del delantero instantes antes del impacto, experimentando el tamaño real de la barrera defensiva.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Socialización Holográfica a Larga Distancia</h3>
-      
-      <p class="mb-6">Uno de los argumentos tradicionales contra la Realidad Virtual era que aislaba al individuo. La Computación Espacial del 2026 ha resuelto esto brillantemente. La inmersión en los mega-eventos es inherentemente social. Los avatares foto-realistas capturados en tiempo real (personas escaneadas) te permiten invitar a tus amigos que viven en diferentes continentes a tu "suite privada virtual".</p>
-      
-      <p class="mb-6">Pueden ver el partido holográficamente sobre la mesa del centro de tu sala, caminar alrededor del campo miniaturizado para discutir una formación, o "ampliar" la experiencia a tamaño real y sentir que están sentados juntos en el graderío del Estadio Azteca, chocando los cinco cada vez que hay un gol.</p>
-      
-      <blockquote class="border-l-4 border-purple-600 pl-6 py-4 my-8 bg-slate-50 rounded-r-2xl italic text-slate-700">
-        "Estamos borrando la frontera entre la presencia física y la presencia digital. La experiencia de la inmersión volumétrica no solo simula la realidad, en algunos aspectos informativos, la mejora drásticamente, sin perder la conexión humana colectiva." 
-        <br><span class="font-bold text-slate-900 mt-2 block">— Director de Producto de Medios Espaciales.</span>
+      <h2>El mercado donde tú eres el producto</h2>
+      <p>El término "Economía de la Atención" fue acuñado por el psicólogo y economista Herbert A. Simon, quien observó que "la riqueza de información crea una pobreza de atención". Hoy, las corporaciones tecnológicas más grandes del mundo no venden software o hardware como su producto principal; venden acceso a tus globos oculares a los anunciantes.</p>
+      <p>Para maximizar sus ganancias, estas empresas emplean a cientos de expertos en psicología del comportamiento. Utilizan técnicas derivadas de las máquinas tragaperras (el "pull-to-refresh" o tirar para actualizar), insignias de color rojo (que biológicamente desencadenan urgencia) y algoritmos de recomendación hiper-optimizados para mantenerte haciendo scroll indefinidamente.</p>
+      <p>El problema es que nuestra atención es un recurso de suma cero. Cada minuto invertido consumiendo contenido efímero es un minuto que no se invirtió en aprendizaje profundo, trabajo significativo, relaciones reales o descanso genuino.</p>
+
+      <h2>El mito de la fuerza de voluntad</h2>
+      <p>La respuesta común a este problema es "simplemente tener más disciplina" o "apagar el teléfono". Este enfoque es ingenuamente asimétrico. Estás enfrentando tu fuerza de voluntad humana, un recurso que se agota a lo largo del día, contra supercomputadoras que analizan petabytes de datos para encontrar exactamente qué contenido desencadenará un pico de dopamina en tu cerebro en este momento preciso.</p>
+      <p>Es una batalla que la fuerza de voluntad pura está destinada a perder. En lugar de depender de la disciplina moral, necesitamos implementar arquitectura de opciones y diseño de entorno. Si el diseño del entorno nos empuja hacia la distracción, debemos rediseñarlo activamente para que la opción por defecto sea la concentración.</p>
+
+      <h2>Técnicas defensivas avanzadas</h2>
+      <p>Recuperar el control requiere pasar de la defensiva pasiva a la configuración activa de nuestros dispositivos y flujos de trabajo. Aquí hay técnicas que van más allá del consejo estándar de "poner el teléfono en silencio":</p>
+
+      <h3>1. La escala de grises radical</h3>
+      <p>El cerebro humano está evolutivamente cableado para prestar atención a los colores brillantes (frutas maduras, peligro, movimiento). Las interfaces de los teléfonos inteligentes explotan esto. Cambiar la pantalla de tu teléfono a blanco y negro (escala de grises) en los ajustes de accesibilidad reduce drásticamente las propiedades adictivas de la interfaz. Instagram o TikTok pierden su encanto hipnótico cuando se ven como un periódico antiguo.</p>
+
+      <h3>2. Modos de concentración contextuales</h3>
+      <p>Sistemas operativos modernos como iOS y Android permiten crear perfiles de "Modo Concentración" personalizados. En lugar de un simple "No molestar", puedes configurar un modo "Trabajo" que solo permite notificaciones de Slack y llamadas de tus compañeros, ocultando todas las demás aplicaciones de la pantalla de inicio. Un modo "Fin de semana" puede ocultar el correo del trabajo y solo permitir mensajes de familiares.</p>
+
+      <h3>3. Fricción por diseño (Micro-fricciones)</h3>
+      <p>Haz que sucumbir a un mal hábito sea molesto. En lugar de usar la aplicación nativa de redes sociales, elimínala y fuérzate a usar la versión web móvil a través del navegador. Yendo un paso más allá, no guardes tus contraseñas y cierra la sesión después de cada uso. Obligarte a escribir tu contraseña y autenticación de dos factores agrega 30 segundos de fricción, tiempo suficiente para que tu córtex prefrontal intervenga y te pregunte: "¿Realmente quiero hacer esto ahora?".</p>
+
+      <blockquote>
+        "No puedes confiar en tu yo presente, cansado y aburrido, para tomar buenas decisiones a largo plazo. Debes diseñar tu entorno cuando tienes claridad mental, para protegerte de ti mismo cuando no la tienes."
       </blockquote>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Un Salto Evolutivo en el Entretenimiento</h3>
-      
-      <p class="mb-6">La infraestructura requerida para transmitir gigabytes de datos volumétricos en tiempo real sin latencia nauseabunda a todo el mundo es monumental. Es el triunfo silencioso de la conectividad 6G y la compresión de datos neuronal impulsada por IA. </p>
-      
-      <p class="mb-6">Esta tecnología, probada con fuego durante la avalancha de demanda del Mundial, es la misma infraestructura base que permitirá la telemedicina remota en tiempo real y la arquitectura colaborativa a distancia. Lo que hoy utilizamos para celebrar un gol en la comodidad del sofá, mañana será la norma tecnológica que rediseñará por completo el futuro del teletrabajo, la educación inmersiva y la interacción social de la especie humana en el siglo XXI.</p>
+
+      <h3>4. Interrupción de bucles algorítmicos</h3>
+      <p>Extensiones de navegador como 'News Feed Eradicator' permiten reemplazar el feed interminable de Facebook, Twitter o YouTube por una cita inspiradora, mientras mantienes acceso a los mensajes y grupos necesarios. Al eliminar el algoritmo de recomendación, rompes el bucle de retroalimentación infinita y transformas las redes sociales de una máquina tragaperras a una herramienta intencional.</p>
+
+      <h2>La soberanía cognitiva como meta</h2>
+      <p>Recuperar tu atención no se trata de convertirte en un ermitaño digital o rechazar la tecnología. Se trata de soberanía cognitiva: el derecho fundamental a decidir qué información entra en tu cerebro y en qué concentras tu energía vital.</p>
+      <p>Al implementar fricciones estratégicas y reconfigurar tus entornos digitales, dejas de ser la materia prima en el modelo de negocio de la economía de la atención. Al proteger celosamente tu enfoque, te diferencias en una sociedad cada vez más distraída, cultivando la capacidad para el trabajo profundo y el pensamiento complejo que realmente genera valor y satisfacción duradera.</p>
     `
   }
 ];
+
+async function main() {
+  const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+  const dateStr = new Date().toLocaleDateString('es-ES', dateOptions);
+
+  for (const art of articles) {
+    const existing = await prisma.article.findUnique({ where: { slug: art.slug } });
+    if (!existing) {
+      await prisma.article.create({
+        data: {
+          title: art.title,
+          slug: art.slug,
+          categoryId: art.categoryId,
+          image: art.image,
+          content: art.content,
+          date: dateStr,
+          time: "10 min de lectura",
+          isNews: false
+        }
+      });
+      console.log(`Created: ${art.title}`);
+    } else {
+      console.log(`Skipped existing: ${art.title}`);
+    }
+  }
+}
+
+main().finally(() => prisma.$disconnect());

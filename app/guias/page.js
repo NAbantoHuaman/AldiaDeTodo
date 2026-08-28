@@ -15,7 +15,7 @@ export const metadata = {
     type: "website",
   },
   alternates: {
-    canonical: '/guias',
+    canonical: 'https://aldiadetodo.com/guias',
   },
 };
 

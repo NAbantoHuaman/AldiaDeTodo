@@ -1,82 +1,73 @@
-export const articlesPart3 = [
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+const articles = [
   {
-    title: "Computación Cuántica en 2026: El próximo gran salto que transformará la productividad",
-    slug: "computacion-cuantica-2026-salto-productividad",
-    date: "12 Jun 2026",
-    time: "08:30",
-    image: "/images/articulos/computacion_cuantica.png",
-    category: "Tecnología",
-    author: "Redacción Aldia",
-    isNews: false,
+    title: "El mito del balance vida-trabajo y la transición hacia la integración de vida",
+    slug: "mito-balance-vida-trabajo-integracion",
+    categoryId: 16, // Crecimiento Personal
+    image: "/images/balance-vida-trabajo.png",
     content: `
-      <p class="lead-text text-xl text-slate-600 italic mb-8 border-l-4 border-yellow-500 pl-4">Mientras el mundo observaba la maduración de la Inteligencia Artificial Generativa, en laboratorios a temperaturas cercanas al cero absoluto se gestaba la verdadera disrupción de nuestra era: los ordenadores cuánticos comerciales ya están aquí, y amenazan con reescribir las reglas de la productividad industrial y la criptografía global.</p>
+      <p class="lead-text text-xl text-gray-600 italic mb-8 border-l-4 border-indigo-500 pl-4">Durante décadas hemos perseguido el esquivo "balance vida-trabajo", imaginando una balanza perfecta donde ocho horas de estrés profesional se compensan mágicamente con ocho horas de ocio familiar. Este modelo no solo es obsoleto en la era digital, sino que intentar alcanzarlo es una fuente constante de frustración y culpa.</p>
       
-      <p class="mb-6">El año 2026 marcará un antes y un después en la historia de la informática. Hemos cruzado oficialmente el umbral de la "Supremacía Cuántica Teórica" para entrar en la fase de "Utilidad Cuántica Práctica". Las grandes tecnológicas han comenzado a ofrecer acceso en la nube a procesadores de cientos de cúbits lógicos (tolerantes a errores), permitiendo a corporaciones y farmacéuticas resolver problemas que a un superordenador tradicional le tomarían milenios.</p>
-      
-      <p class="mb-6">A diferencia de la computación clásica que procesa la información en bits binarios (0 o 1), los cúbits pueden existir en una superposición de estados (0 y 1 simultáneamente). Esto permite explorar vastas cantidades de posibilidades concurrentemente. Pero, ¿cómo se traduce esto en la productividad de tu día a día o en el mercado global?</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">El Fin del Ensayo y Error Químico</h3>
-      
-      <p class="mb-6">La primera industria que está experimentando un salto cuántico (literalmente) en productividad es la farmacéutica y la ciencia de materiales. Históricamente, descubrir un nuevo medicamento o un material para baterías más eficientes implicaba mezclar compuestos en un laboratorio y ver qué sucedía, un proceso que tomaba una década y miles de millones de dólares.</p>
-      
-      <p class="mb-6">Hoy, las computadoras cuánticas simulan las interacciones moleculares a nivel subatómico con precisión absoluta. En lugar de experimentar físicamente, los científicos "calculan" la medicina perfecta en cuestión de horas. Esto está comprimiendo los ciclos de investigación y desarrollo (I+D) de 10 años a apenas 10 semanas. La productividad científica se ha hiper-acelerado, prometiendo curas personalizadas y materiales superconductores que revolucionarán la transición energética.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Optimización Logística: El Problema del Viajante de Comercio</h3>
-      
-      <p class="mb-6">Otro sector revolucionado es el de la logística global. Organizar las rutas de miles de barcos mercantes, aviones de carga y camiones de reparto considerando el clima, el tráfico, el costo del combustible y los horarios es matemáticamente imposible de optimizar a la perfección con ordenadores clásicos (el famoso problema del viajante de comercio).</p>
-      
-      <p class="mb-6">Los algoritmos cuánticos ejecutados este año por gigantes del envío comercial han logrado optimizar rutas a nivel global en minutos, ahorrando millones de toneladas de emisiones de CO2 y reduciendo los costos de transporte en casi un 15%. Cuando la logística es más barata y rápida, la productividad de toda la cadena de suministro mundial aumenta dramáticamente.</p>
-      
-      <blockquote class="border-l-4 border-yellow-600 pl-6 py-4 my-8 bg-slate-50 rounded-r-2xl italic text-slate-700">
-        "La Inteligencia Artificial nos enseñó a extraer patrones de los datos que ya teníamos. La computación cuántica nos permite crear respuestas perfectas a problemas para los cuales ni siquiera teníamos datos. Es el mayor acelerador de productividad desde la invención del motor de vapor." 
-        <br><span class="font-bold text-slate-900 mt-2 block">— Físico Jefe de Proyecto Cuántico.</span>
+      <h2>La trampa de la balanza</h2>
+      <p>La idea del "balance" implica fundamentalmente una oposición. El trabajo y la vida personal se presentan como enemigos mortales que compiten por los recursos finitos de nuestro tiempo y energía. Cuando el trabajo "gana" (haciendo horas extras), la vida "pierde" (cancelando una cena). Esta mentalidad de suma cero nos mantiene en un estado de estrés perpetuo, sintiéndonos constantemente culpables por desatender un lado de la balanza para enfocarnos en el otro.</p>
+      <p>Además, el modelo asume una separación espacial y temporal estricta: de 9 a 5 estás en la oficina (trabajo), de 6 a 10 estás en casa (vida). Con el advenimiento del trabajo remoto, los teléfonos inteligentes y las comunicaciones asíncronas globales, ese muro de separación ha colapsado. El trabajo ha invadido el hogar, pero también la vida personal ha impregnado la jornada laboral.</p>
+
+      <h2>El nuevo paradigma: La integración de vida</h2>
+      <p>En lugar de intentar mantener dos esferas separadas y equilibradas, la "integración de vida" propone un enfoque holístico. Reconoce que somos una sola persona, y que las diferentes áreas de nuestra existencia (profesión, familia, salud, aficiones) están entrelazadas y deben sinergizar en lugar de competir.</p>
+      <p>Bajo la lente de la integración, revisar un correo electrónico importante un domingo por la mañana no es un "fracaso" del balance, si eso te permite tener la tranquilidad necesaria para disfrutar el resto del día. Del mismo modo, ir al gimnasio o asistir a la obra de teatro escolar de tu hijo a las 2 de la tarde de un martes no es "robarle" tiempo al empleador, siempre y cuando se cumplan los objetivos y responsabilidades profesionales.</p>
+
+      <h2>Flexibilidad sobre rigidez</h2>
+      <p>La integración de vida prioriza la flexibilidad y los resultados sobre los horarios rígidos y la presencialidad. Requiere un alto nivel de autonomía, pero también una autodisciplina de hierro. Si no hay límites fijos impuestos por una oficina, debes ser capaz de establecer tus propios límites internos.</p>
+      <p>La clave es la intencionalidad. No se trata de estar siempre trabajando y siempre descansando al mismo tiempo (lo cual conduce a un agotamiento total), sino de diseñar activamente tu semana para que las diferentes piezas encajen de manera que maximice tu energía y bienestar general, independientemente de cuándo o dónde ocurran exactamente.</p>
+
+      <blockquote>
+        "No busques el equilibrio. Busca la armonía. El equilibrio implica una tensión constante para no caer. La armonía implica que diferentes instrumentos tocan juntos para crear una melodía mayor."
       </blockquote>
+
+      <h2>Estrategias para una integración exitosa</h2>
+      <p>Hacer la transición del balance a la integración no es automático. Requiere reescribir las reglas de cómo operamos diariamente:</p>
+      <ul>
+        <li><strong>Enfócate en la gestión de la energía, no del tiempo:</strong> No todas las horas son iguales. Identifica tus picos de energía biológica (si eres una alondra matutina o un búho nocturno) y asigna tus tareas más críticas (profesionales o personales) a esos bloques.</li>
+        <li><strong>Establece fronteras blandas pero claras:</strong> Si bien el muro rígido ha caído, todavía necesitas rituales de transición. Un breve paseo alrededor de la manzana al terminar el día laboral, incluso si trabajas desde casa, puede señalar a tu cerebro que es hora de cambiar de "modo ejecutivo" a "modo familiar".</li>
+        <li><strong>Comunica sin remordimientos:</strong> La integración requiere transparencia con tu equipo y tu familia. Es perfectamente aceptable decir: "Estaré desconectado de 3 a 5 PM para un asunto personal, pero me pondré al día con los correos esta noche".</li>
+      </ul>
+
+      <h2>El mito de "tenerlo todo"</h2>
+      <p>La integración de vida no es una fórmula mágica que te permite tener una carrera estelar, un cuerpo de atleta olímpico y ser el padre o madre del año simultáneamente, todo el tiempo. Habrá semanas donde un gran proyecto requerirá una atención desproporcionada. Habrá meses donde una crisis familiar dominará tu agenda.</p>
+      <p>La diferencia es que la integración de vida acepta estos flujos y reflujos naturales sin juzgarlos como un fallo sistémico. Se trata de jugar a largo plazo. Al dejar de intentar balancear la balanza cada día, podemos buscar la armonía a lo largo de un trimestre, un año o una década.</p>
       
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">El Gran Reto: El Apocalipsis Criptográfico</h3>
-      
-      <p class="mb-6">Pero no todo son maravillas de productividad. La sombra oscura del 2026 es la carrera contrarreloj para implementar la "Criptografía Post-Cuántica". Los mismos ordenadores capaces de curar enfermedades son matemáticamente capaces de factorizar números primos enormes en segundos, lo que significa que pueden romper la encriptación RSA que protege a todos los bancos, mensajes y secretos de estado del mundo.</p>
-      
-      <p class="mb-6">Este año, la migración masiva de la infraestructura de seguridad global hacia algoritmos resistentes a los sistemas cuánticos ha impulsado una industria de ciberseguridad sin precedentes. Es un momento fascinante donde la humanidad ha creado su herramienta más productiva y su amenaza digital más potente simultáneamente.</p>
-    `
-  },
-  {
-    title: "Cultura y globalización: Cómo el formato de 48 naciones está reescribiendo la diplomacia",
-    slug: "cultura-globalizacion-formato-48-naciones-diplomacia",
-    date: "10 Jun 2026",
-    time: "10:00",
-    image: "/images/articulos/cultura_global.png",
-    category: "Cultura",
-    author: "Redacción Aldia",
-    isNews: false,
-    content: `
-      <p class="lead-text text-xl text-slate-600 italic mb-8 border-l-4 border-fuchsia-500 pl-4">Al ampliar la participación mundialista a 48 países, hemos abierto las puertas a un intercambio cultural sin precedentes. Naciones que rara vez ocupan los titulares de la geopolítica tradicional ahora tienen el micrófono más grande del planeta, utilizando el deporte como el vehículo de "Poder Blando" (Soft Power) más eficaz del 2026.</p>
-      
-      <p class="mb-6">El Mundial 2026 en el bloque norteamericano es mucho más que un evento deportivo; es una cumbre sociopolítica disfrazada de festival. Tradicionalmente, este evento estaba dominado por potencias europeas y sudamericanas, tanto en la cancha como en la narrativa cultural. Sin embargo, la inclusión de 16 nuevas selecciones, principalmente de Asia y África, ha reconfigurado el mapa de la exposición mediática global.</p>
-      
-      <p class="mb-6">En un mundo donde la globalización a menudo se siente como una estandarización aburrida promovida por algoritmos corporativos, la colisión de 48 culturas únicas en las gradas y las ciudades anfitrionas ofrece un recordatorio vibrante de nuestra diversidad antropológica y sirve como un potente lubricante diplomático.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Soft Power y la Marca País</h3>
-      
-      <p class="mb-6">El concepto de <em>Soft Power</em> (el poder de atracción y cooptación frente a la coerción) nunca ha sido tan evidente. Para un país en desarrollo, estar en el Mundial es una campaña de marketing de miles de millones de dólares que no podrían pagar de otra manera. Durante 90 minutos, la atención de millones de espectadores se centra en la camiseta, la bandera, el himno y los valores narrativos de esa nación.</p>
-      
-      <p class="mb-6">Los ministerios de relaciones exteriores han comprendido esto. Vemos a embajadas organizando masivas "activaciones culturales" en las fan zones de Nueva York, Ciudad de México y Vancouver. Se exporta gastronomía, música folclórica fusionada con pop moderno, y se firman silenciosamente acuerdos comerciales en los palcos VIP de los estadios, lejos del tenso ambiente de las Naciones Unidas.</p>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">El Rompimiento de Estereotipos en Tiempo Real</h3>
-      
-      <p class="mb-6">Uno de los efectos sociológicos más bellos de este formato expandido es el combate a la xenofobia y los estereotipos a través del contacto humano directo y la empatía televisada. Aficionados de culturas que históricamente han estado en conflicto o que son percibidas con desconfianza debido a la cobertura de noticias polarizadas, son vistos en las transmisiones abrazándose, intercambiando camisetas y celebrando el juego limpio.</p>
-      
-      <p class="mb-6">Las redes sociales amplifican estas interacciones micro-diplomáticas. Un video viral de hinchas de una nación africana ayudando a limpiar un estadio junto a hinchas europeos hace más por las relaciones internacionales y la percepción cultural que un año entero de foros políticos.</p>
-      
-      <blockquote class="border-l-4 border-fuchsia-600 pl-6 py-4 my-8 bg-slate-50 rounded-r-2xl italic text-slate-700">
-        "El campo de fútbol en 2026 es la última plaza pública verdaderamente global. En un mundo cada vez más balcanizado en el ámbito digital, compartir la misma emoción analógica al mismo tiempo es el acto más revolucionario de diplomacia." 
-        <br><span class="font-bold text-slate-900 mt-2 block">— Socióloga Especialista en Mega-Eventos.</span>
-      </blockquote>
-      
-      <h3 class="text-2xl font-bold text-slate-900 mt-10 mb-6">Un Nuevo Orden Mundial Empático</h3>
-      
-      <p class="mb-6">A medida que el torneo avanza, la narrativa de los países subestimados (los famosos "Underdogs") captura la imaginación colectiva del planeta. Nos unimos a la causa de la pequeña nación insular que le empata al gigante europeo. Este instinto psicológico de apoyar al más débil trasciende las fronteras y nos une en una narrativa compartida de esperanza.</p>
-      
-      <p class="mb-6">El legado cultural de 2026 no será quién levante el trofeo, sino cómo la ampliación a 48 naciones forzó al mundo a mirarse al espejo con un lente mucho más amplio, más colorido y profundamente más humano. La diplomacia del balón ha demostrado ser la herramienta más poderosa para recordarnos que, fundamentalmente, compartimos las mismas alegrías y tristezas bajo la misma red geométrica.</p>
+      <p>Abandonar el mito del balance vida-trabajo es un acto liberador. Permite dejar de lado la culpa y comenzar a diseñar una vida que, aunque asimétrica y a veces caótica, es auténtica, sostenible y profundamente satisfactoria en su totalidad.</p>
     `
   }
 ];
+
+async function main() {
+  const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+  const dateStr = new Date().toLocaleDateString('es-ES', dateOptions);
+
+  for (const art of articles) {
+    const existing = await prisma.article.findUnique({ where: { slug: art.slug } });
+    if (!existing) {
+      await prisma.article.create({
+        data: {
+          title: art.title,
+          slug: art.slug,
+          categoryId: art.categoryId,
+          image: art.image,
+          content: art.content,
+          date: dateStr,
+          time: "9 min de lectura",
+          isNews: false
+        }
+      });
+      console.log(`Created: ${art.title}`);
+    } else {
+      console.log(`Skipped existing: ${art.title}`);
+    }
+  }
+}
+
+main().finally(() => prisma.$disconnect());

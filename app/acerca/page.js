@@ -64,36 +64,25 @@ export default function AcercaPage() {
         </div>
       </div>
 
-      {/* Editorial Team */}
+      {/* Author / Creator */}
       <div className="bg-slate-50 rounded-2xl border border-gray-200 p-8 md:p-12 mb-16">
         <div className="flex items-center gap-3 mb-8">
           <Users className="w-7 h-7 text-indigo-600" />
-          <h2 className="text-3xl font-black text-gray-900 font-outfit">Nuestro Equipo Editorial</h2>
+          <h2 className="text-3xl font-black text-gray-900 font-outfit">Quién Está Detrás</h2>
         </div>
-        <p className="text-gray-700 text-lg leading-relaxed mb-8">
-          Detrás de AldiaDeTodo hay un equipo multidisciplinario con experiencia en periodismo digital, psicología, educación financiera y desarrollo web. Cada pieza de contenido pasa por un proceso editorial riguroso.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-xl border border-gray-100 text-center">
-            <div className="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-xl font-black text-indigo-600">RG</span>
-            </div>
-            <h4 className="font-bold text-gray-900">Redacción General</h4>
-            <p className="text-sm text-gray-500 mt-1">Artículos originales de crecimiento personal, productividad y finanzas</p>
+        <div className="flex flex-col md:flex-row items-start gap-8">
+          <div className="w-24 h-24 bg-indigo-600 rounded-3xl flex items-center justify-center text-white text-3xl font-black flex-shrink-0 shadow-lg shadow-indigo-200">
+            NA
           </div>
-          <div className="bg-white p-6 rounded-xl border border-gray-100 text-center">
-            <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-xl font-black text-emerald-600">CE</span>
-            </div>
-            <h4 className="font-bold text-gray-900">Edición y Revisión</h4>
-            <p className="text-sm text-gray-500 mt-1">Revisión de los artículos antes de publicarlos</p>
-          </div>
-          <div className="bg-white p-6 rounded-xl border border-gray-100 text-center">
-            <div className="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-xl font-black text-amber-600">DT</span>
-            </div>
-            <h4 className="font-bold text-gray-900">Equipo Técnico</h4>
-            <p className="text-sm text-gray-500 mt-1">Desarrollo, diseño y optimización de la plataforma digital</p>
+          <div>
+            <h3 className="text-xl font-bold text-gray-900 mb-2">Nestor Abanto Huaman</h3>
+            <p className="text-sm text-indigo-600 font-bold mb-4">Fundador y Editor</p>
+            <p className="text-gray-700 text-lg leading-relaxed mb-4">
+              Soy el creador de AldiaDeTodo. Mi objetivo es compartir ideas prácticas y accesibles en español sobre crecimiento personal, finanzas y productividad. Cada artículo que publico pasa por un proceso de investigación, redacción y revisión para garantizar que aporte valor real.
+            </p>
+            <p className="text-gray-600 leading-relaxed">
+              Puedes encontrarme en <a href="https://www.instagram.com/aldiadetodos/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-800 font-medium">Instagram</a>, <a href="https://x.com/AldiaDeTodos" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-800 font-medium">X (Twitter)</a> o escribirme desde la <a href="/contacto" className="text-indigo-600 hover:text-indigo-800 font-medium">página de contacto</a>.
+            </p>
           </div>
         </div>
       </div>

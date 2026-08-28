@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import FeaturedArticle from "../components/FeaturedArticle";
 import ArticleCard from "../components/ArticleCard";
-import AdsBanner from "../components/AdsBanner";
 import prisma from "../lib/prisma";
 import { parseSpanishDate } from "../lib/dateUtils";
 import { ArrowRight, ChevronRight, TrendingUp, Terminal, Heart, Sparkles, Code, Brain, BookOpen } from "lucide-react";
@@ -51,14 +50,28 @@ export default async function Home() {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'AldiaDeTodo',
-    url: 'https://aldiadetodo.com',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://aldiadetodo.com/search?q={search_term_string}',
-      'query-input': 'required name=search_term_string'
-    }
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'AldiaDeTodo',
+        url: 'https://aldiadetodo.com',
+      },
+      {
+        '@type': 'Organization',
+        name: 'AldiaDeTodo',
+        url: 'https://aldiadetodo.com',
+        logo: 'https://aldiadetodo.com/favicon.ico',
+        founder: {
+          '@type': 'Person',
+          name: 'Nestor Abanto Huaman',
+        },
+        sameAs: [
+          'https://www.instagram.com/aldiadetodos/',
+          'https://www.facebook.com/share/16z3oSet5d/',
+          'https://x.com/AldiaDeTodos',
+        ],
+      },
+    ],
   };
 
   return (
@@ -67,6 +80,9 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      {/* SEO: H1 visually subtle but present */}
+      <h1 className="sr-only">AldiaDeTodo — Crecimiento Personal, Finanzas y Productividad en Español</h1>
 
       {/* HERO: Featured Original Article (Full Width) */}
       <section className="mb-20 animate-in fade-in duration-1000">
@@ -209,10 +225,6 @@ export default async function Home() {
         </aside>
       </div>
 
-      {/* Bottom Ad */}
-      <div className="mt-12">
-        <AdsBanner slot="feed-footer" format="horizontal" />
-      </div>
     </div>
   );
 }

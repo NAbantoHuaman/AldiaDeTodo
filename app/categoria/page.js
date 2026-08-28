@@ -20,7 +20,7 @@ export const metadata = {
     type: 'website',
   },
   alternates: {
-    canonical: '/categoria',
+    canonical: 'https://aldiadetodo.com/categoria',
   },
 };
 

@@ -194,7 +194,7 @@ export default function GuiaML() {
  <Trophy className="w-8 h-8 text-teal-600" /> 12. El Manifiesto del Científico de Datos Moderno
  </h2>
  <p>
- Has terminado este manual, pero tu entrenamiento apenas comienza. El Machine Learning es un campo que se mueve a la velocidad de la luz. Mantén la ética en el centro de tu trabajo; recuerda que tus algoritmos tienen el poder de amplificar sesgos o de democratizar oportunidades. 
+ Has terminado este manual, pero tu entrenamiento apenas comienza. El Machine Learning es un campo que se mueve a la velocidad de la luz. Mantén la ética en el centro de tu trabajo; Ten en cuenta que tus algoritmos tienen el poder de amplificar sesgos o de democratizar oportunidades. 
  </p>
  <p>
  Sé humilde ante los datos, riguroso con tus métodos y curioso ante cada nuevo paper. No busques solo la precisión más alta; busca el mayor impacto positivo. Tienes las herramientas para predecir el futuro; ahora ve y constrúyelo. El terminal te está esperando.

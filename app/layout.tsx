@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { GoogleAnalytics } from '@next/third-parties/google';
-import Script from "next/script";
 
 import "./globals.css";
 
@@ -18,8 +17,6 @@ const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
 });
-
-const AD_CLIENT_ID = "ca-pub-5266241351956416";
 
 export const metadata: Metadata = {
   title: {
@@ -45,10 +42,7 @@ export const metadata: Metadata = {
     description: "Tu dosis diaria de inspiración, consejos prácticos y crecimiento personal.",
   },
   alternates: {
-    canonical: './',
-  },
-  other: {
-    'google-adsense-account': AD_CLIENT_ID,
+    canonical: 'https://aldiadetodo.com',
   },
 };
 
@@ -60,14 +54,7 @@ export default async function RootLayout({
 
   return (
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <meta name="google-adsense-account" content={AD_CLIENT_ID} />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT_ID}`}
-          crossOrigin="anonymous"
-        ></script>
-      </head>
+      <head />
       <body
         className={`${inter.variable} ${outfit.variable} antialiased font-inter text-slate-900 bg-white min-h-screen flex flex-col`}
         suppressHydrationWarning

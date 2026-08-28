@@ -342,7 +342,7 @@ export default function GuiaProgramar() {
  },
  { 
  q: "¿Cómo mantengo mi salud mental en un sector tan exigente?", 
- a: "El sedentarismo y la carga cognitiva constante son agotadores. Aplica el Deep Work (4 horas de enfoque real valen más que 10 de interrupciones), haz ejercicio físico obligatorio y recuerda que tu valor como ser humano no está definido por el éxito de tu último 'build' o 'deploy'." 
+ a: "El sedentarismo y la carga cognitiva constante son agotadores. Aplica el Deep Work (4 horas de enfoque real valen más que 10 de interrupciones), haz ejercicio físico obligatorio y Ten en cuenta que tu valor como ser humano no está definido por el éxito de tu último 'build' o 'deploy'." 
  },
  { 
  q: "¿Qué son los Microservicios vs Monolitos?", 

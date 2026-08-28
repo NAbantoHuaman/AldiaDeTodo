@@ -209,7 +209,7 @@ export default function GuiaPythonModerno() {
  Has terminado este viaje por las profundidades de Python. Ahora tienes el mapa de la maestría. Python es el lenguaje de la libertad: te permite ir desde una idea en una servilleta hasta un sistema de escala global en tiempo récord. Pero esa libertad conlleva la responsabilidad de la excelencia técnica.
  </p>
  <p>
- No te conformes con que el código "funcione". Busca que sea elegante, rápido y robusto. Mantente al día con los PEPs, contribuye al open source y recuerda que en la era de la IA, el código humano más valioso es aquel que es legible, mantenible y ético. Es tu turno de construir el futuro con Python. El terminal te está esperando.
+ No te conformes con que el código "funcione". Busca que sea elegante, rápido y robusto. Mantente al día con los PEPs, contribuye al open source y Ten en cuenta que en la era de la IA, el código humano más valioso es aquel que es legible, mantenible y ético. Es tu turno de construir el futuro con Python. El terminal te está esperando.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">

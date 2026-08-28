@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, Facebook, Twitter, TrendingUp, Calendar } from 'lucide-react';
 import ArticleCard from '@/components/ArticleCard';
-import AdsBanner from '@/components/AdsBanner';
 import ShareButtons from '@/components/ShareButtons';
 import prisma from '@/lib/prisma';
 
@@ -82,7 +81,7 @@ export default async function ArticleDetailPage({ params }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;
   
-  // Only serve original DB content — no RSS/scraped fallback
+  // Only serve original DB content
   const dbArticle = await prisma.article.findUnique({
     where: { slug },
     include: { category: true }
@@ -165,7 +164,6 @@ export default async function ArticleDetailPage({ params }) {
                 src={article.image || "/images/default-hero.jpg"} 
                 alt=""
                 fill
-                unoptimized
                 priority
                 className="object-cover blur-2xl opacity-40 scale-110" 
              />
@@ -208,14 +206,12 @@ export default async function ArticleDetailPage({ params }) {
                       <Calendar className="w-3.5 h-3.5 text-slate-500" />
                       {article.date || "Hoy"}
                   </span>
-                  {article.author && (
-                      <span className="flex items-center gap-3 border-l border-slate-200 pl-6 lg:pl-8">
-                          <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] text-white font-black shadow-lg shadow-indigo-500/20">
-                            {article.author[0]}
-                          </div>
-                          <span className="text-slate-900">{article.author}</span>
-                      </span>
-                  )}
+                  <span className="flex items-center gap-3 border-l border-slate-200 pl-6 lg:pl-8">
+                      <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] text-white font-black shadow-lg shadow-indigo-500/20">
+                        {article.author ? article.author[0] : "N"}
+                      </div>
+                      <span className="text-slate-900">{article.author || "Néstor Abanto Huamán"}</span>
+                  </span>
               </div>
             </div>
 
@@ -264,11 +260,6 @@ export default async function ArticleDetailPage({ params }) {
         {/* Content / Summary - Premium Editorial Design */}
         <div className="prose prose-lg prose-indigo max-w-none text-slate-800 leading-relaxed space-y-10 font-medium">
             <div className="animate-in fade-in duration-1000" dangerouslySetInnerHTML={{ __html: htmlContent }} />
-        </div>
-
-        {/* Related Content / Footer Ad */}
-        <div className="mt-20 pt-12 border-t border-slate-100">
-             <AdsBanner slot="5566778899" format="horizontal" label="Más de AldiaDeTodo" />
         </div>
 
         {/* Navigation */}

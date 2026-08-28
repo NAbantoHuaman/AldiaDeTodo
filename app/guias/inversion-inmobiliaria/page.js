@@ -203,7 +203,7 @@ export default function GuiaInversion() {
  <Trophy className="w-8 h-8 text-emerald-600" /> 12. El Manifiesto del Inversor Híbrido 2026
  </h2>
  <p>
- Has terminado este manual de ingeniería inmobiliaria. Ahora tienes el mapa para construir tu propio imperio físico en un mundo digital. Recuerda que los ladrillos son lentos, pero seguros. La riqueza inmobiliaria no se mide en meses, sino en décadas. 
+ Has terminado este manual de ingeniería inmobiliaria. Ahora tienes el mapa para construir tu propio imperio físico en un mundo digital. Ten en cuenta que los ladrillos son lentos, pero seguros. La riqueza inmobiliaria no se mide en meses, sino en décadas. 
  </p>
  <p>
  Sé paciente, sé disciplinado con tus números y busca siempre el valor donde otros solo ven problemas. La libertad financiera es la capacidad de poseer tu tiempo, y no hay mejor base para esa libertad que un puñado de propiedades bien gestionadas. Ve y reclama tu pedazo de tierra. El terminal y las llaves te están esperando.

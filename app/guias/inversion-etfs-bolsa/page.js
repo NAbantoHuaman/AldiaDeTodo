@@ -206,7 +206,7 @@ export default function GuiaETFs() {
  <Trophy className="w-8 h-8 text-emerald-600" /> 12. El Manifiesto de la Independencia Financiera
  </h2>
  <p>
- Has terminado este viaje por las entrañas de la inversión indexada. Ahora tienes el mapa de la libertad. Recuerda que invertir no es una forma de hacerse rico rápido, sino de no hacerse pobre nunca. Es el acto de fe en el ingenio humano y en el progreso global. 
+ Has terminado este viaje por las entrañas de la inversión indexada. Ahora tienes el mapa de la libertad. Ten en cuenta que invertir no es una forma de hacerse rico rápido, sino de no hacerse pobre nunca. Es el acto de fe en el ingenio humano y en el progreso global. 
  </p>
  <p>
  Trata tu cartera como un jardín: plántalo con cuidado, riégalo con aportaciones mensuales y ten la paciencia de no arrancar las plantas para ver si las raíces están creciendo. La riqueza masiva es el subproducto de la inacción disciplinada. Ve y construye tu imperio de píxeles y dividendos. El futuro te pertenece.

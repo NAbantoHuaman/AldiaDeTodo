@@ -1,6 +1,5 @@
 import prisma from '@/lib/prisma';
 import ArticleCard from '@/components/ArticleCard';
-import AdsBanner from '@/components/AdsBanner';
 import Link from 'next/link';
 import { parseSpanishDate } from '@/lib/dateUtils';
 
@@ -35,7 +34,7 @@ export async function generateMetadata({ params }) {
       type: 'website',
     },
     alternates: {
-      canonical: `/categoria/${slug}`,
+      canonical: `https://aldiadetodo.com/categoria/${slug}`,
     },
   };
 }
@@ -119,12 +118,6 @@ export default async function CategoryPage({ params }) {
           {sortedArticles.map((article, index) => (
             <div key={article.id}>
               <ArticleCard article={article} />
-              {/* Insert ad after every 6th card */}
-              {(index + 1) % 6 === 0 && (
-                <div className="col-span-full mt-8 mb-4">
-                  <AdsBanner slot={`cat-${slug}-${index}`} format="horizontal" />
-                </div>
-              )}
             </div>
           ))}
         </div>
@@ -136,11 +129,6 @@ export default async function CategoryPage({ params }) {
           </Link>
         </div>
       )}
-
-      {/* Bottom Ad */}
-      <div className="mt-16">
-        <AdsBanner slot={`cat-${slug}-footer`} format="horizontal" />
-      </div>
 
       {/* Back link */}
       <div className="mt-8 text-center">
