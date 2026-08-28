@@ -124,7 +124,7 @@ export default async function Home() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-2 h-2 bg-indigo-600 rounded-full"></span>
-                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em]">Contenido Premium</span>
+                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em]">Colección Principal</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter font-outfit">
                 Guías Maestras
@@ -142,7 +142,7 @@ export default async function Home() {
               { title: "Bienestar Mental", slug: "bienestar-mental", icon: Heart, color: "text-rose-500", bg: "bg-rose-50", desc: "Técnicas basadas en psicología para manejar el estrés diario, construir resiliencia emocional y mejorar tu salud mental." },
               { title: "Hábitos Productivos", slug: "habitos-productivos", icon: Sparkles, color: "text-amber-500", bg: "bg-amber-50", desc: "Rutinas y sistemas de las personas más exitosas del mundo. Frameworks para crear hábitos que perduren." }
             ].map(g => (
-              <Link key={g.slug} href={`/guias/${g.slug}`} className="group bg-white p-8 rounded-[32px] border border-slate-100 hover:border-indigo-100 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all">
+              <Link key={g.slug} href={`/guias/${g.slug}`} className="group bg-white p-8 rounded-[32px] border border-slate-100 hover:border-indigo-100 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-2 transition-all">
                 <div className={`w-12 h-12 ${g.bg} ${g.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                   <g.icon className="w-6 h-6" />
                 </div>

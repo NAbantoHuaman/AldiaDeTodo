@@ -243,7 +243,7 @@ export default async function ArticleDetailPage({ params }) {
                 </div>
                 <div>
                     <p className="text-sm font-black text-slate-900 uppercase tracking-widest font-inter">{article.author || "Nestor Abanto Huaman"}</p>
-                    <p className="text-xs text-slate-400 font-medium">Editor Senior</p>
+                    <p className="text-xs text-slate-400 font-medium">Autor</p>
                 </div>
             </div>
             <div className="flex items-center gap-4">

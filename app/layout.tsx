@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import { Toaster } from 'sonner';
+import ScrollProgress from '@/components/ScrollProgress';
 import { GoogleAnalytics } from '@next/third-parties/google';
 
 import "./globals.css";
@@ -60,6 +62,8 @@ export default async function RootLayout({
         suppressHydrationWarning
       >
         <GoogleAnalytics gaId="G-SNE0YWHNQ4" />
+        <ScrollProgress />
+        <Toaster position="bottom-right" toastOptions={{ style: { background: '#fff', color: '#0f172a', border: '1px solid #f1f5f9' } }} />
         <Navbar />
         <div className="flex-grow pt-16 md:pt-20 px-4 md:px-0">
           {children}

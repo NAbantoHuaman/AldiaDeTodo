@@ -10,7 +10,7 @@ const AuthorBox = ({
   const author = {
       name: "Nestor Abanto Huaman",
       initials: "NA",
-      role: "Editor Principal & Especialista",
+      role: "Autor Principal",
       bio: "Apasionado por la tecnología, el bienestar y el desarrollo continuo. Investigo y documento profundamente cada tema para ofrecer guías prácticas, verificadas y de alto valor para nuestros lectores.",
       color: "indigo"
   };

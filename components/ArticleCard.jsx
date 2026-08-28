@@ -39,7 +39,7 @@ const ArticleCard = ({ article, variant = "default", priority = false }) => {
 
   if (variant === "horizontal") {
     return (
-      <Link href={`/${baseUrl}/${article.slug}`} className="group flex flex-col md:flex-row gap-8 items-stretch bg-white p-6 rounded-[32px] hover:shadow-2xl hover:shadow-slate-200/50 transition-all border border-slate-100 mb-8">
+      <Link href={`/${baseUrl}/${article.slug}`} className="group flex flex-col md:flex-row gap-8 items-stretch bg-white p-6 rounded-[32px] hover:shadow-2xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all border border-slate-100 mb-8">
         <div className="w-full md:w-2/5 aspect-[4/3] rounded-[24px] overflow-hidden relative shadow-inner">
            {article.image ? (
           <Image

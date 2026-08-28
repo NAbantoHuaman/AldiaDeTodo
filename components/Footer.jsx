@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Facebook, Instagram, Twitter } from 'lucide-react';
-
+import { toast } from 'sonner';
 const CATEGORIES = ["Crecimiento Personal", "Productividad", "Finanzas", "Salud Mental", "Relaciones", "Tecnología", "Ciencia", "Cultura"];
 
 const Footer = () => {
@@ -21,13 +21,16 @@ const Footer = () => {
         body: JSON.stringify({ email, _subject: "Nueva suscripción al newsletter" }),
       });
       if (res.ok) {
-        setNlStatus("success");
+        setNlStatus("idle");
         setEmail("");
+        toast.success("¡Suscripción exitosa! Revisa tu bandeja de entrada.");
       } else {
-        setNlStatus("error");
+        setNlStatus("idle");
+        toast.error("Error en conexión. Reintenta.");
       }
     } catch {
-      setNlStatus("error");
+      setNlStatus("idle");
+      toast.error("Error en conexión. Reintenta.");
     }
   };
 
@@ -98,11 +101,6 @@ const Footer = () => {
           <div className="md:col-span-4 lg:col-span-3">
             <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Newsletter</h3>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed">Suscríbete para recibir nuestros mejores artículos.</p>
-            {nlStatus === "success" ? (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-emerald-400 text-xs font-black uppercase tracking-widest text-center animate-in fade-in zoom-in-95 duration-500">
-                ✓ Suscrito correctamente
-              </div>
-            ) : (
               <form onSubmit={handleNewsletter} className="flex flex-col gap-3">
                 <input
                   type="email"
@@ -120,10 +118,6 @@ const Footer = () => {
                   {nlStatus === "sending" ? "Enviando..." : "Suscribirme"}
                 </button>
               </form>
-            )}
-            {nlStatus === "error" && (
-              <p className="text-rose-400 text-[10px] mt-3 font-black uppercase tracking-widest text-center">Error en conexión. Reintenta.</p>
-            )}
           </div>
         </div>
         
