@@ -3,7 +3,7 @@ export const metadata = {
   title: "Artículos de Crecimiento Personal | AldiaDeTodo",
   description: "Explora nuestra colección de artículos sobre desarrollo personal, finanzas, productividad y bienestar.",
   alternates: {
-    canonical: '/articulos',
+    canonical: 'https://aldiadetodo.com/articulos',
   },
   openGraph: {
     title: "Artículos de Crecimiento Personal | AldiaDeTodo",

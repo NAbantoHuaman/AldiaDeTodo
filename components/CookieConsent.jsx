@@ -35,7 +35,7 @@ export default function CookieConsent() {
         <div className="mb-4 md:mb-0 flex-1">
           <p className="text-sm leading-relaxed text-gray-300">
             Usamos cookies propias y de terceros (Google AdSense, Google Analytics) para personalizar contenido, 
-            mostrar anuncios relevantes y analizar el tráfico. Al hacer clic en <strong className="text-white">"Aceptar"</strong>, 
+            mostrar anuncios relevantes y analizar el tráfico. Al hacer clic en <strong className="text-white">&quot;Aceptar&quot;</strong>, 
             consientes el uso de todas las cookies. Puedes leer más en nuestra{" "}
             <Link href="/privacidad" className="text-indigo-400 hover:text-indigo-300 underline">
               Política de Privacidad

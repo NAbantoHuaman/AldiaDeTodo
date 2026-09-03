@@ -157,20 +157,20 @@ export default async function ArticleDetailPage({ params }) {
       />
 
       {/* Hero Section - Premium Magazine Style */}
-      <div className="relative min-h-[100svh] lg:min-h-[65vh] w-full bg-slate-950 overflow-hidden flex flex-col justify-center">
+      <div className="relative w-full bg-slate-950 overflow-hidden flex flex-col justify-center pt-28 sm:pt-32 pb-16 sm:pb-20">
         {/* Background Atmosphere */}
         <div className="absolute inset-0 z-0">
              <Image 
                 src={article.image || "/images/default-hero.jpg"} 
                 alt=""
                 fill
-                priority
+                sizes="100vw"
                 className="object-cover blur-2xl opacity-40 scale-110" 
              />
         </div>
 
         {/* Content Container */}
-        <div className="container mx-auto h-full relative z-30 flex flex-col lg:flex-row items-center justify-center lg:justify-between pt-32 lg:pt-24 pb-20 lg:pb-0 px-6 max-w-7xl gap-8 lg:gap-12">
+        <div className="container mx-auto h-full relative z-30 flex flex-col lg:flex-row items-center justify-center lg:justify-between px-6 max-w-7xl gap-8 lg:gap-12">
             
             {/* Mobile/Tablet Image (Visible only on smaller screens) */}
             <div className="block lg:hidden w-full aspect-video relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 mb-4 animate-in zoom-in-95 duration-700">
@@ -178,7 +178,7 @@ export default async function ArticleDetailPage({ params }) {
                 src={article.image || "/images/default-hero.jpg"} 
                 alt={article.title}
                 fill
-                unoptimized
+                sizes="(max-width: 1024px) 100vw, 400px"
                 priority
                 className="object-cover" 
               />
@@ -197,39 +197,39 @@ export default async function ArticleDetailPage({ params }) {
                 {article.title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-6 lg:gap-8 text-slate-600 text-[10px] font-black uppercase tracking-[0.15em] font-inter animate-in fade-in duration-700 delay-300">
-                  <div className="flex items-center gap-2.5 bg-indigo-50 py-1.5 px-3 rounded-full border border-indigo-100">
-                      <TrendingUp className="w-4 h-4 text-indigo-600" />
-                      <span className="text-indigo-900 italic">Lectura sugerida</span>
+              <div className="flex flex-wrap items-center gap-6 lg:gap-8 text-slate-300 text-[10px] font-black uppercase tracking-[0.15em] font-inter animate-in fade-in duration-700 delay-300">
+                  <div className="flex items-center gap-2.5 bg-indigo-950/60 py-1.5 px-3 rounded-full border border-indigo-500/30">
+                      <TrendingUp className="w-4 h-4 text-indigo-400" />
+                      <span className="text-indigo-200 italic">Lectura sugerida</span>
                   </div>
-                  <span className="flex items-center gap-2.5 bg-slate-100 py-1.5 px-3 rounded-full border border-slate-200">
-                      <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="flex items-center gap-2.5 bg-white/10 py-1.5 px-3 rounded-full border border-white/10 text-slate-200">
+                      <Calendar className="w-3.5 h-3.5 text-indigo-400" />
                       {article.date || "Hoy"}
                   </span>
-                  <span className="flex items-center gap-3 border-l border-slate-200 pl-6 lg:pl-8">
+                  <span className="flex items-center gap-3 border-l border-slate-700 pl-6 lg:pl-8">
                       <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] text-white font-black shadow-lg shadow-indigo-500/20">
                         {article.author ? article.author[0] : "N"}
                       </div>
-                      <span className="text-slate-900">{article.author || "Néstor Abanto Huamán"}</span>
+                      <span className="text-slate-100">{article.author || "Néstor Abanto Huamán"}</span>
                   </span>
               </div>
             </div>
 
             {/* Desktop Image (Visible only on large screens) */}
-            <div className="hidden lg:block w-[400px] h-[480px] relative rounded-[40px] overflow-hidden shadow-2xl border border-white/10 rotate-3 animate-in zoom-in-95 duration-1000">
+            <div className="hidden lg:block w-[400px] h-[480px] relative rounded-[40px] overflow-hidden shadow-2xl border border-white/10 rotate-3 animate-in zoom-in-95 duration-1000 flex-shrink-0">
               <Image 
                 src={article.image || "/images/default-hero.jpg"} 
                 alt={article.title}
                 fill
-                unoptimized
+                sizes="400px"
                 priority
                 className="object-cover" 
               />
             </div>
         </div>
 
-        {/* Decorative mask for transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent z-20"></div>
+        {/* Subtle Bottom Border Line */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-slate-800/80 z-20"></div>
       </div>
 
       {/* Content Section */}

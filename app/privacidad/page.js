@@ -1,6 +1,15 @@
 export const metadata = {
   title: "Política de Privacidad - AldiaDeTodo",
   description: "Conoce cómo AldiaDeTodo recopila, usa y protege tu información personal.",
+  alternates: {
+    canonical: 'https://aldiadetodo.com/privacidad',
+  },
+  openGraph: {
+    title: "Política de Privacidad | AldiaDeTodo",
+    description: "Información transparente sobre el uso de cookies y protección de datos.",
+    url: "https://aldiadetodo.com/privacidad",
+    type: "website",
+  },
 };
 
 export default function PrivacidadPage() {

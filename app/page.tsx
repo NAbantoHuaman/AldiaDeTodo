@@ -3,9 +3,7 @@ import FeaturedArticle from "../components/FeaturedArticle";
 import ArticleCard from "../components/ArticleCard";
 import prisma from "../lib/prisma";
 import { parseSpanishDate } from "../lib/dateUtils";
-import { ArrowRight, ChevronRight, TrendingUp, Terminal, Heart, Sparkles, Code, Brain, BookOpen } from "lucide-react";
-
-export const dynamic = 'force-dynamic';
+import { ArrowRight, TrendingUp, Terminal, Heart, Sparkles, Code, Brain } from "lucide-react";
 
 export const revalidate = 60;
 
@@ -27,23 +25,35 @@ export const metadata = {
   },
 };
 
+interface ArticleWithCat {
+  id: number;
+  title: string;
+  slug: string;
+  date: string;
+  time: string;
+  image: string;
+  content: string;
+  isNews: boolean;
+  category: { id: number; name: string; color: string };
+}
+
 export default async function Home() {
   // 1. Fetch DB Articles
-  const dbArticles = await prisma.article.findMany({
+  const dbArticles = (await prisma.article.findMany({
     where: { isNews: false },
     include: { category: true }
-  });
+  })) as unknown as ArticleWithCat[];
 
-  const rawArticles = dbArticles.sort((a: any, b: any) => parseSpanishDate(b.date) - parseSpanishDate(a.date));
+  const rawArticles = [...dbArticles].sort((a, b) => parseSpanishDate(b.date) - parseSpanishDate(a.date));
 
   // Map to the shape ArticleCard expects
-  const allStatic = rawArticles.map((a: any) => ({
+  const allStatic = rawArticles.map((a) => ({
     ...a,
     category: a.category.name,
     excerpt: a.content.replace(/<[^>]+>/g, '').substring(0, 150) + "..."
   }));
 
-  const evergreenArticles = allStatic.filter((a: any) => !a.isNews);
+  const evergreenArticles = allStatic.filter((a) => !a.isNews);
   const featuredOriginal = evergreenArticles[0];
   const latestArticles = evergreenArticles.slice(1, 5);
   const sidebarOriginals = evergreenArticles.slice(5, 13);
@@ -60,7 +70,7 @@ export default async function Home() {
         '@type': 'Organization',
         name: 'AldiaDeTodo',
         url: 'https://aldiadetodo.com',
-        logo: 'https://aldiadetodo.com/favicon.ico',
+        logo: 'https://aldiadetodo.com/logo.png',
         founder: {
           '@type': 'Person',
           name: 'Nestor Abanto Huaman',
@@ -111,7 +121,7 @@ export default async function Home() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {latestArticles.map((article: any, index: number) => (
+          {latestArticles.map((article, index: number) => (
             <ArticleCard key={article.id} article={article} variant="default" priority={index < 2} />
           ))}
         </div>

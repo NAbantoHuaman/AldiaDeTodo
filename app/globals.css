@@ -131,3 +131,22 @@ div.prose blockquote {
   color: #475569;
   margin: 2.5rem 0 !important;
 }
+
+div.prose a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-decoration-color: #a5b4fc;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+div.prose a:hover {
+  color: #3730a3;
+  text-decoration-color: #4f46e5;
+}
+
+*:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}

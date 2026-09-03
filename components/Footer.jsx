@@ -54,15 +54,16 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { icon: <Instagram size={18} />, href: "https://www.instagram.com/aldiadetodos/" },
-                { icon: <Facebook size={18} />, href: "https://www.facebook.com/share/16z3oSet5d/" },
-                { icon: <Twitter size={18} />, href: "https://x.com/AldiaDeTodos" }
+                { icon: <Instagram size={18} />, href: "https://www.instagram.com/aldiadetodos/", label: "Síguenos en Instagram" },
+                { icon: <Facebook size={18} />, href: "https://www.facebook.com/share/16z3oSet5d/", label: "Síguenos en Facebook" },
+                { icon: <Twitter size={18} />, href: "https://x.com/AldiaDeTodos", label: "Síguenos en X (Twitter)" }
               ].map((social, i) => (
                 <a 
                   key={i}
                   href={social.href} 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label={social.label}
                   className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600 hover:border-indigo-500 transition-all shadow-lg"
                 >
                   {social.icon}
@@ -98,7 +99,7 @@ const Footer = () => {
           </div>
 
           {/* Newsletter Column */}
-          <div className="md:col-span-4 lg:col-span-3">
+          <div id="newsletter" className="md:col-span-4 lg:col-span-3 scroll-mt-32">
             <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Newsletter</h3>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed">Suscríbete para recibir nuestros mejores artículos.</p>
               <form onSubmit={handleNewsletter} className="flex flex-col gap-3">

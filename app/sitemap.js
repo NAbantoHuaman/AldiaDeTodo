@@ -116,6 +116,8 @@ export default async function sitemap() {
     'espacios-trabajo-productivos',
     'privacidad-redes-sociales',
     'impuestos-freelance',
+    'arquitectura-decisiones',
+    'planificacion-financiera-asimetrica',
   ];
 
   // Guide pages (original content — high priority)
@@ -128,6 +130,7 @@ export default async function sitemap() {
 
   // Dynamic article pages from database (ORIGINAL content only)
   const articles = await prisma.article.findMany({
+    where: { isNews: false },
     select: { slug: true, updatedAt: true },
   });
 

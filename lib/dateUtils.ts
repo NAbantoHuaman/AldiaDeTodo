@@ -21,9 +21,9 @@ export function parseSpanishDate(dateString: string): number {
     const parts = cleanStr.split(/\s+/);
     
     if (parts.length >= 3) {
-      let day = parseInt(parts[0], 10);
-      let monthStr = parts[1];
-      let year = parseInt(parts[2], 10);
+      const day = parseInt(parts[0], 10);
+      const monthStr = parts[1];
+      const year = parseInt(parts[2], 10);
       
       let month = 0;
       for (const [key, val] of Object.entries(months)) {
@@ -38,7 +38,7 @@ export function parseSpanishDate(dateString: string): number {
     // Fallback for standard JS parse
     const fallback = new Date(dateString).getTime();
     return isNaN(fallback) ? 0 : fallback;
-  } catch (e) {
+  } catch {
     return 0;
   }
 }

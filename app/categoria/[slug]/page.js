@@ -40,7 +40,6 @@ export async function generateMetadata({ params }) {
 }
 
 export const dynamicParams = true;
-export const dynamic = 'force-dynamic';
 export const revalidate = 60;
 
 export default async function CategoryPage({ params }) {
@@ -48,10 +47,15 @@ export default async function CategoryPage({ params }) {
   const { slug } = resolvedParams;
   const searchName = fromSlug(slug);
 
-  // Find category (case-insensitive match)
-  const category = await prisma.category.findFirst({
-    where: { name: { contains: searchName, mode: 'insensitive' } },
+  // Find category (exact match first, then fallback)
+  let category = await prisma.category.findFirst({
+    where: { name: { equals: searchName, mode: 'insensitive' } },
   });
+  if (!category) {
+    category = await prisma.category.findFirst({
+      where: { name: { contains: searchName, mode: 'insensitive' } },
+    });
+  }
 
   if (!category) {
     return (

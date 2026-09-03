@@ -4,7 +4,6 @@ const prismaClientSingleton = () => {
   return new PrismaClient()
 }
 
-// @ts-ignore
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }

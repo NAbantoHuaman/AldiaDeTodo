@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Briefcase, ArrowRight, DollarSign, TrendingUp, Handshake, Eye } from 'lucide-react';
 import AuthorBox from '@/components/AuthorBox';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata = {
  title: 'Negociación Salarial: Cobra lo que Vales | AldiaDeTodo',
@@ -12,7 +13,7 @@ export const metadata = {
  url: 'https://aldiadetodo.com/guias/negociacion-salarial',
  type: 'article',
  },
- alternates: { canonical: '/guias/negociacion-salarial' },
+ alternates: { canonical: 'https://aldiadetodo.com/guias/negociacion-salarial' },
 };
 
 export default function Guia() {
@@ -76,6 +77,7 @@ export default function Guia() {
  </div>
 
  <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+ <RelatedGuides currentSlug="negociacion-salarial" />
  </div>
  </article>
  );

@@ -6,13 +6,13 @@ const FeaturedArticle = ({ article }) => {
   const baseUrl = "articulos";
 
   return (
-    <Link href={`/${baseUrl}/${article.slug}`} className="relative block w-full h-[600px] rounded-[48px] overflow-hidden cursor-pointer group shadow-2xl shadow-slate-900/10">
+    <Link href={`/${baseUrl}/${article.slug}`} className="relative block w-full h-[460px] sm:h-[520px] md:h-[600px] rounded-[28px] sm:rounded-[36px] md:rounded-[48px] overflow-hidden cursor-pointer group shadow-2xl shadow-slate-900/10">
       {article.image ? (
         <Image
           src={article.image}
           alt={article.title}
           fill
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1200px"
           priority
           className="object-cover group-hover:scale-110 transition-transform duration-[2000ms] ease-out"
         />
@@ -23,22 +23,22 @@ const FeaturedArticle = ({ article }) => {
       )}
       
       {/* Immersive Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent z-10"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-transparent z-10"></div>
       
       {/* Content Container */}
-      <div className="absolute bottom-0 left-0 p-10 md:p-16 max-w-4xl z-20">
-        <div className="flex items-center gap-3 mb-6 animate-in fade-in slide-in-from-left-4 duration-500">
-           <span className="bg-indigo-600 w-12 h-1 rounded-full"></span>
-           <span className="text-[10px] font-black uppercase text-indigo-400 tracking-[0.4em] font-inter">
+      <div className="absolute bottom-0 left-0 p-6 sm:p-10 md:p-16 max-w-4xl z-20">
+        <div className="flex items-center gap-3 mb-4 md:mb-6 animate-in fade-in slide-in-from-left-4 duration-500">
+           <span className="bg-indigo-600 w-8 md:w-12 h-1 rounded-full"></span>
+           <span className="text-[10px] font-black uppercase text-indigo-400 tracking-[0.3em] md:tracking-[0.4em] font-inter">
              Historia de Portada
            </span>
         </div>
         
-        <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-[1.05] tracking-tighter font-outfit animate-fade-in-up">
+        <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-4 md:mb-8 leading-[1.08] md:leading-[1.05] tracking-tighter font-outfit animate-fade-in-up line-clamp-3 md:line-clamp-none">
           {article.title}
         </h2>
         
-        <p className="text-slate-200 text-lg md:text-xl mb-10 line-clamp-2 hidden md:block leading-relaxed font-medium font-inter">
+        <p className="text-slate-200 text-base md:text-xl mb-6 md:mb-10 line-clamp-2 hidden sm:block leading-relaxed font-medium font-inter">
           {article.excerpt}
         </p>
         

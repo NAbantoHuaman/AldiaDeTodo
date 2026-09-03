@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ArticleCard from '@/components/ArticleCard';
 
@@ -21,15 +21,15 @@ export default function ArticleListClient({ initialArticles, categories }) {
   const categoryParam = searchParams.get('categoria');
 
   const [selectedCategory, setSelectedCategory] = useState(categoryParam || "Todos");
+  const [prevCategoryParam, setPrevCategoryParam] = useState(categoryParam);
   const [selectedDate, setSelectedDate] = useState(""); // empty string means no date filter
   const [visibleCount, setVisibleCount] = useState(9);
 
-  useEffect(() => {
-    if (categoryParam) {
-      setSelectedCategory(categoryParam);
-      setVisibleCount(9);
-    }
-  }, [categoryParam]);
+  if (categoryParam !== prevCategoryParam) {
+    setPrevCategoryParam(categoryParam);
+    setSelectedCategory(categoryParam || "Todos");
+    setVisibleCount(9);
+  }
 
   // Filter by category
   let filteredArticles = selectedCategory === "Todos"

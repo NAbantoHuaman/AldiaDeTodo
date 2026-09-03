@@ -1,23 +1,19 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Facebook, Twitter, Link as LinkIcon, Check } from 'lucide-react';
 
 export default function ShareButtons({ url, title, className = "" }) {
   const [copied, setCopied] = useState(false);
-  const [shareUrl, setShareUrl] = useState('');
-
-  useEffect(() => {
-    // Si no se proporciona url, usamos la ventana actual
-    setShareUrl(url || window.location.href);
-  }, [url]);
+  const shareUrl = url || '';
 
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(title || '');
 
   const handleCopyLink = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(shareUrl).then(() => {
+    const targetUrl = shareUrl || (typeof window !== 'undefined' ? window.location.href : '');
+    if (typeof navigator !== 'undefined' && navigator.clipboard && targetUrl) {
+      navigator.clipboard.writeText(targetUrl).then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       });

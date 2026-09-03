@@ -1,6 +1,15 @@
 export const metadata = {
   title: "Términos y Condiciones - AldiaDeTodo",
   description: "Términos y condiciones de uso del sitio web AldiaDeTodo.",
+  alternates: {
+    canonical: 'https://aldiadetodo.com/terms',
+  },
+  openGraph: {
+    title: "Términos y Condiciones | AldiaDeTodo",
+    description: "Términos y condiciones de uso del sitio web AldiaDeTodo.",
+    url: "https://aldiadetodo.com/terms",
+    type: "website",
+  },
 };
 
 export default function TermsPage() {

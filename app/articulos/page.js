@@ -3,12 +3,14 @@ import ArticleListClient from '@/components/ArticleListClient';
 import prisma from '@/lib/prisma';
 import { parseSpanishDate } from '@/lib/dateUtils';
 
-export const dynamic = 'force-dynamic';
 export const revalidate = 60;
 
 export const metadata = {
   title: "Todos los Artículos | AldiaDeTodo",
   description: "Explora nuestra colección completa de sabiduría práctica para la vida moderna. Artículos sobre crecimiento personal, salud mental, productividad y más.",
+  alternates: {
+    canonical: 'https://aldiadetodo.com/articulos',
+  },
 };
 
 export default async function ArticleListPage() {

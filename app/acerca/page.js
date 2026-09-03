@@ -4,6 +4,15 @@ import { Compass, Eye, ShieldCheck, Users, BookOpen, CheckCircle, Newspaper, Tre
 export const metadata = {
   title: "Sobre Nosotros - AldiaDeTodo",
   description: "Conoce al equipo detrás de AldiaDeTodo, nuestra misión, visión, valores, línea editorial y metodología. Somos un medio digital en español enfocado en crecimiento personal, finanzas y bienestar.",
+  alternates: {
+    canonical: 'https://aldiadetodo.com/acerca',
+  },
+  openGraph: {
+    title: "Sobre Nosotros | AldiaDeTodo",
+    description: "Conoce al equipo detrás de AldiaDeTodo, nuestra misión y metodología editorial.",
+    url: "https://aldiadetodo.com/acerca",
+    type: "website",
+  },
 };
 
 export default function AcercaPage() {
