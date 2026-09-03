@@ -34,7 +34,7 @@ export default function GuiaCripto() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-slate-50 to-white py-24 border-b border-slate-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-700 hover:text-slate-950 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-700 hover:text-slate-950 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -113,10 +113,10 @@ export default function GuiaCripto() {
  <Lock className="w-8 h-8 text-blue-600" /> 1. Fundamentos de Criptografía: La Clave Privada es tu Vida
  </h2>
  <p>
- Todo el edificio de Web3 se sostiene sobre un solo pilar: la **Criptografía de Curva Elíptica (ECDSA)**. En el mundo tradicional, tu identidad la valida una firma en papel o una App del banco centralizado. En cripto, tu identidad es un par de claves matemáticas generadas algorítmicamente. Tu **Clave Pública** es como tu IBAN (puedes darla a todo el mundo para recibir fondos), y tu **Clave Privada** es el único mecanismo físico-matemático que permite gastar los fondos asociados a esa clave pública.
+ Todo el edificio de Web3 se sostiene sobre un solo pilar: la <strong>Criptografía de Curva Elíptica (ECDSA)</strong>. En el mundo tradicional, tu identidad la valida una firma en papel o una App del banco centralizado. En cripto, tu identidad es un par de claves matemáticas generadas algorítmicamente. Tu <strong>Clave Pública</strong> es como tu IBAN (puedes darla a todo el mundo para recibir fondos), y tu <strong>Clave Privada</strong> es el único mecanismo físico-matemático que permite gastar los fondos asociados a esa clave pública.
  </p>
  <p>
- Nunca, bajo ninguna circunstancia, se escribe una clave privada (o su representación legible, la **Frase Semilla** de 12 o 24 palabras) en un teclado conectado a internet. El robo de frases semilla mediante malware de lectura de teclado es la causa número uno de pérdida de fondos. En 2026, el estándar de oro ya no es solo guardar palabras en un papel, sino la implementación de **Billeteras MPC (Multi-Party Computation)** y **Account Abstraction (ERC-4337)**, que permiten recuperar el acceso mediante guardianes sociales sin sacrificar la seguridad de las claves.
+ Nunca, bajo ninguna circunstancia, se escribe una clave privada (o su representación legible, la <strong>Frase Semilla</strong> de 12 o 24 palabras) en un teclado conectado a internet. El robo de frases semilla mediante malware de lectura de teclado es la causa número uno de pérdida de fondos. En 2026, el estándar de oro ya no es solo guardar palabras en un papel, sino la implementación de <strong>Billeteras MPC (Multi-Party Computation)</strong> y <strong>Account Abstraction (ERC-4337)</strong>, que permiten recuperar el acceso mediante guardianes sociales sin sacrificar la seguridad de las claves.
  </p>
  <p>
  Entender que &quot;Tus llaves, tus monedas; no tus llaves, no tus monedas&quot; no es un eslogan de marketing, sino una ley física del dinero digital. Si dejas tus activos en un exchange centralizado (CEX), lo que tienes no es cripto, sino un crédito contra una entidad privada que puede ser congelado por un gobierno o desaparecer por una mala gestión de riesgos de la empresa. La soberanía financiera real exige la custodia propia técnica.
@@ -145,7 +145,7 @@ export default function GuiaCripto() {
  </div>
  </div>
  <p>
- Entender el consenso es entender el riesgo de censura. Una red con pocos validadores o controlada por una sola entidad es vulnerable a presiones externas. En 2026, la verdadera batalla está en el **LSD (Liquid Staking Derivatives)** y el **Re-staking** (protocolos como EigenLayer), donde permites que tu seguridad de Ethereum asegure a su vez otras capas, multiplicando tu rendimiento pero también tus riesgos de 'Slashing' (pérdida de fondos por mala conducta del nodo).
+ Entender el consenso es entender el riesgo de censura. Una red con pocos validadores o controlada por una sola entidad es vulnerable a presiones externas. En 2026, la verdadera batalla está en el <strong>LSD (Liquid Staking Derivatives)</strong> y el <strong>Re-staking</strong> (protocolos como EigenLayer), donde permites que tu seguridad de Ethereum asegure a su vez otras capas, multiplicando tu rendimiento pero también tus riesgos de 'Slashing' (pérdida de fondos por mala conducta del nodo).
  </p>
  </section>
 
@@ -154,7 +154,7 @@ export default function GuiaCripto() {
  <Key className="w-8 h-8 text-blue-600" /> 3. Custodia de Grado Militar: El Hardware Wallet es Obligatorio
  </h2>
  <p>
- Si tienes más de un salario mensual en criptomonedas y no posees una **Hardware Wallet** (Ledger, Trezor, Keystone), estás asumiendo un riesgo operativo inaceptable. Estos dispositivos mantienen tus claves privadas en un chip aislado (&quot;Secure Element&quot;) que nunca toca el sistema operativo de tu PC o móvil. Incluso si tu ordenador está infectado con los malware más avanzados del mundo, tus fondos están seguros porque la transacción se debe firmar físicamente pulsando un botón en el dispositivo.
+ Si tienes más de un salario mensual en criptomonedas y no posees una <strong>Hardware Wallet</strong> (Ledger, Trezor, Keystone), estás asumiendo un riesgo operativo inaceptable. Estos dispositivos mantienen tus claves privadas en un chip aislado (&quot;Secure Element&quot;) que nunca toca el sistema operativo de tu PC o móvil. Incluso si tu ordenador está infectado con los malware más avanzados del mundo, tus fondos están seguros porque la transacción se debe firmar físicamente pulsando un botón en el dispositivo.
  </p>
  <div className="bg-slate-950 text-white p-10 rounded-[40px] mb-12 border border-slate-800 shadow-2xl">
  <h4 className="font-black text-blue-400 mb-6 flex items-center gap-2 text-xl italic underline decoration-blue-500/50">Protocolo de Seguridad &quot;Paranoia 2026&quot;:</h4>
@@ -175,12 +175,12 @@ export default function GuiaCripto() {
  Ya casi nadie roba &quot;hackeando la blockchain&quot;; roban hackeándote a TI o al contrato que usas. Los ataques más comunes en el panorama actual son:
  </p>
  <ol>
- <li>**Approval Drainers:** Firmas una transacción que parece un inocuo &quot;Mint de NFT&quot; o &quot;Gasto 0 de gas&quot; pero en realidad le estás dando permiso ilimitado al contrato malicioso para vaciar todo tu balance de USDC o ETH. **Regla de oro:** Usa billeteras diferentes para &quot;Ahorro (Fría)&quot; y para &quot;Interacción (Caliente)&quot;.</li>
- <li>**Envenenamiento de Direcciones:** Los ladrones envían una transacción de 0 ETH a tu cuenta desde una dirección que empieza y termina con los mismos caracteres que la tuya. Esperan que tú, al ir a tu historial, copies por error su dirección de estafa en lugar de la tuya real para tu siguiente depósito masivo.</li>
- <li>**Ingeniería Social IA:** Te contactan por Discord o Telegram fingiendo ser soporte técnico oficial, usando voces clonadas por IA de fundadores famosos. **Duda de todo:** No hay soporte técnico oficial en Web3 que te pida tu frase semilla.</li>
+ <li><strong>Approval Drainers:</strong> Firmas una transacción que parece un inocuo &quot;Mint de NFT&quot; o &quot;Gasto 0 de gas&quot; pero en realidad le estás dando permiso ilimitado al contrato malicioso para vaciar todo tu balance de USDC o ETH. <strong>Regla de oro:</strong> Usa billeteras diferentes para &quot;Ahorro (Fría)&quot; y para &quot;Interacción (Caliente)&quot;.</li>
+ <li><strong>Envenenamiento de Direcciones:</strong> Los ladrones envían una transacción de 0 ETH a tu cuenta desde una dirección que empieza y termina con los mismos caracteres que la tuya. Esperan que tú, al ir a tu historial, copies por error su dirección de estafa en lugar de la tuya real para tu siguiente depósito masivo.</li>
+ <li><strong>Ingeniería Social IA:</strong> Te contactan por Discord o Telegram fingiendo ser soporte técnico oficial, usando voces clonadas por IA de fundadores famosos. <strong>Duda de todo:</strong> No hay soporte técnico oficial en Web3 que te pida tu frase semilla.</li>
  </ol>
  <p>
- Usa herramientas de simulación de transacciones como **Tenderly** o **Rabby Wallet**. Si no entiendes el código que dice la transacción en el visor de tu billetera, NO la firmes. La urgencia es el mejor aliado del estafador. Nunca hay tanto apuro por comprar una moneda que justifique perder la seguridad de tu bóveda principal.
+ Usa herramientas de simulación de transacciones como <strong>Tenderly</strong> o <strong>Rabby Wallet</strong>. Si no entiendes el código que dice la transacción en el visor de tu billetera, NO la firmes. La urgencia es el mejor aliado del estafador. Nunca hay tanto apuro por comprar una moneda que justifique perder la seguridad de tu bóveda principal.
  </p>
  </section>
 
@@ -192,7 +192,7 @@ export default function GuiaCripto() {
  Ethereum en su Capa 1 es lento y caro por diseño (primacía de la seguridad sobre la velocidad). Para el uso diario masivo, usamos las Capas 2 (L2). Estas redes procesan transacciones fuera de la cadena principal y luego envían una &quot;prueba&quot; comprimida a la red madre.
  </p>
  <p>
- Los **ZK-Rollups (Zero-Knowledge Rollups)** como zkSync, Starknet o Polygon zkEVM son la tecnología punta de 2026. Utilizan pruebas matemáticas de validez que demuestran que las transacciones son correctas sin revelar los datos internos. Esto permite una escalabilidad casi infinita y una privacidad opcional que antes era imposible en una red pública. Si estás pagando más de 0.10$ por una transacción en 2026, probablemente no estás usando la capa correcta de la red.
+ Los <strong>ZK-Rollups (Zero-Knowledge Rollups)</strong> como zkSync, Starknet o Polygon zkEVM son la tecnología punta de 2026. Utilizan pruebas matemáticas de validez que demuestran que las transacciones son correctas sin revelar los datos internos. Esto permite una escalabilidad casi infinita y una privacidad opcional que antes era imposible en una red pública. Si estás pagando más de 0.10$ por una transacción en 2026, probablemente no estás usando la capa correcta de la red.
  </p>
  </section>
 
@@ -201,7 +201,7 @@ export default function GuiaCripto() {
  <Cpu className="w-8 h-8 text-blue-600" /> 17. Criptografía Post-Cuántica: ¿Es el Fin de la Blockchain?
  </h2>
  <p>
- Existe un miedo latente en la industria: que la llegada de la computación cuántica potente rompa los algoritmos de firma actuales (ECDSA). En 2026, la mayoría de los protocolos líderes ya están implementando esquemas de **Firmas Basadas en Hash (como Lamport)** que son intrínsecamente resistentes a ataques cuánticos. 
+ Existe un miedo latente en la industria: que la llegada de la computación cuántica potente rompa los algoritmos de firma actuales (ECDSA). En 2026, la mayoría de los protocolos líderes ya están implementando esquemas de <strong>Firmas Basadas en Hash (como Lamport)</strong> que son intrínsecamente resistentes a ataques cuánticos. 
  </p>
  <p>
  La red Ethereum ya tiene una hoja de ruta para la &quot;Migración Cuántica&quot;. Si los ordenadores cuánticos llegan a ser una amenaza comercial real, la red simplemente se actualizará mediante un soft-fork a un nuevo algoritmo de encriptación más robusto. El mayor riesgo para cripto no es la tecnología cuántica en sí, sino la complacencia de los desarrolladores y la centralización de los nodos validadores en servicios de nube como AWS. La verdadera seguridad reside en la descentralización física de la red.
@@ -284,11 +284,11 @@ export default function GuiaCripto() {
  {[
  { 
  q: "¿Qué sucede si pierdo físicamente mi Ledger o Trezor?", 
- a: "No sucede nada catastrófico, siempre que tengas tu **Frase Semilla** (las 24 palabras) grabada en metal o papel. Los fondos no residen 'dentro' del aparato físico; este es solo la llave que firma transacciones. Simplemente compras un dispositivo nuevo, introduces tus palabras y recuperas el acceso total a tus fondos en la blockchain." 
+ a: "No sucede nada catastrófico, siempre que tengas tu <strong>Frase Semilla</strong> (las 24 palabras) grabada en metal o papel. Los fondos no residen 'dentro' del aparato físico; este es solo la llave que firma transacciones. Simplemente compras un dispositivo nuevo, introduces tus palabras y recuperas el acceso total a tus fondos en la blockchain." 
  },
  { 
  q: "¿Es Bitcoin realmente anónimo para un usuario medio?", 
- a: "No, Bitcoin es **Seudónimo**. Todas las transacciones son públicas, trazables y eternas. Si alguien logra vincular tu identidad real con tu dirección pública (por ejemplo, a través de una transferencia desde un exchange con KYC), podrán ver todo tu historial financiero pasado y futuro. Usa redes de privacidad (como Monero) o protocolos de mezcla si necesitas anonimato real." 
+ a: "No, Bitcoin es <strong>Seudónimo</strong>. Todas las transacciones son públicas, trazables y eternas. Si alguien logra vincular tu identidad real con tu dirección pública (por ejemplo, a través de una transferencia desde un exchange con KYC), podrán ver todo tu historial financiero pasado y futuro. Usa redes de privacidad (como Monero) o protocolos de mezcla si necesitas anonimato real." 
  },
  { 
  q: "¿Qué es el 'Gas' y por qué fluctúa tanto de precio?", 
@@ -421,17 +421,17 @@ export default function GuiaCripto() {
  {/* Author E-E-A-T Section */}
  <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
+ <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Futuro será <br className="hidden md:block" /> Descentralizado o no será
  </h2>
  <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que las instituciones de ayer controlen tu riqueza de mañana. Aprende las reglas del nuevo juego financiero, protege tus llaves privadas con disciplina militar y conviértete en un nodo activo en la red de la libertad humana. La soberanía financiera no se pide; se toma mediante el conocimiento técnico. AldiaDeTodo te da el mapa maestro; el tesoro es tuyo para reclamarlo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-slate-500 text-[10px] font-black uppercase tracking-widest pl-4">

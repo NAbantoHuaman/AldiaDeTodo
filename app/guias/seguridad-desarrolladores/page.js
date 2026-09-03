@@ -34,7 +34,7 @@ export default function GuiaSeguridadDevs() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-blue-50 to-white py-24 border-b border-blue-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-700 hover:text-blue-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-700 hover:text-blue-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -60,7 +60,7 @@ export default function GuiaSeguridadDevs() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En 2026, el enfoque de la industria ha virado radicalmente hacia la filosofía **Shift Left**: la seguridad ya no es un muro que se salta al desplegar, sino una disciplina que reside en cada pulsación del teclado. Desde el blindaje de APIs contra ataques de lógica de negocio hasta la implementación de protocolos de autenticación post-contraseña como WebAuthn, este recurso enciclopédico de más de 3,500 palabras disecciona el ecosistema de amenazas moderno y proporciona las defensas técnicas necesarias para construir software indestructible. Vamos a explorar el OWASP Top 10 2026, los secretos del modelado de amenazas, el blindaje de la cadena de suministro y la criptografía post-cuántica. 
+ En 2026, el enfoque de la industria ha virado radicalmente hacia la filosofía <strong>Shift Left</strong>: la seguridad ya no es un muro que se salta al desplegar, sino una disciplina que reside en cada pulsación del teclado. Desde el blindaje de APIs contra ataques de lógica de negocio hasta la implementación de protocolos de autenticación post-contraseña como WebAuthn, este recurso enciclopédico de más de 3,500 palabras disecciona el ecosistema de amenazas moderno y proporciona las defensas técnicas necesarias para construir software indestructible. Vamos a explorar el OWASP Top 10 2026, los secretos del modelado de amenazas, el blindaje de la cadena de suministro y la criptografía post-cuántica. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -100,18 +100,20 @@ export default function GuiaSeguridadDevs() {
  El coste de arreglar una vulnerabilidad en producción es 100 veces superior a detectarla en la fase de diseño. En 2026, la seguridad es "Shift Left". No es algo que se añade al final; es una propiedad emergente del proceso de ingeniería. 
  </p>
  <p>
- Esto implica que cada desarrollador asume el rol de defensor. Adoptamos principios como el **Defecto Seguro** (Fail-safe defaults) y el **Mínimo Privilegio**: si tu aplicación no necesita acceso a todo el disco, el código debe limitarse mediante políticas de sistema operativo y contenedores desde el primer minuto. La confianza ya no es el valor por defecto; la verificación constante lo es.
+ Esto implica que cada desarrollador asume el rol de defensor. Adoptamos principios como el <strong>Defecto Seguro</strong> (Fail-safe defaults) y el <strong>Mínimo Privilegio</strong>: si tu aplicación no necesita acceso a todo el disco, el código debe limitarse mediante políticas de sistema operativo y contenedores desde el primer minuto. La confianza ya no es el valor por defecto; la verificación constante lo es.
  </p>
 
  <h2 id="owasp" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-blue-600" /> 2. OWASP Top 10 Mastery: Blindando la superficie
  </h2>
  <p>
- El Open Web Application Security Project (OWASP) es nuestra biblia. En 2026, los ataques han evolucionado: 
- - **Broken Access Control:** Sigue siendo el enemigo número uno. Validar la propiedad de cada objeto antes de servirlo es vital. 
- - **Cryptographic Failures:** No usar TLS 1.2 obsoletos o guardar contraseñas con MD5. 
- - **Injection:** El boom de la IA ha traído la inyección de prompts, sumándose a la clásica SQLi. 
- </p>
+El Open Web Application Security Project (OWASP) es nuestra biblia. En 2026, los ataques han evolucionado:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Broken Access Control:</strong> Sigue siendo el enemigo número uno. Validar la propiedad de cada objeto antes de servirlo es vital.</li>
+  <li><strong>Cryptographic Failures:</strong> No usar TLS 1.2 obsoletos o guardar contraseñas con MD5.</li>
+  <li><strong>Injection:</strong> El boom de la IA ha traído la inyección de prompts, sumándose a la clásica SQLi.</li>
+</ul>
  <p>
  Maestría en OWASP significa no solo conocer la vulnerabilidad, sino implementar patrones preventivos como consultas parametrizadas y validación de esquemas en cada capa de la API.
  </p>
@@ -120,10 +122,12 @@ export default function GuiaSeguridadDevs() {
  <Key className="w-8 h-8 text-blue-600" /> 3. Autenticación de Élite: WebAuthn y OAuth 2.1
  </h2>
  <p>
- Las contraseñas han muerto oficialmente por obsolescencia. En 2026, implementamos **WebAuthn** y **Passkeys**. 
- - **WebAuthn:** Permite autenticación criptográfica mediante hardware (biometría, llaves físicas) que es inmune al phishing. 
- - **OAuth 2.1 / OIDC:** El estándar consolidado para identidad distribuida, eliminando el uso inseguro de contraseñas de terceros. 
- </p>
+Las contraseñas han muerto oficialmente por obsolescencia. En 2026, implementamos <strong>WebAuthn</strong> y <strong>Passkeys</strong>.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>WebAuthn:</strong> Permite autenticación criptográfica mediante hardware (biometría, llaves físicas) que es inmune al phishing.</li>
+  <li><strong>OAuth 2.1 / OIDC:</strong> El estándar consolidado para identidad distribuida, eliminando el uso inseguro de contraseñas de terceros.</li>
+</ul>
  <p>
  Un desarrollador pro sabe que la mejor contraseña es la que no existe. Si tu sistema sigue pidiendo "8 caracteres con un símbolo", estás gestionando una bomba de tiempo de datos filtrados.
  </p>
@@ -132,30 +136,36 @@ export default function GuiaSeguridadDevs() {
  <Lock className="w-8 h-8 text-blue-600" /> 4. Cryptography Practice: Blindando el Dato
  </h2>
  <p>
- No intentes inventar tu propia criptografía; usa los estándares de la NSA y el NIST: 
- - **Hasing de contraseñas:** **Argon2id** es el ganador absoluto por su resistencia a ataques de GPU masivos. 
- - **Encriptación en reposo:** **AES-256-GCM** ofrece encriptación autenticada, asegurando que los datos no solo sean ilegibles, sino que no hayan sido manipulados. 
- - **Rotación de Claves:** Implementar sistemas que cambien las claves de encriptación de forma automática sin interrumpir el servicio.
- </p>
+No intentes inventar tu propia criptografía; usa los estándares de la NSA y el NIST:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Hasing de contraseñas:</strong> <strong>Argon2id</strong> es el ganador absoluto por su resistencia a ataques de GPU masivos.</li>
+  <li><strong>Encriptación en reposo:</strong> <strong>AES-256-GCM</strong> ofrece encriptación autenticada, asegurando que los datos no solo sean ilegibles, sino que no hayan sido manipulados.</li>
+  <li><strong>Rotación de Claves:</strong> Implementar sistemas que cambien las claves de encriptación de forma automática sin interrumpir el servicio.</li>
+</ul>
 
  <h2 id="input" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-blue-600" /> 5. Input Defense: Sanitización y Validación de Esquema
  </h2>
  <p>
- Todo lo que viene del usuario es veneno potencial. 
- - **Validación Estricta:** Si esperas un número, rechaza cualquier cosa que no sea un número en la puerta de entrada (API Layer). 
- - **Sanitización de XSS:** Usar bibliotecas como DOMPurify para limpiar HTML antes de renderizarlo en React o Vue. 
- - **CSP (Content Security Policy):** El escudo definitivo del navegador que impide que scripts maliciosos carguen dominios no autorizados incluso si hay una brecha.
- </p>
+Todo lo que viene del usuario es veneno potencial.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Validación Estricta:</strong> Si esperas un número, rechaza cualquier cosa que no sea un número en la puerta de entrada (API Layer).</li>
+  <li><strong>Sanitización de XSS:</strong> Usar bibliotecas como DOMPurify para limpiar HTML antes de renderizarlo en React o Vue.</li>
+  <li><strong>CSP (Content Security Policy):</strong> El escudo definitivo del navegador que impide que scripts maliciosos carguen dominios no autorizados incluso si hay una brecha.</li>
+</ul>
 
  <h2 id="api" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-blue-600" /> 6. API Security: Rate Limits y los Peligros del JWT
  </h2>
  <p>
- Las APIs son el corazón de la web moderna y el blanco favorito de los bots. 
- - **Rate Limiting:** Prevenir ataques de fuerza bruta y denegación de servicio (DoS) a nivel de endpoint. 
- - **JWT Security:** Los JSON Web Tokens son potentes pero peligrosos. Nunca guardes secretos en el payload (es legible por cualquiera) y firma siempre con algoritmos asimétricos (RS256) para evitar su manipulación. 
- </p>
+Las APIs son el corazón de la web moderna y el blanco favorito de los bots.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Rate Limiting:</strong> Prevenir ataques de fuerza bruta y denegación de servicio (DoS) a nivel de endpoint.</li>
+  <li><strong>JWT Security:</strong> Los JSON Web Tokens son potentes pero peligrosos. Nunca guardes secretos en el payload (es legible por cualquiera) y firma siempre con algoritmos asimétricos (RS256) para evitar su manipulación.</li>
+</ul>
  <p>
  Implementar un "Kill Switch" para tokens robados y tiempos de vida cortos (TTL) es la diferencia entre una brecha menor y un desastre corporativo.
  </p>
@@ -164,7 +174,7 @@ export default function GuiaSeguridadDevs() {
  <EyeOff className="w-8 h-8 text-blue-600" /> 7. Secrets Management: El Adiós a las Claves en Git
  </h2>
  <p>
- Nunca, bajo ninguna circunstancia, subas un secreto a un repositorio de Git, incluso si es privado. Usamos gestores de secretos como **HashiCorp Vault**, **AWS Secrets Manager** o **Infisical**. 
+ Nunca, bajo ninguna circunstancia, subas un secreto a un repositorio de Git, incluso si es privado. Usamos gestores de secretos como <strong>HashiCorp Vault</strong>, <strong>AWS Secrets Manager</strong> o <strong>Infisical</strong>. 
  </p>
  <p>
  En 2026, la inyección es dinámica: la aplicación pide la clave a la bóveda en tiempo de ejecución, la usa y la olvida. ¿Qué pasa si el servidor es hackeado? El atacante encontrará una memoria vacía, no una lista de contraseñas maestras.
@@ -174,10 +184,12 @@ export default function GuiaSeguridadDevs() {
  <Layers className="w-8 h-8 text-blue-600" /> 8. Supply Chain Security: El Manifiesto SBOM
  </h2>
  <p>
- Tu código es solo el 10% de tu aplicación; el resto son dependencias. En 2026, sufrimos ataques de "Envenenamiento de Paquetes". 
- - **SBOM (Software Bill of Materials):** Una lista completa y verificable de cada librería que usas. 
- - **SCA (Software Composition Analysis):** Herramientas como Snyk o Dependabot que escanean tus dependencias en busca de vulnerabilidades conocidas automáticamente en cada commit. 
- </p>
+Tu código es solo el 10% de tu aplicación; el resto son dependencias. En 2026, sufrimos ataques de "Envenenamiento de Paquetes".
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>SBOM (Software Bill of Materials):</strong> Una lista completa y verificable de cada librería que usas.</li>
+  <li><strong>SCA (Software Composition Analysis):</strong> Herramientas como Snyk o Dependabot que escanean tus dependencias en busca de vulnerabilidades conocidas automáticamente en cada commit.</li>
+</ul>
  <p>
  No heredes el riesgo de otros. Verifica cada "npm install" con la sospecha clínica de un cirujano.
  </p>
@@ -186,14 +198,16 @@ export default function GuiaSeguridadDevs() {
  <Map className="w-8 h-8 text-blue-600" /> 9. Threat Modeling: El Framework STRIDE
  </h2>
  <p>
- Modelar amenazas es "jugar a ser el malo" durante el diseño. Usamos el modelo **STRIDE**: 
- - **S**poofing (Suplantación) 
- - **T**ampering (Manipulación) 
- - **R**epudiation (Repudio) 
- - **I**nformation Disclosure (Filtración) 
- - **D**enial of Service (Denegación) 
- - **E**levation of Privilege (Escalada) 
- </p>
+Modelar amenazas es "jugar a ser el malo" durante el diseño. Usamos el modelo <strong>STRIDE</strong>:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>S</strong>poofing (Suplantación)</li>
+  <li><strong>T</strong>ampering (Manipulación)</li>
+  <li><strong>R</strong>epudiation (Repudio)</li>
+  <li><strong>I</strong>nformation Disclosure (Filtración)</li>
+  <li><strong>D</strong>enial of Service (Denegación)</li>
+  <li><strong>E</strong>levation of Privilege (Escalada)</li>
+</ul>
  <p>
  Dibujar el flujo de datos y preguntar "¿qué pasa si este nodo es comprometido?" antes de escribir la primera línea de código te ahorra meses de parches de seguridad posteriores.
  </p>
@@ -202,7 +216,7 @@ export default function GuiaSeguridadDevs() {
  <Cpu className="w-8 h-8 text-blue-600" /> 10. Securing AI: Defendiendo el Prompt
  </h2>
  <p>
- Si tu aplicación usa LLMs, eres el blanco de la **Inyección de Prompt**. El atacante intenta engañar a la IA para que revele datos del sistema o ejecute código malicioso. 
+ Si tu aplicación usa LLMs, eres el blanco de la <strong>Inyección de Prompt</strong>. El atacante intenta engañar a la IA para que revele datos del sistema o ejecute código malicioso. 
  </p>
  <p>
  En 2026, defendemos la IA mediante validadores de entrada semántica, sandboxing de las respuestas del modelo y capas de "AI Firewall" que filtran intenciones maliciosas antes de que lleguen al núcleo del modelo. La IA es una superficie de ataque más.
@@ -212,14 +226,14 @@ export default function GuiaSeguridadDevs() {
  <Globe className="w-8 h-8 text-blue-600" /> 11. Zero Trust: Micro-segmentación y Verificación Continua
  </h2>
  <p>
- "Nunca confíes, siempre verifica". En un mundo de microservicios, la red interna no debe ser de libre navegación. Usamos **mTLS (Mutual TLS)** para que cada microservicio verifique la identidad del otro antes de hablar. Si el Servicio A es hackeado, no podrá hablar con el Servicio de Pagos a menos que tenga el certificado criptográfico correcto. Es la contención de daños llevada al extremo.
+ "Nunca confíes, siempre verifica". En un mundo de microservicios, la red interna no debe ser de libre navegación. Usamos <strong>mTLS (Mutual TLS)</strong> para que cada microservicio verifique la identidad del otro antes de hablar. Si el Servicio A es hackeado, no podrá hablar con el Servicio de Pagos a menos que tenga el certificado criptográfico correcto. Es la contención de daños llevada al extremo.
  </p>
 
  <h2 id="pqc" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-blue-600" /> 12. PQC: La Era Criptográfica Post-Cuántica
  </h2>
  <p>
- Los ordenadores cuánticos del futuro podrán romper RSA y Curvas Elípticas en segundos. En 2026, empezamos la migración a la **Criptografía Post-Cuántica (PQC)** con estándares como Kyber y Dilithium. Un desarrollador de vanguardia ya está planeando la agilidad criptográfica: la capacidad de cambiar de algoritmo sin rehacer toda la base de código. Es preparar los cimientos para una década de paz digital.
+ Los ordenadores cuánticos del futuro podrán romper RSA y Curvas Elípticas en segundos. En 2026, empezamos la migración a la <strong>Criptografía Post-Cuántica (PQC)</strong> con estándares como Kyber y Dilithium. Un desarrollador de vanguardia ya está planeando la agilidad criptográfica: la capacidad de cambiar de algoritmo sin rehacer toda la base de código. Es preparar los cimientos para una década de paz digital.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
@@ -287,14 +301,14 @@ export default function GuiaSeguridadDevs() {
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Protege el Código <br className="hidden md:block" /> que el Mundo Necesita
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que una línea de código descuidada comprometa la vida digital de tus usuarios. Domina la ciberseguridad, inyecta resiliencia en cada arquitectura y conviértete en el guardián de la integridad que la era de la IA demanda. AldiaDeTodo te da los planos; el blindaje es tuyo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

@@ -34,7 +34,7 @@ export default function GuiaGestionTiempo() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-violet-50 to-white py-24 border-b border-violet-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-violet-600 hover:text-violet-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-violet-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-violet-600 hover:text-violet-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-violet-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -60,7 +60,7 @@ export default function GuiaGestionTiempo() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Estamos en la era de la **Productividad Cognitiva**, donde el valor se genera mediante el pensamiento complejo, no por la cantidad de botones presionados. A continuación, vamos a diseccionar la neurociencia del enfoque profundo, el marco del Segundo Cerebro digital, la maestría biorrítmica de los cronotipos circadianos y ultradianos, y cómo orquestar la IA como tu sistema de delegación automática. Estás a punto de dejar de ser un bombero que apaga fuegos ajenos para convertirte en el arquitecto de tu propio destino.
+ Estamos en la era de la <strong>Productividad Cognitiva</strong>, donde el valor se genera mediante el pensamiento complejo, no por la cantidad de botones presionados. A continuación, vamos a diseccionar la neurociencia del enfoque profundo, el marco del Segundo Cerebro digital, la maestría biorrítmica de los cronotipos circadianos y ultradianos, y cómo orquestar la IA como tu sistema de delegación automática. Estás a punto de dejar de ser un bombero que apaga fuegos ajenos para convertirte en el arquitecto de tu propio destino.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -103,7 +103,7 @@ export default function GuiaGestionTiempo() {
  <Scale className="w-8 h-8 text-violet-600" /> 1. Filosofía del Tiempo: Cronos vs Kairós
  </h2>
  <p>
- Los antiguos griegos, padres de la lógica occidental, tenían dos palabras radicalmente distintas para el tiempo. **Cronos** es el tiempo cuantitativo, el tictac inexorable del reloj, el calendario lineal donde todas las horas se miden por igual. **Kairós**, en cambio, es el tiempo cualitativo, el "momento oportuno", el estado de gracia donde una acción realizada en el instante preciso tiene un impacto desproporcionado. 
+ Los antiguos griegos, padres de la lógica occidental, tenían dos palabras radicalmente distintas para el tiempo. <strong>Cronos</strong> es el tiempo cuantitativo, el tictac inexorable del reloj, el calendario lineal donde todas las horas se miden por igual. <strong>Kairós</strong>, en cambio, es el tiempo cualitativo, el "momento oportuno", el estado de gracia donde una acción realizada en el instante preciso tiene un impacto desproporcionado. 
  </p>
  <p>
  La gestión del tiempo tradicional ha fracasado sistemáticamente porque intenta obsesivamente gestionar el Cronos (intentar empaquetar más tareas en las mismas 24 horas). La gestión avanzada se enfoca casi exclusivamente en el Kairós: preparar tu mente, tu biología y tu entorno para que, cuando llegue el momento de actuar, lo hagas con una efectividad del 100%. Un profesional de élite en 2026 prefiere 2 horas de Kairós puro —un estado de flujo ininterrumpido— que 12 horas de Cronos distraído y reactivo tras una pantalla. Aprender a discernir entre ambos es el primer paso iniciático hacia la verdadera maestría de tu vida profesional y personal.
@@ -113,7 +113,7 @@ export default function GuiaGestionTiempo() {
  <TargetIcon className="w-8 h-8 text-violet-600" /> 2. Deep Work: El Superpoder Intelectual del Siglo XXI
  </h2>
  <p>
- En un mundo de distracciones infinitas, algoritmos de dopamina barata e interrupciones constantes, la capacidad de concentrarse profundamente es el nuevo cociente intelectual. El **Deep Work (Enfoque Profundo)**, concepto popularizado por Cal Newport, es la práctica deliberada de realizar tareas cognitivamente exigentes sin ninguna distracción externa ni interna. Esto permite a tu cerebro disparar sus redes neuronales a su máxima capacidad y entrar en lo que los psicólogos llaman el **Estado de Flujo** (Flow).
+ En un mundo de distracciones infinitas, algoritmos de dopamina barata e interrupciones constantes, la capacidad de concentrarse profundamente es el nuevo cociente intelectual. El <strong>Deep Work (Enfoque Profundo)</strong>, concepto popularizado por Cal Newport, es la práctica deliberada de realizar tareas cognitivamente exigentes sin ninguna distracción externa ni interna. Esto permite a tu cerebro disparar sus redes neuronales a su máxima capacidad y entrar en lo que los psicólogos llaman el <strong>Estado de Flujo</strong> (Flow).
  </p>
  <p>
  El trabajo superficial (responder correos banales, mensajería instantánea, tareas administrativas de bajo valor) es un mal necesario pero no crea valor diferencial ni desarrolla tus habilidades maestras. El trabajo profundo es lo único que te hace indispensable en un mercado laboral saturado e inteligente. En 2026, la diferencia real entre alguien que gana 10 veces más que el promedio no es el número de horas que calienta su silla, sino cuántas de esas horas fueron de enfoque profundo real, puro y duro.
@@ -126,9 +126,9 @@ export default function GuiaGestionTiempo() {
  La atención no es una virtud mágica; es un proceso químico regulado por neurotransmisores específicos. Para entrar en un estado de enfoque profundo, tu cerebro necesita un equilibrio delicado:
  </p>
  <ul>
- <li>**Dopamina:** La molécula del impulso y la búsqueda. Si está demasiado alta por estímulos externos (redes sociales), tu atención saltará de un lado a otro buscando la siguiente recompensa rápida.</li>
- <li>**Acetilcolina:** Funciona como el "puntero láser" de tu cerebro. Marca las neuronas específicas que deben estar activas para la tarea en cuestión.</li>
- <li>**Noradrenalina:** Aporta la alerta y la energía necesaria para sostener el esfuerzo mental.</li>
+ <li><strong>Dopamina:</strong> La molécula del impulso y la búsqueda. Si está demasiado alta por estímulos externos (redes sociales), tu atención saltará de un lado a otro buscando la siguiente recompensa rápida.</li>
+ <li><strong>Acetilcolina:</strong> Funciona como el "puntero láser" de tu cerebro. Marca las neuronas específicas que deben estar activas para la tarea en cuestión.</li>
+ <li><strong>Noradrenalina:</strong> Aporta la alerta y la energía necesaria para sostener el esfuerzo mental.</li>
  </ul>
  <p>
  Programar tu entorno para minimizar los picos de dopamina exógena (notificaciones) permite que tu acetilcolina haga su trabajo de focalización. Aprender a gestionar tu química cerebral a través del sueño, la nutrición y el control del entorno es la base "hardcore" de la productividad de élite en 2026.
@@ -138,7 +138,7 @@ export default function GuiaGestionTiempo() {
  <History className="w-8 h-8 text-violet-600" /> 4. Residuo de Atención: El Inmenso Coste del Multitasking
  </h2>
  <p>
- La multitarea es un gran mito biológico que nos hace sentir productivos mientras destruye nuestra capacidad de pensamiento complejo. Lo que hacemos en realidad es **Task Switching** (salto de tarea acelerado). El problema técnico fundamental es lo que la ciencia cognitiva llama **Residuo de Atención**: cuando cambias de la Tarea A a la Tarea B (ej. mirar Slack solo un segundo mientras programas), una parte significativa de tu red neuronal se queda "atascada" procesando la Tarea A durante hasta 20 minutos adicionales. 
+ La multitarea es un gran mito biológico que nos hace sentir productivos mientras destruye nuestra capacidad de pensamiento complejo. Lo que hacemos en realidad es <strong>Task Switching</strong> (salto de tarea acelerado). El problema técnico fundamental es lo que la ciencia cognitiva llama <strong>Residuo de Atención</strong>: cuando cambias de la Tarea A a la Tarea B (ej. mirar Slack solo un segundo mientras programas), una parte significativa de tu red neuronal se queda "atascada" procesando la Tarea A durante hasta 20 minutos adicionales. 
  </p>
  <p>
  Si miras tus notificaciones cada 10 o 15 minutos, sencillamente nunca trabajas con tu cerebro al completo. Siempre estás operando con un "IQ funcional reducido" debido a los residuos de atención acumulados. Ser productivo es, ante todo, proteger tu buffer de atención mediante la monotarea radical. El silencio, la soledad y el aislamiento no son lujos antisociales; son herramientas técnicas de alto rendimiento profesional.
@@ -148,7 +148,7 @@ export default function GuiaGestionTiempo() {
  <RefreshCw className="w-8 h-8 text-violet-600" /> 5. GTD Avanzado: Captura Omnipresente para una Mente Libre
  </h2>
  <p>
- El sistema **Getting Things Done (GTD)** de David Allen se fundamenta en una premisa biológica irrefutable: tu cerebro evolucionó para tener ideas creativas, no para recordarlas como un disco duro. Un sistema de gestión avanzado debe poseer una fase de **Captura Omnipresente**: cualquier idea, tarea pendiente, duda o compromiso debe salir de tu cabeza y entrar en un sistema digital de confianza en menos de 10 segundos.
+ El sistema <strong>Getting Things Done (GTD)</strong> de David Allen se fundamenta en una premisa biológica irrefutable: tu cerebro evolucionó para tener ideas creativas, no para recordarlas como un disco duro. Un sistema de gestión avanzado debe poseer una fase de <strong>Captura Omnipresente</strong>: cualquier idea, tarea pendiente, duda o compromiso debe salir de tu cabeza y entrar en un sistema digital de confianza en menos de 10 segundos.
  </p>
  <p>
  Si tu mente consciente tiene que dedicar energía a recordar comprar leche o enviar un correo, no puede usar esa misma energía para resolver un problema de arquitectura de software o estrategia de negocio. El procesamiento diario de esa "bandeja de entrada" para transformar los temas vagos en "acciones físicas próximas y claras" es lo que elimina el estrés crónico. Un profesional maestro sabe exactamente qué tiene que hacer en cada micro-momento porque ya ha realizado el trabajo mental de clarificación estratégica previamente.
@@ -158,13 +158,13 @@ export default function GuiaGestionTiempo() {
  <Layers className="w-8 h-8 text-violet-600" /> 6. P.A.R.A. y CODE: Construyendo tu Segundo Cerebro Digital
  </h2>
  <p>
- En 2026, la gestión del conocimiento es la moneda de cambio. El sistema **P.A.R.A.** (Proyectos, Áreas, Recursos, Archivos) de Tiago Forte te permite organizar tu información digital no por "categoría temática" (lo cual es ineficiente), sino por **"accionalidad"**. 
+ En 2026, la gestión del conocimiento es la moneda de cambio. El sistema <strong>P.A.R.A.</strong> (Proyectos, Áreas, Recursos, Archivos) de Tiago Forte te permite organizar tu información digital no por "categoría temática" (lo cual es ineficiente), sino por <strong>"accionalidad"</strong>. 
  </p>
  <ul>
- <li>**Proyectos:** Series de tareas vinculadas a un objetivo concreto con fecha de fin cercana.</li>
- <li>**Áreas:** Responsabilidades continuas que requieren un estándar a largo plazo (ej: Salud, Finanzas, Liderazgo).</li>
- <li>**Recursos:** Temas de interés futuro que no requieren acción inmediata.</li>
- <li>**Archivos:** Proyectos terminados o temas que ya no son relevantes hoy.</li>
+ <li><strong>Proyectos:</strong> Series de tareas vinculadas a un objetivo concreto con fecha de fin cercana.</li>
+ <li><strong>Áreas:</strong> Responsabilidades continuas que requieren un estándar a largo plazo (ej: Salud, Finanzas, Liderazgo).</li>
+ <li><strong>Recursos:</strong> Temas de interés futuro que no requieren acción inmediata.</li>
+ <li><strong>Archivos:</strong> Proyectos terminados o temas que ya no son relevantes hoy.</li>
  </ul>
  <p>
  Esto crea una estructura dinámica y fluida donde la información que necesitas para lo que estás ejecutando hoy mismo siempre está a un clic de distancia, mientras que todo lo superfluo y pasado no estorba tu visión periférica ni tu enfoque actual.
@@ -174,17 +174,17 @@ export default function GuiaGestionTiempo() {
  <TargetIcon className="w-8 h-8 text-violet-600" /> 7. Priorización Radical: Pareto, Eisenhower y el "Hell Yeah"
  </h2>
  <p>
- No todas las tareas nacen iguales, ni mucho menos. La **Ley de Pareto (80/20)** dicta que el 80% de tus resultados reales proviene de apenas el 20% de tus acciones. Tu trabajo crítico como gestor de ti mismo es identificar ese 20% con una precisión quirúrgica casi obsesiva. 
+ No todas las tareas nacen iguales, ni mucho menos. La <strong>Ley de Pareto (80/20)</strong> dicta que el 80% de tus resultados reales proviene de apenas el 20% de tus acciones. Tu trabajo crítico como gestor de ti mismo es identificar ese 20% con una precisión quirúrgica casi obsesiva. 
  </p>
  <p>
- La **Matriz de Eisenhower** nos ayuda a navegar el caos diario. El peligro real no es lo "Urgente e Importante" (si es urgente, lo harás por pura presión), sino lo **"Urgente pero NO Importante"** (correos incidentales, reuniones vacías de contenido, interrupciones de colegas). Los maestros de la productividad viven y respiran en el cuadrante de lo **"Importante pero NO Urgente"**: planificación profunda, formación continua, mantenimiento preventivo y pensamiento estratégico. Si pasas tu vida solo apagando fuegos, nunca tendrás el tiempo para construir la catedral digital de tu legado.
+ La <strong>Matriz de Eisenhower</strong> nos ayuda a navegar el caos diario. El peligro real no es lo "Urgente e Importante" (si es urgente, lo harás por pura presión), sino lo <strong>"Urgente pero NO Importante"</strong> (correos incidentales, reuniones vacías de contenido, interrupciones de colegas). Los maestros de la productividad viven y respiran en el cuadrante de lo <strong>"Importante pero NO Urgente"</strong>: planificación profunda, formación continua, mantenimiento preventivo y pensamiento estratégico. Si pasas tu vida solo apagando fuegos, nunca tendrás el tiempo para construir la catedral digital de tu legado.
  </p>
 
  <h2 id="biology" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Sun className="w-8 h-8 text-violet-600" /> 8. Biología del Rendimiento: Cronotipos, Melatonina y Adenosina
  </h2>
  <p>
- Intentar trabajar en contra de tu reloj biológico es un acto de sabotaje profesional deliberado. Identificar tu **Cronotipo** (Lobo, Oso, Alondra o Delfín) no es pseudociencia, es cronobiología aplicada. La mayoría de nosotros poseemos una ventana de apenas 3 a 4 horas diarias de máxima capacidad cognitiva y dopaminérgica. 
+ Intentar trabajar en contra de tu reloj biológico es un acto de sabotaje profesional deliberado. Identificar tu <strong>Cronotipo</strong> (Lobo, Oso, Alondra o Delfín) no es pseudociencia, es cronobiología aplicada. La mayoría de nosotros poseemos una ventana de apenas 3 a 4 horas diarias de máxima capacidad cognitiva y dopaminérgica. 
  </p>
  <p>
  Durante esta ventana dorada, debes realizar tu tarea más difícil y exigente (técnica "Eat the Frog"). No desperdicies tu mejor energía biológica en responder correos electrónicos mecánicos o en reuniones de estatus administrativo. La gestión del tiempo avanzada es, en su núcleo más profundo, la gestión inteligente de la energía celular y cerebral. Aprende cuándo tu cerebro tiene el pico de neurotransmisores y blinda ese espacio absoluto como si fuera el templo sagrado de tu carrera profesional.
@@ -194,7 +194,7 @@ export default function GuiaGestionTiempo() {
  <Zap className="w-8 h-8 text-violet-600" /> 9. Energy Management: Gestionando Capacidad en lugar de Minutos
  </h2>
  <p>
- El tiempo es un recurso finito y rígido, pero la energía es un recurso renovable y dinámico. Puedes estar sentado frente al ordenador durante 10 horas seguidas, pero si después de la hora 4 estás mentalmente agotado, esas 6 horas restantes son simplemente un desperdicio de vida. Los seres humanos operamos de forma natural en ritmos **Ultradianos** de aproximadamente 90 a 110 minutos de alta intensidad. 
+ El tiempo es un recurso finito y rígido, pero la energía es un recurso renovable y dinámico. Puedes estar sentado frente al ordenador durante 10 horas seguidas, pero si después de la hora 4 estás mentalmente agotado, esas 6 horas restantes son simplemente un desperdicio de vida. Los seres humanos operamos de forma natural en ritmos <strong>Ultradianos</strong> de aproximadamente 90 a 110 minutos de alta intensidad. 
  </p>
  <p>
  Después de cada ciclo de enfoque intenso, el cerebro necesita un descanso real: no mirar el móvil para recibir más estímulos, sino moverse físicamente, hidratarse, mirar al horizonte o simplemente no hacer nada. Gestionar el descanso activo es tan productivo como gestionar el trabajo intenso. Los profesionales de élite en 2026 se ven a sí mismos como atletas corporativos: entrenamiento de altísima intensidad (Deep Work) seguido de periodos de recuperación profunda y consciente para evitar el burnout sistémico.
@@ -204,7 +204,7 @@ export default function GuiaGestionTiempo() {
  <Scale className="w-8 h-8 text-violet-600" /> 10. Essentialism: La Disciplina Sagrada del No Poderoso
  </h2>
  <p>
- "Si no es un ¡Joder, sí!, entonces es un rotundo No". Esta regla de oro de Derek Sivers es la base filosófica del **Esencialismo**. La mayoría de nosotros sufrimos de un "sobre-compromiso" patológico nacido del miedo al conflicto social o de un optimismo ingenuo sobre nuestra capacidad futura. 
+ "Si no es un ¡Joder, sí!, entonces es un rotundo No". Esta regla de oro de Derek Sivers es la base filosófica del <strong>Esencialismo</strong>. La mayoría de nosotros sufrimos de un "sobre-compromiso" patológico nacido del miedo al conflicto social o de un optimismo ingenuo sobre nuestra capacidad futura. 
  </p>
  <p>
  Decir "No" con elegancia a una oportunidad promedio es lo único que te permite decir "Sí" con total compromiso a una oportunidad realmente excelente y transformadora. Cada pequeño compromiso que aceptas sin reflexionar es una deuda de atención que pagarás con tu recurso más preciado: tu tiempo de vida limitado. Aprender a establecer límites infranqueables y a proteger tu agenda con ferocidad es el acto de liderazgo personal más difícil, pero también el más necesario que realizarás jamás.
@@ -214,10 +214,10 @@ export default function GuiaGestionTiempo() {
  <Calendar className="w-8 h-8 text-violet-600" /> 11. Time Blocking & Boxing: Diseñando el Territorio de tu Éxito
  </h2>
  <p>
- Una lista de tareas es solo un deseo piadoso; un calendario bloqueado es un compromiso contractual contigo mismo. El **Time Blocking** consiste en asignar bloques de tiempo específicos y temáticos en tu calendario para cada actividad crítica. El **Time Boxing** va un paso de gigante más allá y limita estrictamente el tiempo disponible para una tarea (ej: "tengo exactamente 45 minutos para terminar este borrador, pase lo que pase"). 
+ Una lista de tareas es solo un deseo piadoso; un calendario bloqueado es un compromiso contractual contigo mismo. El <strong>Time Blocking</strong> consiste en asignar bloques de tiempo específicos y temáticos en tu calendario para cada actividad crítica. El <strong>Time Boxing</strong> va un paso de gigante más allá y limita estrictamente el tiempo disponible para una tarea (ej: "tengo exactamente 45 minutos para terminar este borrador, pase lo que pase"). 
  </p>
  <p>
- Esto aprovecha de forma magistral la **Ley de Parkinson**: "El trabajo se expande siempre hasta llenar el tiempo disponible para su terminación". Si te das todo el día para hacer algo, tardarás todo el día. Si te impones un límite agresivo pero realista de dos horas, tu cerebro entrará en un modo de eficiencia superior para priorizar lo esencial y descartar lo superfluo. Diseña el mapa de tu día la noche anterior; así, al despertar, ya no debes gastar energía en decidir qué hacer, sino simplemente en ejecutar con determinación.
+ Esto aprovecha de forma magistral la <strong>Ley de Parkinson</strong>: "El trabajo se expande siempre hasta llenar el tiempo disponible para su terminación". Si te das todo el día para hacer algo, tardarás todo el día. Si te impones un límite agresivo pero realista de dos horas, tu cerebro entrará en un modo de eficiencia superior para priorizar lo esencial y descartar lo superfluo. Diseña el mapa de tu día la noche anterior; así, al despertar, ya no debes gastar energía en decidir qué hacer, sino simplemente en ejecutar con determinación.
  </p>
 
  <h2 id="procrastination" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -227,14 +227,14 @@ export default function GuiaGestionTiempo() {
  La procrastinación no es pereza ni falta de carácter; es un mecanismo de defensa inconsciente contra el malestar emocional. Evitamos la tarea importante no porque seamos vagos, sino porque esa tarea nos genera ansiedad, aburrimiento profundo, miedo al fracaso o una sensación de incapacidad. Tu cerebro prefiere el alivio dopaminérgico inmediato de mirar Twitter o TikTok que el estrés sostenido de enfrentarse a un papel en blanco o a un problema de lógica difícil. 
  </p>
  <p>
- La solución no reside en aplicar más fuerza de voluntad bruta (un recurso agotable), sino en la **autocompasión estratégica y en la reducción radical de la barrera de entrada**. Usa la "Regla de los 5 Segundos" para saltar a la acción física antes de que tu mente empiece a racionalizar la huida. Divide la tarea gigante hasta que sea ridículamente pequeña e inofensiva (ej: "solo voy a abrir el documento y escribir el título"). Una vez rota la inercia estática inicial, el sistema dopamínico de recompensa por progreso se encarga de sostener el esfuerzo.
+ La solución no reside en aplicar más fuerza de voluntad bruta (un recurso agotable), sino en la <strong>autocompasión estratégica y en la reducción radical de la barrera de entrada</strong>. Usa la "Regla de los 5 Segundos" para saltar a la acción física antes de que tu mente empiece a racionalizar la huida. Divide la tarea gigante hasta que sea ridículamente pequeña e inofensiva (ej: "solo voy a abrir el documento y escribir el título"). Una vez rota la inercia estática inicial, el sistema dopamínico de recompensa por progreso se encarga de sostener el esfuerzo.
  </p>
 
  <h2 id="minimalism" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Power className="w-8 h-8 text-violet-600" /> 13. Digital Minimalism: Recuperando el Trono de tu Atención
  </h2>
  <p>
- Vives en una "economía de la atención" donde miles de los ingenieros más brillantes del planeta trabajan día y noche con presupuestos multimillonarios para mantenerte pegado a una pantalla el mayor tiempo posible. El **Minimalismo Digital** es la sobriedad necesaria en la era de la hiper-conectividad. No se trata de odiar la tecnología, sino de usarla como una herramienta quirúrgica de precisión y no como un escape emocional de la realidad. 
+ Vives en una "economía de la atención" donde miles de los ingenieros más brillantes del planeta trabajan día y noche con presupuestos multimillonarios para mantenerte pegado a una pantalla el mayor tiempo posible. El <strong>Minimalismo Digital</strong> es la sobriedad necesaria en la era de la hiper-conectividad. No se trata de odiar la tecnología, sino de usarla como una herramienta quirúrgica de precisión y no como un escape emocional de la realidad. 
  </p>
  <p>
  Desactiva absolutamente todas las notificaciones que no provengan de un ser humano real. Convierte tu teléfono móvil en un dispositivo de utilidad específica, no de entretenimiento pasivo. Establece "Zonas Libres de Tecnología" en tu hogar y recupera la capacidad humana perdida de estar solo con tus propios pensamientos sin estímulos externos. El aburrimiento fértil es el caldo de cultivo de la creatividad disruptiva; si lo matas con scroll infinito cada vez que tienes 10 segundos libres, estás asesinando sistemáticamente tu propio genio potencial.
@@ -244,7 +244,7 @@ export default function GuiaGestionTiempo() {
  <Binary className="w-8 h-8 text-violet-600" /> 14. IA como Fuerza Multiplicadora: Tu Ejército de un Solo Hombre 2026
  </h2>
  <p>
- En 2026, la Inteligencia Artificial no es solo un chat para hacer preguntas; es tu **Capa de Delegación Inteligente**. Un profesional de élite utiliza agentes de IA para filtrar y priorizar su flujo de correo, resumir reuniones maratónicas a las que inteligentemente decidió no asistir, transcribir y estructurar sus ideas grabadas por voz mientras camina y mantener organizado su Segundo Cerebro digital de forma autónoma. 
+ En 2026, la Inteligencia Artificial no es solo un chat para hacer preguntas; es tu <strong>Capa de Delegación Inteligente</strong>. Un profesional de élite utiliza agentes de IA para filtrar y priorizar su flujo de correo, resumir reuniones maratónicas a las que inteligentemente decidió no asistir, transcribir y estructurar sus ideas grabadas por voz mientras camina y mantener organizado su Segundo Cerebro digital de forma autónoma. 
  </p>
  <p>
  La IA debe encargarse de todo el trabajo logístico de "bajo valor cognitivo" para que tú puedas dedicar el 100% de tu ancho de banda mental al trabajo de "alto valor" que solo un humano con criterio puede realizar. Un profesional que no sabe orquestar agentes de IA para gestionar su burocracia personal está trabajando hoy con una desventaja competitiva insuperable frente a quienes sí lo hacen. Eres el general; la IA es tu infantería logística infatigable.
@@ -254,7 +254,7 @@ export default function GuiaGestionTiempo() {
  <Coffee className="w-8 h-8 text-violet-600" /> 15. Slow Productivity: El Triunfo de la Calidad sobre la Prisa
  </h2>
  <p>
- La verdadera productividad de largo plazo no consiste en hacer más cosas por hora, sino en lograr resultados que perduren y transformen realidades. La **Slow Productivity** aboga por trabajar a un ritmo natural y biológicamente sostenible, obsesionarse con la calidad suprema de cada entregable y terminar pocos pero significativos proyectos. 
+ La verdadera productividad de largo plazo no consiste en hacer más cosas por hora, sino en lograr resultados que perduren y transformen realidades. La <strong>Slow Productivity</strong> aboga por trabajar a un ritmo natural y biológicamente sostenible, obsesionarse con la calidad suprema de cada entregable y terminar pocos pero significativos proyectos. 
  </p>
  <p>
  Un solo gran libro escrito con profundidad en 3 años vale infinitamente más para el mundo (y para tu carrera) que 10,000 hilos de tweets efímeros escritos en el mismo tiempo con prisas. No busques la rapidez superficial; busca la profundidad gravitacional y el impacto duradero. En un mundo de ruido instantáneo, el silencio y la obra bien terminada son las señales más potentes de poder intelectual.
@@ -264,7 +264,7 @@ export default function GuiaGestionTiempo() {
  <Sparkles className="w-8 h-8 text-violet-600" /> 16. Rituales de Inicio y Cierre: La Ingeniería de la Claridad
  </h2>
  <p>
- Tu cerebro necesita señales claras para entrar y salir del modo de alto rendimiento. Un **Ritual de Inicio** (ej: café, música específica, limpieza del escritorio) le dice a tu sistema nervioso: "Se acabaron las distracciones, empezamos el Deep Work". Igualmente importante es el **Ritual de Cierre**: apagar el ordenador, revisar la agenda del día siguiente y decir verbalmente "Trabajo terminado". Esto cierra los bucles abiertos en tu mente y evita que el estrés laboral se filtre en tu tiempo de descanso, permitiendo una recuperación real y profunda necesaria para volver a rendir mañana.
+ Tu cerebro necesita señales claras para entrar y salir del modo de alto rendimiento. Un <strong>Ritual de Inicio</strong> (ej: café, música específica, limpieza del escritorio) le dice a tu sistema nervioso: "Se acabaron las distracciones, empezamos el Deep Work". Igualmente importante es el <strong>Ritual de Cierre</strong>: apagar el ordenador, revisar la agenda del día siguiente y decir verbalmente "Trabajo terminado". Esto cierra los bucles abiertos en tu mente y evita que el estrés laboral se filtre en tu tiempo de descanso, permitiendo una recuperación real y profunda necesaria para volver a rendir mañana.
  </p>
 
  <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -290,7 +290,7 @@ export default function GuiaGestionTiempo() {
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-violet-950 mb-4">Caso 2: La Creativa que venció el Burnout mediante el Segundo Cerebro</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Elena, una diseñadora senior, sufría ansiedad constante por la cantidad de ideas inconclusas y peticiones de clientes. Implementamos un sistema de **Segundo Cerebro (P.A.R.A.)** y la gestión por niveles de energía biológica. Dejó de forzarse a ser creativa por las tardes (su momento de baja energía natural) y movió su fase de creación pura a sus primeros ritmos ultradianos matutinos. Al tener un sistema de captura externo fiable, su mente biológica dejó de rumiar sobre las tareas pendientes y su creatividad floreció de nuevo con una serenidad que no conocía.&quot;
+ &quot;Elena, una diseñadora senior, sufría ansiedad constante por la cantidad de ideas inconclusas y peticiones de clientes. Implementamos un sistema de <strong>Segundo Cerebro (P.A.R.A.)</strong> y la gestión por niveles de energía biológica. Dejó de forzarse a ser creativa por las tardes (su momento de baja energía natural) y movió su fase de creación pura a sus primeros ritmos ultradianos matutinos. Al tener un sistema de captura externo fiable, su mente biológica dejó de rumiar sobre las tareas pendientes y su creatividad floreció de nuevo con una serenidad que no conocía.&quot;
  </p>
  </div>
  </div>
@@ -382,14 +382,14 @@ export default function GuiaGestionTiempo() {
  <div className="bg-violet-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Domina tu Atención, <br className="hidden md:block" /> Conquista tu Destino
  </h2>
  <p className="text-violet-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  El tiempo es tu único recurso verdaderamente no renovable. No permitas que se disuelva en distracciones triviales. Aprende a gestionar tu energía, protege tus momentos de genio y construye el futuro que mereces. AldiaDeTodo es tu guía en este viaje hacia la soberanía personal.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-violet-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-violet-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-violet-100 text-[10px] font-black uppercase tracking-widest pl-4">

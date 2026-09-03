@@ -33,7 +33,7 @@ export default function GuiaRust() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-orange-50 to-white py-24 border-b border-orange-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-orange-700 hover:text-orange-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-orange-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-orange-700 hover:text-orange-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-orange-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaRust() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- El desarrollo de sistemas ha entrado en una nueva era. Gobiernos y agencias de seguridad (como la CISA y el FBI) están exigiendo formalmente el uso de lenguajes con **Memoria Segura (Memory Safety)**. Rust es el único lenguaje que ofrece el rendimiento crudo de C++ con garantías matemáticas de seguridad en tiempo de compilación. Esta guía enciclopédica desglosa el modelo de **Ownership y Borrowing**, la **Concurrencia sin Miedo**, el ecosistema de **WebAssembly**, la **Criptografía de Alto Rendimiento** y las arquitecturas de **Sistemas Distribuidos** necesarias para liderar la ingeniería de software en 2026.
+ El desarrollo de sistemas ha entrado en una nueva era. Gobiernos y agencias de seguridad (como la CISA y el FBI) están exigiendo formalmente el uso de lenguajes con <strong>Memoria Segura (Memory Safety)</strong>. Rust es el único lenguaje que ofrece el rendimiento crudo de C++ con garantías matemáticas de seguridad en tiempo de compilación. Esta guía enciclopédica desglosa el modelo de <strong>Ownership y Borrowing</strong>, la <strong>Concurrencia sin Miedo</strong>, el ecosistema de <strong>WebAssembly</strong>, la <strong>Criptografía de Alto Rendimiento</strong> y las arquitecturas de <strong>Sistemas Distribuidos</strong> necesarias para liderar la ingeniería de software en 2026.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,42 +96,50 @@ export default function GuiaRust() {
  <Shield className="w-8 h-8 text-orange-600" /> 1. Ownership: Gestión de Memoria sin GC
  </h2>
  <p>
- Rust elimina el recolector de basura (Garbage Collector) mediante el sistema de **Ownership (Propiedad)**. 
- - **Variable Única:** Cada valor tiene un solo dueño en un momento dado. 
- - **Scope:** Cuando el dueño sale de ámbito, la memoria se libera automáticamente (RAII). 
- Esto previene los &quot;dobles libres&quot; y las fugas de memoria (memory leaks) de forma determinista, ofreciendo un rendimiento predecible necesario para sistemas en tiempo real.
- </p>
+Rust elimina el recolector de basura (Garbage Collector) mediante el sistema de <strong>Ownership (Propiedad)</strong>.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Variable Única:</strong> Cada valor tiene un solo dueño en un momento dado.</li>
+  <li><strong>Scope:</strong> Cuando el dueño sale de ámbito, la memoria se libera automáticamente (RAII).</li>
+</ul>
+<p>
+Esto previene los &quot;dobles libres&quot; y las fugas de memoria (memory leaks) de forma determinista, ofreciendo un rendimiento predecible necesario para sistemas en tiempo real.
+</p>
 
  <h2 id="borrowing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-orange-600" /> 2. Borrowing: La Regla del Lector-Escritor
  </h2>
  <p>
- Para evitar que varios hilos o partes del código corrompan los datos, Rust impone reglas estrictas de préstamo: 
- - **Muchos Lectores:** Puedes tener todas las referencias inmutables (<code>&T</code>) que quieras. 
- - **Un Escritor:** Solo puedes tener UNA referencia mutable (<code>&mut T</code>) a la vez, y ninguna otra referencia inmutable mientras exista. El **Borrow Checker** valida esto en tiempo de compilación, eliminando las &quot;Race Conditions&quot; de raíz.
- </p>
+Para evitar que varios hilos o partes del código corrompan los datos, Rust impone reglas estrictas de préstamo:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Muchos Lectores:</strong> Puedes tener todas las referencias inmutables (<code>&T</code>) que quieras.</li>
+  <li><strong>Un Escritor:</strong> Solo puedes tener UNA referencia mutable (<code>&mut T</code>) a la vez, y ninguna otra referencia inmutable mientras exista. El <strong>Borrow Checker</strong> valida esto en tiempo de compilación, eliminando las &quot;Race Conditions&quot; de raíz.</li>
+</ul>
 
  <h2 id="concurrency" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-orange-600" /> 5. Fearless Concurrency: Multihilo sin Miedo
  </h2>
  <p>
- Rust utiliza los rasgos **Send** y **Sync** para marcar qué tipos de datos pueden transferirse entre hilos de forma segura. 
- - **Send:** El tipo puede pasar su propiedad a otro hilo. 
- - **Sync:** Varias referencias al tipo pueden compartirse entre hilos. Si intentas hacer algo inseguro, el código simplemente no compilará. Esto permite aprovechar el 100% de los núcleos del procesador con una confianza absoluta en la integridad de los datos.
- </p>
+Rust utiliza los rasgos <strong>Send</strong> y <strong>Sync</strong> para marcar qué tipos de datos pueden transferirse entre hilos de forma segura.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Send:</strong> El tipo puede pasar su propiedad a otro hilo.</li>
+  <li><strong>Sync:</strong> Varias referencias al tipo pueden compartirse entre hilos. Si intentas hacer algo inseguro, el código simplemente no compilará. Esto permite aprovechar el 100% de los núcleos del procesador con una confianza absoluta en la integridad de los datos.</li>
+</ul>
 
  <h2 id="wasm" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-orange-600" /> 8. WebAssembly: El Motor de la Web Moderna
  </h2>
  <p>
- Rust es el lenguaje de facto para **WebAssembly (Wasm)**. Su falta de runtime pesado lo hace ideal para ejecutarse en el sandbox del navegador con velocidad nativa. Desde motores de videojuegos hasta editores de video pesados y herramientas de diseño (Figma), Rust permite que la web deje de ser &quot;visual&quot; para ser &quot;computacionalmente poderosa&quot;. Con WASI, Rust también está conquistando el lado del servidor, ofreciendo contenedores ultraligeros y seguros.
+ Rust es el lenguaje de facto para <strong>WebAssembly (Wasm)</strong>. Su falta de runtime pesado lo hace ideal para ejecutarse en el sandbox del navegador con velocidad nativa. Desde motores de videojuegos hasta editores de video pesados y herramientas de diseño (Figma), Rust permite que la web deje de ser &quot;visual&quot; para ser &quot;computacionalmente poderosa&quot;. Con WASI, Rust también está conquistando el lado del servidor, ofreciendo contenedores ultraligeros y seguros.
  </p>
 
  <h2 id="memory-safety" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <History className="w-8 h-8 text-orange-600" /> 12. Memory Safety: El Estándar de 2026
  </h2>
  <p>
- En 2026, la seguridad de memoria ya no es opcional. Errores como el **Buffer Overflow** han sido la puerta de entrada para los mayores hackeos de la historia. Rust garantiza que estos errores sean imposibles. Al usar Rust, no solo estás escribiendo código rápido; estás construyendo infraestructura digital que protege los datos de millones de personas frente a ciberataques que explotan vulnerabilidades de memoria clásicas.
+ En 2026, la seguridad de memoria ya no es opcional. Errores como el <strong>Buffer Overflow</strong> han sido la puerta de entrada para los mayores hackeos de la historia. Rust garantiza que estos errores sean imposibles. Al usar Rust, no solo estás escribiendo código rápido; estás construyendo infraestructura digital que protege los datos de millones de personas frente a ciberataques que explotan vulnerabilidades de memoria clásicas.
  </p>
 
  <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
@@ -193,14 +201,14 @@ export default function GuiaRust() {
  <div className="bg-orange-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Forja Sistemas que <br className="hidden md:block" /> Definan la Era de la Seguridad
  </h2>
  <p className="text-orange-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Aprender Rust no es solo aprender un nuevo lenguaje; es aprender una nueva forma de pensar sobre el hardware y la memoria. Domina Rust, construye sistemas que nunca fallen y lidera la revolución de la ingeniería de software más segura y rápida de la historia. Es hora de despertar al Maestro.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-orange-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-orange-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-orange-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-orange-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-orange-100 text-[10px] font-black uppercase tracking-widest pl-4">

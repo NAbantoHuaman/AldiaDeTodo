@@ -33,7 +33,7 @@ export default function GuiaInversion() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-emerald-50 to-white py-24 border-b border-emerald-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,12 +96,14 @@ export default function GuiaInversion() {
  <Briefcase className="w-8 h-8 text-emerald-600" /> 1. Métricas de Élite: Más allá de la Rentabilidad Bruta
  </h2>
  <p>
- El inversor aficionado solo pregunta "¿cuánto me pagará el inquilino?". El arquitecto inmobiliario pregunta "¿cuál es mi retorno sobre el capital neto?". 
- - **Cap Rate (Tasa de Capitalización):** Es la rentabilidad de la propiedad si la pagaras íntegramente al contado. Es una métrica de la calidad intrínseca del activo. 
- - **Cash-on-Cash Return:** Es la métrica reina. Cuántos euros recibes limpios al año por cada euro que *realmente* ha salido de tu bolsillo. Si pones 20,000€ para un piso de 100,000€ y recibes 2,000€ limpios al año tras gastos e hipoteca, tu Cash-on-Cash es del 10%. 
- </p>
+El inversor aficionado solo pregunta "¿cuánto me pagará el inquilino?". El arquitecto inmobiliario pregunta "¿cuál es mi retorno sobre el capital neto?".
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Cap Rate (Tasa de Capitalización):</strong> Es la rentabilidad de la propiedad si la pagaras íntegramente al contado. Es una métrica de la calidad intrínseca del activo.</li>
+  <li><strong>Cash-on-Cash Return:</strong> Es la métrica reina. Cuántos euros recibes limpios al año por cada euro que *realmente* ha salido de tu bolsillo. Si pones 20,000€ para un piso de 100,000€ y recibes 2,000€ limpios al año tras gastos e hipoteca, tu Cash-on-Cash es del 10%.</li>
+</ul>
  <p>
- Invertir en inmobiliaria es un negocio de **Flujo de Caja**. Si la propiedad no genera efectivo positivo después de pagar todos los gastos (IBI, seguro, comunidad, reparaciones y letra del banco), no tienes una inversión; tienes un pasivo que consume tus recursos.
+ Invertir en inmobiliaria es un negocio de <strong>Flujo de Caja</strong>. Si la propiedad no genera efectivo positivo después de pagar todos los gastos (IBI, seguro, comunidad, reparaciones y letra del banco), no tienes una inversión; tienes un pasivo que consume tus recursos.
  </p>
 
  <h2 id="leverage" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -111,18 +113,20 @@ export default function GuiaInversion() {
  El sector inmobiliario es el único donde el banco te presta el 80% (o más) del capital a tipos de interés razonables para comprar un activo que genera rentas. Esto permite multiplicar tu riqueza de forma exponencial. 
  </p>
  <p>
- Si compras un piso de 200,000€ con solo 40,000€ propios y el inmueble sube un modestísimo 5% en un año (10,000€), tu rentabilidad sobre el capital propio es del **25%**. Ese es el poder del apalancamiento. Un maestro de la inversión inmobiliaria sabe gestionar este riesgo para que la deuda sea el viento que empuja su barco, no el ancla que lo hunde en una crisis de liquidez.
+ Si compras un piso de 200,000€ con solo 40,000€ propios y el inmueble sube un modestísimo 5% en un año (10,000€), tu rentabilidad sobre el capital propio es del <strong>25%</strong>. Ese es el poder del apalancamiento. Un maestro de la inversión inmobiliaria sabe gestionar este riesgo para que la deuda sea el viento que empuja su barco, no el ancla que lo hunde en una crisis de liquidez.
  </p>
 
  <h2 id="models" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-emerald-600" /> 3. Modelos de Explotación en 2026
  </h2>
  <p>
- El mercado ha cambiado. Ya no solo existe el alquiler residencial de largo plazo. 
- - **Coliving:** Alquiler por habitaciones. Maximiza la rentabilidad por metro cuadrado al satisfacer la demanda de flexibilidad de los jóvenes profesionales. 
- - **Medium-Term Rental:** Alquileres de 1 a 11 meses (corporativo). Menos regulación que el vacacional y mucho mayor precio que el residencial clásico. 
- - **Logística Urbana:** Convertir locales planta baja en trasteros inteligentes o "dark stores" para el e-commerce. 
- </p>
+El mercado ha cambiado. Ya no solo existe el alquiler residencial de largo plazo.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Coliving:</strong> Alquiler por habitaciones. Maximiza la rentabilidad por metro cuadrado al satisfacer la demanda de flexibilidad de los jóvenes profesionales.</li>
+  <li><strong>Medium-Term Rental:</strong> Alquileres de 1 a 11 meses (corporativo). Menos regulación que el vacacional y mucho mayor precio que el residencial clásico.</li>
+  <li><strong>Logística Urbana:</strong> Convertir locales planta baja en trasteros inteligentes o "dark stores" para el e-commerce.</li>
+</ul>
  <p>
  La diversificación de modelos de explotación es tu mejor escudo contra los cambios en las leyes de vivienda. El inversor ágil gira hacia donde está la rentabilidad neta.
  </p>
@@ -138,11 +142,13 @@ export default function GuiaInversion() {
  <Search className="w-8 h-8 text-emerald-600" /> 5. Due Diligence: Evitando el Error de un Millón de Euros
  </h2>
  <p>
- El dinero se gana al comprar, no al vender. La auditoría previa debe ser implacable: 
- - **ITE/IEE:** Inspección Técnica del Edificio. ¿Hay derramas aprobadas? ¿La estructura es sólida? 
- - **Notas Simples:** ¿Hay embargos ocultos o servidumbres de paso? 
- - **Estatutos de la Comunidad:** ¿Permiten expresamente el alquiler de habitaciones o vacacional? 
- </p>
+El dinero se gana al comprar, no al vender. La auditoría previa debe ser implacable:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>ITE/IEE:</strong> Inspección Técnica del Edificio. ¿Hay derramas aprobadas? ¿La estructura es sólida?</li>
+  <li><strong>Notas Simples:</strong> ¿Hay embargos ocultos o servidumbres de paso?</li>
+  <li><strong>Estatutos de la Comunidad:</strong> ¿Permiten expresamente el alquiler de habitaciones o vacacional?</li>
+</ul>
  <p>
  Si algo huele mal en la documentación, huye. Hay miles de casas, pero solo tienes un patrimonio. La disciplina de decir "no" a un trato mediocre es lo que te mantendrá rico a largo plazo.
  </p>
@@ -151,17 +157,19 @@ export default function GuiaInversion() {
  <Coins className="w-8 h-8 text-emerald-600" /> 6. Tokenización y Fraccionamiento: El Ladrillo Líquido
  </h2>
  <p>
- En 2026, ya no necesitas 50,000€ para ser inversor inmobiliario. La **tokenización** permite comprar fragmentos de propiedades mediante blockchain. Puedes tener el 1% de un local comercial en Madrid, el 2% de un almacén en México y el 5% de una villa en Bali. Esto proporciona una diversificación geográfica instantánea y una liquidez que el ladrillo físico nunca tuvo: puedes vender tus tokens en un mercado secundario en cuestión de segundos.
+ En 2026, ya no necesitas 50,000€ para ser inversor inmobiliario. La <strong>tokenización</strong> permite comprar fragmentos de propiedades mediante blockchain. Puedes tener el 1% de un local comercial en Madrid, el 2% de un almacén en México y el 5% de una villa en Bali. Esto proporciona una diversificación geográfica instantánea y una liquidez que el ladrillo físico nunca tuvo: puedes vender tus tokens en un mercado secundario en cuestión de segundos.
  </p>
 
  <h2 id="tax" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Scale className="w-8 h-8 text-emerald-600" /> 7. Fiscalidad: Ingeniería de Optimización Patrimonial
  </h2>
  <p>
- Los impuestos pueden ser el mayor gasto de tu inversión. ¿Persona física o Sociedad Limitada? Depende del volumen. 
- - **Deducciones por Amortización:** El gran "secreto" inmobiliario. Puedes deducir el 3% del valor de la construcción cada año, reduciendo el beneficio imponible sin que el dinero salga de tu bolsillo. 
- - **Reinversión de plusvalías:** En muchas jurisdicciones, si vendes una casa para comprar otra mayor que genere más empleo o eficiencia, puedes diferir el pago de impuestos. 
- </p>
+Los impuestos pueden ser el mayor gasto de tu inversión. ¿Persona física o Sociedad Limitada? Depende del volumen.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Deducciones por Amortización:</strong> El gran "secreto" inmobiliario. Puedes deducir el 3% del valor de la construcción cada año, reduciendo el beneficio imponible sin que el dinero salga de tu bolsillo.</li>
+  <li><strong>Reinversión de plusvalías:</strong> En muchas jurisdicciones, si vendes una casa para comprar otra mayor que genere más empleo o eficiencia, puedes diferir el pago de impuestos.</li>
+</ul>
  <p>
  Un inversor pro siempre consulta con un fiscalista veterano. Los céntimos que ahorras en impuestos son euros limpios de rentabilidad.
  </p>
@@ -170,10 +178,12 @@ export default function GuiaInversion() {
  <ShieldAlert className="w-8 h-8 text-emerald-600" /> 8. Gestión de Riesgos e Impagos
  </h2>
  <p>
- El miedo al impago paraliza a muchos, pero tiene solución técnica: 
- - **Seguros de Impago de Alquiler:** Una herramienta obligatoria que cubre las rentas y los gastos legales en caso de conflicto. 
- - **Análisis de Solvencia:** Nunca aceptes a un inquilino cuyo alquiler suponga más del 35% de sus ingresos netos. 
- </p>
+El miedo al impago paraliza a muchos, pero tiene solución técnica:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Seguros de Impago de Alquiler:</strong> Una herramienta obligatoria que cubre las rentas y los gastos legales en caso de conflicto.</li>
+  <li><strong>Análisis de Solvencia:</strong> Nunca aceptes a un inquilino cuyo alquiler suponga más del 35% de sus ingresos netos.</li>
+</ul>
  <p>
  Trata a tus inquilinos con respeto y profesionalidad. Un buen inquilino que cuida tu casa y paga puntual es el activo más valioso de tu negocio. La gestión humana es tan importante como la gestión financiera.
  </p>
@@ -182,7 +192,7 @@ export default function GuiaInversion() {
  <Landmark className="w-8 h-8 text-emerald-600" /> 9. REITs (SOCIMIs) y Crowdfunding
  </h2>
  <p>
- Si no quieres lidiar con grifos rotos ni juntas de vecinos, los **REITs** (o SOCIMIs en España) son empresas cotizadas que poseen y gestionan carteras inmobiliarias masivas. Te pagan dividendos obligatorios por ley y fluctúan como acciones. Es la forma más sencilla de ganar exposición al sector inmobiliario sin las complicaciones de la propiedad directa.
+ Si no quieres lidiar con grifos rotos ni juntas de vecinos, los <strong>REITs</strong> (o SOCIMIs en España) son empresas cotizadas que poseen y gestionan carteras inmobiliarias masivas. Te pagan dividendos obligatorios por ley y fluctúan como acciones. Es la forma más sencilla de ganar exposición al sector inmobiliario sin las complicaciones de la propiedad directa.
  </p>
 
  <h2 id="house-hacking" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -274,14 +284,14 @@ export default function GuiaInversion() {
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Construye sobre <br className="hidden md:block" /> Cimientos de Oro
  </h2>
  <p className="text-emerald-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la inflación sea tu enemiga; haz que trabaje para ti a través de activos reales. El suelo no se fabrica, y la demanda de calidad nunca cesa. AldiaDeTodo te da los planos; tú tienes que poner las piedras.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-emerald-100 text-[10px] font-black uppercase tracking-widest pl-4">

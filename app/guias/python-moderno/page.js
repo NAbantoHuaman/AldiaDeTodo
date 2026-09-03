@@ -33,7 +33,7 @@ export default function GuiaPythonModerno() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-green-50 to-white py-24 border-b border-green-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-green-600 hover:text-green-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-green-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-green-600 hover:text-green-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-green-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,7 +96,7 @@ export default function GuiaPythonModerno() {
  <Cpu className="w-8 h-8 text-green-600" /> 1. El JIT en CPython: La Revolución de la Velocidad
  </h2>
  <p>
- Durante décadas, se criticó a Python por ser lento. En 2026, esa crítica es cosa del pasado. A través del proyecto **Faster CPython**, se ha introducido un **Compilador JIT (Just-In-Time)**. A diferencia del intérprete tradicional que lee línea a línea, el JIT identifica las funciones más utilizadas ("hot functions") y las traduce directamente a lenguaje de máquina optimizado.
+ Durante décadas, se criticó a Python por ser lento. En 2026, esa crítica es cosa del pasado. A través del proyecto <strong>Faster CPython</strong>, se ha introducido un <strong>Compilador JIT (Just-In-Time)</strong>. A diferencia del intérprete tradicional que lee línea a línea, el JIT identifica las funciones más utilizadas ("hot functions") y las traduce directamente a lenguaje de máquina optimizado.
  </p>
  <p>
  Esto significa que la lógica de negocio escrita en Python puro ahora se ejecuta hasta 5 veces más rápido que en versiones antiguas. No solo es una mejora de rendimiento; es un cambio de paradigma que permite usar Python en áreas que antes estaban reservadas para C++ o Java, manteniendo la legibilidad que tanto amamos pero con la potencia bruta necesaria para el cómputo de alto nivel.
@@ -106,7 +106,7 @@ export default function GuiaPythonModerno() {
  <Zap className="w-8 h-8 text-green-600" /> 2. El Fin del GIL: Multi-core Real en 2026
  </h2>
  <p>
- El **GIL (Global Interpreter Lock)** fue el guardián de la seguridad en Python por 30 años, pero también el límite de su paralelismo. En 2026, el modo **Free-threading** es una realidad estable. Ahora, Python puede ejecutar código en múltiples núcleos de CPU de forma simultánea dentro del mismo proceso sin que los hilos se bloqueen entre sí.
+ El <strong>GIL (Global Interpreter Lock)</strong> fue el guardián de la seguridad en Python por 30 años, pero también el límite de su paralelismo. En 2026, el modo <strong>Free-threading</strong> es una realidad estable. Ahora, Python puede ejecutar código en múltiples núcleos de CPU de forma simultánea dentro del mismo proceso sin que los hilos se bloqueen entre sí.
  </p>
  <p>
  Esto revoluciona el procesamiento de datos masivos y el entrenamiento de modelos de inteligencia artificial locales. Ya no dependemos de "Multiprocessing" (que es costoso en memoria). Podemos usar hilos ligeros que comparten el mismo espacio de memoria, permitiendo arquitecturas de software mucho más eficientes y veloces. Es, posiblemente, el cambio más importante en la historia técnica del lenguaje.
@@ -116,37 +116,37 @@ export default function GuiaPythonModerno() {
  <ShieldCheck className="w-8 h-8 text-green-600" /> 3. Tipado Estático Avanzado: Protocolos y Genéricos
  </h2>
  <p>
- Python sigue siendo dinámico, pero el arquitecto profesional ahora escribe código con **Tipado Estático Estricto**. Herramientas como mypy y pyright, integradores en editores modernos, permiten que Python se sienta tan robusto como TypeScript o Go.
+ Python sigue siendo dinámico, pero el arquitecto profesional ahora escribe código con <strong>Tipado Estático Estricto</strong>. Herramientas como mypy y pyright, integradores en editores modernos, permiten que Python se sienta tan robusto como TypeScript o Go.
  </p>
  <p>
- Los **Protocols** permiten el "Structural Typing": definir una interfaz por lo que un objeto *puede hacer* (sus métodos) en lugar de *lo que es* (su clase). Los **Genéricos** y los **Variadic Generics** permiten crear librerías de manipulación de datos que son seguras por diseño, eliminando toda una categoría de errores comunes (los temidos AttributeError) antes de que el código siquiera se ejecute.
+ Los <strong>Protocols</strong> permiten el "Structural Typing": definir una interfaz por lo que un objeto *puede hacer* (sus métodos) en lugar de *lo que es* (su clase). Los <strong>Genéricos</strong> y los <strong>Variadic Generics</strong> permiten crear librerías de manipulación de datos que son seguras por diseño, eliminando toda una categoría de errores comunes (los temidos AttributeError) antes de que el código siquiera se ejecute.
  </p>
 
  <h2 id="async" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-green-600" /> 4. Concurrencia Moderna: Asyncio y Task Groups
  </h2>
  <p>
- El modelo asincrónico de Python ha madurado. Ya no usamos solo `async/await` de forma aislada; usamos **Task Groups** para gestionar la concurrencia de forma estructurada y segura. Si una tarea en el grupo falla, el resto se cancela automáticamente de forma limpia, evitando las "fugas de tareas" que plagaban el código asíncrono antiguo.
+ El modelo asincrónico de Python ha madurado. Ya no usamos solo `async/await` de forma aislada; usamos <strong>Task Groups</strong> para gestionar la concurrencia de forma estructurada y segura. Si una tarea en el grupo falla, el resto se cancela automáticamente de forma limpia, evitando las "fugas de tareas" que plagaban el código asíncrono antiguo.
  </p>
  <p>
- Esta es la tecnología que permite que frameworks como **FastAPI** manejen miles de peticiones simultáneas con un consumo de recursos mínimo. La asincronía en Python 2026 es predecible, determinista y extremadamente potente para cualquier sistema basado en red o I/O.
+ Esta es la tecnología que permite que frameworks como <strong>FastAPI</strong> manejen miles de peticiones simultáneas con un consumo de recursos mínimo. La asincronía en Python 2026 es predecible, determinista y extremadamente potente para cualquier sistema basado en red o I/O.
  </p>
 
  <h2 id="meta" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-green-600" /> 5. Meta-programación: La Magia de los Decoradores y Metaclases
  </h2>
  <p>
- La verdadera potencia de Python reside en su capacidad de auto-inspección y modificación. Los **Decoradores** avanzados no solo envuelven funciones; pueden transformar clases enteras, inyectar dependencias y orquestar flujos de trabajo complejos de forma casi invisible para el usuario final.
+ La verdadera potencia de Python reside en su capacidad de auto-inspección y modificación. Los <strong>Decoradores</strong> avanzados no solo envuelven funciones; pueden transformar clases enteras, inyectar dependencias y orquestar flujos de trabajo complejos de forma casi invisible para el usuario final.
  </p>
  <p>
- Las **Metaclases** y el uso avanzado de `__getattr__` y `__setattr__` permiten crear lo que llamamos "Domain Specific Languages" (DSLs) dentro de Python. Es lo que permite que librerías de IA y ORMs (como SQLAlchemy o Django) funcionen de forma tan intuitiva. Un maestro de Python sabe cuándo usar esta magia y, lo más importante, cuándo evitarla para mantener el código mantenible.
+ Las <strong>Metaclases</strong> y el uso avanzado de `__getattr__` y `__setattr__` permiten crear lo que llamamos "Domain Specific Languages" (DSLs) dentro de Python. Es lo que permite que librerías de IA y ORMs (como SQLAlchemy o Django) funcionen de forma tan intuitiva. Un maestro de Python sabe cuándo usar esta magia y, lo más importante, cuándo evitarla para mantener el código mantenible.
  </p>
 
  <h2 id="pydantic" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <CheckCircle className="w-8 h-8 text-green-600" /> 6. Pydantic v2: Validación a Velocidad de Rust
  </h2>
  <p>
- La validación de datos en Python ha sido revolucionada por **Pydantic**. En su versión 2, el núcleo ha sido reescrito totalmente en Rust. Esto significa que puedes validar millones de objetos JSON complejos con un coste de rendimiento casi nulo. 
+ La validación de datos en Python ha sido revolucionada por <strong>Pydantic</strong>. En su versión 2, el núcleo ha sido reescrito totalmente en Rust. Esto significa que puedes validar millones de objetos JSON complejos con un coste de rendimiento casi nulo. 
  </p>
  <p>
  Pydantic no solo valida tipos; asegura que los datos sigan reglas de negocio complejas de forma declarativa. Es la base de la comunicación segura entre microservicios y la herramienta indispensable para cualquier sistema de IA que necesite extraer información estructurada y veraz de los modelos de lenguaje.
@@ -156,17 +156,17 @@ export default function GuiaPythonModerno() {
  <Boxes className="w-8 h-8 text-green-600" /> 7. Gestión Pro: El Reinado de uv y Rye
  </h2>
  <p>
- El "infierno de las dependencias" ha sido resuelto. Herramientas de nueva generación como **uv** (escrita en Rust) han reemplazado a pip, venv y conda en el flujo de trabajo profesional. Instalaciones que antes tomaban minutos ahora ocurren en milisegundos.
+ El "infierno de las dependencias" ha sido resuelto. Herramientas de nueva generación como <strong>uv</strong> (escrita en Rust) han reemplazado a pip, venv y conda en el flujo de trabajo profesional. Instalaciones que antes tomaban minutos ahora ocurren en milisegundos.
  </p>
  <p>
- El uso de **Lockfiles** (`uv.lock`) asegura que tu entorno sea 100% reproducible: el código que corre en tu laptop es EXACTAMENTE el mismo que corre en el servidor de producción. Esta estabilidad es la que permite que Python sea confiable para sistemas de misión crítica.
+ El uso de <strong>Lockfiles</strong> (`uv.lock`) asegura que tu entorno sea 100% reproducible: el código que corre en tu laptop es EXACTAMENTE el mismo que corre en el servidor de producción. Esta estabilidad es la que permite que Python sea confiable para sistemas de misión crítica.
  </p>
 
  <h2 id="rust-interop" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Binary className="w-8 h-8 text-green-600" /> 8. Python/Rust Interop: PyO3 y la Integración Nativa
  </h2>
  <p>
- En 2026, la relación entre Python y Rust es simbiótica. Usamos Python para la lógica de alto nivel y la flexibilidad, y **Rust** para las partes que requieren rendimiento absoluto a nivel de bit. Gracias a **PyO3**, escribir una extensión en Rust y consumirla desde Python es tan sencillo como importar un módulo local.
+ En 2026, la relación entre Python y Rust es simbiótica. Usamos Python para la lógica de alto nivel y la flexibilidad, y <strong>Rust</strong> para las partes que requieren rendimiento absoluto a nivel de bit. Gracias a <strong>PyO3</strong>, escribir una extensión en Rust y consumirla desde Python es tan sencillo como importar un módulo local.
  </p>
  <p>
  Esta mezcla de "desarrollo rápido" con "ejecución nativa" es lo que ha permitido que el ecosistema de Python se mantenga a la cabeza. Casi todas las librerías críticas de IA hoy tienen un corazón de Rust latiendo bajo un cuerpo de Python.
@@ -176,7 +176,7 @@ export default function GuiaPythonModerno() {
  <Brain className="w-8 h-8 text-green-600" /> 9. Arquitectura de Agentes de IA en Python
  </h2>
  <p>
- Python es el lenguaje nativo para la orquestación de IA. Más allá de simples llamadas a API, hoy construimos **Agentes Autónomos**. Usando frameworks como LangGraph o LangChain, implementamos bucles de razonamiento (Reason + Act) donde la IA utiliza herramientas de Python (como pandas para análisis o requests para búsqueda) de forma autónoma para resolver objetivos complejos.
+ Python es el lenguaje nativo para la orquestación de IA. Más allá de simples llamadas a API, hoy construimos <strong>Agentes Autónomos</strong>. Usando frameworks como LangGraph o LangChain, implementamos bucles de razonamiento (Reason + Act) donde la IA utiliza herramientas de Python (como pandas para análisis o requests para búsqueda) de forma autónoma para resolver objetivos complejos.
  </p>
  <p>
  Dominar la creación de estos grafos de decisión y asegurar su estabilidad es la habilidad mejor pagada en la ingeniería de software actual. Python es el centro de este ecosistema inalcanzable por otros lenguajes.
@@ -186,17 +186,17 @@ export default function GuiaPythonModerno() {
  <Scale className="w-8 h-8 text-green-600" /> 10. Memory Management y Slots: Eficiencia Extrema
  </h2>
  <p>
- A gran escala, cada byte cuenta. El uso de **`__slots__`** permite reducir el consumo de memoria de tus objetos en un 40-50% al eliminar el diccionario dinámico interno. Un maestro de Python sabe cómo gestionar el ciclo de vida de los objetos y cómo evitar las fugas de memoria (memory leaks) en procesos de larga ejecución. 
+ A gran escala, cada byte cuenta. El uso de <strong>`__slots__`</strong> permite reducir el consumo de memoria de tus objetos en un 40-50% al eliminar el diccionario dinámico interno. Un maestro de Python sabe cómo gestionar el ciclo de vida de los objetos y cómo evitar las fugas de memoria (memory leaks) en procesos de larga ejecución. 
  </p>
  <p>
- Entender el **Recolector de Basura (GC)** de Python y cómo los ciclos de referencia pueden afectarlo es la diferencia entre un servicio que colapsa cada dos días y uno que corre durante meses sin interrupción.
+ Entender el <strong>Recolector de Basura (GC)</strong> de Python y cómo los ciclos de referencia pueden afectarlo es la diferencia entre un servicio que colapsa cada dos días y uno que corre durante meses sin interrupción.
  </p>
 
  <h2 id="testing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Search className="w-8 h-8 text-green-600" /> 11. Testing de Resiliencia con Pytest
  </h2>
  <p>
- El código que no se prueba está roto por defecto. **Pytest** en 2026 es una suite de ingeniería completa. Usamos **Fixtures** avanzadas, **Mocks** asíncronos y **Property-based testing** (con Hypothesis) para encontrar errores que un humano nunca podría imaginar.
+ El código que no se prueba está roto por defecto. <strong>Pytest</strong> en 2026 es una suite de ingeniería completa. Usamos <strong>Fixtures</strong> avanzadas, <strong>Mocks</strong> asíncronos y <strong>Property-based testing</strong> (con Hypothesis) para encontrar errores que un humano nunca podría imaginar.
  </p>
  <p>
  El testing no es solo para verificar; es nuestra red de seguridad para refactorizar con confianza. Si tu suite de tests no corre en menos de 30 segundos, estás perdiendo agilidad. La eficiencia en el desarrollo es tan importante como la eficiencia en la ejecución.
@@ -219,13 +219,13 @@ export default function GuiaPythonModerno() {
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-green-950 mb-4">Caso 1: El Pipeline de Datos que salvó un Unicornio</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Una fintech procesaba millones de transacciones de forma secuencial, tardando 12 horas. Al migrar a **Asyncio con uv loop** y optimizar los modelos de datos con **Pydantic v2**, redujeron el tiempo a 45 minutos. No cambiaron el hardware, cambiaron la arquitectura lógica usando Python moderno.&quot;
+ &quot;Una fintech procesaba millones de transacciones de forma secuencial, tardando 12 horas. Al migrar a <strong>Asyncio con uv loop</strong> y optimizar los modelos de datos con <strong>Pydantic v2</strong>, redujeron el tiempo a 45 minutos. No cambiaron el hardware, cambiaron la arquitectura lógica usando Python moderno.&quot;
  </p>
  </div>
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-green-950 mb-4">Caso 2: Inferencia de IA a Escala con Rust</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un motor de recomendación sufría latencias inaceptables en Python. Al reescribir solo el motor de similitud vectorial en **Rust usando PyO3** y mantener la orquestación en Python, lograron una mejora del 800% en throughput. Mantuvieron la agilidad del equipo de data science mientras resolvían el cuello de botella de ingeniería.&quot;
+ &quot;Un motor de recomendación sufría latencias inaceptables en Python. Al reescribir solo el motor de similitud vectorial en <strong>Rust usando PyO3</strong> y mantener la orquestación en Python, lograron una mejora del 800% en throughput. Mantuvieron la agilidad del equipo de data science mientras resolvían el cuello de botella de ingeniería.&quot;
  </p>
  </div>
  </div>
@@ -277,14 +277,14 @@ export default function GuiaPythonModerno() {
  <div className="bg-green-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Lenguaje que <br className="hidden md:block" /> Habla con las Máquinas
  </h2>
  <p className="text-green-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que las IA hablen solas; dales la estructura lógica de un código impecable. AldiaDeTodo te da los planos; tú tienes que construir la realidad. El futuro te pertenece.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-green-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-green-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-green-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-green-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-green-100 text-[10px] font-black uppercase tracking-widest pl-4">

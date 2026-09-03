@@ -34,7 +34,7 @@ export default function GuiaHacking() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-slate-50 to-white py-24 border-b border-slate-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -97,7 +97,7 @@ export default function GuiaHacking() {
  <Scale className="w-8 h-8 text-slate-600" /> 1. Mindset: El Código de Honor del White Hat
  </h2>
  <p>
- El hacking ético se diferencia del cibercrimen por un solo documento: **el contrato**. Sin permiso explícito y escrito, cualquier intrusión es un delito. La metodología **PTES (Penetration Testing Execution Standard)** guía cada paso: desde las reglas de compromiso hasta el informe final. 
+ El hacking ético se diferencia del cibercrimen por un solo documento: <strong>el contrato</strong>. Sin permiso explícito y escrito, cualquier intrusión es un delito. La metodología <strong>PTES (Penetration Testing Execution Standard)</strong> guía cada paso: desde las reglas de compromiso hasta el informe final. 
  </p>
  <p>
  En 2026, el hacker ético es un consultor de confianza. Su objetivo no es romper cosas, sino demostrar que pueden romperse de forma segura para que el cliente pueda repararlas antes de que el lobo real llegue a la puerta. La integridad es el firewall más potente del profesional.
@@ -107,11 +107,13 @@ export default function GuiaHacking() {
  <Search className="w-8 h-8 text-slate-600" /> 2. Intelligence Gathering: OSINT y Footprinting 2026
  </h2>
  <p>
- El 90% del éxito de una intrusión ocurre en la fase de reconocimiento. Dominar el **OSINT (Open Source Intelligence)** significa saber extraer datos de donde nadie más mira: 
- - **Shodan y Censys:** Los Google de los dispositivos vulnerables. 
- - **Metadatos en Documentos:** Encontrar nombres de usuario, versiones de software y rutas de red interna en PDFs olvidados en la web. 
- - **Análisis de Subdominios:** Mapear la superficie de ataque olvidada de una empresa (ej. el servidor de desarrollo sin contraseña). 
- </p>
+El 90% del éxito de una intrusión ocurre en la fase de reconocimiento. Dominar el <strong>OSINT (Open Source Intelligence)</strong> significa saber extraer datos de donde nadie más mira:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Shodan y Censys:</strong> Los Google de los dispositivos vulnerables.</li>
+  <li><strong>Metadatos en Documentos:</strong> Encontrar nombres de usuario, versiones de software y rutas de red interna en PDFs olvidados en la web.</li>
+  <li><strong>Análisis de Subdominios:</strong> Mapear la superficie de ataque olvidada de una empresa (ej. el servidor de desarrollo sin contraseña).</li>
+</ul>
  <p>
  Un hacker pro no lanza un ataque hasta que conoce el mapa completo del campo de batalla.
  </p>
@@ -120,34 +122,38 @@ export default function GuiaHacking() {
  <Layers className="w-8 h-8 text-slate-600" /> 3. Web Apps: OWASP Top 10 y Más Allá
  </h2>
  <p>
- La web sigue siendo la puerta principal. En 2026, hemos superado el básico SQLi para enfocarnos en vulnerabilidades de arquitectura: 
- - **SSRF (Server-Side Request Forgery):** Hacer que el servidor atacado ataque a otros servidores internos. 
- - **IDOR (Insecure Direct Object Reference):** Acceder a la cuenta de otro usuario simplemente cambiando un número en la URL. 
- - **JWT Attacks:** Manipular tokens de sesión para escalar privilegios. 
- </p>
+La web sigue siendo la puerta principal. En 2026, hemos superado el básico SQLi para enfocarnos en vulnerabilidades de arquitectura:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>SSRF (Server-Side Request Forgery):</strong> Hacer que el servidor atacado ataque a otros servidores internos.</li>
+  <li><strong>IDOR (Insecure Direct Object Reference):</strong> Acceder a la cuenta de otro usuario simplemente cambiando un número en la URL.</li>
+  <li><strong>JWT Attacks:</strong> Manipular tokens de sesión para escalar privilegios.</li>
+</ul>
  <p>
- Usar suites profesionales como **Burp Suite Pro** para interceptar y manipular el tráfico es obligatorio. Si controlas el flujo de datos HTTP, controlas la aplicación.
+ Usar suites profesionales como <strong>Burp Suite Pro</strong> para interceptar y manipular el tráfico es obligatorio. Si controlas el flujo de datos HTTP, controlas la aplicación.
  </p>
 
  <h2 id="infra" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-slate-600" /> 4. Infrastructure: Explotación y Escalada de Privilegios
  </h2>
  <p>
- Una vez tienes un pie dentro con una terminal limitada, empieza el verdadero juego: **Privilege Escalation**. Buscamos fallos en el kernel, servicios mal configurados con permisos de root o bases de datos con contraseñas por defecto. 
+ Una vez tienes un pie dentro con una terminal limitada, empieza el verdadero juego: <strong>Privilege Escalation</strong>. Buscamos fallos en el kernel, servicios mal configurados con permisos de root o bases de datos con contraseñas por defecto. 
  </p>
  <p>
- El uso de **Metasploit** es una herramienta potente, pero el experto sabe cuándo usar scripts manuales de Python o Bash para evitar detecciones. "Moverse lateralmente" por la red interna buscando el Controlador de Dominio de Active Directory es la meta final de una auditoría de infraestructura.
+ El uso de <strong>Metasploit</strong> es una herramienta potente, pero el experto sabe cuándo usar scripts manuales de Python o Bash para evitar detecciones. "Moverse lateralmente" por la red interna buscando el Controlador de Dominio de Active Directory es la meta final de una auditoría de infraestructura.
  </p>
 
  <h2 id="cloud" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Wind className="w-8 h-8 text-slate-600" /> 5. Cloud Hacking: El Asalto a la Nube (AWS/Azure)
  </h2>
  <p>
- En 2026, los datos están en el Cloud. Hackear la nube no es hackear a Amazon; es hackear la configuración errónea del cliente. 
- - **Buckets S3 Expuestos:** El error más común que filtra terabytes de datos sensible. 
- - **IAM Misconfigurations:** Roles de usuario con "Full Admin" innecesarios. 
- - **Metadatos de Instancias (IMDSv2):** Extraer credenciales temporales de nubes para tomar control total de una cuenta desde fuera. 
- </p>
+En 2026, los datos están en el Cloud. Hackear la nube no es hackear a Amazon; es hackear la configuración errónea del cliente.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Buckets S3 Expuestos:</strong> El error más común que filtra terabytes de datos sensible.</li>
+  <li><strong>IAM Misconfigurations:</strong> Roles de usuario con "Full Admin" innecesarios.</li>
+  <li><strong>Metadatos de Instancias (IMDSv2):</strong> Extraer credenciales temporales de nubes para tomar control total de una cuenta desde fuera.</li>
+</ul>
  <p>
  Auditar la nube requiere entender de políticas de seguridad, JSON y jerarquías de recursos más que de cables físicos.
  </p>
@@ -156,52 +162,52 @@ export default function GuiaHacking() {
  <Box className="w-8 h-8 text-slate-600" /> 6. Containers: Escapes de Docker y Ataques a K8s
  </h2>
  <p>
- El aislamiento de los contenedores es una ilusión si no están bien configurados. Un hacker ético busca realizar un **Container Escape**: pasar del entorno aislado del contenedor al sistema operativo del host. 
+ El aislamiento de los contenedores es una ilusión si no están bien configurados. Un hacker ético busca realizar un <strong>Container Escape</strong>: pasar del entorno aislado del contenedor al sistema operativo del host. 
  </p>
  <p>
- En clústeres de **Kubernetes**, atacamos el API Server o buscamos secretos (claves de API) inyectados de forma insegura en los Pods. Si controlas el orquestador, controlas cada pieza de la infraestructura moderna.
+ En clústeres de <strong>Kubernetes</strong>, atacamos el API Server o buscamos secretos (claves de API) inyectados de forma insegura en los Pods. Si controlas el orquestador, controlas cada pieza de la infraestructura moderna.
  </p>
 
  <h2 id="crypto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Lock className="w-8 h-8 text-slate-600" /> 7. Criptografía: Cracking de Potencia Bruta y Post-Quantum
  </h2>
  <p>
- La criptografía no es irrompible; es costosa. Usamos **Hashcat** con potentes granjas de GPUs para crackear hashes de contraseñas capturadas. En 2026, empezamos a auditar la resistencia de los sistemas frente a la **Criptografía Post-Cuántica**, asegurando que los secretos de hoy no sean revelados por los ordenadores cuánticos del mañana. La seguridad de la información es una carrera de relevos matemática.
+ La criptografía no es irrompible; es costosa. Usamos <strong>Hashcat</strong> con potentes granjas de GPUs para crackear hashes de contraseñas capturadas. En 2026, empezamos a auditar la resistencia de los sistemas frente a la <strong>Criptografía Post-Cuántica</strong>, asegurando que los secretos de hoy no sean revelados por los ordenadores cuánticos del mañana. La seguridad de la información es una carrera de relevos matemática.
  </p>
 
  <h2 id="social" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Eye className="w-8 h-8 text-slate-600" /> 8. Social Engineering 2.0: IA y Phishing de Precisión
  </h2>
  <p>
- ¿Por qué hackear un firewall de 1 millón de dólares si puedes hackear al que tiene la llave? La **Ingeniería Social** en 2026 utiliza **IA Generativa** para crear correos electrónicos de phishing perfectos en cualquier idioma y **Deepfakes** de voz para engañar a empleados en llamadas de soporte. El "hackeo humano" sigue siendo el vector número uno, y auditarlo requiere empatía, psicología y un fuerte marco ético.
+ ¿Por qué hackear un firewall de 1 millón de dólares si puedes hackear al que tiene la llave? La <strong>Ingeniería Social</strong> en 2026 utiliza <strong>IA Generativa</strong> para crear correos electrónicos de phishing perfectos en cualquier idioma y <strong>Deepfakes</strong> de voz para engañar a empleados en llamadas de soporte. El "hackeo humano" sigue siendo el vector número uno, y auditarlo requiere empatía, psicología y un fuerte marco ético.
  </p>
 
  <h2 id="evasion" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-slate-600" /> 9. Evasion: Bypassing AV/EDR como un Profesional
  </h2>
  <p>
- Los antivirus modernos (EDRs) son inteligentes. Ya no basta con un ejecutable simple. Usamos técnicas de **Ofuscación de Payloads**, inyección de código directamente en memoria (Process Hollowing) y tácticas de **Living off the Land (LotL)**: usar herramientas legítimas del sistema operativo (como PowerShell o WMIC) para realizar acciones maliciosas. El sigilo es la firma del maestro.
+ Los antivirus modernos (EDRs) son inteligentes. Ya no basta con un ejecutable simple. Usamos técnicas de <strong>Ofuscación de Payloads</strong>, inyección de código directamente en memoria (Process Hollowing) y tácticas de <strong>Living off the Land (LotL)</strong>: usar herramientas legítimas del sistema operativo (como PowerShell o WMIC) para realizar acciones maliciosas. El sigilo es la firma del maestro.
  </p>
 
  <h2 id="wireless" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Radio className="w-8 h-8 text-slate-600" /> 10. Wireless & Radio: El Aire es Tu Terminal
  </h2>
  <p>
- El hacking no termina en el cable. Auditamos redes **WPA3**, montamos **Evil Twins** (puntos de acceso falsos) para capturar credenciales y exploramos señales de radio (SDR) para hackear cerraduras inteligentes o dispositivos IoT industriales. En un mundo inalámbrico, la señal es el vector de ataque más invisible.
+ El hacking no termina en el cable. Auditamos redes <strong>WPA3</strong>, montamos <strong>Evil Twins</strong> (puntos de acceso falsos) para capturar credenciales y exploramos señales de radio (SDR) para hackear cerraduras inteligentes o dispositivos IoT industriales. En un mundo inalámbrico, la señal es el vector de ataque más invisible.
  </p>
 
  <h2 id="blueteam" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-slate-600" /> 11. Blue Team & Incident Response: La Caza del Intruso
  </h2>
  <p>
- Para ser un gran atacante, debes saber cómo defiende el **Blue Team**. Aprendemos **Threat Hunting** (caza de amenazas) analizando logs de SIEM y realizando **Forense Digital** para reconstruir cómo entró un hacker. Una auditoría no termina con el acceso; termina cuando enseñas al cliente cómo detectar futuros ataques similares en tiempo real.
+ Para ser un gran atacante, debes saber cómo defiende el <strong>Blue Team</strong>. Aprendemos <strong>Threat Hunting</strong> (caza de amenazas) analizando logs de SIEM y realizando <strong>Forense Digital</strong> para reconstruir cómo entró un hacker. Una auditoría no termina con el acceso; termina cuando enseñas al cliente cómo detectar futuros ataques similares en tiempo real.
  </p>
 
  <h2 id="career" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Trophy className="w-8 h-8 text-slate-600" /> 12. Carrera: Certificaciones y el Mundo Bug Bounty
  </h2>
  <p>
- ¿Cómo demuestras que eres de fiar? Con certificaciones respetadas: **OSCP**, **PNPT** o **CISSP**. Además, el ecosistema **Bug Bounty** (HackerOne, Bugcrowd) te permite hackear empresas reales como Google o Tesla de forma legal y recibir recompensas económicas por ello. Es el gimnasio perfecto para el hacker ético moderno: ganar dinero mientras haces de internet un lugar más seguro.
+ ¿Cómo demuestras que eres de fiar? Con certificaciones respetadas: <strong>OSCP</strong>, <strong>PNPT</strong> o <strong>CISSP</strong>. Además, el ecosistema <strong>Bug Bounty</strong> (HackerOne, Bugcrowd) te permite hackear empresas reales como Google o Tesla de forma legal y recibir recompensas económicas por ello. Es el gimnasio perfecto para el hacker ético moderno: ganar dinero mientras haces de internet un lugar más seguro.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
@@ -266,17 +272,17 @@ export default function GuiaHacking() {
  {/* Author E-E-A-T Section */}
  <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
+ <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Cruza la Línea y <br className="hidden md:block" /> Protege el Futuro
  </h2>
  <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  El mundo digital necesita guardianes más que nunca. Domina las sombras, entiende la mente del atacante y blindate con el conocimiento técnico de la élite de la ciberseguridad. Tu carrera en la ciberdefensa ofensiva comienza aquí.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-white/40 text-[10px] font-black uppercase tracking-widest pl-4">

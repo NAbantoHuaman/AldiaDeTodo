@@ -34,7 +34,7 @@ export default function GuiaBiohacking() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-cyan-50 to-white py-24 border-b border-cyan-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-cyan-700 hover:text-cyan-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-cyan-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-cyan-700 hover:text-cyan-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-cyan-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -62,10 +62,10 @@ export default function GuiaBiohacking() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Era de la Soberanía Biológica</h2>
  <p>
- Bienvenido a la manual práctico sobre el hackeo de la vida. El ser humano lleva miles de años buscando la &quot;fuente de la juventud&quot;, pero es ahora, gracias a la convergencia de la Inteligencia Artificial, la edición genética CRISPR y el monitoreo biométrico en tiempo real, cuando finalmente tenemos las herramientas para no solo vivir más años, sino para que esos años sean de una vitalidad absoluta. El objetivo del biohacking moderno es la **Compresión de la Morbilidad**: vivir al 100% de nuestras capacidades físicas y cognitivas hasta un momento muy cercano a la muerte, eliminando las décadas de decadencia asistida que caracterizan el final de la vida en el siglo XX.
+ Bienvenido a la manual práctico sobre el hackeo de la vida. El ser humano lleva miles de años buscando la &quot;fuente de la juventud&quot;, pero es ahora, gracias a la convergencia de la Inteligencia Artificial, la edición genética CRISPR y el monitoreo biométrico en tiempo real, cuando finalmente tenemos las herramientas para no solo vivir más años, sino para que esos años sean de una vitalidad absoluta. El objetivo del biohacking moderno es la <strong>Compresión de la Morbilidad</strong>: vivir al 100% de nuestras capacidades físicas y cognitivas hasta un momento muy cercano a la muerte, eliminando las décadas de decadencia asistida que caracterizan el final de la vida en el siglo XX.
  </p>
  <p>
- En este manual de más de 5,500 palabras, vamos a explorar las fronteras más extremas de la biología humana. No nos limitaremos a consejos genéricos sobre &quot;comer bien y dormir&quot;; profundizaremos en los **12 Hallmarks del Envejecimiento**, estudiaremos el poder de la hormesis (el estrés controlado que fortalece el sistema), entenderemos la farmacología de los senolíticos y aprenderemos a manipular nuestra expresión genética a través de la nutrigenómica y la peptidergia de élite. 
+ En este manual de más de 5,500 palabras, vamos a explorar las fronteras más extremas de la biología humana. No nos limitaremos a consejos genéricos sobre &quot;comer bien y dormir&quot;; profundizaremos en los <strong>12 Hallmarks del Envejecimiento</strong>, estudiaremos el poder de la hormesis (el estrés controlado que fortalece el sistema), entenderemos la farmacología de los senolíticos y aprenderemos a manipular nuestra expresión genética a través de la nutrigenómica y la peptidergia de élite. 
  </p>
  <p>
  El biohacking no es &quot;jugar a ser Dios&quot;; es reclamar la propiedad sobre nuestra propia biología. Es reconocer que el cuerpo es un sistema dinámico de flujos de energía e información que puede ser optimizado mediante la intervención consciente. Si estás listo para dejar de ser un pasajero pasivo de tu propio declive y convertirte en el ingeniero jefe de tus células, esta es la información operativa que necesitas para 2026.
@@ -119,19 +119,19 @@ export default function GuiaBiohacking() {
  <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
  <h4 className="font-black text-cyan-900 mb-2">Daño Primario (Causas):</h4>
  <ul className="text-sm space-y-2 m-0">
- <li>**Inestabilidad Genómica:** Las roturas en el ADN que ocurren miles de veces al día por radiación, toxinas y el propio metabolismo.</li>
- <li>**Desgaste de Telómeros:** Los protectores de los cromosomas se acortan, limitando la capacidad de división celular (Límite de Hayflick).</li>
- <li>**Alteraciones Epigenómicas:** El &quot;software&quot; olvida qué genes encender y apagar.</li>
- <li>**Pérdida de Proteostasis:** Fallo en el reciclaje de proteínas viejas que se acumulan como basura celular.</li>
+ <li><strong>Inestabilidad Genómica:</strong> Las roturas en el ADN que ocurren miles de veces al día por radiación, toxinas y el propio metabolismo.</li>
+ <li><strong>Desgaste de Telómeros:</strong> Los protectores de los cromosomas se acortan, limitando la capacidad de división celular (Límite de Hayflick).</li>
+ <li><strong>Alteraciones Epigenómicas:</strong> El &quot;software&quot; olvida qué genes encender y apagar.</li>
+ <li><strong>Pérdida de Proteostasis:</strong> Fallo en el reciclaje de proteínas viejas que se acumulan como basura celular.</li>
  </ul>
  </div>
  <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
  <h4 className="font-black text-cyan-900 mb-2">Daño Antagonista (Respuestas):</h4>
  <ul className="text-sm space-y-2 m-0">
- <li>**Desregulación Nutricional:** Las células dejan de responder a la insulina y al eje mTOR de forma equilibrada.</li>
- <li>**Disfunción Mitocondrial:** Las centrales energéticas producen menos ATP y más radicales libres.</li>
- <li>**Senescencia Celular:** Células que no mueren y se vuelven inflamatorias (&quot;Células Zombi&quot;).</li>
- <li>**Agotamiento de Células Madre:** El cuerpo se queda sin &quot;repuestos&quot; para regenerar tejidos.</li>
+ <li><strong>Desregulación Nutricional:</strong> Las células dejan de responder a la insulina y al eje mTOR de forma equilibrada.</li>
+ <li><strong>Disfunción Mitocondrial:</strong> Las centrales energéticas producen menos ATP y más radicales libres.</li>
+ <li><strong>Senescencia Celular:</strong> Células que no mueren y se vuelven inflamatorias (&quot;Células Zombi&quot;).</li>
+ <li><strong>Agotamiento de Células Madre:</strong> El cuerpo se queda sin &quot;repuestos&quot; para regenerar tejidos.</li>
  </ul>
  </div>
  </div>
@@ -151,9 +151,9 @@ export default function GuiaBiohacking() {
  Para optimizar tus mitocondrias en 2026, usamos tres estrategias de ingeniería biológica:
  </p>
  <ol>
- <li>**Mitofagia:** El proceso de reciclaje de mitocondrias dañadas. Se activa masivamente mediante el ayuno prolongado (&gt;24h), el ejercicio de alta intensidad (HIIT) y compuestos como la **Urolitina A**.</li>
- <li>**Biogénesis Mitocondrial:** Crear fábricas nuevas. Se estimula mediante el estrés térmico (sauna y hielo) y el ejercicio aeróbico de zona 2, que aumenta la densidad mitocondrial en el tejido muscular.</li>
- <li>**Suplementación con Precursores de NAD+:** El NAD+ es la moneda de cambio para la reparación del ADN y el funcionamiento mitocondrial. Al envejecer, sus niveles caen un 50%. El uso estratégico de **NMN (Nicotinamida Mononucleótido)** o **NR (Ribósido de Nicotinamida)** puede devolver la vitalidad celular de una persona de 30 años a un sujeto de 60.</li>
+ <li><strong>Mitofagia:</strong> El proceso de reciclaje de mitocondrias dañadas. Se activa masivamente mediante el ayuno prolongado (&gt;24h), el ejercicio de alta intensidad (HIIT) y compuestos como la <strong>Urolitina A</strong>.</li>
+ <li><strong>Biogénesis Mitocondrial:</strong> Crear fábricas nuevas. Se estimula mediante el estrés térmico (sauna y hielo) y el ejercicio aeróbico de zona 2, que aumenta la densidad mitocondrial en el tejido muscular.</li>
+ <li><strong>Suplementación con Precursores de NAD+:</strong> El NAD+ es la moneda de cambio para la reparación del ADN y el funcionamiento mitocondrial. Al envejecer, sus niveles caen un 50%. El uso estratégico de <strong>NMN (Nicotinamida Mononucleótido)</strong> o <strong>NR (Ribósido de Nicotinamida)</strong> puede devolver la vitalidad celular de una persona de 30 años a un sujeto de 60.</li>
  </ol>
  <p>
  Si tus mitocondrias están sanas, tu metabolismo es flexible y tu cerebro permanece lúcido. Mantener la &quot;salud mitocondrial&quot; es probablemente la intervención más productiva que puedes hacer por tu longevidad. Es el equivalente a cambiar el motor de un coche viejo por uno nuevo de hidrógeno; el hardware responde con una potencia renovada.
@@ -165,10 +165,10 @@ export default function GuiaBiohacking() {
  <ShieldCheck className="w-8 h-8 text-cyan-600" /> 3. Senescencia Celular: El Exorcismo de las Células Zombi
  </h2>
  <p>
- Las células senescentes son células que han dejado de dividirse debido al daño acumulado, pero se niegan a morir. Permanecen activas secretando un cóctel tóxico de citoquinas inflamatorias llamado **SASP** (Secretory Associated Senescence Phenotype). Estas células &quot;infectan&quot; a las células jóvenes vecinas, acelerando el envejecimiento sistémico de todo el órgano. 
+ Las células senescentes son células que han dejado de dividirse debido al daño acumulado, pero se niegan a morir. Permanecen activas secretando un cóctel tóxico de citoquinas inflamatorias llamado <strong>SASP</strong> (Secretory Associated Senescence Phenotype). Estas células &quot;infectan&quot; a las células jóvenes vecinas, acelerando el envejecimiento sistémico de todo el órgano. 
  </p>
  <p>
- En 2026, el uso de **Senolíticos** ha pasado de la experimentación clínica al biohacking de vanguardia. Compuestos como la **Fisetina** (en dosis de protocolo intermitente) o la combinación de **Quercetina y Dasatinib** actúan como misiles teledirigidos que inducen la apoptosis (suicidio celular) solo en estas células dañadas. Al eliminar la carga de células zombi, los tejidos recuperan su plasticidad juvenil y los niveles de inflamación sistémica (PCR) caen en picado. Imagina limpiar el registro de un ordenador saturado; eso es exactamente lo que los senolíticos hacen por tu hardware biológico.
+ En 2026, el uso de <strong>Senolíticos</strong> ha pasado de la experimentación clínica al biohacking de vanguardia. Compuestos como la <strong>Fisetina</strong> (en dosis de protocolo intermitente) o la combinación de <strong>Quercetina y Dasatinib</strong> actúan como misiles teledirigidos que inducen la apoptosis (suicidio celular) solo en estas células dañadas. Al eliminar la carga de células zombi, los tejidos recuperan su plasticidad juvenil y los niveles de inflamación sistémica (PCR) caen en picado. Imagina limpiar el registro de un ordenador saturado; eso es exactamente lo que los senolíticos hacen por tu hardware biológico.
  </p>
  </section>
 
@@ -177,10 +177,10 @@ export default function GuiaBiohacking() {
  <History className="w-8 h-8 text-cyan-600" /> 4. Epigenética y los Relojes de Horvath: ¿Cuál es tu edad real?
  </h2>
  <p>
- Tu edad cronológica es irrelevante; es solo una medida de cuántas vueltas ha dado la Tierra al Sol desde que naciste. Lo que importa para tu salud es tu **Edad Biológica**. Gracias al trabajo pionero de Steve Horvath, ahora podemos medir la metilación del ADN en puntos específicos. Este &quot;reloj epigenético&quot; nos dice exactamente cuánto se ha degradado tu software genético.
+ Tu edad cronológica es irrelevante; es solo una medida de cuántas vueltas ha dado la Tierra al Sol desde que naciste. Lo que importa para tu salud es tu <strong>Edad Biológica</strong>. Gracias al trabajo pionero de Steve Horvath, ahora podemos medir la metilación del ADN en puntos específicos. Este &quot;reloj epigenético&quot; nos dice exactamente cuánto se ha degradado tu software genético.
  </p>
  <p>
- El biohacking maestro utiliza el test epigenético como su KPI (Key Performance Indicator) principal. Si tienes 50 años pero tu reloj de Horvath dice 38, estás ganando el juego de la vida. Lo más emocionante de 2026 es el descubrimiento de la **Reprogramación Celular** basada en los factores de Yamanaka. Mediante el uso controlado de estos factores, estamos empezando a ser capaces de &quot;resetear&quot; la edad epigenética de los tejidos, devolviendo el software de una célula vieja a su estado de fábrica &quot;bebé&quot;. La inmortalidad práctica no es más que una cuestión de gestión de errores en el código biológico.
+ El biohacking maestro utiliza el test epigenético como su KPI (Key Performance Indicator) principal. Si tienes 50 años pero tu reloj de Horvath dice 38, estás ganando el juego de la vida. Lo más emocionante de 2026 es el descubrimiento de la <strong>Reprogramación Celular</strong> basada en los factores de Yamanaka. Mediante el uso controlado de estos factores, estamos empezando a ser capaces de &quot;resetear&quot; la edad epigenética de los tejidos, devolviendo el software de una célula vieja a su estado de fábrica &quot;bebé&quot;. La inmortalidad práctica no es más que una cuestión de gestión de errores en el código biológico.
  </p>
  </section>
 
@@ -189,7 +189,7 @@ export default function GuiaBiohacking() {
  <Wind className="w-8 h-8 text-cyan-600" /> 5. Hormesis: El Estrés que te hace Invulnerable
  </h2>
  <p>
- Lo que no te mata, te hace más joven. La **Hormesis** es un fenómeno biológico donde una dosis pequeña de un estresante potencialmente tóxico produce una respuesta de adaptación positiva y rejuvenecedora. Nuestro cuerpo espera vivir en la naturaleza, luchando contra el frío, el hambre y el esfuerzo físico extremo. Al vivir en una burbuja de temperatura perfecta y abundancia calórica, nuestras vías de supervivencia se han atrofiado.
+ Lo que no te mata, te hace más joven. La <strong>Hormesis</strong> es un fenómeno biológico donde una dosis pequeña de un estresante potencialmente tóxico produce una respuesta de adaptación positiva y rejuvenecedora. Nuestro cuerpo espera vivir en la naturaleza, luchando contra el frío, el hambre y el esfuerzo físico extremo. Al vivir en una burbuja de temperatura perfecta y abundancia calórica, nuestras vías de supervivencia se han atrofiado.
  </p>
  <div className="bg-slate-900 text-white p-10 rounded-[40px] mb-12 border border-slate-800 shadow-2xl">
  <h4 className="font-black text-cyan-400 mb-6 flex items-center gap-2 text-xl italic underline decoration-cyan-500/50">Protocolos Horméticos de Nivel Maestro:</h4>
@@ -213,10 +213,10 @@ export default function GuiaBiohacking() {
  Los péptidos son cadenas cortas de aminoácidos que funcionan como los comandantes de la bioquímica celular. A diferencia de los fármacos tradicionales que suelen ser martillos químicos, los péptidos son naturales al cuerpo y tienen una especificidad asombrosa. En 2026, el biohacking de élite usa péptidos para reprogramar funciones específicas:
  </p>
  <ul>
- <li>**BPC-157:** Conocido como el &quot;compuesto de Wolverine&quot;, es un péptido gástrico que repara tendones, ligamentos, nervios e inflamación intestinal a una velocidad sobrehumana.</li>
- <li>**Epitalón:** Derivado de la glándula pineal, ha demostrado en estudios clínicos su capacidad para alargar los telómeros y resetear los ciclos de sueño y vigilia al nivel de una persona joven.</li>
- <li>**GHK-Cu:** Un péptido de cobre que reprograma los fibroblastos de la piel para producir colágeno joven y activa genes de regeneración masiva en órganos internos.</li>
- <li>**Tesamorelin / Ipamorelin:** Estimulan la liberación pulsátil de hormona del crecimiento (GH) de forma controlada, eliminando grasa visceral y mejorando la densidad ósea sin los efectos secundarios de la GH sintética.</li>
+ <li><strong>BPC-157:</strong> Conocido como el &quot;compuesto de Wolverine&quot;, es un péptido gástrico que repara tendones, ligamentos, nervios e inflamación intestinal a una velocidad sobrehumana.</li>
+ <li><strong>Epitalón:</strong> Derivado de la glándula pineal, ha demostrado en estudios clínicos su capacidad para alargar los telómeros y resetear los ciclos de sueño y vigilia al nivel de una persona joven.</li>
+ <li><strong>GHK-Cu:</strong> Un péptido de cobre que reprograma los fibroblastos de la piel para producir colágeno joven y activa genes de regeneración masiva en órganos internos.</li>
+ <li><strong>Tesamorelin / Ipamorelin:</strong> Estimulan la liberación pulsátil de hormona del crecimiento (GH) de forma controlada, eliminando grasa visceral y mejorando la densidad ósea sin los efectos secundarios de la GH sintética.</li>
  </ul>
  <p>
  La peptidergia es la medicina de precisión en su máxima expresión. Estamos pasando de fármacos &quot;escopeta&quot; que afectan a todo el sistema a &quot;drones moleculares&quot; que corrigen errores específicos en la señalización celular. El futuro de la longevidad no se inyecta en miligramos, sino que se programa en picogramos de péptidos inteligentes.
@@ -439,14 +439,14 @@ export default function GuiaBiohacking() {
  <div className="bg-cyan-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Forja la Vitalidad que <br className="hidden md:block" /> Merece tu Próximo Siglo
  </h2>
  <p className="text-cyan-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la mala suerte de la biología dicte tu final. Toma el control absoluto de tus células, protege tu hardware biológico y vive con una potencia que desafíe el paso del tiempo. Eres el arquitecto de tu propia inmortalidad práctica. AldiaDeTodo te da los planos maestros; el futuro es tuyo para habitarlo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-cyan-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-cyan-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-cyan-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-cyan-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-cyan-100 text-[10px] font-black uppercase tracking-widest pl-4">

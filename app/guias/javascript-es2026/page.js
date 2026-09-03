@@ -33,7 +33,7 @@ export default function GuiaJSModerno() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-yellow-50 to-white py-24 border-b border-yellow-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-yellow-700 hover:text-yellow-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-yellow-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-yellow-700 hover:text-yellow-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-yellow-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,17 +96,17 @@ export default function GuiaJSModerno() {
  <Cpu className="w-8 h-8 text-yellow-600" /> 1. V8 Internals: El Corazón Mecánico
  </h2>
  <p>
- Entender JavaScript a nivel senior requiere entender el motor V8. JavaScript no es solo un lenguaje "interpretado". Cuando ejecutas un script, el intérprete **Ignition** lo convierte en bytecode. Si una función se ejecuta muchas veces, el compilador **TurboFan** toma ese bytecode y lo convierte directamente en lenguaje de máquina altamente optimizado.
+ Entender JavaScript a nivel senior requiere entender el motor V8. JavaScript no es solo un lenguaje "interpretado". Cuando ejecutas un script, el intérprete <strong>Ignition</strong> lo convierte en bytecode. Si una función se ejecuta muchas veces, el compilador <strong>TurboFan</strong> toma ese bytecode y lo convierte directamente en lenguaje de máquina altamente optimizado.
  </p>
  <p>
- Este proceso se llama JIT (Just-In-Time) compilation. Para ayudar a V8, debes escribir código "monomórfico". Si pasas objetos con la misma estructura a una función, V8 usará **Hidden Classes** para acceder a las propiedades con la misma velocidad que en C. Si cambias la estructura de los objetos al azar, forzarás a V8 a "optimizar y desoptimizar" constantemente, destruyendo el rendimiento de tu aplicación.
+ Este proceso se llama JIT (Just-In-Time) compilation. Para ayudar a V8, debes escribir código "monomórfico". Si pasas objetos con la misma estructura a una función, V8 usará <strong>Hidden Classes</strong> para acceder a las propiedades con la misma velocidad que en C. Si cambias la estructura de los objetos al azar, forzarás a V8 a "optimizar y desoptimizar" constantemente, destruyendo el rendimiento de tu aplicación.
  </p>
 
  <h2 id="signals" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-yellow-600" /> 2. Signals Nativos: La Revolución Reactiva
  </h2>
  <p>
- En 2026, el estándar TC39 ha integrado los **Signals** directamente en el lenguaje. Los Signals permiten una reactividad de "grano fino" (fine-grained). A diferencia del Virtual DOM de hace una década, que comparaba árboles enteros de componentes para saber qué cambió, los Signals crean un grafo de dependencias interno.
+ En 2026, el estándar TC39 ha integrado los <strong>Signals</strong> directamente en el lenguaje. Los Signals permiten una reactividad de "grano fino" (fine-grained). A diferencia del Virtual DOM de hace una década, que comparaba árboles enteros de componentes para saber qué cambió, los Signals crean un grafo de dependencias interno.
  </p>
  <p>
  Cuando un valor cambia, solo los nodos del DOM que dependen de ese valor específico se actualizan. Es una optimización quirúrgica. 
@@ -130,7 +130,7 @@ count.set(10); // Dispara solo la computación necesaria`}
  <History className="w-8 h-8 text-yellow-600" /> 3. Temporal API: Adiós al Caos de Date
  </h2>
  <p>
- El objeto `Date` original de JavaScript fue uno de los errores de diseño más grandes del lenguaje (copiado apresuradamente de Java). Era mutable y confuso. La **Temporal API** es la solución inmutable y robusta de 2026. 
+ El objeto `Date` original de JavaScript fue uno de los errores de diseño más grandes del lenguaje (copiado apresuradamente de Java). Era mutable y confuso. La <strong>Temporal API</strong> es la solución inmutable y robusta de 2026. 
  </p>
  <p>
  Permite manejar zonas horarias, calendarios no gregorianos y aritmética de fechas sin la necesidad de librerías externas como Moment.js. `Temporal` separa claramente entre instantes absolutos (`ZonedDateTime`) y tiempos locales de pared (`PlainDate`), evitando los clásicos errores de "un día de diferencia" al cruzar meridianos.
@@ -161,7 +161,7 @@ const result = rawData
  <Scale className="w-8 h-8 text-yellow-600" /> 5. Pattern Matching: Más allá del Switch
  </h2>
  <p>
- El **Pattern Matching** es la joya de la corona de las actualizaciones lógicas. Nos permite desestructurar y comparar formas de datos complejas de un solo vistazo. Ya no necesitamos largas cadenas de `if-else` o `switch` mediocres.
+ El <strong>Pattern Matching</strong> es la joya de la corona de las actualizaciones lógicas. Nos permite desestructurar y comparar formas de datos complejas de un solo vistazo. Ya no necesitamos largas cadenas de `if-else` o `switch` mediocres.
  </p>
  <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-emerald-400 leading-relaxed">
  <pre>
@@ -179,7 +179,7 @@ match (response) {
  <Boxes className="w-8 h-8 text-yellow-600" /> 6. Gestión de Memoria: El Silencio del Garbage Collector
  </h2>
  <p>
- En aplicaciones que manejan millones de objetos (como navegadores de mapas o editores de video), la gestión de memoria es el cuello de botella. Las **WeakRefs** y el **FinalizationRegistry** permiten crear cachés persistentes que no impiden que el recolector de basura (GC) limpie los objetos si son la última referencia. 
+ En aplicaciones que manejan millones de objetos (como navegadores de mapas o editores de video), la gestión de memoria es el cuello de botella. Las <strong>WeakRefs</strong> y el <strong>FinalizationRegistry</strong> permiten crear cachés persistentes que no impiden que el recolector de basura (GC) limpie los objetos si son la última referencia. 
  </p>
  <p>
  Esto permite construir aplicaciones que consumen mucha menos memoria, ya que los objetos "pesados" se liberan automáticamente cuando el sistema siente presión de memoria, sin que el desarrollador tenga que gestionar manualmente cada byte.
@@ -189,7 +189,7 @@ match (response) {
  <Terminal className="w-8 h-8 text-yellow-600" /> 7. WebAssembly 2.0 y JSPI
  </h2>
  <p>
- WebAssembly ya no es solo para comprimir video. Con **JSPI (JavaScript Promise Integration)**, podemos llamar a funciones asíncronas de JavaScript desde lenguajes síncronos como C++ o Rust sin romper la pila de ejecución ni bloquear el hilo principal. 
+ WebAssembly ya no es solo para comprimir video. Con <strong>JSPI (JavaScript Promise Integration)</strong>, podemos llamar a funciones asíncronas de JavaScript desde lenguajes síncronos como C++ o Rust sin romper la pila de ejecución ni bloquear el hilo principal. 
  </p>
  <p>
  Esto permite que motores de juegos enteros o bases de datos de grafos pesadas funcionen dentro del navegador con una latencia casi nula, permitiendo a JavaScript encargarse de la interfaz de usuario mientras la "fuerza bruta" del cómputo ocurre en el binario de Wasm.
@@ -199,28 +199,28 @@ match (response) {
  <Zap className="w-8 h-8 text-yellow-600" /> 8. Hilos y Web Workers: El Fin de la Unidireccionalidad
  </h2>
  <p>
- JavaScript siempre ha sido monohilo, pero en 2026, el uso de **SharedArrayBuffer** y **Atomics** es estándar para la comunicación entre hilos. Ya no nos limitamos a enviar mensajes de un lado a otro; podemos compartir memoria real entre el hilo principal y múltiples workers de forma segura. Esto es fundamental para aplicaciones de IA locaes que procesan modelos de lenguaje en paralelo con la renderización de la UI.
+ JavaScript siempre ha sido monohilo, pero en 2026, el uso de <strong>SharedArrayBuffer</strong> y <strong>Atomics</strong> es estándar para la comunicación entre hilos. Ya no nos limitamos a enviar mensajes de un lado a otro; podemos compartir memoria real entre el hilo principal y múltiples workers de forma segura. Esto es fundamental para aplicaciones de IA locaes que procesan modelos de lenguaje en paralelo con la renderización de la UI.
  </p>
 
  <h2 id="ecosystem" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Globe className="w-8 h-8 text-yellow-600" /> 9. Ecosistema: Bun vs Node.js 24+
  </h2>
  <p>
- La competencia ha sido el mejor aliado del desarrollador. Mientras que **Bun** ofrece un runtime extremadamente rápido con servidor HTTP, bundle y test runner nativo, **Node.js** ha evolucionado integrando nativamente TypeScript y reduciendo su footprint de memoria. Elegir hoy un runtime depende de la escala: Bun para startups que necesitan velocidad de despliegue y Node.js para arquitecturas enterprise masivas que valoran la estabilidad a 10 años.
+ La competencia ha sido el mejor aliado del desarrollador. Mientras que <strong>Bun</strong> ofrece un runtime extremadamente rápido con servidor HTTP, bundle y test runner nativo, <strong>Node.js</strong> ha evolucionado integrando nativamente TypeScript y reduciendo su footprint de memoria. Elegir hoy un runtime depende de la escala: Bun para startups que necesitan velocidad de despliegue y Node.js para arquitecturas enterprise masivas que valoran la estabilidad a 10 años.
  </p>
 
  <h2 id="webgpu" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-yellow-600" /> 11. WebGPU: Cómputo Paralelo Masivo
  </h2>
  <p>
- **WebGPU** no es WebGL. Es una API mucho más cercana al metal (Vulkan, Metal, DX12) que permite usar la tarjeta gráfica para algo más que dibujar píxeles. En 2026, usamos WebGPU para ejecutar modelos de Inteligencia Artificial locales (inferencia en el cliente), procesamiento de señales de audio en tiempo real y simulaciones físicas que antes hubieran requerido un centro de datos. Todo desde una simple pestaña de navegador.
+ <strong>WebGPU</strong> no es WebGL. Es una API mucho más cercana al metal (Vulkan, Metal, DX12) que permite usar la tarjeta gráfica para algo más que dibujar píxeles. En 2026, usamos WebGPU para ejecutar modelos de Inteligencia Artificial locales (inferencia en el cliente), procesamiento de señales de audio en tiempo real y simulaciones físicas que antes hubieran requerido un centro de datos. Todo desde una simple pestaña de navegador.
  </p>
 
  <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Trophy className="w-8 h-8 text-yellow-600" /> 12. El Manifiesto del Desarrollador Universal
  </h2>
  <p>
- Has terminado este viaje por las tripas del lenguaje. Ahora tienes la visión completa. JavaScript en 2026 es el equilibrio perfecto entre la abstracción humana y la eficiencia de la máquina. No te conformes con ser un "maquetador" o un "codificador de scripts". Aspira a ser un **Ingeniero del Runtime**. 
+ Has terminado este viaje por las tripas del lenguaje. Ahora tienes la visión completa. JavaScript en 2026 es el equilibrio perfecto entre la abstracción humana y la eficiencia de la máquina. No te conformes con ser un "maquetador" o un "codificador de scripts". Aspira a ser un <strong>Ingeniero del Runtime</strong>. 
  </p>
  <p>
  El futuro pertenece a quienes entienden la asincronía, respetan el recolector de basura y diseñan sistemas reactivos deterministas. Tienes el mapa, tienes el motor y tienes el poder de construir cualquier cosa. Ve y escribe el próximo gran sistema que cambie el mundo. El terminal está esperando tu primer comando.
@@ -233,13 +233,13 @@ match (response) {
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-yellow-950 mb-4">Caso 1: El Editor de Video en el Navegador</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Una plataforma de edición de video migró sus filtros de renderizado de JS puro a **WebAssembly con WebGPU**. El resultado fue una mejora de 40 veces en la velocidad de exportación. Al usar **Signals** para la línea de tiempo, lograron que la UI se mantuviera a 60 FPS incluso durante el procesamiento pesado de 4K, algo impensable hace apenas unos años.&quot;
+ &quot;Una plataforma de edición de video migró sus filtros de renderizado de JS puro a <strong>WebAssembly con WebGPU</strong>. El resultado fue una mejora de 40 veces en la velocidad de exportación. Al usar <strong>Signals</strong> para la línea de tiempo, lograron que la UI se mantuviera a 60 FPS incluso durante el procesamiento pesado de 4K, algo impensable hace apenas unos años.&quot;
  </p>
  </div>
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-yellow-950 mb-4">Caso 2: La App Financiera de Baja Latencia</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un banco digital integró la **Temporal API** y **Pattern Matching** para su motor de transacciones internacionales. Redujeron el código en un 30% al eliminar librerías de fechas externas y disminuyeron los errores de redondeo y zona horaria a cero. El código resultante no solo es más rápido, sino que es infinitamente más fácil de auditar y mantener.&quot;
+ &quot;Un banco digital integró la <strong>Temporal API</strong> y <strong>Pattern Matching</strong> para su motor de transacciones internacionales. Redujeron el código en un 30% al eliminar librerías de fechas externas y disminuyeron los errores de redondeo y zona horaria a cero. El código resultante no solo es más rápido, sino que es infinitamente más fácil de auditar y mantener.&quot;
  </p>
  </div>
  </div>
@@ -288,17 +288,17 @@ match (response) {
  {/* Author E-E-A-T Section */}
  <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-950 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
+ <div className="not-prose bg-slate-950 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Futuro de la Web <br className="hidden md:block" /> está en tus Manos
  </h2>
  <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Has dominado el presente. Ahora JavaScript no es solo código; es el lenguaje de la creatividad humana escalada a nivel global. Ve y construye el mañana.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-yellow-400 text-slate-950 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-yellow-300 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-yellow-400 text-slate-950 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-yellow-300 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-slate-500 text-[10px] font-black uppercase tracking-widest pl-4">

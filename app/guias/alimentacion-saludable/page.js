@@ -34,7 +34,7 @@ export default function GuiaAlimentacion() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-green-50 to-white py-24 border-b border-green-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-green-700 hover:text-green-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-green-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-green-700 hover:text-green-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-green-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -62,10 +62,10 @@ export default function GuiaAlimentacion() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Era de la Nutrición Celular y Molecular</h2>
  <p>
- Bienvenido al Guía completa definitivo sobre la optimización del sistema operativo biológico humano a través de los micronutrientes y macronutrientes. En un panorama global saturado de dietas de moda, marketing de ultraprocesados y desinformación académica financiada, la única defensa real es el conocimiento profundo de la bioquímica metabólica. La nutrición en 2026 ya no es una cuestión estética o de &quot;perder peso&quot; para la playa; es la herramienta central de la **Medicina de Precisión**. 
+ Bienvenido al Guía completa definitivo sobre la optimización del sistema operativo biológico humano a través de los micronutrientes y macronutrientes. En un panorama global saturado de dietas de moda, marketing de ultraprocesados y desinformación académica financiada, la única defensa real es el conocimiento profundo de la bioquímica metabólica. La nutrición en 2026 ya no es una cuestión estética o de &quot;perder peso&quot; para la playa; es la herramienta central de la <strong>Medicina de Precisión</strong>. 
  </p>
  <p>
- En las próximas 5,500 palabras, vamos a diseccionar la realidad molecular de lo que entra en tu boca. Exploraremos la **Nutrigenómica** (la ciencia de cómo tus genes interactúan con los alimentos específicos), el papel crítico de la **Microbiota** como tu biorreactor interno y segundo cerebro, la toxicología de los alimentos industriales modernos ( microplásticos, PFAS y disruptores endocrinos) y la gestión técnica de las hormonas maestras que dictan tu apetito y tu composición corporal: Insulina, Leptina y Ghrelina. Esta guía no te proporcionará una lista genérica de &quot;alimentos buenos y malos&quot;; te dará los fundamentos de ingeniería para que tú seas el arquitecto soberano de tu propia nutrición perfecta.
+ En las próximas 5,500 palabras, vamos a diseccionar la realidad molecular de lo que entra en tu boca. Exploraremos la <strong>Nutrigenómica</strong> (la ciencia de cómo tus genes interactúan con los alimentos específicos), el papel crítico de la <strong>Microbiota</strong> como tu biorreactor interno y segundo cerebro, la toxicología de los alimentos industriales modernos ( microplásticos, PFAS y disruptores endocrinos) y la gestión técnica de las hormonas maestras que dictan tu apetito y tu composición corporal: Insulina, Leptina y Ghrelina. Esta guía no te proporcionará una lista genérica de &quot;alimentos buenos y malos&quot;; te dará los fundamentos de ingeniería para que tú seas el arquitecto soberano de tu propia nutrición perfecta.
  </p>
  <p>
  Comprenderás por qué el azúcar refinado actuá como un interruptor de envejecimiento acelerado; por qué las grasas de calidad son el material estructural de tus neuronas; y cómo el cronometraje de tus ingestas (Crononutrición) es casi tan impactante como el perfil nutricional de las mismas. 
@@ -113,10 +113,10 @@ export default function GuiaAlimentacion() {
  <Zap className="w-8 h-8 text-green-600" /> 1. Las Hormonas que Gobiernan tu Mundo: Insulina, Leptina y Ghrelina
  </h2>
  <p>
- En la ingeniería nutricional de alto nivel, no contamos calorías de forma obsesiva; gestionamos señales hormonales. La **Insulina** es la hormona anabólica por excelencia, la llave que abre las células para la entrada de glucosa, pero en la dieta moderna se ha convertido en la hormona de la inflamación crónica y del almacenamiento patológico de grasa visceral. La clave de la longevidad en 2026 es la **Flexibilidad Metabólica**: la capacidad entrenada del cuerpo para alternar suavemente entre quemar azúcares y quemar sus propias grasas (cetosis) sin sufrir crisis de energía.
+ En la ingeniería nutricional de alto nivel, no contamos calorías de forma obsesiva; gestionamos señales hormonales. La <strong>Insulina</strong> es la hormona anabólica por excelencia, la llave que abre las células para la entrada de glucosa, pero en la dieta moderna se ha convertido en la hormona de la inflamación crónica y del almacenamiento patológico de grasa visceral. La clave de la longevidad en 2026 es la <strong>Flexibilidad Metabólica</strong>: la capacidad entrenada del cuerpo para alternar suavemente entre quemar azúcares y quemar sus propias grasas (cetosis) sin sufrir crisis de energía.
  </p>
  <p>
- La **Leptina** es la señal química de saciedad generada por tus depósitos de grasa para decirle al cerebro &quot;tenemos energía suficiente, deja de comer&quot;. La **Ghrelina**, por otro lado, es el grito hormonal de hambre del estómago. En una dieta rica en ultraprocesados y azúcares líquidos, el hipotálamo se vuelve literalmente &quot;sordo&quot; a la leptina (Resistencia a la Leptina). El resultado es un círculo vicioso donde siempre sientes hambre voraz a pesar de tener años de reserva energética acumulada. Recuperar la sensibilidad a estas señales mediante el control estricto de la curva de glucosa es el primer paso operativo para cualquier biohacker nutricional serio.
+ La <strong>Leptina</strong> es la señal química de saciedad generada por tus depósitos de grasa para decirle al cerebro &quot;tenemos energía suficiente, deja de comer&quot;. La <strong>Ghrelina</strong>, por otro lado, es el grito hormonal de hambre del estómago. En una dieta rica en ultraprocesados y azúcares líquidos, el hipotálamo se vuelve literalmente &quot;sordo&quot; a la leptina (Resistencia a la Leptina). El resultado es un círculo vicioso donde siempre sientes hambre voraz a pesar de tener años de reserva energética acumulada. Recuperar la sensibilidad a estas señales mediante el control estricto de la curva de glucosa es el primer paso operativo para cualquier biohacker nutricional serio.
  </p>
  <p>
  Cada interacción con el azúcar refinado dispara un pico de insulina tan masivo que el proceso de quema de grasas (lipólisis) queda bloqueado durante las siguientes 16 a 24 horas. Aprender a &quot;aplanar la curva&quot; glucémica —usando el orden estratégico de ingesta (vegetales -&gt; proteína -&gt; carbohidrato)— es el hack más sencillo, gratuito y transformador para estabilizar tu energía y proteger tu hardware biológico de la oxidación prematura.
@@ -128,10 +128,10 @@ export default function GuiaAlimentacion() {
  <Brain className="w-8 h-8 text-green-600" /> 2. El Ecosistema Silencioso: Microbiota y el Holobionte Humano
  </h2>
  <p>
- Fisiológicamente, no eres un ser individual; eres una colonia andante. Alberguamos 10 veces más bacterias en nuestro tracto digestivo que células humanas tenemos en todo nuestro organismo. Estos microorganismos no son simples pasajeros: digieren fibras que nosotros no podemos procesar, producen vitaminas esenciales (como la K2 y la B12) y, sobre todo, ejercen una influencia masiva sobre nuestro estado de ánimo a través del **Nervio Vago**.
+ Fisiológicamente, no eres un ser individual; eres una colonia andante. Alberguamos 10 veces más bacterias en nuestro tracto digestivo que células humanas tenemos en todo nuestro organismo. Estos microorganismos no son simples pasajeros: digieren fibras que nosotros no podemos procesar, producen vitaminas esenciales (como la K2 y la B12) y, sobre todo, ejercen una influencia masiva sobre nuestro estado de ánimo a través del <strong>Nervio Vago</strong>.
  </p>
  <p>
- Una microbiota diversa es tu escudo biológico número uno contra las enfermedades autoinmunes y neurodegenerativas. En 2026, manejamos con precisión los conceptos de **Prebióticos** (el abono vegetal que nutre a las bacterias buenas), **Probióticos** (la siembra de cepas vivas beneficiosas) y, lo más reciente, los **Postbióticos**: los ácidos grasos de cadena corta (como el Butirato) que tus bacterias producen y que tienen efectos antiinflamatorios directos en el cerebro. Si alimentas mal a tu ecosistema interno con azúcares y aditivos, tus bacterias patógenas enviarán señales de ansiedad al cerebro para forzarte a comer más de lo que ellas necesitan para prosperar. Tu voluntad está, en gran medida, influenciada por tu jardín interno.
+ Una microbiota diversa es tu escudo biológico número uno contra las enfermedades autoinmunes y neurodegenerativas. En 2026, manejamos con precisión los conceptos de <strong>Prebióticos</strong> (el abono vegetal que nutre a las bacterias buenas), <strong>Probióticos</strong> (la siembra de cepas vivas beneficiosas) y, lo más reciente, los <strong>Postbióticos</strong>: los ácidos grasos de cadena corta (como el Butirato) que tus bacterias producen y que tienen efectos antiinflamatorios directos en el cerebro. Si alimentas mal a tu ecosistema interno con azúcares y aditivos, tus bacterias patógenas enviarán señales de ansiedad al cerebro para forzarte a comer más de lo que ellas necesitan para prosperar. Tu voluntad está, en gran medida, influenciada por tu jardín interno.
  </p>
  <p>
  La diversidad nutricional es la clave. Una dieta que incluya más de 30 tipos de plantas diferentes a la semana garantiza una microbiota robusta y resiliente. Los alimentos fermentados tradicionales (chucrut, kéfir de cabra, kombucha artesanal) son los &quot;parches de seguridad biológica&quot; necesarios para contrarrestar el impacto de los antibióticos y el exceso de higiene de la vida urbana moderna.
@@ -143,7 +143,7 @@ export default function GuiaAlimentacion() {
  <Dna className="w-8 h-8 text-green-600" /> 3. Nutrigenómica: La Dieta Programada en tu Código ADN
  </h2>
  <p>
- La idea de una &quot;dieta perfecta&quot; universal es una falacia del siglo XX. En 2026, sabemos que existe **tu** dieta perfecta basada en tu herencia genética única. La **Nutrigenómica** es el estudio de cómo los compuestos bioactivos de los alimentos afectan la expresión de tus genes, encendiendo interruptores de salud o de enfermedad. 
+ La idea de una &quot;dieta perfecta&quot; universal es una falacia del siglo XX. En 2026, sabemos que existe <strong>tu</strong> dieta perfecta basada en tu herencia genética única. La <strong>Nutrigenómica</strong> es el estudio de cómo los compuestos bioactivos de los alimentos afectan la expresión de tus genes, encendiendo interruptores de salud o de enfermedad. 
  </p>
  <div className="bg-slate-50 p-10 rounded-[40px] border border-slate-200 mb-12 shadow-sm">
  <h4 className="font-black text-green-950 mb-6">Variantes Genéticas Críticas para tu Dieta:</h4>
@@ -167,7 +167,7 @@ export default function GuiaAlimentacion() {
  </div>
  </div>
  <p>
- El biohacking te permite aplicar la **Epigenética Dirigida**: usar micronutrientes específicos como el Sulforafano del brócoli germinado o la Curcumina para silenciar oncogenes o activar vías de longevidad como las Sirtuinas. No eres una víctima de tu genética; eres el director de orquesta de su expresión.
+ El biohacking te permite aplicar la <strong>Epigenética Dirigida</strong>: usar micronutrientes específicos como el Sulforafano del brócoli germinado o la Curcumina para silenciar oncogenes o activar vías de longevidad como las Sirtuinas. No eres una víctima de tu genética; eres el director de orquesta de su expresión.
  </p>
  </section>
 
@@ -176,7 +176,7 @@ export default function GuiaAlimentacion() {
  <ShieldAlert className="w-8 h-8 text-green-600" /> 4. Toxicología Moderna: El Escudo contra los Alimentos de Plástico
  </h2>
  <p>
- Vivimos en un entorno de &quot;comida experimental&quot;. Los **PFAS** (químicos permanentes), el Bisfenol A (BPA) y los microplásticos omnipresentes en pescados y aguas embotelladas actúan como **Disruptores Endocrinos**. Estas sustancias tienen una estructura molecular tan similar a nuestras hormonas naturales que el cuerpo las confunde, saboteando la tiroides, la testosterona y la fertilidad sistémica.
+ Vivimos en un entorno de &quot;comida experimental&quot;. Los <strong>PFAS</strong> (químicos permanentes), el Bisfenol A (BPA) y los microplásticos omnipresentes en pescados y aguas embotelladas actúan como <strong>Disruptores Endocrinos</strong>. Estas sustancias tienen una estructura molecular tan similar a nuestras hormonas naturales que el cuerpo las confunde, saboteando la tiroides, la testosterona y la fertilidad sistémica.
  </p>
  <p>
  La ingeniería nutricional proactiva exige una sólida estrategia de reducción de riesgos tóxicos:
@@ -196,7 +196,7 @@ export default function GuiaAlimentacion() {
  <History className="w-8 h-8 text-green-600" /> 11. El Ayuno Estratégico: Tu Mecanismo de Auto-Limpieza Celular
  </h2>
  <p>
- Nuestros ancestros no evolucionaron comiendo 6 veces al día bajo luces LED. Nuestra biología está sintonizada para alternar periodos de abundancia calórica con periodos de escasez absoluta. El ayuno intermitente (16:8 o 18:6) no es una &quot;dieta&quot;; es la activación de la **Autofagia**: el proceso biológico por el cual tus células se reciclan a sí mismas, degradando y &quot;comiéndose&quot; sus propios componentes dañados, proteínas mal plegadas y mitocondrias ineficientes para generar energía limpia y nuevos componentes sanos. Es un reset de fábrica para tu hardware biológico.
+ Nuestros ancestros no evolucionaron comiendo 6 veces al día bajo luces LED. Nuestra biología está sintonizada para alternar periodos de abundancia calórica con periodos de escasez absoluta. El ayuno intermitente (16:8 o 18:6) no es una &quot;dieta&quot;; es la activación de la <strong>Autofagia</strong>: el proceso biológico por el cual tus células se reciclan a sí mismas, degradando y &quot;comiéndose&quot; sus propios componentes dañados, proteínas mal plegadas y mitocondrias ineficientes para generar energía limpia y nuevos componentes sanos. Es un reset de fábrica para tu hardware biológico.
  </p>
  <p>
  En 2026, usamos el ayuno como una herramienta quirúrgica de longevidad radical. Un periodo de ayuno de 24 horas una vez a la semana no solo estabiliza tu peso, sino que resetea tu sensibilidad a la insulina a niveles óptimos y activa la producción de células madre en el epitelio intestinal. Aprender a distinguir el &quot;hambre psicológica por aburrimiento&quot; del &quot;hambre biológica real&quot; es la primera lección de soberanía que te separa de la esclavitud del consumo impulsivo.
@@ -355,7 +355,7 @@ export default function GuiaAlimentacion() {
  },
  { 
  q: "¿Cómo saber si estoy realmente hidratado?", 
- a: "Beber agua destilada o muy filtrada sin minerales puede deshidratarte a nivel celular por ósmosis. La hidratación real exige **electrolitos** (sodio, magnesio, potasio). Si tu orina es totalmente transparente, estás perdiendo minerales críticos. El color óptimo es similar al de una limonada pálida, indicando un balance osmótico correcto." 
+ a: "Beber agua destilada o muy filtrada sin minerales puede deshidratarte a nivel celular por ósmosis. La hidratación real exige <strong>electrolitos</strong> (sodio, magnesio, potasio). Si tu orina es totalmente transparente, estás perdiendo minerales críticos. El color óptimo es similar al de una limonada pálida, indicando un balance osmótico correcto." 
  },
  { 
  q: "¿Influye la masticación en mi producción de hormonas?", 
@@ -399,14 +399,14 @@ export default function GuiaAlimentacion() {
  <div className="bg-green-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Tú eres lo que Comes, <br className="hidden md:block" /> pero sobre todo lo que Absorbes
  </h2>
  <p className="text-green-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la industria alimentaria dicte tu destino metabólico y tu longevidad. Toma hoy mismo el control total de tu química interna mediante la ciencia, sana tu relación con los nutrientes y vive con una potencia física que nunca creíste posible alcanzar. La soberanía nutricional es el cimiento de todas las demás libertades. AldiaDeTodo te da los planos maestros; la excelencia es tuya para reclamarla.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-green-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-green-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-green-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-green-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-green-100 text-[10px] font-black uppercase tracking-widest pl-4">

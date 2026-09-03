@@ -34,7 +34,7 @@ export default function GuiaBienestar() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-indigo-50 to-white py-24 border-b border-indigo-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -62,10 +62,10 @@ export default function GuiaBienestar() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Revolución de la Maestría Emocional y Cognitiva</h2>
  <p>
- Bienvenido al Guía completa definitivo sobre la arquitectura de tu paz interior y tu resiliencia inexpugnable. En un mundo diseñado deliberadamente para monetizar tu ansiedad, fragmentar tu atención en mil pedazos y mantenerte en un estado de alerta simpática constante, retomar el control de tu sistema nervioso es el acto de rebelión más necesario que puedes realizar por tu propia vida. Esta no es una guía de &quot;autoayuda&quot; superficial. Estamos aquí para diseccionar la biología del bienestar: desde la **Teoría Polivagal** y la **Psico-Neuro-Inmunología (PNI)** hasta marcos terapéuticos de tercera generación como el **IFS (Sistemas de Familia Interna)** y el uso de la Inteligencia Artificial como espejo reflexivo de la mente.
+ Bienvenido al Guía completa definitivo sobre la arquitectura de tu paz interior y tu resiliencia inexpugnable. En un mundo diseñado deliberadamente para monetizar tu ansiedad, fragmentar tu atención en mil pedazos y mantenerte en un estado de alerta simpática constante, retomar el control de tu sistema nervioso es el acto de rebelión más necesario que puedes realizar por tu propia vida. Esta no es una guía de &quot;autoayuda&quot; superficial. Estamos aquí para diseccionar la biología del bienestar: desde la <strong>Teoría Polivagal</strong> y la <strong>Psico-Neuro-Inmunología (PNI)</strong> hasta marcos terapéuticos de tercera generación como el <strong>IFS (Sistemas de Familia Interna)</strong> y el uso de la Inteligencia Artificial como espejo reflexivo de la mente.
  </p>
  <p>
- En las próximas 5,500 palabras, vamos a descodificar los mecanismos exactos de por qué te sientes como te sientes. Vamos a entender cómo el estrés crónico secuestra literalmente tu capacidad de pensar racionalmente, cómo tu microbiota intestinal dicta tu producción diaria de serotonina y cómo puedes utilizar la **Neuroplasticidad Dirigida** para esculpir físicamente un cerebro que sea resiliente por diseño consciente, no por puro azar evolutivo. El objetivo no es solo &quot;estar bien&quot;; es alcanzar la soberanía sobre tu propio hardware biológico para que tu mente sea tu mejor aliada en la construcción de tu propósito vital.
+ En las próximas 5,500 palabras, vamos a descodificar los mecanismos exactos de por qué te sientes como te sientes. Vamos a entender cómo el estrés crónico secuestra literalmente tu capacidad de pensar racionalmente, cómo tu microbiota intestinal dicta tu producción diaria de serotonina y cómo puedes utilizar la <strong>Neuroplasticidad Dirigida</strong> para esculpir físicamente un cerebro que sea resiliente por diseño consciente, no por puro azar evolutivo. El objetivo no es solo &quot;estar bien&quot;; es alcanzar la soberanía sobre tu propio hardware biológico para que tu mente sea tu mejor aliada en la construcción de tu propósito vital.
  </p>
  <p>
  La salud mental en 2026 es, fundamentalmente, una cuestión de ingeniería humana integral. No se trata de esperar a que la alegría &quot;llegue&quot; mágicamente, sino de construir las condiciones biológicas, psicológicas y ambientales exactas donde el florecimiento humano sea la consecuencia inevitable de tu sistema de vida. 
@@ -113,10 +113,10 @@ export default function GuiaBienestar() {
  <Brain className="w-8 h-8 text-indigo-600" /> 1. Neurobiología del Malestar: El Secuestro Límbico y la Poda Sináptica
  </h2>
  <p>
- Toda perturbación emocional es, en su nivel fundamental, un fenómeno de conductividad eléctrica y química en los circuitos de tu cerebro. La **Amígdala**, una estructura ancestral con forma de almendra diseñada para protegernos de los depredadores en la sabana, actúa hoy como tu radar de amenazas constante. Cuando detecta un peligro —que en 2026 suele ser simplemente un correo electrónico agresivo de un jefe o un comentario tóxico en redes sociales— dispara un &quot;Secuestro Amigdalino&quot;.
+ Toda perturbación emocional es, en su nivel fundamental, un fenómeno de conductividad eléctrica y química en los circuitos de tu cerebro. La <strong>Amígdala</strong>, una estructura ancestral con forma de almendra diseñada para protegernos de los depredadores en la sabana, actúa hoy como tu radar de amenazas constante. Cuando detecta un peligro —que en 2026 suele ser simplemente un correo electrónico agresivo de un jefe o un comentario tóxico en redes sociales— dispara un &quot;Secuestro Amigdalino&quot;.
  </p>
  <p>
- En este estado de emergencia biológica, el **Córtex Prefrontal** (la sede de la lógica, la moralidad, la paciencia y la planificación a largo plazo) queda literalmente desconectado del suministro energético principal. No es que &quot;no quieras&quot; pensar con serenidad; es que físicamente tu hardware te lo impide. El entrenamiento maestro se enfoca en la **Regulación Top-Down**: fortalecer las fibras inhibitorias neuronales que viajan desde el córtex a la amígdala para calmarla. Esto se logra mediante la práctica de la **Metacognición**: la capacidad de observar el pensamiento como un objeto sin identificarse con él. Al decirte a ti mismo &quot;estoy notando que mi sistema de alarma se ha activado ante este estímulo&quot;, recuperas instantáneamente parte de la soberanía cerebral.
+ En este estado de emergencia biológica, el <strong>Córtex Prefrontal</strong> (la sede de la lógica, la moralidad, la paciencia y la planificación a largo plazo) queda literalmente desconectado del suministro energético principal. No es que &quot;no quieras&quot; pensar con serenidad; es que físicamente tu hardware te lo impide. El entrenamiento maestro se enfoca en la <strong>Regulación Top-Down</strong>: fortalecer las fibras inhibitorias neuronales que viajan desde el córtex a la amígdala para calmarla. Esto se logra mediante la práctica de la <strong>Metacognición</strong>: la capacidad de observar el pensamiento como un objeto sin identificarse con él. Al decirte a ti mismo &quot;estoy notando que mi sistema de alarma se ha activado ante este estímulo&quot;, recuperas instantáneamente parte de la soberanía cerebral.
  </p>
  <p>
  Entender que tus emociones son &quot;señales de radar&quot; y no &quot;órdenes de ejecución&quot; es el primer paso crítico hacia la libertad. La neurociencia moderna nos demuestra que podemos cambiar físicamente la densidad de materia gris en el córtex prefrontal en tan solo 8 semanas de práctica meditativa sostenida, volviéndonos biológicamente más capaces de gestionar la incertidumbre del mundo actual.
@@ -128,10 +128,10 @@ export default function GuiaBienestar() {
  <HeartPulse className="w-8 h-8 text-indigo-600" /> 2. Psico-Neuro-Inmunología (PNI): El Cuerpo como Pantalla Mental
  </h2>
  <p>
- La **PNI** es la disciplina científica que estudia la comunicación bidireccional continua entre tus pensamientos, tu sistema nervioso, tu cascada hormonal y tu sistema inmunitario. Ya no es posible, bajo el estándar de 2026, tratar &quot;trastornos mentales&quot; de forma aislada sin analizar la inflamación sistémica del individuo. Un estado de estrés psicológico crónico eleva los niveles de cortisol, el cual, de manera sostenida, deprime tu sistema inmune y activa citoquinas pro-inflamatorias que viajan por el torrente sanguíneo.
+ La <strong>PNI</strong> es la disciplina científica que estudia la comunicación bidireccional continua entre tus pensamientos, tu sistema nervioso, tu cascada hormonal y tu sistema inmunitario. Ya no es posible, bajo el estándar de 2026, tratar &quot;trastornos mentales&quot; de forma aislada sin analizar la inflamación sistémica del individuo. Un estado de estrés psicológico crónico eleva los niveles de cortisol, el cual, de manera sostenida, deprime tu sistema inmune y activa citoquinas pro-inflamatorias que viajan por el torrente sanguíneo.
  </p>
  <p>
- Esta inflamación sistémica atraviesa la barrera hematoencefálica y causa lo que denominamos **Neuroinflamación**, la causa raíz biológica de la &quot;niebla mental&quot; (brain fog), la falta de motivación y la ansiedad generalizada. En 2026, el abordaje de la salud mental de élite comienza por la optimización de la salud intestinal. El 90% de la serotonina y el 50% de la dopamina circulante en nuestro sistema se regulan en comunicación directa con nuestro microbioma. Si tu intestino está irritado o es permeable, tu cerebro estará inflamado y tus emociones serán inestables. Para sanar tu mente, debes pacificar tu cuerpo.
+ Esta inflamación sistémica atraviesa la barrera hematoencefálica y causa lo que denominamos <strong>Neuroinflamación</strong>, la causa raíz biológica de la &quot;niebla mental&quot; (brain fog), la falta de motivación y la ansiedad generalizada. En 2026, el abordaje de la salud mental de élite comienza por la optimización de la salud intestinal. El 90% de la serotonina y el 50% de la dopamina circulante en nuestro sistema se regulan en comunicación directa con nuestro microbioma. Si tu intestino está irritado o es permeable, tu cerebro estará inflamado y tus emociones serán inestables. Para sanar tu mente, debes pacificar tu cuerpo.
  </p>
  <p>
  La PNI nos demuestra que un pensamiento de derrota o desesperanza debilita la eficacia de tus células T asesinas en cuestión de minutos. Por el contrario, un estado de gratitud genuina y conexión social profunda fortalece la inmunidad celular. Eres una unidad biológica indivisible: lo que ocurre en tu psique resuena en cada mitocondria de tus tejidos.
@@ -143,7 +143,7 @@ export default function GuiaBienestar() {
  <Activity className="w-8 h-8 text-indigo-600" /> 3. Teoría Polivagal: El Dial de tu Supervivencia biológica
  </h2>
  <p>
- Desarrollada por el Dr. Stephen Porges, la **Teoría Polivagal** es la piedra rosetta para comprender nuestra respuesta neurofisiológica ante el trauma, el estrés y la interacción social. Nuestro sistema nervioso autónomo no es simplemente un interruptor bimodal (calma/acción), sino una jerarquía de tres estados evolutivos:
+ Desarrollada por el Dr. Stephen Porges, la <strong>Teoría Polivagal</strong> es la piedra rosetta para comprender nuestra respuesta neurofisiológica ante el trauma, el estrés y la interacción social. Nuestro sistema nervioso autónomo no es simplemente un interruptor bimodal (calma/acción), sino una jerarquía de tres estados evolutivos:
  </p>
  <div className="bg-slate-50 p-10 rounded-[40px] border border-slate-200 mb-12 shadow-sm">
  <h4 className="font-black text-indigo-950 mb-6">La Jerarquía de la Respuesta Nerviosa:</h4>
@@ -163,7 +163,7 @@ export default function GuiaBienestar() {
  </ul>
  </div>
  <p>
- La maestría mental en 2026 no consiste en &quot;estar siempre en calma&quot;, sino en cultivar la **Flexibilidad Neurofisiológica**: la capacidad de navegar fluidamente entre estos estados según las exigencias reales del entorno. Utilizamos herramientas como el &quot;Freno Vagal&quot; —la regulación consciente de la exhalación lenta— para comunicarle físicamente a la amígdala que el peligro ha pasado y que es seguro volver al estado de conexión. Si dominas la interfaz de tu nervio vago, dominas la interfaz de tu realidad emocional.
+ La maestría mental en 2026 no consiste en &quot;estar siempre en calma&quot;, sino en cultivar la <strong>Flexibilidad Neurofisiológica</strong>: la capacidad de navegar fluidamente entre estos estados según las exigencias reales del entorno. Utilizamos herramientas como el &quot;Freno Vagal&quot; —la regulación consciente de la exhalación lenta— para comunicarle físicamente a la amígdala que el peligro ha pasado y que es seguro volver al estado de conexión. Si dominas la interfaz de tu nervio vago, dominas la interfaz de tu realidad emocional.
  </p>
  </section>
 
@@ -172,7 +172,7 @@ export default function GuiaBienestar() {
  <Users className="w-8 h-8 text-indigo-600" /> 6. Sistemas de Familia Interna (IFS): Tú eres un Sistema, no una Identidad Unica
  </h2>
  <p>
- Uno de los avances más revolucionarios en la psicología de las últimas décadas es el modelo **IFS** (Internal Family Systems). Este paradigma propone que nuestra mente no es una sola personalidad monolítica, sino un sistema dinámico de &quot;partes&quot; o sub-personalidades internas, cada una con su propia historia, miedos y objetivos. 
+ Uno de los avances más revolucionarios en la psicología de las últimas décadas es el modelo <strong>IFS</strong> (Internal Family Systems). Este paradigma propone que nuestra mente no es una sola personalidad monolítica, sino un sistema dinámico de &quot;partes&quot; o sub-personalidades internas, cada una con su propia historia, miedos y objetivos. 
  </p>
  <p>
  En el biohacking mental progresivo, identificamos tres roles principales en nuestro sistema interno: 
@@ -183,7 +183,7 @@ export default function GuiaBienestar() {
  <li><strong className="text-slate-900">Los Bomberos:</strong> Partes reactivas que &quot;apagan fuegos&quot; emocionales de forma impulsiva cuando un exiliado se despierta (adicciones, compras compulsivas, estallidos de ira, disociación extrema).</li>
  </ol>
  <p>
- La sanación real ocurre cuando conectamos con nuestro **Self** (el Ser esencial presente en todos nosotros), que posee las 8 &quot;Ces&quot;: Calma, Curiosidad, Compasión, Claridad, Confianza, Creatividad, Coraje y Conexión. El bienestar soberano es aprender a liderar tu familia interna desde el Self, validando la intención protectora de tus partes &quot;oscuras&quot; en lugar de luchar contra ellas. Cuando dejas de ser un campo de batalla interno y te conviertes en un sistema integrado, tu energía vital se multiplica.
+ La sanación real ocurre cuando conectamos con nuestro <strong>Self</strong> (el Ser esencial presente en todos nosotros), que posee las 8 &quot;Ces&quot;: Calma, Curiosidad, Compasión, Claridad, Confianza, Creatividad, Coraje y Conexión. El bienestar soberano es aprender a liderar tu familia interna desde el Self, validando la intención protectora de tus partes &quot;oscuras&quot; en lugar de luchar contra ellas. Cuando dejas de ser un campo de batalla interno y te conviertes en un sistema integrado, tu energía vital se multiplica.
  </p>
  </section>
 
@@ -192,10 +192,10 @@ export default function GuiaBienestar() {
  <ShieldCheck className="w-8 h-8 text-indigo-600" /> 7. Neuro-Longevidad: Blindando tu Hardware Cognitivo de por vida
  </h2>
  <p>
- Tu cerebro es un órgano biológico sujeto a la entropía y la degradación si no recibe mantenimiento proactivo. La **Salud Cognitiva** es la infraestructura base de tu felicidad. En 2026, optimizamos la producción de **BDNF** (Factor Neurotrófico Derivado del Cerebro), que actúa literalmente como el &quot;fertilizante&quot; de tus neuronas, facilitando la creación de nuevas conexiones sinápticas. El entrenamiento de fuerza, la exposición al calor (sauna) y el sueño profundo de calidad son los estimuladores más potentes del BDNF.
+ Tu cerebro es un órgano biológico sujeto a la entropía y la degradación si no recibe mantenimiento proactivo. La <strong>Salud Cognitiva</strong> es la infraestructura base de tu felicidad. En 2026, optimizamos la producción de <strong>BDNF</strong> (Factor Neurotrófico Derivado del Cerebro), que actúa literalmente como el &quot;fertilizante&quot; de tus neuronas, facilitando la creación de nuevas conexiones sinápticas. El entrenamiento de fuerza, la exposición al calor (sauna) y el sueño profundo de calidad son los estimuladores más potentes del BDNF.
  </p>
  <p>
- Además, el cerebro se limpia físicamente cada noche durante el sueño REM y No-REM a través del **Sistema Glinfático**. Si no priorizas tu descanso, las toxinas metabólicas se acumulan en tu tejido cerebral, causando irritabilidad, falta de enfoque y, a largo plazo, acelerando cuadros de demencia. No existe una mente sana en un cerebro biológicamente &quot;sucio&quot;. La higiene celular del cerebro es, por tanto, la primera línea de defensa de tu soberanía mental.
+ Además, el cerebro se limpia físicamente cada noche durante el sueño REM y No-REM a través del <strong>Sistema Glinfático</strong>. Si no priorizas tu descanso, las toxinas metabólicas se acumulan en tu tejido cerebral, causando irritabilidad, falta de enfoque y, a largo plazo, acelerando cuadros de demencia. No existe una mente sana en un cerebro biológicamente &quot;sucio&quot;. La higiene celular del cerebro es, por tanto, la primera línea de defensa de tu soberanía mental.
  </p>
  </section>
 
@@ -204,7 +204,7 @@ export default function GuiaBienestar() {
  <Sun className="w-8 h-8 text-indigo-600" /> 11. Logoterapia y el &quot;Para Qué&quot;: El Sentido como Escudo ante la Gravedad Vital
  </h2>
  <p>
- Como nos enseñó el psiquiatra Viktor Frankl tras sobrevivir a los campos de concentración, el ser humano es capaz de soportar casi cualquier &quot;cómo&quot; biológico si posee un &quot;para qué&quot; existencial sólido. El bienestar basado puramente en el placer efímero (hedonismo) es extremadamente frágil ante el sufrimiento inevitable que conlleva la vida humana. Sin embargo, el bienestar basado en la búsqueda de sentido (**Eudaimonía**) es una fuerza inquebrantable.
+ Como nos enseñó el psiquiatra Viktor Frankl tras sobrevivir a los campos de concentración, el ser humano es capaz de soportar casi cualquier &quot;cómo&quot; biológico si posee un &quot;para qué&quot; existencial sólido. El bienestar basado puramente en el placer efímero (hedonismo) es extremadamente frágil ante el sufrimiento inevitable que conlleva la vida humana. Sin embargo, el bienestar basado en la búsqueda de sentido (<strong>Eudaimonía</strong>) es una fuerza inquebrantable.
  </p>
  <p>
  Cultivar una misión de vida que trascienda tus propias necesidades individuales inmediatas actúa como un protector biológico real contra el impacto del estrés oxidativo. Las personas con un fuerte propósito vital viven estadísticamente más años, poseen sistemas inmunitarios más competentes y se recuperan con una velocidad asombrosa de las crisis depresivas. En la era actual de la IA y el posible desplazamiento del valor laboral tradicional, encontrar tu &quot;Ikigai&quot; o tu propósito sagrado ya no es un lujo de filósofos; es una estrategia de supervivencia psicológica de elite. El vacío existencial es la pandemia silenciosa de 2026; el propósito consciente es el único antídoto duradero.
@@ -387,7 +387,7 @@ export default function GuiaBienestar() {
  },
  { 
  q: "¿Cómo manejo el sentimiento de culpa que me paraliza?", 
- a: "Debes distinguir entre la **Culpa Saludable** (una señal de que has roto tus propios valores y necesitas realizar una reparación activa) y la **Culpa Tóxica** (un mecanismo de castigo de una parte Gerente que te hace sentir 'malo' por el simple hecho de ser humano). La reparación activa disuelve la primera; la autocompasión desde el Self disuelve la segunda." 
+ a: "Debes distinguir entre la <strong>Culpa Saludable</strong> (una señal de que has roto tus propios valores y necesitas realizar una reparación activa) y la <strong>Culpa Tóxica</strong> (un mecanismo de castigo de una parte Gerente que te hace sentir 'malo' por el simple hecho de ser humano). La reparación activa disuelve la primera; la autocompasión desde el Self disuelve la segunda." 
  },
  { 
  q: "¿Es la felicidad una meta a alcanzar algún día?", 
@@ -427,14 +427,14 @@ export default function GuiaBienestar() {
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  La Mente es un Jardín, <br className="hidden md:block" /> la Consciencia es el Jardinero
  </h2>
  <p className="text-indigo-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que el ruido y la ansiedad algorítmica del mundo moderno ahoguen tu voz interior y tu paz biológica. Cultiva tu jardín mental con paciencia, protege tu hardware biológico con disciplina y vive con una coherencia que ilumine a los que te rodean. Tu soberanía mental es el regalo más grande que puedes hacerte a ti mismo y a la humanidad. AldiaDeTodo te ofrece los planos maestros; la libertad real es tuya para habitarla.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-indigo-100 text-[10px] font-black uppercase tracking-widest pl-4">

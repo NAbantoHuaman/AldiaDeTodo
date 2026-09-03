@@ -127,47 +127,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SECTION: Featured Guides */}
-      <section className="mb-24 bg-slate-50 -mx-4 px-4 py-20 rounded-[60px] border-y border-slate-100">
-        <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-2 h-2 bg-indigo-600 rounded-full"></span>
-                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em]">Colección Principal</span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter font-outfit">
-                Guías Maestras
-              </h2>
-            </div>
-            <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-600 hover:gap-4 transition-all">
-              Explorar todas las guías <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: "Ahorro e Inversión", slug: "como-ahorrar-dinero", icon: TrendingUp, color: "text-emerald-500", bg: "bg-emerald-50", desc: "Estrategias probadas para construir hábitos financieros saludables, crear un fondo de emergencia y dar tus primeros pasos en inversión." },
-              { title: "Python Moderno 2026", slug: "python-moderno", icon: Terminal, color: "text-indigo-500", bg: "bg-indigo-50", desc: "Domina Python en la era de la IA: tipos estáticos, agentes autónomos, y las mejores prácticas del ecosistema actual." },
-              { title: "Bienestar Mental", slug: "bienestar-mental", icon: Heart, color: "text-rose-500", bg: "bg-rose-50", desc: "Técnicas basadas en psicología para manejar el estrés diario, construir resiliencia emocional y mejorar tu salud mental." },
-              { title: "Hábitos Productivos", slug: "habitos-productivos", icon: Sparkles, color: "text-amber-500", bg: "bg-amber-50", desc: "Rutinas y sistemas de las personas más exitosas del mundo. Frameworks para crear hábitos que perduren." }
-            ].map(g => (
-              <Link key={g.slug} href={`/guias/${g.slug}`} className="group bg-white p-8 rounded-[32px] border border-slate-100 hover:border-indigo-100 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-2 transition-all">
-                <div className={`w-12 h-12 ${g.bg} ${g.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <g.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-black text-slate-900 mb-2 font-outfit group-hover:text-indigo-600 transition-colors">{g.title}</h3>
-                <p className="text-xs text-slate-500 font-medium mb-0 tracking-tight leading-relaxed line-clamp-2">{g.desc}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Spacing between sections */}
-      <div className="mb-16"></div>
-
-      {/* SECTION 2: Two Columns — More Originals + News Sidebar */}
+      {/* SECTION 2: Two Columns — Exploración Profunda + Sidebar de Guías */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
         
         {/* Left: More Original Articles (8 cols) */}

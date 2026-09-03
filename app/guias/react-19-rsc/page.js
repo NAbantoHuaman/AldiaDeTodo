@@ -33,7 +33,7 @@ export default function GuiaReact() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-indigo-50 to-white py-24 border-b border-indigo-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaReact() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En 2026, la frontera entre el Front-end y el Back-end ha desaparecido. Con la estandarización de los **React Server Components (RSC)** y las **Server Actions**, React se ha convertido en un framework &quot;full-stack nativo&quot;. Ya no enviamos megabytes de JavaScript al navegador; enviamos resultados de cómputo procesados en el servidor, manteniendo la interactividad fluida de siempre. Esta guía enciclopédica desglosa las entrañas de React 19 y Next.js 16 para que domines la arquitectura de software web de la próxima década.
+ En 2026, la frontera entre el Front-end y el Back-end ha desaparecido. Con la estandarización de los <strong>React Server Components (RSC)</strong> y las <strong>Server Actions</strong>, React se ha convertido en un framework &quot;full-stack nativo&quot;. Ya no enviamos megabytes de JavaScript al navegador; enviamos resultados de cómputo procesados en el servidor, manteniendo la interactividad fluida de siempre. Esta guía enciclopédica desglosa las entrañas de React 19 y Next.js 16 para que domines la arquitectura de software web de la próxima década.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,27 +96,31 @@ export default function GuiaReact() {
  <Cpu className="w-8 h-8 text-indigo-600" /> 1. React Compiler: El Fin de useMemo
  </h2>
  <p>
- React 19 introduce el **React Compiler** (anteriormente React Forget). Históricamente, debíamos optimizar manualmente el rendimiento usando `useMemo`, `useCallback` y `memo`. Esto era propenso a errores y aumentaba la complejidad del código. El nuevo compilador analiza el árbol de componentes y inyecta automáticamente la memorización necesaria. En 2026, escribir código React &quot;sucio&quot; es casi imposible: el compilador garantiza que solo los componentes que realmente han cambiado se re-rendericen, logrando un rendimiento que antes requería horas de micro-optimización manual.
+ React 19 introduce el <strong>React Compiler</strong> (anteriormente React Forget). Históricamente, debíamos optimizar manualmente el rendimiento usando `useMemo`, `useCallback` y `memo`. Esto era propenso a errores y aumentaba la complejidad del código. El nuevo compilador analiza el árbol de componentes y inyecta automáticamente la memorización necesaria. En 2026, escribir código React &quot;sucio&quot; es casi imposible: el compilador garantiza que solo los componentes que realmente han cambiado se re-rendericen, logrando un rendimiento que antes requería horas de micro-optimización manual.
  </p>
 
  <h2 id="rsc" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-indigo-600" /> 2. Server Components (RSC): Cero JS en el Cliente
  </h2>
  <p>
- Los RSC son componentes que se ejecutan **solo** en el servidor. 
- - **Eliminación de dependencias:** Si usas una librería pesada como `moment.js` o `marked` en un RSC, el código de esa librería nunca se descarga en el navegador del usuario. 
- - **Acceso directo a datos:** Haz `db.query()` directamente dentro del componente. 
- - **Serialización:** Los RSC envían al cliente un stream de datos plano (Payload RSC) que React usa para &quot;pintar&quot; la UI sin necesidad de ejecutar lógica pesada. Es la muerte oficial del &quot;Loading Spinner&quot; infinito.
- </p>
+Los RSC son componentes que se ejecutan <strong>solo</strong> en el servidor.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Eliminación de dependencias:</strong> Si usas una librería pesada como `moment.js` o `marked` en un RSC, el código de esa librería nunca se descarga en el navegador del usuario.</li>
+  <li><strong>Acceso directo a datos:</strong> Haz `db.query()` directamente dentro del componente.</li>
+  <li><strong>Serialización:</strong> Los RSC envían al cliente un stream de datos plano (Payload RSC) que React usa para &quot;pintar&quot; la UI sin necesidad de ejecutar lógica pesada. Es la muerte oficial del &quot;Loading Spinner&quot; infinito.</li>
+</ul>
 
  <h2 id="actions" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-indigo-600" /> 3. Server Actions: Mutaciones 2.0
  </h2>
  <p>
- React 19 trata las mutaciones de datos como ciudadanos de primera clase. Con las **Server Actions**, puedes definir una función en el servidor e invocarla directamente desde un formulario o un botón en el cliente. 
- - **useActionState:** Reemplaza al antiguo `useFormState`. Maneja el estado de la acción (loading, error, success) de forma automática.
- - **Invocación programática:** Puedes llamar a una acción desde cualquier parte del código, garantizando que los datos sean validados y persistidos en el servidor sin exponer la lógica al cliente.
- </p>
+React 19 trata las mutaciones de datos como ciudadanos de primera clase. Con las <strong>Server Actions</strong>, puedes definir una función en el servidor e invocarla directamente desde un formulario o un botón en el cliente.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>useActionState:</strong> Reemplaza al antiguo `useFormState`. Maneja el estado de la acción (loading, error, success) de forma automática.</li>
+  <li><strong>Invocación programática:</strong> Puedes llamar a una acción desde cualquier parte del código, garantizando que los datos sean validados y persistidos en el servidor sin exponer la lógica al cliente.</li>
+</ul>
 
  <h2 id="optimistic" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-indigo-600" /> 4. useOptimistic para UX Instantánea
@@ -129,10 +133,12 @@ export default function GuiaReact() {
  <Globe className="w-8 h-8 text-indigo-600" /> 5. Streaming & Suspense Patterns
  </h2>
  <p>
- El renderizado progresivo permite que Next.js envíe el HTML al cliente en &quot;pedazos&quot; (chunks). 
- - **Skeleton Screens:** Usa `{`<Suspense fallback={<Skeleton />}>`}` para mostrar una versión desvanecida de la UI mientras los datos viajan.
- - **Selective Hydration:** React prioriza hidratar primero los componentes con los que el usuario está interactuando, ignorando el resto hasta que sea necesario. Esto hace que las páginas sean interactivas antes de que todo el JS se haya descargado.
- </p>
+El renderizado progresivo permite que Next.js envíe el HTML al cliente en &quot;pedazos&quot; (chunks).
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Skeleton Screens:</strong> Usa `{`<Suspense fallback={<Skeleton />}>`}` para mostrar una versión desvanecida de la UI mientras los datos viajan.</li>
+  <li><strong>Selective Hydration:</strong> React prioriza hidratar primero los componentes con los que el usuario está interactuando, ignorando el resto hasta que sea necesario. Esto hace que las páginas sean interactivas antes de que todo el JS se haya descargado.</li>
+</ul>
 
  <h2 id="ppr" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <History className="w-8 h-8 text-indigo-600" /> 9. Next.js 16: Partial Prerendering (PPR)
@@ -200,14 +206,14 @@ export default function GuiaReact() {
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Construye la Siguiente <br className="hidden md:block" /> Generación de la Web
  </h2>
  <p className="text-indigo-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  La arquitectura híbrida es el nuevo estándar. No te limites a mover píxeles; aprende a orquestar el flujo de datos entre el servidor y el cliente con la elegancia y potencia de React 19.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-indigo-100 text-[10px] font-black uppercase tracking-widest pl-4">

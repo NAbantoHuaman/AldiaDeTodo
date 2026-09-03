@@ -33,7 +33,7 @@ export default function GuiaDevSecOps() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-slate-50 to-white py-24 border-b border-slate-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaDevSecOps() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En una era de despliegues continuos, orquestación masiva y ataques automatizados por IA, la vieja "seguridad de perímetro" ha muerto. Hemos entrado en la era de **DevSecOps**, donde la seguridad se integra de forma nativa en el pipeline de CI/CD. A continuación, vamos a diseccionar la cultura de responsabilidad compartida (Shift Left), las técnicas de análisis estático y dinámico (SAST/DAST), la protección de la cadena de suministro de software (SCA y SBOM), la gobernanza mediante Policy as Code con OPA, y la arquitectura Zero Trust en entornos Cloud Native. 
+ En una era de despliegues continuos, orquestación masiva y ataques automatizados por IA, la vieja "seguridad de perímetro" ha muerto. Hemos entrado en la era de <strong>DevSecOps</strong>, donde la seguridad se integra de forma nativa en el pipeline de CI/CD. A continuación, vamos a diseccionar la cultura de responsabilidad compartida (Shift Left), las técnicas de análisis estático y dinámico (SAST/DAST), la protección de la cadena de suministro de software (SCA y SBOM), la gobernanza mediante Policy as Code con OPA, y la arquitectura Zero Trust en entornos Cloud Native. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,17 +96,17 @@ export default function GuiaDevSecOps() {
  <Scale className="w-8 h-8 text-slate-600" /> 1. Cultura: La Responsabilidad Compartida
  </h2>
  <p>
- DevSecOps no es un conjunto de herramientas; es un cambio filosófico. El concepto de **Shift Left** busca mover la seguridad a la fase de diseño y codificación, en lugar de ser un control de calidad al final del proceso. En 2026, los desarrolladores son capacitados como la primera línea de defensa (Security Champions). 
+ DevSecOps no es un conjunto de herramientas; es un cambio filosófico. El concepto de <strong>Shift Left</strong> busca mover la seguridad a la fase de diseño y codificación, en lugar de ser un control de calidad al final del proceso. En 2026, los desarrolladores son capacitados como la primera línea de defensa (Security Champions). 
  </p>
  <p>
- La seguridad ya no es el equipo que dice "no"; es el equipo que construye los **Guardrails** (raíles de seguridad) para que el desarrollo corra rápido y seguro. Si el pipeline es el tren, la seguridad debe ser el sistema de señales y no el freno de emergencia. La única forma de escalar en la nube es automatizando la confianza.
+ La seguridad ya no es el equipo que dice "no"; es el equipo que construye los <strong>Guardrails</strong> (raíles de seguridad) para que el desarrollo corra rápido y seguro. Si el pipeline es el tren, la seguridad debe ser el sistema de señales y no el freno de emergencia. La única forma de escalar en la nube es automatizando la confianza.
  </p>
 
  <h2 id="sast" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Search className="w-8 h-8 text-slate-600" /> 2. SAST: Análisis Estático de Grado Atómico
  </h2>
  <p>
- El **SAST (Static Application Security Testing)** analiza el código fuente sin ejecutarlo, buscando vulnerabilidades estructurales. En 2026, las herramientas de élite como CodeQL o SonarQube no solo buscan patrones de texto; analizan el **Árbol de Sintaxis Abstracta (AST)** y el flujo de datos para detectar inyecciones SQL, ataques XSS o desbordamientos de búfer en milisegundos. 
+ El <strong>SAST (Static Application Security Testing)</strong> analiza el código fuente sin ejecutarlo, buscando vulnerabilidades estructurales. En 2026, las herramientas de élite como CodeQL o SonarQube no solo buscan patrones de texto; analizan el <strong>Árbol de Sintaxis Abstracta (AST)</strong> y el flujo de datos para detectar inyecciones SQL, ataques XSS o desbordamientos de búfer en milisegundos. 
  </p>
  <p>
  Integrar el SAST directamente en el IDE del desarrollador permite corregir errores antes de que el código llegue siquiera al control de versiones. Es cirugía preventiva para tu software.
@@ -116,40 +116,42 @@ export default function GuiaDevSecOps() {
  <Box className="w-8 h-8 text-slate-600" /> 3. SCA: Blindando la Cadena de Suministro
  </h2>
  <p>
- El 90% de una aplicación moderna son librerías de terceros (NPM, PyPI, Go Modules). El ataque de **Supply Chain** (como el de Log4j) es la mayor amenaza de nuestra década. El **SCA (Software Composition Analysis)** escanea cada dependencia buscando vulnerabilidades conocidas (CVEs) y licencias incompatibles. 
+ El 90% de una aplicación moderna son librerías de terceros (NPM, PyPI, Go Modules). El ataque de <strong>Supply Chain</strong> (como el de Log4j) es la mayor amenaza de nuestra década. El <strong>SCA (Software Composition Analysis)</strong> escanea cada dependencia buscando vulnerabilidades conocidas (CVEs) y licencias incompatibles. 
  </p>
  <p>
- En 2026, generar una **SBOM (Software Bill of Materials)** es obligatorio por cumplimiento legal en muchos sectores. Es la lista de ingredientes de tu software; si un ingrediente se vuelve tóxico, debes poder localizarlo en segundos en todas tus aplicaciones.
+ En 2026, generar una <strong>SBOM (Software Bill of Materials)</strong> es obligatorio por cumplimiento legal en muchos sectores. Es la lista de ingredientes de tu software; si un ingrediente se vuelve tóxico, debes poder localizarlo en segundos en todas tus aplicaciones.
  </p>
 
  <h2 id="dast" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-slate-600" /> 4. DAST vs IAST: Pruebas en Tiempo Real
  </h2>
  <p>
- Mientras el SAST mira el código, el **DAST (Dynamic Analysis)** ataca la aplicación en ejecución como lo haría un hacker real. No tiene acceso al código, solo a las respuestas del servidor. 
+ Mientras el SAST mira el código, el <strong>DAST (Dynamic Analysis)</strong> ataca la aplicación en ejecución como lo haría un hacker real. No tiene acceso al código, solo a las respuestas del servidor. 
  </p>
  <p>
- La evolución pro es el **IAST (Interactive Analysis)**, que vive dentro de la aplicación durante los tests de QA. Combina lo mejor de ambos mundos: ve el código que se ejecuta y cómo reacciona la red a los ataques. Es la forma más precisa de detectar vulnerabilidades de lógica de negocio que un escáner estático nunca vería.
+ La evolución pro es el <strong>IAST (Interactive Analysis)</strong>, que vive dentro de la aplicación durante los tests de QA. Combina lo mejor de ambos mundos: ve el código que se ejecuta y cómo reacciona la red a los ataques. Es la forma más precisa de detectar vulnerabilidades de lógica de negocio que un escáner estático nunca vería.
  </p>
 
  <h2 id="gates" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-slate-600" /> 5. Pipeline Gates: El Embudo de Calidad Blindado
  </h2>
  <p>
- Tu pipeline de CI/CD debe ser un embudo de calidad implacable. 
- - **Pre-commit:** Linters de secretos para que ninguna API Key llegue a Git. 
- - **Unit Tests:** Cobertura de tests de seguridad unitarios. 
- - **Security Gates:** Si el escáner detecta una vulnerabilidad "Critical", el building se cancela automáticamente. 
- </p>
+Tu pipeline de CI/CD debe ser un embudo de calidad implacable.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Pre-commit:</strong> Linters de secretos para que ninguna API Key llegue a Git.</li>
+  <li><strong>Unit Tests:</strong> Cobertura de tests de seguridad unitarios.</li>
+  <li><strong>Security Gates:</strong> Si el escáner detecta una vulnerabilidad "Critical", el building se cancela automáticamente.</li>
+</ul>
  <p>
- En 2026, no permitimos que el código llegue a producción si no cumple con el **SLA de Seguridad** definido en las políticas de la empresa. La automatización es el único juez justo.
+ En 2026, no permitimos que el código llegue a producción si no cumple con el <strong>SLA de Seguridad</strong> definido en las políticas de la empresa. La automatización es el único juez justo.
  </p>
 
  <h2 id="policy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Shield className="w-8 h-8 text-slate-600" /> 6. Policy as Code: OPA y la Gobernanza Algorítmica
  </h2>
  <p>
- Las reglas de seguridad no deben estar en un PDF; deben estar en código ejecutable. Mediante **OPA (Open Policy Agent)** o Kyverno, definimos políticas que se aplican a Kubernetes, AWS o Terraform. 
+ Las reglas de seguridad no deben estar en un PDF; deben estar en código ejecutable. Mediante <strong>OPA (Open Policy Agent)</strong> o Kyverno, definimos políticas que se aplican a Kubernetes, AWS o Terraform. 
  </p>
  <p>
  "Ningún bucket de S3 puede ser público", "Ningún contenedor puede correr con privilegios de root". Estas reglas se validan en el pipeline: si el desarrollador intenta desplegar algo que viole la política, el sistema rechaza el despliegue y explica por qué. Es seguridad con guante de seda pero puño de hierro.
@@ -159,47 +161,49 @@ export default function GuiaDevSecOps() {
  <Lock className="w-8 h-8 text-slate-600" /> 7. Secrets Management: Del Vault a la Inyección Dinámica
  </h2>
  <p>
- Guardar claves en archivos `.env` es una negligencia en 2026. Usamos **HashiCorp Vault** o alternativas nativas de nube. Los secretos no existen en repositorios; se inyectan en memoria en el momento del arranque del pod. 
+ Guardar claves en archivos `.env` es una negligencia en 2026. Usamos <strong>HashiCorp Vault</strong> o alternativas nativas de nube. Los secretos no existen en repositorios; se inyectan en memoria en el momento del arranque del pod. 
  </p>
  <p>
- La maestría total se alcanza con los **Secretos Dinámicos**: Vault genera una contraseña temporal para la base de datos que solo dura 1 hora y se borra sola. Si un hacker entra en tu aplicación, su acceso tendrá fecha de caducidad antes de que pueda hacer daño.
+ La maestría total se alcanza con los <strong>Secretos Dinámicos</strong>: Vault genera una contraseña temporal para la base de datos que solo dura 1 hora y se borra sola. Si un hacker entra en tu aplicación, su acceso tendrá fecha de caducidad antes de que pueda hacer daño.
  </p>
 
  <h2 id="iac" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Terminal className="w-8 h-8 text-slate-600" /> 8. IaC Security: Terraform a Prueba de Balas
  </h2>
  <p>
- La infraestructura es código, y el código tiene bugs. Herramientas como **Checkov** o **Terrascan** escanean tus archivos de Terraform antes de aplicarlos. Detectan configuraciones peligrosas ("Misconfiguration") que son la causa del 70% de las filtraciones de datos en la nube. Blindar la infraestructura antes de que el servidor empiece a correr es el pilar de un pipeline DevSecOps moderno.
+ La infraestructura es código, y el código tiene bugs. Herramientas como <strong>Checkov</strong> o <strong>Terrascan</strong> escanean tus archivos de Terraform antes de aplicarlos. Detectan configuraciones peligrosas ("Misconfiguration") que son la causa del 70% de las filtraciones de datos en la nube. Blindar la infraestructura antes de que el servidor empiece a correr es el pilar de un pipeline DevSecOps moderno.
  </p>
 
  <h2 id="containers" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-slate-600" /> 9. Container Security: De Trivy a Cosign
  </h2>
  <p>
- Un contenedor es una caja negra peligrosa. 
- - **Vulnerability Scanning:** Herramientas como Trivy escanean la imagen del contenedor buscando parches de seguridad pendientes en el SO base. 
- - **Image Signing (Cosign):** Firmas digitalmente la imagen que has validado en el pipeline. El cluster de Kubernetes se configura para que *solo* acepte imágenes firmadas por tu pipeline. Esto evita ataques de intercambio de imagen en el registro.
- </p>
+Un contenedor es una caja negra peligrosa.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Vulnerability Scanning:</strong> Herramientas como Trivy escanean la imagen del contenedor buscando parches de seguridad pendientes en el SO base.</li>
+  <li><strong>Image Signing (Cosign):</strong> Firmas digitalmente la imagen que has validado en el pipeline. El cluster de Kubernetes se configura para que *solo* acepte imágenes firmadas por tu pipeline. Esto evita ataques de intercambio de imagen en el registro.</li>
+</ul>
 
  <h2 id="supply-chain" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Trophy className="w-8 h-8 text-slate-600" /> 10. Supply Chain Security y el estándar SLSA
  </h2>
  <p>
- No basta con que el código sea seguro; el pipeline mismo debe serlo. El estándar **SLSA (Supply-chain Levels for Software Artifacts)** define niveles de seguridad para asegurar que el binario que descargas es exactamente el que se compiló a partir del código verificado. Implementar orígenes de confianza y atestaciones digitales es la frontera final de la ingeniería DevSecOps en 2026.
+ No basta con que el código sea seguro; el pipeline mismo debe serlo. El estándar <strong>SLSA (Supply-chain Levels for Software Artifacts)</strong> define niveles de seguridad para asegurar que el binario que descargas es exactamente el que se compiló a partir del código verificado. Implementar orígenes de confianza y atestaciones digitales es la frontera final de la ingeniería DevSecOps en 2026.
  </p>
 
  <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Eye className="w-8 h-8 text-slate-600" /> 11. Observabilidad y Zero Trust en Runtime
  </h2>
  <p>
- La seguridad no termina en el despliegue. Operamos bajo el paradigma de **Assume Breach** (Asume que ya han entrado). La observabilidad de seguridad monitoriza comportamientos anómalos en tiempo real: un pod intentando hablar con una base de datos externa, un cambio inesperado en el sistema de archivos del contenedor o una llamada a una IP sospechosa en el extranjero. El **Zero Trust** dicta que nadie es de confianza, ni siquiera dentro de la red corporativa.
+ La seguridad no termina en el despliegue. Operamos bajo el paradigma de <strong>Assume Breach</strong> (Asume que ya han entrado). La observabilidad de seguridad monitoriza comportamientos anómalos en tiempo real: un pod intentando hablar con una base de datos externa, un cambio inesperado en el sistema de archivos del contenedor o una llamada a una IP sospechosa en el extranjero. El <strong>Zero Trust</strong> dicta que nadie es de confianza, ni siquiera dentro de la red corporativa.
  </p>
 
  <h2 id="incident" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-slate-600" /> 12. Respuesta Automatizada: El Futuro del SOAR
  </h2>
  <p>
- En 2026, la IA no solo detecta ataques, los detiene. El **SOAR (Security Orchestration, Automation and Response)** permite que, ante una amenaza clara, el sistema tome acciones automáticas: aislar un nodo de Kubernetes, rotar todas las llaves de API comprometidas o desplegar un parche de emergencia sin intervención humana en segundos. La velocidad de respuesta es la única diferencia entre un incidente menor y un desastre nacional.
+ En 2026, la IA no solo detecta ataques, los detiene. El <strong>SOAR (Security Orchestration, Automation and Response)</strong> permite que, ante una amenaza clara, el sistema tome acciones automáticas: aislar un nodo de Kubernetes, rotar todas las llaves de API comprometidas o desplegar un parche de emergencia sin intervención humana en segundos. La velocidad de respuesta es la única diferencia entre un incidente menor y un desastre nacional.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
@@ -264,17 +268,17 @@ export default function GuiaDevSecOps() {
  {/* Author E-E-A-T Section */}
  <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
+ <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  La Seguridad es <br className="hidden md:block" /> un Algoritmo, no un Recelo
  </h2>
  <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la brecha de mañana sea el error que ignoraste hoy. Automatiza la integridad, democratiza la seguridad y construye software que merezca la confianza de tus usuarios. AldiaDeTodo te da los planos; el blindaje es cosa tuya.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-slate-400 text-[10px] font-black uppercase tracking-widest pl-4">

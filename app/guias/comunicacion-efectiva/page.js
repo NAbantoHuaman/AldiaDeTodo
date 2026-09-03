@@ -34,7 +34,7 @@ export default function GuiaComunicacion() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-blue-50 to-white py-24 border-b border-blue-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -62,7 +62,7 @@ export default function GuiaComunicacion() {
  <section className="mb-20">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Revolución de la Conexión Humana</h2>
  <p>
- La comunicación ha evolucionado. Ya no se trata simplemente de la transmisión lineal de información de un emisor a un receptor. En 2026, entendemos la comunicación como un **fenómeno cuántico de resonancia emocional**. Cada interacción que tenemos deja una huella neuroquímica en nuestro interlocutor. Entender cómo gestionar esa huella es la diferencia entre ser un ruido más en la multitud o convertirte en un líder de pensamiento y acción.
+ La comunicación ha evolucionado. Ya no se trata simplemente de la transmisión lineal de información de un emisor a un receptor. En 2026, entendemos la comunicación como un <strong>fenómeno cuántico de resonancia emocional</strong>. Cada interacción que tenemos deja una huella neuroquímica en nuestro interlocutor. Entender cómo gestionar esa huella es la diferencia entre ser un ruido más en la multitud o convertirte en un líder de pensamiento y acción.
  </p>
  <p>
  Esta guía ha sido diseñada para llevarte desde los fundamentos biológicos de por qué nos comunicamos, pasando por las tácticas de negociación de élite de instituciones como Harvard y el FBI, hasta las nuevas fronteras de la comunicación mediada por Inteligencia Artificial. No importa si eres un CEO, un padre de familia, un vendedor o un programador; tu capacidad de influir en el mundo está limitada directamente por tu capacidad de comunicar tu visión. 
@@ -113,15 +113,15 @@ export default function GuiaComunicacion() {
  <Brain className="w-8 h-8 text-blue-600" /> 1. La Neurobiología de la Influencia: Hackeando el Sistema Límbico
  </h2>
  <p>
- Toda comunicación exitosa ocurre primero en el sistema endocrino, mucho antes de que las palabras lleguen al córtex prefrontal para ser analizadas. Cuando dos seres humanos interactúan, sus cerebros entran en un estado de **Sincronía Neuronal** facilitado por las **Neuronas Espejo**. Este sistema, descubierto por el equipo de Giacomo Rizzolatti, es lo que nos permite &quot;sentir&quot; lo que el otro siente.
+ Toda comunicación exitosa ocurre primero en el sistema endocrino, mucho antes de que las palabras lleguen al córtex prefrontal para ser analizadas. Cuando dos seres humanos interactúan, sus cerebros entran en un estado de <strong>Sincronía Neuronal</strong> facilitado por las <strong>Neuronas Espejo</strong>. Este sistema, descubierto por el equipo de Giacomo Rizzolatti, es lo que nos permite &quot;sentir&quot; lo que el otro siente.
  </p>
  <p>
  En la comunicación maestra, gestionamos tres sustancias químicas clave en la habitación:
  </p>
  <ul>
- <li>**Oxitocina:** Es el pegamento de la confianza. Se libera mediante el contacto visual suave, el uso del nombre del interlocutor y la vulnerabilidad compartida. Un líder que genera oxitocina crea equipos leales que irían al fin del mundo por la visión común.</li>
- <li>**Cortisol:** La hormona del estrés. Se dispara ante el lenguaje corporal agresivo, el tono de voz alto o el sarcasmo. El cortisol cierra las capacidades creativas del interlocutor. Si generas miedo, pierdes la inteligencia del otro.</li>
- <li>**Dopamina:** La hormona de la novedad y la recompensa. Se activa mediante el storytelling intrigante y el reconocimiento genuino. Mantener altos niveles de dopamina es lo que garantiza que tu audiencia no mire el móvil mientras hablas.</li>
+ <li><strong>Oxitocina:</strong> Es el pegamento de la confianza. Se libera mediante el contacto visual suave, el uso del nombre del interlocutor y la vulnerabilidad compartida. Un líder que genera oxitocina crea equipos leales que irían al fin del mundo por la visión común.</li>
+ <li><strong>Cortisol:</strong> La hormona del estrés. Se dispara ante el lenguaje corporal agresivo, el tono de voz alto o el sarcasmo. El cortisol cierra las capacidades creativas del interlocutor. Si generas miedo, pierdes la inteligencia del otro.</li>
+ <li><strong>Dopamina:</strong> La hormona de la novedad y la recompensa. Se activa mediante el storytelling intrigante y el reconocimiento genuino. Mantener altos niveles de dopamina es lo que garantiza que tu audiencia no mire el móvil mientras hablas.</li>
  </ul>
  <p>
  Tu tarea no es solo &quot;hablar&quot;, sino ser un DJ bioquímico. Debes saber cuándo bajar el cortisol de una sala tensa mediante el humor o la calma, y cuándo elevar la oxitocina para cerrar un trato basado en la integridad. El gran comunicador entiende que el cuerpo del otro es su tablero de control.
@@ -136,14 +136,14 @@ export default function GuiaComunicacion() {
  La mayoría de la gente no escucha para comprender; escuchan para responder. La atención es el recurso más escaso en 2026, y regalar tu atención total es el mayor acto de generosidad que existe. Clasificamos la escucha en cinco profundidades técnicas que debes dominar:
  </p>
  <ol>
- <li>**Nivel 1: Escucha Biográfica.** El nivel más bajo. Escuchas desde tu propia historia. &quot;Ah, a mí también me pasó...&quot;. Es egocéntrica y rompe la conexión.</li>
- <li>**Nivel 2: Escucha Informativa.** Buscas datos. Útil para tareas técnicas pero fría emocionalmente. &quot;¿A qué hora ocurrió?&quot;.</li>
- <li>**Nivel 3: Escucha Enfocada.** Atención total a las palabras pero sin contexto emocional. Es una escucha &quot;de cabeza&quot;.</li>
- <li>**Nivel 4: Escucha Empática.** El nivel de la conexión. Escuchas el corazón. Detectas la emoción detrás de la palabra. &quot;Pareces frustrado por esto, ¿verdad?&quot;.</li>
- <li>**Nivel 5: Escucha Generativa.** El nivel maestro. Escuchas el potencial. No solo oyes lo que dicen, sino lo que *están tratando de llegar a decir*. Eres un partero de las ideas del otro.</li>
+ <li><strong>Nivel 1: Escucha Biográfica.</strong> El nivel más bajo. Escuchas desde tu propia historia. &quot;Ah, a mí también me pasó...&quot;. Es egocéntrica y rompe la conexión.</li>
+ <li><strong>Nivel 2: Escucha Informativa.</strong> Buscas datos. Útil para tareas técnicas pero fría emocionalmente. &quot;¿A qué hora ocurrió?&quot;.</li>
+ <li><strong>Nivel 3: Escucha Enfocada.</strong> Atención total a las palabras pero sin contexto emocional. Es una escucha &quot;de cabeza&quot;.</li>
+ <li><strong>Nivel 4: Escucha Empática.</strong> El nivel de la conexión. Escuchas el corazón. Detectas la emoción detrás de la palabra. &quot;Pareces frustrado por esto, ¿verdad?&quot;.</li>
+ <li><strong>Nivel 5: Escucha Generativa.</strong> El nivel maestro. Escuchas el potencial. No solo oyes lo que dicen, sino lo que *están tratando de llegar a decir*. Eres un partero de las ideas del otro.</li>
  </ol>
  <p>
- La herramienta definitiva de la escucha nivel 5 es el **Etiquetado Táctico** (técnica de Chris Voss, negociador del FBI). En lugar de preguntar &quot;¿Por qué estás enfadado?&quot; (que suena a interrogatorio), di &quot;Parece que hay algo en esta propuesta que no te termina de encajar...&quot;. Esta etiqueta permite que el otro descargue su amígdala y la lógica vuelva a la mesa.
+ La herramienta definitiva de la escucha nivel 5 es el <strong>Etiquetado Táctico</strong> (técnica de Chris Voss, negociador del FBI). En lugar de preguntar &quot;¿Por qué estás enfadado?&quot; (que suena a interrogatorio), di &quot;Parece que hay algo en esta propuesta que no te termina de encajar...&quot;. Esta etiqueta permite que el otro descargue su amígdala y la lógica vuelva a la mesa.
  </p>
  </section>
 
@@ -157,11 +157,11 @@ export default function GuiaComunicacion() {
  <div className="bg-slate-50 p-8 rounded-3xl mb-8 border border-slate-200">
  <h4 className="font-black text-slate-900 mb-4 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-green-500" /> El Decálogo de la Presencia No Verbal:</h4>
  <ul className="text-sm space-y-3 m-0">
- <li>**Micro-expresiones:** Aprende a detectar fugas de milisegundos en la cara que revelan la emoción real (Estudio de Paul Ekman).</li>
- <li>**Proxemia:** El uso del espacio. Respetar el metro de seguridad pero saber cuándo invadirlo sutilmente para generar intimidad.</li>
- <li>**Isopraxismo (Mirroring):** Replicar sutilmente la postura del otro para generar &quot;Rapport&quot; biológico. No es imitar, es sintonizar.</li>
- <li>**Contacto Visual 70/30:** Demasiado contacto es agresivo; muy poco es sospechoso. La regla de oro para generar confianza.</li>
- <li>**Postura de Poder:** Ocupar espacio eleva tu testosterona y baja tu cortisol (Amy Cuddy).</li>
+ <li><strong>Micro-expresiones:</strong> Aprende a detectar fugas de milisegundos en la cara que revelan la emoción real (Estudio de Paul Ekman).</li>
+ <li><strong>Proxemia:</strong> El uso del espacio. Respetar el metro de seguridad pero saber cuándo invadirlo sutilmente para generar intimidad.</li>
+ <li><strong>Isopraxismo (Mirroring):</strong> Replicar sutilmente la postura del otro para generar &quot;Rapport&quot; biológico. No es imitar, es sintonizar.</li>
+ <li><strong>Contacto Visual 70/30:</strong> Demasiado contacto es agresivo; muy poco es sospechoso. La regla de oro para generar confianza.</li>
+ <li><strong>Postura de Poder:</strong> Ocupar espacio eleva tu testosterona y baja tu cortisol (Amy Cuddy).</li>
  </ul>
  </div>
  <p>
@@ -177,9 +177,9 @@ export default function GuiaComunicacion() {
  Tu voz es un instrumento musical con el que tocas la psique del otro. La mayoría de la gente usa su voz de manera monótona, perdiendo el 60% de su capacidad de influencia. Analizamos los tres pilares de la ingeniería vocal:
  </p>
  <ul>
- <li>**Resonancia:** Hablar desde el pecho proyecta autoridad y calma (voz de bajo). Hablar desde la nariz o garganta proyecta nerviosismo y falta de estatus.</li>
- <li>**Pausa Táctica:** No temas al silencio. El silencio después de una gran idea permite que esta &quot;aterrice&quot;. El silencio antes de responder a una provocación proyecta un control total de la situación.</li>
- <li>**Prosodia y Ritmo:** Acelera para generar entusiasmo; ralentiza para generar importancia y gravedad. Nunca termines tus frases con una entonación ascendente (como si preguntaras) si estás afirmando algo; eso asesina tu credibilidad.</li>
+ <li><strong>Resonancia:</strong> Hablar desde el pecho proyecta autoridad y calma (voz de bajo). Hablar desde la nariz o garganta proyecta nerviosismo y falta de estatus.</li>
+ <li><strong>Pausa Táctica:</strong> No temas al silencio. El silencio después de una gran idea permite que esta &quot;aterrice&quot;. El silencio antes de responder a una provocación proyecta un control total de la situación.</li>
+ <li><strong>Prosodia y Ritmo:</strong> Acelera para generar entusiasmo; ralentiza para generar importancia y gravedad. Nunca termines tus frases con una entonación ascendente (como si preguntaras) si estás afirmando algo; eso asesina tu credibilidad.</li>
  </ul>
  <p>
  Entrena tu voz. Grábate. Escucharse a uno mismo es el ejercicio de bio-hacking más doloroso pero efectivo para eliminar muletillas como &quot;ehhh&quot;, &quot;¿sabes?&quot; o &quot;digamos&quot;, que actúan como estática en tu señal de radio. La claridad vocal es claridad mental.
@@ -191,16 +191,16 @@ export default function GuiaComunicacion() {
  <Scale className="w-8 h-8 text-blue-600" /> 5. Negociación de Alta Intensidad: El Modelo Harvard
  </h2>
  <p>
- Negociar no es vencer a un enemigo; es resolver un rompecabezas conjunto donde el premio es la colaboración a largo plazo. El **Harvard Negotiation Project** (principios de Fisher y Ury) rompió el paradigma de la negociación posicional de &quot;regateo&quot;:
+ Negociar no es vencer a un enemigo; es resolver un rompecabezas conjunto donde el premio es la colaboración a largo plazo. El <strong>Harvard Negotiation Project</strong> (principios de Fisher y Ury) rompió el paradigma de la negociación posicional de &quot;regateo&quot;:
  </p>
  <ol>
- <li>**Separa el problema de la persona:** Sé extremadamente blando con el ser humano y extremadamente duro con el problema técnico.</li>
- <li>**Enfócate en intereses, no en posiciones:** No discutas por el &quot;qué&quot; (ej: el precio), discute por el &quot;por qué&quot; (ej: la necesidad de flujo de caja).</li>
- <li>**Inventa opciones de beneficio mutuo:** El pastel no es fijo; se puede agrandar con creatividad antes de dividirlo.</li>
- <li>**Usa criterios objetivos:** Decide sobre datos, leyes o estándares del mercado, no sobre voluntades personales caprichosas.</li>
+ <li><strong>Separa el problema de la persona:</strong> Sé extremadamente blando con el ser humano y extremadamente duro con el problema técnico.</li>
+ <li><strong>Enfócate en intereses, no en posiciones:</strong> No discutas por el &quot;qué&quot; (ej: el precio), discute por el &quot;por qué&quot; (ej: la necesidad de flujo de caja).</li>
+ <li><strong>Inventa opciones de beneficio mutuo:</strong> El pastel no es fijo; se puede agrandar con creatividad antes de dividirlo.</li>
+ <li><strong>Usa criterios objetivos:</strong> Decide sobre datos, leyes o estándares del mercado, no sobre voluntades personales caprichosas.</li>
  </ol>
  <p>
- Dominar tu **BATNA** (Mejor Alternativa a un Acuerdo Negociado) es tu verdadera fuente de poder. El que tiene la mejor alternativa fuera de la mesa es el que más poder tiene dentro de ella. Aprender a decir &quot;no&quot; con elegancia es la herramienta más potente del negociador de élite.
+ Dominar tu <strong>BATNA</strong> (Mejor Alternativa a un Acuerdo Negociado) es tu verdadera fuente de poder. El que tiene la mejor alternativa fuera de la mesa es el que más poder tiene dentro de ella. Aprender a decir &quot;no&quot; con elegancia es la herramienta más potente del negociador de élite.
  </p>
  </section>
 
@@ -212,10 +212,10 @@ export default function GuiaComunicacion() {
  Marshall Rosenberg creó la CNV para permitirnos ser honestos sin ser agresivos y empáticos sin ser sumisos. El lenguaje habitual suele estar lleno de &quot;juicios moralistas&quot; que disparan las alarmas de defensa del otro. La CNV usa un marco de cuatro pasos inexpugnable:
  </p>
  <ul>
- <li>**Observación Pura:** &quot;He visto que en las últimas tres reuniones has llegado 10 minutos tarde&quot;. (Sin juicio de 'eres un impuntual').</li>
- <li>**Sentimiento:** &quot;Me siento frustrado e infravalorado&quot;. (Nadie puede discutir cómo te sientes tú).</li>
- <li>**Necesidad:** &quot;Porque para mí el respeto al tiempo del equipo es un valor fundamental para el éxito del proyecto&quot;.</li>
- <li>**Petición Específica:** &quot;¿Podrías comprometerte a llegar 5 minutos antes en la próxima reunión?&quot;. (Acción clara, no vaga).</li>
+ <li><strong>Observación Pura:</strong> &quot;He visto que en las últimas tres reuniones has llegado 10 minutos tarde&quot;. (Sin juicio de 'eres un impuntual').</li>
+ <li><strong>Sentimiento:</strong> &quot;Me siento frustrado e infravalorado&quot;. (Nadie puede discutir cómo te sientes tú).</li>
+ <li><strong>Necesidad:</strong> &quot;Porque para mí el respeto al tiempo del equipo es un valor fundamental para el éxito del proyecto&quot;.</li>
+ <li><strong>Petición Específica:</strong> &quot;¿Podrías comprometerte a llegar 5 minutos antes en la próxima reunión?&quot;. (Acción clara, no vaga).</li>
  </ul>
  <p>
  Hablar desde tus sentimientos y necesidades en lugar de las culpas del otro es como magia negra para desarmar discusiones de pareja o conflictos laborales. Es imposible pelear con alguien que solo está expresando su verdad interna sin atacarte.
@@ -227,17 +227,17 @@ export default function GuiaComunicacion() {
  <Sparkles className="w-8 h-8 text-blue-600" /> 9. Storytelling: Arquitectura del Mito y el Cerebro Narrativo
  </h2>
  <p>
- El cerebro humano no evolucionó para procesar hojas de cálculo; evolucionó para procesar historias alrededor de una hoguera. Si lanzas datos a una audiencia, activas dos áreas del cerebro (lenguaje y lógica). Si cuentas una historia, activas siete áreas, incluyendo las sensoriales y motoras. Las historias producen **Transporte Narrativo**, un estado de trance donde el juicio crítico de la audiencia baja.
+ El cerebro humano no evolucionó para procesar hojas de cálculo; evolucionó para procesar historias alrededor de una hoguera. Si lanzas datos a una audiencia, activas dos áreas del cerebro (lenguaje y lógica). Si cuentas una historia, activas siete áreas, incluyendo las sensoriales y motoras. Las historias producen <strong>Transporte Narrativo</strong>, un estado de trance donde el juicio crítico de la audiencia baja.
  </p>
  <p>
- Usamos la estructura del **Viaje del Héroe** de Joseph Campbell aplicada a los negocios:
+ Usamos la estructura del <strong>Viaje del Héroe</strong> de Joseph Campbell aplicada a los negocios:
  </p>
  <ol>
- <li>**El Mundo Ordinario:** El dolor actual de tu cliente o de tu equipo.</li>
- <li>**La Llamada a la Aventura:** El cambio tecnológico o el problema que obliga a actuar.</li>
- <li>**El Encuentro con el Mentor:** Entras tú o tu producto con la solución. (Tú no eres el héroe, eres el Yoda).</li>
- <li>**La Batalla Final:** La implementación real con sus dificultades.</li>
- <li>**El Retorno con el Elixir:** El éxito final y la nueva realidad transformada.</li>
+ <li><strong>El Mundo Ordinario:</strong> El dolor actual de tu cliente o de tu equipo.</li>
+ <li><strong>La Llamada a la Aventura:</strong> El cambio tecnológico o el problema que obliga a actuar.</li>
+ <li><strong>El Encuentro con el Mentor:</strong> Entras tú o tu producto con la solución. (Tú no eres el héroe, eres el Yoda).</li>
+ <li><strong>La Batalla Final:</strong> La implementación real con sus dificultades.</li>
+ <li><strong>El Retorno con el Elixir:</strong> El éxito final y la nueva realidad transformada.</li>
  </ol>
  <p>
  Regla de oro: Si tú eres el protagonista de todas tus historias, eres aburrido. Si tu audiencia es el héroe y tú eres simplemente el guía que les da la herramienta para ganar, eres irresistible.
@@ -252,9 +252,9 @@ export default function GuiaComunicacion() {
  Tradicionalmente creíamos que el carisma era un don divino. La ciencia de la comunicación moderna (Olivia Fox Cabane) ha demostrado que es un músculo que se entrena. El carisma real se compone de tres elementos que deben estar equilibrados:
  </p>
  <ul>
- <li>**Presencia:** Estar mentalmente en la habitación. No estar pensando en tu correo o en tu próxima frase. La gente huele tu ausencia mental y se siente devaluada. La presencia se entrena con meditación.</li>
- <li>**Poder:** La capacidad percibida de afectar al mundo (estatus, dinero, fuerza, inteligencia). Se proyecta mediante el lenguaje corporal y la voz.</li>
- <li>**Calidez:** La intención de usar ese poder para el bien del otro. Se proyecta mediante la sonrisa auténtica de Duchenne y la escucha empática.</li>
+ <li><strong>Presencia:</strong> Estar mentalmente en la habitación. No estar pensando en tu correo o en tu próxima frase. La gente huele tu ausencia mental y se siente devaluada. La presencia se entrena con meditación.</li>
+ <li><strong>Poder:</strong> La capacidad percibida de afectar al mundo (estatus, dinero, fuerza, inteligencia). Se proyecta mediante el lenguaje corporal y la voz.</li>
+ <li><strong>Calidez:</strong> La intención de usar ese poder para el bien del otro. Se proyecta mediante la sonrisa auténtica de Duchenne y la escucha empática.</li>
  </ul>
  <p>
  Poder sin calidez es arrogancia. Calidez sin poder es debilidad. El carisma es el sol de ambos puntos: ser percibido como alguien muy capaz que genuinamente quiere ayudarte. En 2026, esto es lo que separa a los jefes de los líderes.
@@ -266,7 +266,7 @@ export default function GuiaComunicacion() {
  <Cpu className="w-8 h-8 text-blue-600" /> 14. Comunicación Digital e IA: El Humano en el Bucle
  </h2>
  <p>
- Estamos en la era de los &quot;Prompts&quot;. Tu capacidad para comunicarte con modelos de IA dicta tu productividad profesional. Pero hay un peligro: la **Atrofia de la Empatía**. Si delegamos toda nuestra comunicación escrita a una IA, perdemos la firma emocional que nos hace únicos.
+ Estamos en la era de los &quot;Prompts&quot;. Tu capacidad para comunicarte con modelos de IA dicta tu productividad profesional. Pero hay un peligro: la <strong>Atrofia de la Empatía</strong>. Si delegamos toda nuestra comunicación escrita a una IA, perdemos la firma emocional que nos hace únicos.
  </p>
  <p>
  El comunicador maestro del futuro usa la IA como un &quot;Copiloto de Reflexión&quot;. Úsala para limpiar datos, para estructurar ideas o para traducir contextos culturales complejos, pero nunca para sustituir tu mirada. En un mundo inundado de contenido generado por máquinas, la imperfección auténtica de un mensaje humano escrito con vulnerabilidad real se convertirá en el activo más caro del mercado.
@@ -281,9 +281,9 @@ export default function GuiaComunicacion() {
  La comunicación es poder, y el poder puede ser usado para el mal. En esta guía incluimos un módulo de defensa. Debes saber identificar las tácticas de manipulación oscura:
  </p>
  <ul>
- <li>**Grooming:** Ganarse tu confianza excesiva para luego pedir favores comprometedores.</li>
- <li>**Gaslighting:** Negar tu realidad física para que dudes de tu propia cordura. &quot;Eso nunca pasó&quot;, &quot;Estás loco&quot;. Se combate con el registro de hechos y la validación externa.</li>
- <li>**Bombardeo de Amor:** Exceso de elogios al inicio para crear dependencia emocional rápida.</li>
+ <li><strong>Grooming:</strong> Ganarse tu confianza excesiva para luego pedir favores comprometedores.</li>
+ <li><strong>Gaslighting:</strong> Negar tu realidad física para que dudes de tu propia cordura. &quot;Eso nunca pasó&quot;, &quot;Estás loco&quot;. Se combate con el registro de hechos y la validación externa.</li>
+ <li><strong>Bombardeo de Amor:</strong> Exceso de elogios al inicio para crear dependencia emocional rápida.</li>
  </ul>
  <p>
  La asertividad es tu armadura. Tienes el derecho absoluto a decir &quot;No&quot;, a terminar una conversación tóxica y a no dar explicaciones por tus límites. Un comunicador maestro es, ante todo, un guardián de su propia soberanía mental.
@@ -301,19 +301,19 @@ export default function GuiaComunicacion() {
  <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
  <h4 className="font-black text-blue-900 mb-4">Mes 1: El Eco</h4>
  <p className="text-sm text-slate-700 m-0 leading-relaxed">
- Enfócate exclusivamente en la **Escucha Nivel 4**. No des consejos. Solo etiqueta emociones de los demás. Mejora tu contacto visual y elimina muletillas de tu voz.
+ Enfócate exclusivamente en la <strong>Escucha Nivel 4</strong>. No des consejos. Solo etiqueta emociones de los demás. Mejora tu contacto visual y elimina muletillas de tu voz.
  </p>
  </div>
  <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
  <h4 className="font-black text-blue-900 mb-4">Mes 2: El Escudo</h4>
  <p className="text-sm text-slate-700 m-0 leading-relaxed">
- Implementa la **CNV** en todos tus conflictos. Practica poner límites asertivos sin agresividad. Empieza a usar el poder del silencio y las pausas tácticas.
+ Implementa la <strong>CNV</strong> en todos tus conflictos. Practica poner límites asertivos sin agresividad. Empieza a usar el poder del silencio y las pausas tácticas.
  </p>
  </div>
  <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
  <h4 className="font-black text-blue-900 mb-4">Mes 3: El Faro</h4>
  <p className="text-sm text-slate-700 m-0 leading-relaxed">
- Domina el **Storytelling**. Crea tu propia narrativa de marca o de vida. Empieza a orar en público o a liderar reuniones usando la arquitectura del carisma.
+ Domina el <strong>Storytelling</strong>. Crea tu propia narrativa de marca o de vida. Empieza a orar en público o a liderar reuniones usando la arquitectura del carisma.
  </p>
  </div>
  </div>
@@ -416,7 +416,7 @@ export default function GuiaComunicacion() {
  },
  { 
  q: "¿Existe la 'Persuasión Subliminal'?", 
- a: "No como en las películas (mensajes de un frame), pero sí como **Primado (Priming)**. Si antes de negociar habláis de un tema de éxito y colaboración, el cerebro queda 'primado' para buscar el acuerdo. El ambiente y los temas previos dictan el resultado de la mesa." 
+ a: "No como en las películas (mensajes de un frame), pero sí como <strong>Primado (Priming)</strong>. Si antes de negociar habláis de un tema de éxito y colaboración, el cerebro queda 'primado' para buscar el acuerdo. El ambiente y los temas previos dictan el resultado de la mesa." 
  },
  { 
  q: "¿Qué hacer si alguien me interrumpe constantemente?", 
@@ -464,14 +464,14 @@ export default function GuiaComunicacion() {
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Tus Palabras son el <br className="hidden md:block" /> Arquitecto de tu Realidad
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la falta de herramientas sociales limite tu escala de impacto. Domina el arte del lenguaje, sana tus relaciones con la verdad y lidera con una claridad que mueva montañas. El mundo está esperando tu voz auténtica. AldiaDeTodo te ha dado los planos; el escenario ahora es tuyo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

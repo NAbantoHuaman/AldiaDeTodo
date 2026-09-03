@@ -33,7 +33,7 @@ export default function GuiaProductividad() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-indigo-50 to-white py-24 border-b border-indigo-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -99,7 +99,7 @@ export default function GuiaProductividad() {
  Estamos viviendo en la economía de la atención, donde tu capacidad de enfoque es el recurso más valioso y, al mismo tiempo, el más atacado. Miles de ingenieros en Silicon Valley trabajan cada día con un solo objetivo: hackear tu sistema de recompensas para que pases un segundo más en su aplicación. Si no tienes un sistema de defensa, no eres el usuario de la tecnología; eres el producto.
  </p>
  <p>
- La productividad real en 2026 no se trata de hacer más cosas; se trata de tener el valor de hacer **menos** cosas, pero con una intensidad que raye en lo obsesivo. La distracción no es un fallo de tu carácter; es una característica del entorno digital diseñado para el consumo pasivo. Entender esto es el primer paso para recuperar tu soberanía.
+ La productividad real en 2026 no se trata de hacer más cosas; se trata de tener el valor de hacer <strong>menos</strong> cosas, pero con una intensidad que raye en lo obsesivo. La distracción no es un fallo de tu carácter; es una característica del entorno digital diseñado para el consumo pasivo. Entender esto es el primer paso para recuperar tu soberanía.
  </p>
 
  <h2 id="biology" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -109,14 +109,14 @@ export default function GuiaProductividad() {
  Tu cerebro es una máquina de supervivencia afinada durante 200,000 años para ahorrar energía. Para tus ancestros, gastar energía innecesariamente podía significar la muerte por inanición. Hoy, ese mismo mecanismo se manifiesta como procrastinación. Tu cerebro no "odia" trabajar; simplemente quiere asegurar que el gasto calórico de tu corteza prefrontal vale la pena.
  </p>
  <p>
- Aquí entra en juego el **Sistema Dopaminérgico**. La dopamina no es placer; es **promesa**. Tu cerebro te inunda de dopamina cuando *anticipas* revisar Instagram, no cuando lo estás mirando. Para hackear esto, debemos aprender a asociar la dopamina con el *proceso* de trabajo, no solo con el resultado final. El "flujo" es, en esencia, un estado neuroquímico donde la dopamina alimenta la curiosidad y la concentración pura.
+ Aquí entra en juego el <strong>Sistema Dopaminérgico</strong>. La dopamina no es placer; es <strong>promesa</strong>. Tu cerebro te inunda de dopamina cuando *anticipas* revisar Instagram, no cuando lo estás mirando. Para hackear esto, debemos aprender a asociar la dopamina con el *proceso* de trabajo, no solo con el resultado final. El "flujo" es, en esencia, un estado neuroquímico donde la dopamina alimenta la curiosidad y la concentración pura.
  </p>
 
  <h2 id="identity" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <UserMinus className="w-8 h-8 text-indigo-600" /> 3. Identidad Líquida: El Hack de la Auto-Percepción
  </h2>
  <p>
- Muchos intentan cambiar sus resultados sin cambiar quiénes son. Dicen: "Quiero escribir un libro". Eso es un hábito basado en resultados y es frágil. El hack definitivo es el **Hábito basado en Identidad**. No digas "estoy intentando correr", di "SOY un corredor". 
+ Muchos intentan cambiar sus resultados sin cambiar quiénes son. Dicen: "Quiero escribir un libro". Eso es un hábito basado en resultados y es frágil. El hack definitivo es el <strong>Hábito basado en Identidad</strong>. No digas "estoy intentando correr", di "SOY un corredor". 
  </p>
  <p>
  Cada vez que realizas un pequeño acto productivo, estás emitiendo un voto a favor del tipo de persona que quieres ser. La productividad no es algo que "haces"; es el subproducto de la persona en la que te has convertido. Si logras que tu identidad esté ligada a la disciplina, dejarás de "necesitar" motivación, porque actuar de forma perezosa se sentirá incoherente con quien eres.
@@ -146,7 +146,7 @@ export default function GuiaProductividad() {
  <Cpu className="w-8 h-8 text-indigo-600" /> 6. Deep Work: El Oasis del Valor Extremo
  </h2>
  <p>
- Cal Newport definió el **Trabajo Profundo** como la capacidad de concentrarse sin distracciones en una tarea cognitivamente exigente. En el mundo actual, esta es una superpotencia. Mientras la mayoría de la gente pasa el día en la superficialidad de los correos electrónicos y mensajes de Slack, el que es capaz de dedicar 4 horas ininterrumpidas a resolver problemas complejos se vuelve irremplazable.
+ Cal Newport definió el <strong>Trabajo Profundo</strong> como la capacidad de concentrarse sin distracciones en una tarea cognitivamente exigente. En el mundo actual, esta es una superpotencia. Mientras la mayoría de la gente pasa el día en la superficialidad de los correos electrónicos y mensajes de Slack, el que es capaz de dedicar 4 horas ininterrumpidas a resolver problemas complejos se vuelve irremplazable.
  </p>
  <p>
  El Deep Work no es solo "trabajar duro"; es entrar en un estado de flujo donde el tiempo desaparece y la calidad de la producción se dispara. Para lograrlo, necesitas periodos de aislamiento radical. No valen las "puertas abiertas" ni el "multitasking". El cerebro humano tarda hasta 23 minutos en recuperar el enfoque total tras una distracción. Cada notificación de WhatsApp que miras te cuesta media hora de tu mejor intelecto.
@@ -156,7 +156,7 @@ export default function GuiaProductividad() {
  <Activity className="w-8 h-8 text-indigo-600" /> 7. Gestión Biológica de la Energía
  </h2>
  <p>
- Gestionar el tiempo es un error; debes gestionar tu **energía**. Tenemos picos y valles circadianos definidos por nuestra biología. La mayoría de la gente usa sus horas de máxima energía (generalmente por la mañana) para responder correos electrónicos triviales, y deja las tareas difíciles para la tarde, cuando su cerebro ya está agotado.
+ Gestionar el tiempo es un error; debes gestionar tu <strong>energía</strong>. Tenemos picos y valles circadianos definidos por nuestra biología. La mayoría de la gente usa sus horas de máxima energía (generalmente por la mañana) para responder correos electrónicos triviales, y deja las tareas difíciles para la tarde, cuando su cerebro ya está agotado.
  </p>
  <p>
  Aprende a identificar tus ventanas de rendimiento. Si eres una "alondra", tus horas de oro son las primeras del día. Si eres un "búho", tu creatividad brilla cuando el sol se pone. Alimentar tu cerebro con comida real, mantenerte hidratado y, sobre todo, respetar el sueño de 8 horas, no son lujos; son inversiones de capital en tu máquina de producción más preciada.
@@ -169,7 +169,7 @@ export default function GuiaProductividad() {
  La física clásica nos enseña que un objeto en reposo tiende a permanecer en reposo. Lo mismo ocurre con tu mente. La parte más difícil de cualquier tarea es simplemente empezar. La Regla de los 2 Minutos dice: "Si vas a empezar un hábito o una tarea difícil, comprométete a hacerlo solo durante 2 minutos". 
  </p>
  <p>
- ¿Quieres empezar a hacer ejercicio? Ponte la ropa y sal a caminar 2 minutos. ¿Quieres escribir? Abre el documento y escribe dos frases. El objetivo no es terminar la tarea; es vencer la resistencia inicial. Una vez que has empezado, la inercia se convierte en tu mejor aliada y lo normal es que sigas adelante. Lo importante es el **ritual de inicio**.
+ ¿Quieres empezar a hacer ejercicio? Ponte la ropa y sal a caminar 2 minutos. ¿Quieres escribir? Abre el documento y escribe dos frases. El objetivo no es terminar la tarea; es vencer la resistencia inicial. Una vez que has empezado, la inercia se convierte en tu mejor aliada y lo normal es que sigas adelante. Lo importante es el <strong>ritual de inicio</strong>.
  </p>
 
  <h2 id="ruthless-no" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -189,7 +189,7 @@ export default function GuiaProductividad() {
  Cuando empiezas un nuevo hábito, la primera semana es fácil porque tienes el impulso de la novedad. Pero en la tercera semana entras en el "Valle de la Desesperación": la novedad se ha ido, los resultados aún no son visibles y el esfuerzo se siente pesado. Aquí es donde el 90% de la gente abandona.
  </p>
  <p>
- Para sobrevivir al valle, debes abrazar el **progreso invisible**. Tus células y neuronas se están reconfigurando mucho antes de que veas resultados en el espejo o en tu cuenta bancaria. Ten fe en el sistema y en el interés compuesto de tus acciones. Si no fallas dos días seguidos, el hábito eventualmente se volverá automático y el esfuerzo desaparecerá.
+ Para sobrevivir al valle, debes abrazar el <strong>progreso invisible</strong>. Tus células y neuronas se están reconfigurando mucho antes de que veas resultados en el espejo o en tu cuenta bancaria. Ten fe en el sistema y en el interés compuesto de tus acciones. Si no fallas dos días seguidos, el hábito eventualmente se volverá automático y el esfuerzo desaparecerá.
  </p>
 
  <h2 id="dopamine-reset" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -199,14 +199,14 @@ export default function GuiaProductividad() {
  Si tu cerebro está acostumbrado a picos masivos de dopamina (Tiktok, comida ultraprocesada, pornografía, apuestas), las tareas normales como leer un libro o resolver un problema de código se sentirán insoportablemente aburridas. Has "quemado" tus receptores.
  </p>
  <p>
- Un **Reset de Dopamina** periódico (fines de semana sin pantallas, ayunos de información) permite que tus receptores se sensibilicen de nuevo. De repente, la satisfacción de terminar un trabajo difícil vuelve a ser suficiente. No necesitas más estímulos; necesitas menos ruido. La productividad es el estado de una mente en paz consigo misma.
+ Un <strong>Reset de Dopamina</strong> periódico (fines de semana sin pantallas, ayunos de información) permite que tus receptores se sensibilicen de nuevo. De repente, la satisfacción de terminar un trabajo difícil vuelve a ser suficiente. No necesitas más estímulos; necesitas menos ruido. La productividad es el estado de una mente en paz consigo misma.
  </p>
 
  <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Trophy className="w-8 h-8 text-indigo-600" /> 12. Tu Manifiesto de Soberanía Personal
  </h2>
  <p>
- Has llegado al final de esta guía, pero es solo el inicio de tu nueva arquitectura mental. No intentes aplicar todo a la vez o colapsarás por la carga cognitiva. Elige **un sistema** (por ejemplo, el Deep Work de la mañana) y aplícalo durante 21 días. Luego añade el siguiente.
+ Has llegado al final de esta guía, pero es solo el inicio de tu nueva arquitectura mental. No intentes aplicar todo a la vez o colapsarás por la carga cognitiva. Elige <strong>un sistema</strong> (por ejemplo, el Deep Work de la mañana) y aplícalo durante 21 días. Luego añade el siguiente.
  </p>
  <p>
  Recuerda siempre: no eres una víctima de tus impulsos biológicos ni de la tecnología. Eres el dueño de tus rutinas. Diseña tu vida para que el éxito sea inevitable, no para que dependa de tu suerte o de tu fuerza de voluntad. Este es tu manifiesto. Es hora de ejecutarlo.
@@ -219,13 +219,13 @@ export default function GuiaProductividad() {
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200">
  <h4 className="text-xl font-black text-indigo-950 mb-4">Caso 1: El Desarrollador Quemado</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- "Marco trabajaba 12 horas al día pero sentía que no avanzaba. Aplicamos el **Deep Work de 4 horas** sin internet por la mañana y relegamos todas las reuniones a la tarde. Resultado: Redujo su jornada a 6 horas y su producción de código de calidad se duplicó. El descanso dejó de ser culpabilidad para ser combustible."
+ "Marco trabajaba 12 horas al día pero sentía que no avanzaba. Aplicamos el <strong>Deep Work de 4 horas</strong> sin internet por la mañana y relegamos todas las reuniones a la tarde. Resultado: Redujo su jornada a 6 horas y su producción de código de calidad se duplicó. El descanso dejó de ser culpabilidad para ser combustible."
  </p>
  </div>
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200">
  <h4 className="text-xl font-black text-indigo-950 mb-4">Caso 2: El Estudiante Omnipresente</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- "Lucía estudiaba con el móvil al lado. Usamos el **Diseño de Entorno**: el móvil se quedaba en un cajón con llave en otra planta. El simple hecho de tener que bajar escaleras para mirarlo añadió la fricción necesaria para que su cerebro eligiera seguir estudiando. Aprobó sus oposiciones en tiempo récord."
+ "Lucía estudiaba con el móvil al lado. Usamos el <strong>Diseño de Entorno</strong>: el móvil se quedaba en un cajón con llave en otra planta. El simple hecho de tener que bajar escaleras para mirarlo añadió la fricción necesaria para que su cerebro eligiera seguir estudiando. Aprobó sus oposiciones en tiempo récord."
  </p>
  </div>
  </div>
@@ -277,14 +277,14 @@ export default function GuiaProductividad() {
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Futuro de tu Éxito <br className="hidden md:block" /> se Escribe hoy
  </h2>
  <p className="text-indigo-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Has absorbido la teoría y los sistemas. Ahora viene la parte difícil y gloriosa: la ejecución. No busques la perfección; busca la consistencia. El mundo pertenece a aquellos que son capaces de dominarse a sí mismos.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-100 transition-all shadow-2xl flex items-center gap-3">
  Continuar el Viaje <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-indigo-100 text-[10px] font-black uppercase tracking-widest pl-4">

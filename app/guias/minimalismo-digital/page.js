@@ -82,11 +82,11 @@ export default function Guia() {
 
  <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
+ <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white">Domina tu tecnología</h2>
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white">Domina tu tecnología</h2>
  <p className="text-slate-300 text-xl leading-relaxed mb-12 font-medium max-w-2xl">Descubre más estrategias para proteger tu tiempo y enfoque en nuestras otras guías de productividad.</p>
- <Link href="/guias" className="bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all inline-flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all inline-flex items-center gap-3">
  Ver todas las guías <ArrowRight className="w-5 h-5" />
  </Link>
  </div>

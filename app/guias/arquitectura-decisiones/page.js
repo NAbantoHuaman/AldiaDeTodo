@@ -94,7 +94,7 @@ export default function GuidePage() {
 
         {/* Footer Navigation */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex justify-between items-center">
-          <Link href="/guias" className="text-indigo-600 font-bold hover:text-indigo-800 transition flex items-center gap-2">
+          <Link href="/guias" className="no-underline text-indigo-600 font-bold hover:text-indigo-800 transition flex items-center gap-2">
             ← Volver a Guías Maestras
           </Link>
         </div>

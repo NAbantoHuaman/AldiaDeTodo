@@ -34,7 +34,7 @@ export default function GuiaGameDev() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-amber-50 to-white py-24 border-b border-amber-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -97,12 +97,14 @@ export default function GuiaGameDev() {
  <Activity className="w-8 h-8 text-amber-600" /> 1. El Game Loop: El Pulso Vital de la Experiencia
  </h2>
  <p>
- Todo videojuego es, internamente, un bucle infinito que procesa eventos, actualiza el estado y dibuja el resultado. Entender este ciclo es fundamental para evitar bugs de física o errores de "jittering" en la cámara. 
- - **Input:** Recogida de señales de usuario. 
- - **FixedUpdate:** Cálculos físicos deterministas independientes de los FPS. 
- - **Update:** Lógica visual y de frames. 
- - **LateUpdate:** Ajustes finales (como la cámara siguiendo al jugador) para evitar desfases visuales. 
- </p>
+Todo videojuego es, internamente, un bucle infinito que procesa eventos, actualiza el estado y dibuja el resultado. Entender este ciclo es fundamental para evitar bugs de física o errores de "jittering" en la cámara.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Input:</strong> Recogida de señales de usuario.</li>
+  <li><strong>FixedUpdate:</strong> Cálculos físicos deterministas independientes de los FPS.</li>
+  <li><strong>Update:</strong> Lógica visual y de frames.</li>
+  <li><strong>LateUpdate:</strong> Ajustes finales (como la cámara siguiendo al jugador) para evitar desfases visuales.</li>
+</ul>
  <p>
  En 2026, la maestría reside en saber qué lógica mover a hilos secundarios para no bloquear el hilo de renderizado principal. Un juego fluido no es magia; es gestión de tiempo de CPU.
  </p>
@@ -111,11 +113,13 @@ export default function GuiaGameDev() {
  <Cpu className="w-8 h-8 text-amber-600" /> 2. Unity 2026: DOTS y el poder de ECS
  </h2>
  <p>
- Unity ha trascendido el modelo de "MonoBehaviour" por objeto para juegos de gran escala. En 2026, el estándar para proyectos AA y simulaciones masivas es el **Data-Oriented Technology Stack (DOTS)**. 
- - **Entity-Component-System (ECS):** Separa los datos de la lógica, permitiendo que la memoria se lea en bloques contiguos, lo que acelera el acceso en órdenes de magnitud. 
- - **Burst Compiler:** Traduce C# a código de máquina altamente optimizado para el procesador específico. 
- - **Job System:** Permite paralelizar el trabajo entre todos los núcleos de la CPU de forma segura. 
- </p>
+Unity ha trascendido el modelo de "MonoBehaviour" por objeto para juegos de gran escala. En 2026, el estándar para proyectos AA y simulaciones masivas es el <strong>Data-Oriented Technology Stack (DOTS)</strong>.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Entity-Component-System (ECS):</strong> Separa los datos de la lógica, permitiendo que la memoria se lea en bloques contiguos, lo que acelera el acceso en órdenes de magnitud.</li>
+  <li><strong>Burst Compiler:</strong> Traduce C# a código de máquina altamente optimizado para el procesador específico.</li>
+  <li><strong>Job System:</strong> Permite paralelizar el trabajo entre todos los núcleos de la CPU de forma segura.</li>
+</ul>
  <p>
  Con DOTS, puedes tener 100,000 entidades inteligentes en pantalla (ej. un enjambre de alienígenas) manteniendo 60 FPS estables, algo impensable con el modelo tradicional de GameObjects.
  </p>
@@ -124,21 +128,23 @@ export default function GuiaGameDev() {
  <Code className="w-8 h-8 text-teal-600" /> 3. Godot 4.4+: La Soberanía del Código Abierto
  </h2>
  <p>
- Godot ha dejado de ser el "hermano pequeño" para convertirse en el motor preferido del desarrollo Indie y de vanguardia técnica. Su sistema de **Escenas y Nodos** es el más elegante de la industria: cada escena puede ser un juego en sí misma, permitiendo una modularidad sin precedentes. 
+ Godot ha dejado de ser el "hermano pequeño" para convertirse en el motor preferido del desarrollo Indie y de vanguardia técnica. Su sistema de <strong>Escenas y Nodos</strong> es el más elegante de la industria: cada escena puede ser un juego en sí misma, permitiendo una modularidad sin precedentes. 
  </p>
  <p>
- Con el renderizador **Forward+** basado en Vulkan, Godot 4.4 ofrece fidelidad visual AA. Además, **GDExtension** permite inyectar código C++ de alto rendimiento directamente sin necesidad de recompilar el motor. Godot no solo es gratis; es tuyo. En un mercado de licencias volátiles, la soberanía técnica de Godot es un activo estratégico.
+ Con el renderizador <strong>Forward+</strong> basado en Vulkan, Godot 4.4 ofrece fidelidad visual AA. Además, <strong>GDExtension</strong> permite inyectar código C++ de alto rendimiento directamente sin necesidad de recompilar el motor. Godot no solo es gratis; es tuyo. En un mercado de licencias volátiles, la soberanía técnica de Godot es un activo estratégico.
  </p>
 
  <h2 id="math" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Calculator className="w-8 h-8 text-amber-600" /> 4. Matemáticas Vectoriales: El Lenguaje del Espacio
  </h2>
  <p>
- Un desarrollador de juegos no adivina distancias; las calcula mediante álgebra lineal. 
- - **Dot Product (Producto Punto):** Esencial para cálculos de iluminación, detección de visión de IA (¿está en mi cono de visión?) y normalización de superficies. 
- - **Cross Product (Producto Cruz):** Vital para encontrar la dirección perpendicular en giros de cámara y orientación de personajes. 
- - **Cuaterniones:** La solución matemática para evitar el **Gimbal Lock** (el bloqueo de ejes al rotar en Euler). 
- </p>
+Un desarrollador de juegos no adivina distancias; las calcula mediante álgebra lineal.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Dot Product (Producto Punto):</strong> Esencial para cálculos de iluminación, detección de visión de IA (¿está en mi cono de visión?) y normalización de superficies.</li>
+  <li><strong>Cross Product (Producto Cruz):</strong> Vital para encontrar la dirección perpendicular en giros de cámara y orientación de personajes.</li>
+  <li><strong>Cuaterniones:</strong> La solución matemática para evitar el <strong>Gimbal Lock</strong> (el bloqueo de ejes al rotar en Euler).</li>
+</ul>
  <p>
  Dominar estas herramientas te permite programar mecánicas como rebotes realistas, gravedad personalizada y cámaras cinematográficas sin necesidad de plugins externos.
  </p>
@@ -147,58 +153,60 @@ export default function GuiaGameDev() {
  <Brain className="w-8 h-8 text-amber-600" /> 5. IA: Navegación, Comportamiento y Percepción
  </h2>
  <p>
- La IA en 2026 no solo persigue al jugador. Usamos **NavMesh Dinámico** para que los NPCs naveguen entornos que cambian en tiempo real. Los **Behavior Trees** (Árboles de Comportamiento) permiten crear lógicas jerárquicas complejas: "Si tengo poca vida, buscar cobertura; si el jugador me ve, flanquear; si no, patrullar". 
+ La IA en 2026 no solo persigue al jugador. Usamos <strong>NavMesh Dinámico</strong> para que los NPCs naveguen entornos que cambian en tiempo real. Los <strong>Behavior Trees</strong> (Árboles de Comportamiento) permiten crear lógicas jerárquicas complejas: "Si tengo poca vida, buscar cobertura; si el jugador me ve, flanquear; si no, patrullar". 
  </p>
  <p>
- Añadir sistemas de **Percepción Sensorial** (vista, oído, rastro) hace que los enemigos se sientan orgánicos y desafiantes, en lugar de predecibles scripts que conocen tu posición por arte de magia.
+ Añadir sistemas de <strong>Percepción Sensorial</strong> (vista, oído, rastro) hace que los enemigos se sientan orgánicos y desafiantes, en lugar de predecibles scripts que conocen tu posición por arte de magia.
  </p>
 
  <h2 id="graphics" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Sparkles className="w-8 h-8 text-amber-600" /> 6. Gráficos: PBR, Shaders y el Pipeline de Renderizado
  </h2>
  <p>
- El apartado visual nace en la GPU. El estándar actual es el **PBR (Physically Based Rendering)**, que simula cómo interactúa la luz con los materiales basándose en la física real. Dominar **Shader Graph** en Unity o los **Visual Shaders** en Godot te permite crear efectos desde agua realista y fuego volumétrico hasta hologramas y post-procesado cinematográfico. 
+ El apartado visual nace en la GPU. El estándar actual es el <strong>PBR (Physically Based Rendering)</strong>, que simula cómo interactúa la luz con los materiales basándose en la física real. Dominar <strong>Shader Graph</strong> en Unity o los <strong>Visual Shaders</strong> en Godot te permite crear efectos desde agua realista y fuego volumétrico hasta hologramas y post-procesado cinematográfico. 
  </p>
  <p>
- Optimización Crítica: El **Draw Call Batching**. Agrupar objetos que comparten material para que la GPU los dibuje en una sola orden masiva, eliminando el cuello de botella más común en el desarrollo de juegos.
+ Optimización Crítica: El <strong>Draw Call Batching</strong>. Agrupar objetos que comparten material para que la GPU los dibuje en una sola orden masiva, eliminando el cuello de botella más común en el desarrollo de juegos.
  </p>
 
  <h2 id="physics" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-amber-600" /> 7. Física: RigidBody, Cinemática y Detección
  </h2>
  <p>
- ¿Cómo se detecta que una bala ha impactado a 1000m/s sin que "atraviese" la pared? Mediante **CCD (Continuous Collision Detection)**. Entender la diferencia entre un cuerpo **RigidBody** (gobernado por la gravedad) y un cuerpo **Kinematic** (gobernado por código) es la base para crear controles precisos que se sientan "bien" al tacto del jugador. El "game feel" es, en esencia, un ajuste fino de los parámetros físicos.
+ ¿Cómo se detecta que una bala ha impactado a 1000m/s sin que "atraviese" la pared? Mediante <strong>CCD (Continuous Collision Detection)</strong>. Entender la diferencia entre un cuerpo <strong>RigidBody</strong> (gobernado por la gravedad) y un cuerpo <strong>Kinematic</strong> (gobernado por código) es la base para crear controles precisos que se sientan "bien" al tacto del jugador. El "game feel" es, en esencia, un ajuste fino de los parámetros físicos.
  </p>
 
  <h2 id="vfx" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Mic2 className="w-8 h-8 text-amber-600" /> 8. Inmersión: VFX Graph y Audio Espacial
  </h2>
  <p>
- El sonido y los efectos visuales son el 50% de la experiencia. Con **VFX Graph**, orquestamos millones de partículas calculadas directamente en la GPU para crear explosiones o entornos mágicos. El **Audio Espacial** y las **Reverb Zones** permiten que el jugador "sienta" si un enemigo está detrás de una pared o en una cueva amplia basándose únicamente en el procesado de sonido dinámico.
+ El sonido y los efectos visuales son el 50% de la experiencia. Con <strong>VFX Graph</strong>, orquestamos millones de partículas calculadas directamente en la GPU para crear explosiones o entornos mágicos. El <strong>Audio Espacial</strong> y las <strong>Reverb Zones</strong> permiten que el jugador "sienta" si un enemigo está detrás de una pared o en una cueva amplia basándose únicamente en el procesado de sonido dinámico.
  </p>
 
  <h2 id="optimization" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <BarChart3 className="w-8 h-8 text-amber-600" /> 9. Optimización: El Presupuesto de Frame
  </h2>
  <p>
- A 60 FPS, tienes exactamente 16.6 milisegundos para hacerlo todo. Usamos el **Profiler** para ver en qué se gasta el tiempo: ¿es la CPU calculando físicas? ¿es la GPU dibujando demasiadas sombras? 
- - **Occlusion Culling:** No dibujar lo que está oculto tras una pared. 
- - **LODs (Levels of Detail):** Usar modelos más simples según la distancia. 
- - **Object Pooling:** Reutilizar balas o explosiones en lugar de borrarlas y crearlas constantemente, evitando que el recolector de basura (GC) cause tirones en el juego.
- </p>
+A 60 FPS, tienes exactamente 16.6 milisegundos para hacerlo todo. Usamos el <strong>Profiler</strong> para ver en qué se gasta el tiempo: ¿es la CPU calculando físicas? ¿es la GPU dibujando demasiadas sombras?
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Occlusion Culling:</strong> No dibujar lo que está oculto tras una pared.</li>
+  <li><strong>LODs (Levels of Detail):</strong> Usar modelos más simples según la distancia.</li>
+  <li><strong>Object Pooling:</strong> Reutilizar balas o explosiones en lugar de borrarlas y crearlas constantemente, evitando que el recolector de basura (GC) cause tirones en el juego.</li>
+</ul>
 
  <h2 id="networking" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Globe className="w-8 h-8 text-amber-600" /> 10. Netcode: La Batalla contra la Latencia
  </h2>
  <p>
- Hacer un juego es difícil; hacer un juego multijugador es un arte oscuro. La latencia de red es el enemigo. Usamos técnicas como **Client-side Prediction** (el jugador se mueve localmente antes de esperar al servidor) y **Server Reconciliation** (corregir la posición si hay desfase) para que la experiencia se sienta instantánea incluso con 100ms de ping. Netcode for GameObjects (Unity) y el sistema integrado de Godot son tus mejores aliados en esta guerra.
+ Hacer un juego es difícil; hacer un juego multijugador es un arte oscuro. La latencia de red es el enemigo. Usamos técnicas como <strong>Client-side Prediction</strong> (el jugador se mueve localmente antes de esperar al servidor) y <strong>Server Reconciliation</strong> (corregir la posición si hay desfase) para que la experiencia se sienta instantánea incluso con 100ms de ping. Netcode for GameObjects (Unity) y el sistema integrado de Godot son tus mejores aliados en esta guerra.
  </p>
 
  <h2 id="publishing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Ship className="w-8 h-8 text-amber-600" /> 11. Publishing: Steam, Consolas y Portales Móviles
  </h2>
  <p>
- Tener el juego terminado es solo el principio. El porting a consolas (Switch, PS5, Xbox) requiere optimización extrema y cumplimiento de rigurosos requerimientos técnicos (TCRs). En Steam, el éxito comercial depende de tu capacidad de generar **Wishlists** mediante festivales (Steam Next Fest) y una estrategia de marketing técnico coherente. Un juego pulido pero invisible es un fracaso financiero.
+ Tener el juego terminado es solo el principio. El porting a consolas (Switch, PS5, Xbox) requiere optimización extrema y cumplimiento de rigurosos requerimientos técnicos (TCRs). En Steam, el éxito comercial depende de tu capacidad de generar <strong>Wishlists</strong> mediante festivales (Steam Next Fest) y una estrategia de marketing técnico coherente. Un juego pulido pero invisible es un fracaso financiero.
  </p>
 
  <h2 id="monetization" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -273,14 +281,14 @@ export default function GuiaGameDev() {
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Mundo que Imaginas <br className="hidden md:block" /> está a un 'Play' de Distancia
  </h2>
  <p className="text-amber-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que tus ideas se pierdan en el vacío. Domina los motores que mueven la industria, estructura tu visión y construye la experiencia que el resto del mundo está esperando jugar. AldiaDeTodo te da los planos; la magia es cosa tuya.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-amber-100 text-[10px] font-black uppercase tracking-widest pl-4">

@@ -192,9 +192,9 @@ export default function GuiaPrimerosAuxiliosEmocionales() {
  <div className="bg-pink-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white">Cuida tu mundo interior</h2>
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white">Cuida tu mundo interior</h2>
  <p className="text-pink-100 text-xl leading-relaxed mb-12 font-medium max-w-2xl">Tu bienestar emocional es tan importante como tu salud física. Explora más recursos para construir una mente resiliente.</p>
- <Link href="/guias" className="bg-white text-pink-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-pink-100 transition-all shadow-2xl inline-flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-pink-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-pink-100 transition-all shadow-2xl inline-flex items-center gap-3">
  Más guías <ArrowRight className="w-5 h-5" />
  </Link>
  </div>

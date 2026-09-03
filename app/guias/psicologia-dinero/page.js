@@ -33,7 +33,7 @@ export default function GuiaPsicologiaDinero() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-amber-50 to-white py-24 border-b border-amber-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaPsicologiaDinero() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Estamos aquí para explorar la **Economía Conductual** desde sus cimientos. A continuación, vamos a diseccionar por qué la gente inteligente toma decisiones financieras desastrosas, cómo el sesgo de supervivencia distorsiona nuestra visión del éxito y por qué la mayor rentabilidad que puedes obtener no es un porcentaje anual, sino la capacidad de dormir tranquilo por las noches. 
+ Estamos aquí para explorar la <strong>Economía Conductual</strong> desde sus cimientos. A continuación, vamos a diseccionar por qué la gente inteligente toma decisiones financieras desastrosas, cómo el sesgo de supervivencia distorsiona nuestra visión del éxito y por qué la mayor rentabilidad que puedes obtener no es un porcentaje anual, sino la capacidad de dormir tranquilo por las noches. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -106,7 +106,7 @@ export default function GuiaPsicologiaDinero() {
  <Activity className="w-8 h-8 text-amber-600" /> 2. El Diferencial de Ego: El Ahorro es la Diferencia
  </h2>
  <p>
- La riqueza es simplemente lo que no gastaste. No es el coche que conduces, sino el depósito que tienes en el banco y las inversiones que generan dividendos. Mucha gente gana cantidades astronómicas de dinero pero vive al borde del colapso porque su **Ego** crece a la misma velocidad que sus ingresos. 
+ La riqueza es simplemente lo que no gastaste. No es el coche que conduces, sino el depósito que tienes en el banco y las inversiones que generan dividendos. Mucha gente gana cantidades astronómicas de dinero pero vive al borde del colapso porque su <strong>Ego</strong> crece a la misma velocidad que sus ingresos. 
  </p>
  <p>
  El ahorro real ocurre cuando la brecha entre lo que podrías consumir y lo que realmente consumes se ensancha. Reducir tu ego es el apalancamiento financiero más barato y potente que existe. En 2026, la mayor señal de estatus no es un reloj de oro, sino la capacidad de decir "no" a un trabajo que odias porque tienes 5 años de gastos ahorrados. Eso es poder real.
@@ -126,10 +126,12 @@ export default function GuiaPsicologiaDinero() {
  <Wallet className="w-8 h-8 text-amber-600" /> 4. Rich vs Wealthy: El Activo Invisible
  </h2>
  <p>
- Hay una diferencia fundamental que la mayoría de la gente confunde. 
- - **Ser Rico (Rich):** Es un ingreso alto o una demostración visual de gasto. Es lo que ves en Instagram. 
- - **Tener Riqueza (Wealthy):** Es el dinero que no ves. Son las opciones, la seguridad, la capacidad de comprar tiempo y la resiliencia ante el desastre. 
- </p>
+Hay una diferencia fundamental que la mayoría de la gente confunde.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Ser Rico (Rich):</strong> Es un ingreso alto o una demostración visual de gasto. Es lo que ves en Instagram.</li>
+  <li><strong>Tener Riqueza (Wealthy):</strong> Es el dinero que no ves. Son las opciones, la seguridad, la capacidad de comprar tiempo y la resiliencia ante el desastre.</li>
+</ul>
  <p>
  La paradoja es que muchos de los que parecen "ricos" están a una nómina del desastre, mientras que muchos de los que poseen verdadera riqueza viven de forma que nunca sospecharías su patrimonio. La riqueza es un seguro contra la incertidumbre del futuro, y se construye con el dinero que decidiste no usar para impresionar a gente que no te importa.
  </p>
@@ -158,7 +160,7 @@ export default function GuiaPsicologiaDinero() {
  <Shield className="w-8 h-8 text-amber-600" /> 7. Supervivencia: Ser Razonable vs Ser Racional
  </h2>
  <p>
- En el papel, ser 100% racional con el dinero parece fácil. En la realidad, somos seres emocionales. Es más importante ser **razonable** que ser estrictamente racional. Si una estrategia de inversión es racional (matemáticamente perfecta) pero te impide dormir por las noches, vas a terminar abandonándola en el peor momento posible. 
+ En el papel, ser 100% racional con el dinero parece fácil. En la realidad, somos seres emocionales. Es más importante ser <strong>razonable</strong> que ser estrictamente racional. Si una estrategia de inversión es racional (matemáticamente perfecta) pero te impide dormir por las noches, vas a terminar abandonándola en el peor momento posible. 
  </p>
  <p>
  Una estrategia razonable es aquella que puedes mantener incluso cuando las cosas van mal. El objetivo no es maximizar el retorno; es maximizar las probabilidades de que sigas "en el juego" dentro de 30 años. La supervivencia es la clave secreta de la riqueza masiva.
@@ -181,18 +183,20 @@ export default function GuiaPsicologiaDinero() {
  El éxito financiero a menudo se decide en los extremos. Puedes hacerlo todo bien durante 20 años y perderlo todo en un solo día por un evento altamente improbable pero catastrófico (un "Cisne Negro"). 
  </p>
  <p>
- Debes construir tu vida financiera con un **Margen de Seguridad** masivo. Esto significa tener más efectivo del que parece "racional", tener seguros que esperas nunca usar y diversificar de forma que ningún evento individual pueda dejarte fuera de combate. El éxito es lo que queda cuando evitas el desastre de cola.
+ Debes construir tu vida financiera con un <strong>Margen de Seguridad</strong> masivo. Esto significa tener más efectivo del que parece "racional", tener seguros que esperas nunca usar y diversificar de forma que ningún evento individual pueda dejarte fuera de combate. El éxito es lo que queda cuando evitas el desastre de cola.
  </p>
 
  <h2 id="governance" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Scale className="w-8 h-8 text-amber-600" /> 10. Gobernanza Personal: Reglas vs Impulsos
  </h2>
  <p>
- No confíes en tu fuerza de voluntad; confía en tus sistemas. Crea reglas que se ejecuten automáticamente: 
- - Ahorro automático el día que recibes la nómina.
- - Reequilibrio de cartera cada 6 meses, sin importar las noticias.
- - Una "regla de los 30 días" para compras compulsivas de lujo.
- </p>
+No confíes en tu fuerza de voluntad; confía en tus sistemas. Crea reglas que se ejecuten automáticamente:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li>Ahorro automático el día que recibes la nómina.</li>
+  <li>Reequilibrio de cartera cada 6 meses, sin importar las noticias.</li>
+  <li>Una "regla de los 30 días" para compras compulsivas de lujo.</li>
+</ul>
  <p>
  Al externalizar tus decisiones a un sistema preestablecido, proteges tu capital del "tú emocional" que quiere gastar o vender cuando las hormonas del estrés o de la euforia están al mando. La gobernanza personal es la arquitectura de la riqueza a largo plazo.
  </p>
@@ -272,14 +276,14 @@ export default function GuiaPsicologiaDinero() {
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  La Libertad Empieza <br className="hidden md:block" /> en tu Propia Mente
  </h2>
  <p className="text-amber-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  El dinero es una herramienta, no un maestro. Domina tu psicología, abraza la paciencia y construye una vida donde seas tú quien dirija la orquesta de tu destino. AldiaDeTodo te da los planos; el comportamiento lo pones tú.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-amber-100 text-[10px] font-black uppercase tracking-widest pl-4">

@@ -80,12 +80,28 @@ div.prose p {
   display: block;
 }
 
-div.prose h2 {
+div.prose h2:not(.text-white):not([class*="!text-white"]) {
   color: #0f172a; /* slate-950 */
   margin-top: 3.5rem !important;
   margin-bottom: 1.5rem !important;
   font-weight: 900;
   line-height: 1.2;
+}
+
+div.prose h2.text-white,
+div.prose h2[class*="!text-white"],
+div.prose .not-prose h2,
+div.prose [class*="bg-slate-9"] h2,
+div.prose [class*="bg-slate-8"] h2 {
+  color: #ffffff !important;
+}
+
+div.prose [class*="bg-slate-9"] a,
+div.prose [class*="bg-slate-8"] a,
+div.prose .not-prose a,
+div.prose a[class*="rounded"],
+div.prose a.no-underline {
+  text-decoration: none !important;
 }
 
 div.prose h3 {

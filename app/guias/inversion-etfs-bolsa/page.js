@@ -33,7 +33,7 @@ export default function GuiaETFs() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-emerald-50 to-white py-24 border-b border-emerald-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaETFs() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Estamos aquí para construir una fortaleza financiera basada en la **Teoría de Carteras Moderna**, la eficiencia de costes y la diversificación global total. A continuación, vamos a diseccionar desde la anatomía interna de la creación de participaciones hasta las estrategias avanzadas de Smart Beta, el diferimiento fiscal masivo y los protocolos de rebalanceo que separan a los inversores aficionados de los arquitectos de capital. 
+ Estamos aquí para construir una fortaleza financiera basada en la <strong>Teoría de Carteras Moderna</strong>, la eficiencia de costes y la diversificación global total. A continuación, vamos a diseccionar desde la anatomía interna de la creación de participaciones hasta las estrategias avanzadas de Smart Beta, el diferimiento fiscal masivo y los protocolos de rebalanceo que separan a los inversores aficionados de los arquitectos de capital. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,17 +96,17 @@ export default function GuiaETFs() {
  <Landmark className="w-8 h-8 text-emerald-600" /> 1. Teoría de Carteras Moderna: El Único Almuerzo Gratis
  </h2>
  <p>
- En 1952, Harry Markowitz cambió las finanzas para siempre con una idea simple: el riesgo de una cartera no es la suma de los riesgos de sus activos individuales. Gracias a la **correlación**, si combinas activos que se comportan de forma distinta (como acciones de tecnología, bonos del estado y oro), puedes reducir drásticamente las caídas de tu cartera sin sacrificar la rentabilidad a largo plazo. 
+ En 1952, Harry Markowitz cambió las finanzas para siempre con una idea simple: el riesgo de una cartera no es la suma de los riesgos de sus activos individuales. Gracias a la <strong>correlación</strong>, si combinas activos que se comportan de forma distinta (como acciones de tecnología, bonos del estado y oro), puedes reducir drásticamente las caídas de tu cartera sin sacrificar la rentabilidad a largo plazo. 
  </p>
  <p>
- Esto es lo que llamamos la **Frontera Eficiente**. En 2026, la inversión indexada mediante ETFs permite que cualquier ahorrador acceda a esta ingeniería de nivel institucional. El secreto no es elegir "la mejor acción", sino elegir la mejor combinación de activos que te permita sobrevivir a los inviernos económicos para capturar el crecimiento estival de la economía global.
+ Esto es lo que llamamos la <strong>Frontera Eficiente</strong>. En 2026, la inversión indexada mediante ETFs permite que cualquier ahorrador acceda a esta ingeniería de nivel institucional. El secreto no es elegir "la mejor acción", sino elegir la mejor combinación de activos que te permita sobrevivir a los inviernos económicos para capturar el crecimiento estival de la economía global.
  </p>
 
  <h2 id="anatomy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-emerald-600" /> 2. Anatomía del ETF: Market Makers e Internals
  </h2>
  <p>
- Un ETF (Exchange Traded Fund) no es solo un fondo; es un motor de liquidez. A diferencia de un fondo tradicional que se compra y vende una vez al día, el ETF cotiza en bolsa cada segundo. Esto es posible gracias a los **Participantes Autorizados (AP)**, empresas que crean y destruyen participaciones del fondo en tiempo real para asegurar que el precio del ETF sea siempre igual al valor de los activos que contiene.
+ Un ETF (Exchange Traded Fund) no es solo un fondo; es un motor de liquidez. A diferencia de un fondo tradicional que se compra y vende una vez al día, el ETF cotiza en bolsa cada segundo. Esto es posible gracias a los <strong>Participantes Autorizados (AP)</strong>, empresas que crean y destruyen participaciones del fondo en tiempo real para asegurar que el precio del ETF sea siempre igual al valor de los activos que contiene.
  </p>
  <p>
  Esta eficiencia técnica es lo que permite que los costes de un ETF sean ridículamente bajos (TER de hasta el 0.05%). Entender este proceso de creación/redención es fundamental para comprender por qué los ETFs son, técnicamente, el vehículo de inversión más seguro y líquido del mercado moderno.
@@ -116,19 +116,21 @@ export default function GuiaETFs() {
  <ShieldAlert className="w-8 h-8 text-emerald-600" /> 3. Réplica Física vs Sintética: El Riesgo de Contraparte
  </h2>
  <p>
- No todos los ETFs nacen iguales. 
- - **Réplica Física:** El gestor (Vanguard, BlackRock) compra realmente las acciones del índice. Si inviertes en un ETF del S&P 500 físico, tienes la propiedad legal de piezas diminutas de Apple y Microsoft. 
- - **Réplica Sintética:** El fondo usa contratos de "Swap" con bancos para obtener la rentabilidad del índice. 
- </p>
+No todos los ETFs nacen iguales.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Réplica Física:</strong> El gestor (Vanguard, BlackRock) compra realmente las acciones del índice. Si inviertes en un ETF del S&P 500 físico, tienes la propiedad legal de piezas diminutas de Apple y Microsoft.</li>
+  <li><strong>Réplica Sintética:</strong> El fondo usa contratos de "Swap" con bancos para obtener la rentabilidad del índice.</li>
+</ul>
  <p>
- Aunque los sintéticos suelen ser más baratos y precisos en ciertos mercados exóticos, introducen el **riesgo de contraparte**: si el banco del swap quiebra, tu inversión podría verse afectada. En 2026, para la mayoría de los inversores individuales, la réplica física sigue siendo el estándar de oro en seguridad patrimonial.
+ Aunque los sintéticos suelen ser más baratos y precisos en ciertos mercados exóticos, introducen el <strong>riesgo de contraparte</strong>: si el banco del swap quiebra, tu inversión podría verse afectada. En 2026, para la mayoría de los inversores individuales, la réplica física sigue siendo el estándar de oro en seguridad patrimonial.
  </p>
 
  <h2 id="indices" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Globe className="w-8 h-8 text-emerald-600" /> 4. Los Gigantes: S&P 500, MSCI World e Índices Globales
  </h2>
  <p>
- Elegir tu índice es elegir tu destino. El **S&P 500** te da exposición a las 500 empresas más grandes de los EE.UU. El **MSCI World** te da exposición a los países desarrollados (pero deja fuera a China o India). Un índice **All-World (como el FTSE All-World)** te da el pajar completo: 4,000 empresas de todo el planeta. 
+ Elegir tu índice es elegir tu destino. El <strong>S&P 500</strong> te da exposición a las 500 empresas más grandes de los EE.UU. El <strong>MSCI World</strong> te da exposición a los países desarrollados (pero deja fuera a China o India). Un índice <strong>All-World (como el FTSE All-World)</strong> te da el pajar completo: 4,000 empresas de todo el planeta. 
  </p>
  <p>
  La pregunta no es cuál subirá más, sino cuál te permite diversificar mejor tus riesgos geopolíticos. En un mundo multipolar, poseer la capacidad productiva de todo el globo es la apuesta más sensata hacia la independencia financiera.
@@ -138,7 +140,7 @@ export default function GuiaETFs() {
  <BarChart3 className="w-8 h-8 text-emerald-600" /> 5. Smart Beta: La Inversión por Factores
  </h2>
  <p>
- ¿Y si pudieras comprar "solo las empresas baratas" o "solo las empresas más rentables" de forma automática? Eso es el **Smart Beta**. Basándose en décadas de evidencia académica (Fama-French), los ETFs de factores como **Value, Momentum, Quality o Low Volatility** intentan capturar rentabilidades superiores al índice de mercado a cambio de desviarse de él durante ciertos periodos. 
+ ¿Y si pudieras comprar "solo las empresas baratas" o "solo las empresas más rentables" de forma automática? Eso es el <strong>Smart Beta</strong>. Basándose en décadas de evidencia académica (Fama-French), los ETFs de factores como <strong>Value, Momentum, Quality o Low Volatility</strong> intentan capturar rentabilidades superiores al índice de mercado a cambio de desviarse de él durante ciertos periodos. 
  </p>
  <p>
  Es una herramienta avanzada que requiere una disciplina de acero: el factor Value puede estar por debajo del mercado durante 10 años antes de explotar al alza. Si no tienes la paciencia de un monje, quédate con el mercado total.
@@ -148,7 +150,7 @@ export default function GuiaETFs() {
  <Calculator className="w-8 h-8 text-emerald-600" /> 6. Optimización Fiscal: El Impuesto que no Pagas se Compone
  </h2>
  <p>
- En 2026, el **Diferimiento Fiscal** es tu mejor amigo. Los ETFs de **Acumulación** (que reinvierten dividendos automáticamente) son infinitamente superiores a los de Distribución para construir capital. 
+ En 2026, el <strong>Diferimiento Fiscal</strong> es tu mejor amigo. Los ETFs de <strong>Acumulación</strong> (que reinvierten dividendos automáticamente) son infinitamente superiores a los de Distribución para construir capital. 
  </p>
  <p>
  Al no cobrar el dividendo, no pagas el 19-23% de impuestos cada trimestre. Ese dinero se queda dentro del fondo, generando su propio interés compuesto año tras año. A lo largo de tres décadas, la diferencia en el patrimonio final entre acumular dividendos o cobrarlos puede ser equivalente al valor de una casa pequeña. Domina tu fiscalidad para no regalar tu futuro al estado de forma innecesaria.
@@ -158,7 +160,7 @@ export default function GuiaETFs() {
  <TrendingUp className="w-8 h-8 text-emerald-600" /> 7. Protocolos de Rebalanceo: El Alma del Ganador
  </h2>
  <p>
- El rebalanceo es la única técnica que te obliga a **comprar bajo y vender alto** de forma mecánica. Si tu objetivo es tener un 80% en acciones y un 20% en bonos, y el mercado sube mucho, terminarás con un 90% en acciones. Estás asumiendo más riesgo del que querías. 
+ El rebalanceo es la única técnica que te obliga a <strong>comprar bajo y vender alto</strong> de forma mecánica. Si tu objetivo es tener un 80% en acciones y un 20% en bonos, y el mercado sube mucho, terminarás con un 90% en acciones. Estás asumiendo más riesgo del que querías. 
  </p>
  <p>
  Rebalancear consiste en vender ese 10% excedente de acciones (caras) para comprar bonos (baratos). Es una técnica anti-intuitiva que protege tu cartera de las burbujas y te prepara para capturar la recuperación después de los crashes. Un inversor pro rebalancea por calendario (cada 6 meses) o por bandas (cuando la desviación supera el 5%).
@@ -168,12 +170,16 @@ export default function GuiaETFs() {
  <Scale className="w-8 h-8 text-emerald-600" /> 8. Métricas Críticas: Más Allá del Nombre del Fondo
  </h2>
  <p>
- No te dejes engañar por el marketing. Para elegir un ETF de élite debes auditar: 
- - **TER (Total Expense Ratio):** La comisión anual. Busca siempre el más bajo. 
- - **Tracking Difference:** Cuánto se desvía el fondo del índice en el mundo real. 
- - **Spread:** La diferencia entre el precio de compra y venta. Si es alto, estás perdiendo dinero al entrar. 
- En 2026, la transparencia es total, y no hay excusa para pagar de más por un producto mediocre.
- </p>
+No te dejes engañar por el marketing. Para elegir un ETF de élite debes auditar:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>TER (Total Expense Ratio):</strong> La comisión anual. Busca siempre el más bajo.</li>
+  <li><strong>Tracking Difference:</strong> Cuánto se desvía el fondo del índice en el mundo real.</li>
+  <li><strong>Spread:</strong> La diferencia entre el precio de compra y venta. Si es alto, estás perdiendo dinero al entrar.</li>
+</ul>
+<p>
+En 2026, la transparencia es total, y no hay excusa para pagar de más por un producto mediocre.
+</p>
 
  <h2 id="thematic" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <AlertTriangle className="w-8 h-8 text-emerald-600" /> 9. La Trampa de los ETFs Temáticos
@@ -192,7 +198,7 @@ export default function GuiaETFs() {
  ¿Es mejor invertir todo de golpe (Lump Sum) o poco a poco cada mes (Dollar Cost Averaging)? La estadística es clara: el 66% de las veces, invertir todo de golpe rinde más porque el mercado tiende a subir. 
  </p>
  <p>
- Sin embargo, el **DCA** es infinitamente mejor psicológicamente. Te protege del miedo a invertir hoy y que el mercado caiga mañana. Si te ayuda a dormir tranquilo e invertir mes tras mes de forma constante durante 20 años, el DCA es tu mejor estrategia, independientemente de lo que digan las matemáticas puras.
+ Sin embargo, el <strong>DCA</strong> es infinitamente mejor psicológicamente. Te protege del miedo a invertir hoy y que el mercado caiga mañana. Si te ayuda a dormir tranquilo e invertir mes tras mes de forma constante durante 20 años, el DCA es tu mejor estrategia, independientemente de lo que digan las matemáticas puras.
  </p>
 
  <h2 id="lazy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -277,14 +283,14 @@ export default function GuiaETFs() {
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Mundo Crece, <br className="hidden md:block" /> Crece con Él
  </h2>
  <p className="text-emerald-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que el miedo o las comisiones devoren tu futuro. Sé el dueño del mercado global y deja que el tiempo sea tu aliado más poderoso. AldiaDeTodo te da los planos; la disciplina la pones tú.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-emerald-100 text-[10px] font-black uppercase tracking-widest pl-4">

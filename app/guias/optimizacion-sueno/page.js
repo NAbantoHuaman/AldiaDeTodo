@@ -33,7 +33,7 @@ export default function GuiaSueno() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-slate-100 to-white py-24 border-b border-slate-200">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600 hover:text-slate-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-slate-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaSueno() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En 2026, la privación del sueño ha dejado de ser una señal de estatus para convertirse en lo que realmente es: una señal de ineficiencia biológica. La neurociencia moderna es rotunda: un cerebro que no duerme es un cerebro que no puede limpiar su propia basura metabólica. Esta guía profesional disecciona la **Ingeniería Circadiana** para que transformes tu descanso de una necesidad molesta a tu superpoder estratégico definitivo.
+ En 2026, la privación del sueño ha dejado de ser una señal de estatus para convertirse en lo que realmente es: una señal de ineficiencia biológica. La neurociencia moderna es rotunda: un cerebro que no duerme es un cerebro que no puede limpiar su propia basura metabólica. Esta guía profesional disecciona la <strong>Ingeniería Circadiana</strong> para que transformes tu descanso de una necesidad molesta a tu superpoder estratégico definitivo.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,18 +96,22 @@ export default function GuiaSueno() {
  <Sunrise className="w-8 h-8 text-slate-600" /> 1. El Núcleo Supraquiasmático (SCN)
  </h2>
  <p>
- Tu cuerpo no sabe qué hora es por el reloj de tu pared; lo sabe por la luz que llega a tus ojos. El **SCN** en tu hipotálamo es el director de orquesta que utiliza los fotones solares para sincronizar el ritmo cardíaco, la temperatura y la secreción hormonal. En 2026, el mayor biohack del sueño es gratuito: exponerse a 10 minutos de luz solar directa (mínimo 10,000 lux) nada más despertar para anclar el ritmo circadiano y programar la liberación de melatonina 14 horas después.
+ Tu cuerpo no sabe qué hora es por el reloj de tu pared; lo sabe por la luz que llega a tus ojos. El <strong>SCN</strong> en tu hipotálamo es el director de orquesta que utiliza los fotones solares para sincronizar el ritmo cardíaco, la temperatura y la secreción hormonal. En 2026, el mayor biohack del sueño es gratuito: exponerse a 10 minutos de luz solar directa (mínimo 10,000 lux) nada más despertar para anclar el ritmo circadiano y programar la liberación de melatonina 14 horas después.
  </p>
 
  <h2 id="architecture" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-slate-600" /> 2. Arquitectura del Sueño: NREM vs REM
  </h2>
  <p>
- Dormir 8 horas no es lo mismo que tener una buena "arquitectura".
- - **N3 (Sueño Profundo):** Ocurre mayoritariamente en la primera mitad de la noche. Es cuando el cuerpo se repara físicamente.
- - **REM:** Ocurre mayoritariamente al final (madrugada). Es cuando el cerebro consolida memorias emocionales y realiza "limpieza creativa".
- Si te despiertas con alarma 2 horas antes de lo natural, no estás perdiendo el 25% de tu sueño, estás perdiendo hasta el **60-90% de tu fase REM**, lo que destruye tu estabilidad emocional y tu capacidad de aprendizaje.
- </p>
+Dormir 8 horas no es lo mismo que tener una buena "arquitectura".
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>N3 (Sueño Profundo):</strong> Ocurre mayoritariamente en la primera mitad de la noche. Es cuando el cuerpo se repara físicamente.</li>
+  <li><strong>REM:</strong> Ocurre mayoritariamente al final (madrugada). Es cuando el cerebro consolida memorias emocionales y realiza "limpieza creativa".</li>
+</ul>
+<p>
+Si te despiertas con alarma 2 horas antes de lo natural, no estás perdiendo el 25% de tu sueño, estás perdiendo hasta el <strong>60-90% de tu fase REM</strong>, lo que destruye tu estabilidad emocional y tu capacidad de aprendizaje.
+</p>
 
  <h2 id="adenosine" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Coffee className="w-8 h-8 text-slate-600" /> 3. Adenosina y el Engaño de la Cafeína
@@ -120,28 +124,32 @@ export default function GuiaSueno() {
  <Sparkles className="w-8 h-8 text-slate-600" /> 4. El Sistema Glinfático: Lavandería Cerebral
  </h2>
  <p>
- Durante el sueño profundo, tus neuronas se encogen un 60%, permitiendo que el líquido cefalorraquídeo fluya y lave proteínas tóxicas como la **Beta-Amiloide** (vinculada al Alzheimer). Dormir es, literalmente, el camión de la basura pasando por tu cerebro. Sin este proceso, la inflamación neuronal se vuelve crónica, causando niebla mental y declive cognitivo prematuro.
+ Durante el sueño profundo, tus neuronas se encogen un 60%, permitiendo que el líquido cefalorraquídeo fluya y lave proteínas tóxicas como la <strong>Beta-Amiloide</strong> (vinculada al Alzheimer). Dormir es, literalmente, el camión de la basura pasando por tu cerebro. Sin este proceso, la inflamación neuronal se vuelve crónica, causando niebla mental y declive cognitivo prematuro.
  </p>
 
  <h2 id="protocol" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Sliders className="w-8 h-8 text-slate-600" /> 8. El Protocolo Experto 3-2-1
  </h2>
  <p>
- La higiene del sueño no empieza en la cama, empieza horas antes:
- - **3 Horas antes:** No más comida (evitas que la digestión eleve tu temperatura central).
- - **2 Horas antes:** No más trabajo (permites que el sistema simpático se apague).
- - **1 Hora antes:** No más pantallas/luz HEV (dejas que la melatonina fluya sin interferencias).
- </p>
+La higiene del sueño no empieza en la cama, empieza horas antes:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>3 Horas antes:</strong> No más comida (evitas que la digestión eleve tu temperatura central).</li>
+  <li><strong>2 Horas antes:</strong> No más trabajo (permites que el sistema simpático se apague).</li>
+  <li><strong>1 Hora antes:</strong> No más pantallas/luz HEV (dejas que la melatonina fluya sin interferencias).</li>
+</ul>
 
  <h2 id="supps" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Pill className="w-8 h-8 text-slate-600" /> 9. Stack de Suplementación Huberman (2026)
  </h2>
  <p>
- El stack de optimización se basa en:
- - **Magnesio Treonato/Bisglicinato:** El mineral rey para la relajación del SNC.
- - **Apigenina:** Un mimetizador natural de las benzodiacepinas (sin adicción) para iniciar el sueño.
- - **L-Teanina:** Para silenciar el ruido mental y las ondas alfa de rumiación.
- </p>
+El stack de optimización se basa en:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Magnesio Treonato/Bisglicinato:</strong> El mineral rey para la relajación del SNC.</li>
+  <li><strong>Apigenina:</strong> Un mimetizador natural de las benzodiacepinas (sin adicción) para iniciar el sueño.</li>
+  <li><strong>L-Teanina:</strong> Para silenciar el ruido mental y las ondas alfa de rumiación.</li>
+</ul>
 
  <h2 id="temperature" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Thermometer className="w-8 h-8 text-slate-600" /> 6. Termorregulación y los 18°C Mágicos
@@ -206,17 +214,17 @@ export default function GuiaSueno() {
  {/* Author E-E-A-T Section */}
  <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
 
- <div className="bg-slate-900 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
+ <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Descanso es la <br className="hidden md:block" /> Máxima Inversión Vital
  </h2>
  <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la cultura del agotamiento dicte tu destino biológico. Toma el control de tus ritmos, optimiza tus ciclos y despierta cada día con la claridad mental y la energía de tu versión de élite.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-slate-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-slate-600 text-[10px] font-black uppercase tracking-widest pl-4">

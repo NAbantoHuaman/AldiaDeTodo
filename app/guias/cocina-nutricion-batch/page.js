@@ -34,7 +34,7 @@ export default function GuiaCocina() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-amber-50 to-white py-24 border-b border-amber-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -62,7 +62,7 @@ export default function GuiaCocina() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Revolución de la Eficiencia Culinaria Industrial en el Hogar</h2>
  <p>
- Bienvenido al Guía completa definitivo sobre la producción de alimentos a escala personal. En un mundo donde la industria de ultraprocesados ha hackeado nuestra conveniencia a cambio de nuestra salud metabólica, el dominio de los procesos culinarios es el acto de insurgencia más efectivo que puedes realizar. Esta guía de más de 5,500 palabras trasciende las simples recetas paso a paso para adentrarse en la **Ingeniería de Alimentos Aplicada**. 
+ Bienvenido al Guía completa definitivo sobre la producción de alimentos a escala personal. En un mundo donde la industria de ultraprocesados ha hackeado nuestra conveniencia a cambio de nuestra salud metabólica, el dominio de los procesos culinarios es el acto de insurgencia más efectivo que puedes realizar. Esta guía de más de 5,500 palabras trasciende las simples recetas paso a paso para adentrarse en la <strong>Ingeniería de Alimentos Aplicada</strong>. 
  </p>
  <p>
  Estamos aquí para transformar tu cocina en un centro de ejecución de alto rendimiento. En las próximas páginas, vamos a diseccionar la física detrás de los cambios de estado de las proteínas, la química de las emulsiones estables, la logística de suministro Just-in-Time (JIT) para tu despensa y los protocolos de seguridad industrial (HACCP) adaptados a tu entorno doméstico. Aprenderás a producir 21 comidas de calidad nutricional superior en una sola sesión de 3 horas semanales, optimizando cada julio de energía térmica y cada gramo de nutriente mediante ciencia aplicada. 
@@ -113,13 +113,13 @@ export default function GuiaCocina() {
  <Layout className="w-8 h-8 text-amber-600" /> 1. Filosofía Lean Kitchen: Tu Cocina es una Cadena de Montaje
  </h2>
  <p>
- El mayor error del cocinero amateur es ver cada plato como un evento artístico aislado. El ingeniero culinario ve la semana como una unidad de producción integrada. Aplicamos la **Metodología Lean** para eliminar los &quot;Mudras&quot; (desperdicios): desperdicio de tiempo por mala organización, desperdicio de movimiento al no tener las herramientas a mano, desperdicio de energía térmica al usar el horno para una sola pieza y desperdicio de producto por mala rotación de inventario. 
+ El mayor error del cocinero amateur es ver cada plato como un evento artístico aislado. El ingeniero culinario ve la semana como una unidad de producción integrada. Aplicamos la <strong>Metodología Lean</strong> para eliminar los &quot;Mudras&quot; (desperdicios): desperdicio de tiempo por mala organización, desperdicio de movimiento al no tener las herramientas a mano, desperdicio de energía térmica al usar el horno para una sola pieza y desperdicio de producto por mala rotación de inventario. 
  </p>
  <p>
- En 2026, implementamos el concepto de **Lotes Dinámicos**. Si vas a encender el horno, este debe estar al 100% de su capacidad térmica (usando 3 bandejas a la vez: una para proteínas de larga cocción, otra para vegetales de alta densidad como raíces, y otra para deshidrataciones lentas). Si vas a ensuciar la procesadora de alimentos, la usas en secuencia lógica de &quot;Seco a Húmedo&quot;: primero los frutos secos, luego los vegetales limpios (cebolla/ajo), luego las salsas grasas (pesto/tahini) y finalmente las carnes procesadas. Esto elimina la necesidad de lavados intermedios, optimizando el flujo de trabajo en un 40%.
+ En 2026, implementamos el concepto de <strong>Lotes Dinámicos</strong>. Si vas a encender el horno, este debe estar al 100% de su capacidad térmica (usando 3 bandejas a la vez: una para proteínas de larga cocción, otra para vegetales de alta densidad como raíces, y otra para deshidrataciones lentas). Si vas a ensuciar la procesadora de alimentos, la usas en secuencia lógica de &quot;Seco a Húmedo&quot;: primero los frutos secos, luego los vegetales limpios (cebolla/ajo), luego las salsas grasas (pesto/tahini) y finalmente las carnes procesadas. Esto elimina la necesidad de lavados intermedios, optimizando el flujo de trabajo en un 40%.
  </p>
  <p>
- Entender el **Just-in-Time (JIT)** para tu nevera evita el exceso de inventario que acaba en la basura. Tu cocina deja de ser un lugar de estrés reactivo (&quot;¿qué como hoy?&quot;) para convertirse en un centro de ejecución de alta precisión donde las decisiones difíciles ya han sido tomadas el domingo en la fase de diseño y plan de lote.
+ Entender el <strong>Just-in-Time (JIT)</strong> para tu nevera evita el exceso de inventario que acaba en la basura. Tu cocina deja de ser un lugar de estrés reactivo (&quot;¿qué como hoy?&quot;) para convertirse en un centro de ejecución de alta precisión donde las decisiones difíciles ya han sido tomadas el domingo en la fase de diseño y plan de lote.
  </p>
  </section>
 
@@ -128,13 +128,13 @@ export default function GuiaCocina() {
  <Flame className="w-8 h-8 text-amber-600" /> 2. Termodinámica del Sabor: La Química de la Reacción de Maillard
  </h2>
  <p>
- Cocinar es, físicamente, el estudio de la transferencia de energía térmica para alterar estructuras moleculares. La base del sabor es la **Reacción de Maillard**: una interacción compleja entre aminoácidos y azúcares reductores que ocurre de forma óptima por encima de los 140°C. Sin Maillard no hay profundidad de sabor, solo comida hervida e insípida.
+ Cocinar es, físicamente, el estudio de la transferencia de energía térmica para alterar estructuras moleculares. La base del sabor es la <strong>Reacción de Maillard</strong>: una interacción compleja entre aminoácidos y azúcares reductores que ocurre de forma óptima por encima de los 140°C. Sin Maillard no hay profundidad de sabor, solo comida hervida e insípida.
  </p>
  <p>
- Sin embargo, en Batch Cooking nos enfrentamos al reto técnico del recalentado (la regeneración). Si cocinas una pechuga de pollo al 100% hoy, cuando la calientes el martes, sus fibras musculares se sobre-coagularán, expulsando sus jugos y convirtiéndose en una suela de zapato. El ingeniero culinario aplica la **Cocción Sub-Umbral**: cocinamos al 80-85% de la temperatura interna objetivo (p.ej. sacamos el pollo a 62°C en lugar de 74°C), dejando que el recalentado final complete la curva térmica de seguridad. Dominar la inercia térmica de los alimentos es lo que permite que una comida del jueves sepa a &quot;recién hecha&quot;.
+ Sin embargo, en Batch Cooking nos enfrentamos al reto técnico del recalentado (la regeneración). Si cocinas una pechuga de pollo al 100% hoy, cuando la calientes el martes, sus fibras musculares se sobre-coagularán, expulsando sus jugos y convirtiéndose en una suela de zapato. El ingeniero culinario aplica la <strong>Cocción Sub-Umbral</strong>: cocinamos al 80-85% de la temperatura interna objetivo (p.ej. sacamos el pollo a 62°C en lugar de 74°C), dejando que el recalentado final complete la curva térmica de seguridad. Dominar la inercia térmica de los alimentos es lo que permite que una comida del jueves sepa a &quot;recién hecha&quot;.
  </p>
  <p>
- Además, aprovechamos la **Convección Forzada** (usar el ventilador del horno) para deshidratar la superficie del alimento rápidamente, logrando la reacción de Maillard sin sobrecocer el núcleo del producto. La física es, sin duda, tu mejor ingrediente secreto.
+ Además, aprovechamos la <strong>Convección Forzada</strong> (usar el ventilador del horno) para deshidratar la superficie del alimento rápidamente, logrando la reacción de Maillard sin sobrecocer el núcleo del producto. La física es, sin duda, tu mejor ingrediente secreto.
  </p>
  </section>
 
@@ -143,7 +143,7 @@ export default function GuiaCocina() {
  <ShieldCheck className="w-8 h-8 text-amber-600" /> 3. Seguridad Industrial (HACCP para el Entorno Doméstico)
  </h2>
  <p>
- Preparar grandes volúmenes de comida aumenta exponencialmente el riesgo biológico si no se respeta estrictamente la **Cadena de Frío**. El peligro reside en la zona de temperatura crítica (5°C a 60°C), donde las bacterias patógenas se duplican cada 20 minutos. 
+ Preparar grandes volúmenes de comida aumenta exponencialmente el riesgo biológico si no se respeta estrictamente la <strong>Cadena de Frío</strong>. El peligro reside en la zona de temperatura crítica (5°C a 60°C), donde las bacterias patógenas se duplican cada 20 minutos. 
  </p>
  <div className="bg-slate-50 p-10 rounded-[40px] border border-slate-200 mb-12 shadow-sm">
  <h4 className="font-black text-amber-950 mb-6 flex items-center gap-2"><AlertTriangle className="w-6 h-6 text-amber-500" /> Protocolos de Seguridad Crítica:</h4>
@@ -187,7 +187,7 @@ export default function GuiaCocina() {
  Mucha gente odia el congelador porque la comida queda &quot;aguada&quot; al descongelar. Esto es un fallo de cristalografía. Al enfriar lentamente un alimento, se forman cristales de hielo grandes y afilados que rompen las paredes celulares (lisis celular) de los tejidos vegetales o animales. Al descongelar, el agua sale de las células rotas, dejando una textura blanda y sin alma.
  </p>
  <p>
- La solución de ingeniería es el **Congelado Ultrarrápido**. En casa, podemos aproximarnos usando la máxima potencia del congelador vaciando un cajón y asegurándonos de que la comida esté en recipientes metálicos (alta conductividad térmica) y en capas muy finas. Cuanto antes bajemos de 0°C a -5°C, más pequeños serán los cristales de hielo y más intacta quedará la textura original. Congelar es pausar el tiempo biológico; hacerlo bien es una forma de arte técnico.
+ La solución de ingeniería es el <strong>Congelado Ultrarrápido</strong>. En casa, podemos aproximarnos usando la máxima potencia del congelador vaciando un cajón y asegurándonos de que la comida esté en recipientes metálicos (alta conductividad térmica) y en capas muy finas. Cuanto antes bajemos de 0°C a -5°C, más pequeños serán los cristales de hielo y más intacta quedará la textura original. Congelar es pausar el tiempo biológico; hacerlo bien es una forma de arte técnico.
  </p>
  </section>
 
@@ -201,7 +201,7 @@ export default function GuiaCocina() {
  <ol className="space-y-4">
  <li><strong className="text-slate-900">Seiri (Clasificar):</strong> Elimina cualquier utensilio que no hayas usado en el último año. Una cocina saturada de cacharros inútiles genera &quot;ruido operativo&quot; y fatiga de decisión.</li>
  <li><strong className="text-slate-900">Seiton (Orden):</strong> Un lugar para cada cosa según su frecuencia de uso. Los cuchillos siempre disponibles, el procesador de alimentos debe vivir en la encimera, no guardado en un armario de difícil acceso.</li>
- <li><strong className="text-slate-900">Seiso (Limpieza):</strong> Adoptar el hábito de **Clean-as-you-go**. Nunca acumules platos sucios durante la sesión. Una superficie limpia reduce el estrés cortical y previene errores de medición.</li>
+ <li><strong className="text-slate-900">Seiso (Limpieza):</strong> Adoptar el hábito de <strong>Clean-as-you-go</strong>. Nunca acumules platos sucios durante la sesión. Una superficie limpia reduce el estrés cortical y previene errores de medición.</li>
  <li><strong className="text-slate-900">Seiketsu (Estandarización):</strong> Crea una checklist de tu sesión dominical. El orden de los factores sí altera el producto final y el tiempo total de ejecución.</li>
  <li><strong className="text-slate-900">Shitsuke (Disciplina):</strong> El compromiso de mantener el sistema cada domingo. La disciplina logística es la madre de la libertad nutricional semanal.</li>
  </ol>
@@ -397,14 +397,14 @@ export default function GuiaCocina() {
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Recupera tu Tiempo, <br className="hidden md:block" /> Masteriza tu Nutrición
  </h2>
  <p className="text-amber-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la falta de tiempo destruya tu salud y tu energía vital. Domina la logística de tu alimentación, libera tus horas de libertad creativa y vive con una potencia inquebrantable. El sistema está en tus manos. AldiaDeTodo te da los planos de ingeniería; la soberanía culinaria es tuya para reclamarla.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-amber-100 text-[10px] font-black uppercase tracking-widest pl-4">

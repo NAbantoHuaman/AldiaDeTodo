@@ -34,7 +34,7 @@ export default function GuiaGo() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-teal-50 to-white py-24 border-b border-teal-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-700 hover:text-teal-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-teal-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-700 hover:text-teal-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-teal-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -60,7 +60,7 @@ export default function GuiaGo() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Si Docker y Kubernetes son los reyes de la nube, Go es la sangre que corre por sus venas. En 2026, su superpoder no reside en la complejidad, sino en la **Simplicidad Pragmática**. Mientras otros ecosistemas se pierden en capas infinitas de abstracción, Go se mantiene fiel a sus principios: código legible, binarios estáticos ultra-rápidos y un modelo de concurrencia que permite manejar millones de peticiones con la eficiencia de un reloj suizo. A continuación, vamos a diseccionar el runtime de Go, los internos del planificador de Goroutines, la comunicación binaria con gRPC, la arquitectura Clean y el arte de manejar el estado distribuido sin morir en el intento. 
+ Si Docker y Kubernetes son los reyes de la nube, Go es la sangre que corre por sus venas. En 2026, su superpoder no reside en la complejidad, sino en la <strong>Simplicidad Pragmática</strong>. Mientras otros ecosistemas se pierden en capas infinitas de abstracción, Go se mantiene fiel a sus principios: código legible, binarios estáticos ultra-rápidos y un modelo de concurrencia que permite manejar millones de peticiones con la eficiencia de un reloj suizo. A continuación, vamos a diseccionar el runtime de Go, los internos del planificador de Goroutines, la comunicación binaria con gRPC, la arquitectura Clean y el arte de manejar el estado distribuido sin morir en el intento. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -97,7 +97,7 @@ export default function GuiaGo() {
  <Scale className="w-8 h-8 text-teal-600" /> 1. La Filosofía Go: La Simplicidad como Resiliencia
  </h2>
  <p>
- En Go, "menos es más" no es un eslogan, es un requerimiento de ingeniería. Al eliminar la herencia de clases, las excepciones estructuradas y la sobrecarga de operadores, Go fuerza una **Predictibilidad Total**. 
+ En Go, "menos es más" no es un eslogan, es un requerimiento de ingeniería. Al eliminar la herencia de clases, las excepciones estructuradas y la sobrecarga de operadores, Go fuerza una <strong>Predictibilidad Total</strong>. 
  </p>
  <p>
  En 2026, esto se traduce en una ventaja competitiva masiva: cualquier ingeniero senior puede entrar en una base de código de Go de diez años de antigüedad y entender lo que hace en minutos. No hay magia, no hay reflexiones ocultas, no hay comportamientos extraños en tiempo de ejecución. Go es transparente, y esa transparencia es lo que lo hace indestructible en producción.
@@ -107,10 +107,10 @@ export default function GuiaGo() {
  <Cpu className="w-8 h-8 text-teal-600" /> 2. Internals: Goroutines y el Modelo CSP
  </h2>
  <p>
- El superpoder de Go es su modelo de concurrencia basado en **Communicating Sequential Processes (CSP)**. Mientras que un hilo del sistema operativo consume megabytes de RAM, una **Goroutine** apenas consume 2KB iniciales. 
+ El superpoder de Go es su modelo de concurrencia basado en <strong>Communicating Sequential Processes (CSP)</strong>. Mientras que un hilo del sistema operativo consume megabytes de RAM, una <strong>Goroutine</strong> apenas consume 2KB iniciales. 
  </p>
  <p>
- El **Scheduler (G-M-P model)** mapea miles de goroutines sobre unos pocos hilos físicos de forma transparente. "No comuniques compartiendo memoria; comparte memoria comunicando". Los **Channels** son las tuberías que permiten este flujo de datos seguro sin necesidad de complejos bloqueos (mutexes) en la mayoría de los casos. Aprender a orquestar canales y goroutines es aprender a controlar el rayo.
+ El <strong>Scheduler (G-M-P model)</strong> mapea miles de goroutines sobre unos pocos hilos físicos de forma transparente. "No comuniques compartiendo memoria; comparte memoria comunicando". Los <strong>Channels</strong> son las tuberías que permiten este flujo de datos seguro sin necesidad de complejos bloqueos (mutexes) en la mayoría de los casos. Aprender a orquestar canales y goroutines es aprender a controlar el rayo.
  </p>
 
  <h2 id="context" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -137,22 +137,28 @@ export default function GuiaGo() {
  <Zap className="w-8 h-8 text-teal-600" /> 5. gRPC y Protobuf: El Fin del Texto Plano
  </h2>
  <p>
- En 2026, usar JSON para la comunicación interna entre microservicios es considerado un desperdicio de CPU. Usamos **gRPC**. 
- - **Protocol Buffers:** Un lenguaje de definición de interfaz (IDL) que genera código tipado en segundos. 
- - **Serialización Binaria:** Hasta 10 veces más rápida y compacta que JSON. 
- - **Streaming Nativo:** Permite enviar flujos constantes de datos (como telemetría en tiempo real) sobre HTTP/2 sin la sobrecarga de reconexiones constantes.
- </p>
+En 2026, usar JSON para la comunicación interna entre microservicios es considerado un desperdicio de CPU. Usamos <strong>gRPC</strong>.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Protocol Buffers:</strong> Un lenguaje de definición de interfaz (IDL) que genera código tipado en segundos.</li>
+  <li><strong>Serialización Binaria:</strong> Hasta 10 veces más rápida y compacta que JSON.</li>
+  <li><strong>Streaming Nativo:</strong> Permite enviar flujos constantes de datos (como telemetría en tiempo real) sobre HTTP/2 sin la sobrecarga de reconexiones constantes.</li>
+</ul>
 
  <h2 id="architecture" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layout className="w-8 h-8 text-teal-600" /> 6. Clean Architecture: La Estructura de Proyecto Go
  </h2>
  <p>
- Organizar un proyecto Go requiere disciplina. Seguimos el patrón de **Clean Architecture**: 
- - **cmd/:** El punto de entrada masivo. Aquí se inyectan las dependencias. 
- - **internal/:** Donde vive la lógica que no debe ser exportada. 
- - **domain/:** Entidades y reglas de negocio puras. 
- Al no tener inyección de dependencias mágica, cada objeto se construye de forma explícita en el `main.go`. Esto hace que el grafo de dependencias sea visible y fácil de debugear.
- </p>
+Organizar un proyecto Go requiere disciplina. Seguimos el patrón de <strong>Clean Architecture</strong>:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>cmd/:</strong> El punto de entrada masivo. Aquí se inyectan las dependencias.</li>
+  <li><strong>internal/:</strong> Donde vive la lógica que no debe ser exportada.</li>
+  <li><strong>domain/:</strong> Entidades y reglas de negocio puras.</li>
+</ul>
+<p>
+Al no tener inyección de dependencias mágica, cada objeto se construye de forma explícita en el `main.go`. Esto hace que el grafo de dependencias sea visible y fácil de debugear.
+</p>
 
  <h2 id="errors" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-teal-600" /> 7. Manejo de Errores: Por qué 'if err != nil' es una Bendición
@@ -168,41 +174,43 @@ export default function GuiaGo() {
  <Activity className="w-8 h-8 text-teal-600" /> 8. GC y Gestión de Memoria: El Silencioso Arte de la Eficiencia
  </h2>
  <p>
- PostgreSQL tiene el MVCC; Go tiene su **Garbage Collector de baja latencia**. En 2026, el GC de Go está afinado para pausas de menos de un milisegundo (sub-ms pauses). 
+ PostgreSQL tiene el MVCC; Go tiene su <strong>Garbage Collector de baja latencia</strong>. En 2026, el GC de Go está afinado para pausas de menos de un milisegundo (sub-ms pauses). 
  </p>
  <p>
- Como ingeniero pro, aprendes el **Análisis de Escape**: saber cuándo un objeto vive en el Stack (rápido, se limpia solo) o en el Heap (lento, requiere GC). Evitar asignaciones innecesarias y reutilizar memoria mediante `sync.Pool` es lo que separa a un servicio rápido de un servicio que devora la RAM del cluster.
+ Como ingeniero pro, aprendes el <strong>Análisis de Escape</strong>: saber cuándo un objeto vive en el Stack (rápido, se limpia solo) o en el Heap (lento, requiere GC). Evitar asignaciones innecesarias y reutilizar memoria mediante `sync.Pool` es lo que separa a un servicio rápido de un servicio que devora la RAM del cluster.
  </p>
 
  <h2 id="testing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-teal-600" /> 9. Testing de Élite: Table-Driven & Fuzzing
  </h2>
  <p>
- Go tiene el mejor herramental de testing integrado. 
- - **Table-Driven Tests:** Una estructura que barre docenas de casos de prueba en una sola función. 
- - **Race Detector:** `go test -race` detecta accesos concurrentes peligrosos antes de que lleguen a producción. 
- - **Fuzzing:** El sistema genera miles de entradas aleatorias para intentar romper tu lógica de parsing. En 2026, si no pasas un Fuzz Test, tu código no se considera seguro.
- </p>
+Go tiene el mejor herramental de testing integrado.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Table-Driven Tests:</strong> Una estructura que barre docenas de casos de prueba en una sola función.</li>
+  <li><strong>Race Detector:</strong> `go test -race` detecta accesos concurrentes peligrosos antes de que lleguen a producción.</li>
+  <li><strong>Fuzzing:</strong> El sistema genera miles de entradas aleatorias para intentar romper tu lógica de parsing. En 2026, si no pasas un Fuzz Test, tu código no se considera seguro.</li>
+</ul>
 
  <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <BarChart3 className="w-8 h-8 text-teal-600" /> 10. Observabilidad y pprof en Tiempo Real
  </h2>
  <p>
- No puedes arreglar lo que no puedes ver. Go viene con `pprof`, un profiler de clase mundial que te permite ver el uso de CPU, memoria y bloqueos de goroutines en un servicio en ejecución sin apenas impacto en el rendimiento. Con **OpenTelemetry**, trazamos cada petición en su viaje por el laberinto de microservicios, convirtiendo la oscuridad de la arquitectura distribuida en un mapa de luz claro y accionable.
+ No puedes arreglar lo que no puedes ver. Go viene con `pprof`, un profiler de clase mundial que te permite ver el uso de CPU, memoria y bloqueos de goroutines en un servicio en ejecución sin apenas impacto en el rendimiento. Con <strong>OpenTelemetry</strong>, trazamos cada petición en su viaje por el laberinto de microservicios, convirtiendo la oscuridad de la arquitectura distribuida en un mapa de luz claro y accionable.
  </p>
 
  <h2 id="async" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-teal-600" /> 11. Comunicación Asíncrona: NATS y el Poder de los Eventos
  </h2>
  <p>
- No todo puede ser síncrono. Los sistemas distribuidos modernos se mueven por eventos. Integrar Go con brokers ligeros como **NATS** o pesados como **Kafka** es donde brilla el modelo de Goroutines. Puedes procesar millones de eventos por segundo con una sola máquina pequeña, orquestando consumidores que escalan de forma elástica basándose en la carga.
+ No todo puede ser síncrono. Los sistemas distribuidos modernos se mueven por eventos. Integrar Go con brokers ligeros como <strong>NATS</strong> o pesados como <strong>Kafka</strong> es donde brilla el modelo de Goroutines. Puedes procesar millones de eventos por segundo con una sola máquina pequeña, orquestando consumidores que escalan de forma elástica basándose en la carga.
  </p>
 
  <h2 id="deployment" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Ship className="w-8 h-8 text-teal-600" /> 12. Deployment: Binarios Estáticos y Imágenes Distroless
  </h2>
  <p>
- La simplicidad de despliegue de Go es inigualable. El resultado de tu compilación es un único binario que contiene todo lo que necesita para correr. En 2026, empacamos estos binarios en imágenes Docker **Distroless** (imágenes que no tienen ni shell ni librerías, solo tu binario). Esto no solo hace que la imagen pese 20MB, sino que reduce la superficie de ataque casi a cero. Es el sueño del ingeniero DevOps hecho realidad.
+ La simplicidad de despliegue de Go es inigualable. El resultado de tu compilación es un único binario que contiene todo lo que necesita para correr. En 2026, empacamos estos binarios en imágenes Docker <strong>Distroless</strong> (imágenes que no tienen ni shell ni librerías, solo tu binario). Esto no solo hace que la imagen pese 20MB, sino que reduce la superficie de ataque casi a cero. Es el sueño del ingeniero DevOps hecho realidad.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
@@ -270,14 +278,14 @@ export default function GuiaGo() {
  <div className="bg-teal-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Mundo es <br className="hidden md:block" /> Concurrente por Naturaleza
  </h2>
  <p className="text-teal-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la complejidad de tus herramientas frene tu capacidad de innovar. Domina Go, construye sistemas que soporten el peso del tráfico global y conviértete en el arquitecto que la infraestructura moderna necesita. AldiaDeTodo te da los planos; el rendimiento es tuyo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-teal-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-teal-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-teal-100 text-[10px] font-black uppercase tracking-widest pl-4">

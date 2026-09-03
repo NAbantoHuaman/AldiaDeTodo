@@ -33,7 +33,7 @@ export default function GuiaEstoicismo() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-stone-100 to-white py-24 border-b border-stone-200/50">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-stone-600 hover:text-stone-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-stone-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-stone-600 hover:text-stone-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-stone-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaEstoicismo() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Hace dos milenios, en el convulso Imperio Romano, hombres de todas las clases sociales —desde el esclavo **Epicteto** hasta el emperador **Marco Aurelio**— desarrollaron un sistema operativo mental diseñado para la serenidad en medio de la tormenta. En 2026, enfrentados a la sobrecarga algorítmica, la incertidumbre económica y la fragilidad emocional, el **Estoicismo** ha dejado de ser una curiosidad académica para convertirse en el manual de supervivencia de la élite intelectual y profesional. Esta guía enciclopédica es el mapa definitivo para construir una fortaleza interna inexpugnable.
+ Hace dos milenios, en el convulso Imperio Romano, hombres de todas las clases sociales —desde el esclavo <strong>Epicteto</strong> hasta el emperador <strong>Marco Aurelio</strong>— desarrollaron un sistema operativo mental diseñado para la serenidad en medio de la tormenta. En 2026, enfrentados a la sobrecarga algorítmica, la incertidumbre económica y la fragilidad emocional, el <strong>Estoicismo</strong> ha dejado de ser una curiosidad académica para convertirse en el manual de supervivencia de la élite intelectual y profesional. Esta guía enciclopédica es el mapa definitivo para construir una fortaleza interna inexpugnable.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,39 +96,41 @@ export default function GuiaEstoicismo() {
  <Shield className="w-8 h-8 text-stone-600" /> 1. La Dicotomía del Control: Tu Único Poder
  </h2>
  <p>
- Epicteto comienza su "Enchiridion" con la distinción suprema: hay cosas que dependen de nosotros (nuestros juicios, deseos y repulsas) y cosas que no (nuestro cuerpo, nuestra fama, nuestra propiedad, la opinión de otros). Sufrimos porque invertimos energía emocional en lo que no podemos controlar. El estoico profesional divide el mundo en tres: lo que controla 100%, lo que no controla en absoluto, y su **zona de influencia** (los objetivos internos frente a los resultados externos).
+ Epicteto comienza su "Enchiridion" con la distinción suprema: hay cosas que dependen de nosotros (nuestros juicios, deseos y repulsas) y cosas que no (nuestro cuerpo, nuestra fama, nuestra propiedad, la opinión de otros). Sufrimos porque invertimos energía emocional en lo que no podemos controlar. El estoico profesional divide el mundo en tres: lo que controla 100%, lo que no controla en absoluto, y su <strong>zona de influencia</strong> (los objetivos internos frente a los resultados externos).
  </p>
 
  <h2 id="virtudes" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Compass className="w-8 h-8 text-stone-600" /> 2. Las 4 Virtudes: La Brújula de la Excelencia
  </h2>
  <p>
- Vivir según la naturaleza significa vivir con **Aretê** (excelencia). El estoicismo se ancla en cuatro pilares:
- - **Prudencia:** Distinguir lo bueno, lo malo y lo indiferente.
- - **Justicia:** Actuar en armonía con la comunidad humana (Oikeiosis).
- - **Fortaleza (Coraje):** Mantenerte firme en tus principios frente al dolor o la presión social.
- - **Templanza (Moderación):** Controlar los impulsos y actuar con equilibrio.
- </p>
+Vivir según la naturaleza significa vivir con <strong>Aretê</strong> (excelencia). El estoicismo se ancla en cuatro pilares:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Prudencia:</strong> Distinguir lo bueno, lo malo y lo indiferente.</li>
+  <li><strong>Justicia:</strong> Actuar en armonía con la comunidad humana (Oikeiosis).</li>
+  <li><strong>Fortaleza (Coraje):</strong> Mantenerte firme en tus principios frente al dolor o la presión social.</li>
+  <li><strong>Templanza (Moderación):</strong> Controlar los impulsos y actuar con equilibrio.</li>
+</ul>
 
  <h2 id="amorfati" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Heart className="w-8 h-8 text-stone-600" /> 3. Amor Fati: El Obstáculo es el Camino
  </h2>
  <p>
- No es solo aceptar lo que sucede; es **amarlo**. El concepto de *Amor Fati* sugiere que cada evento es el combustible necesario para tu crecimiento. Si la vida te arroja un problema, no es un castigo, es material de entrenamiento para tu virtud. Como decía Marco Aurelio: "Lo que impide la acción, favorece la acción. Lo que se interpone en el camino, se convierte en el camino".
+ No es solo aceptar lo que sucede; es <strong>amarlo</strong>. El concepto de *Amor Fati* sugiere que cada evento es el combustible necesario para tu crecimiento. Si la vida te arroja un problema, no es un castigo, es material de entrenamiento para tu virtud. Como decía Marco Aurelio: "Lo que impide la acción, favorece la acción. Lo que se interpone en el camino, se convierte en el camino".
  </p>
 
  <h2 id="ciudadela" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Crown className="w-8 h-8 text-stone-600" /> 4. La Ciudadela Interior: El Refugio Inexpugnable
  </h2>
  <p>
- Marco Aurelio se recordaba constantemente que podíamos retirarnos a nuestra propia alma en cualquier momento. La **Ciudadela Interior** es ese espacio de conciencia que el mundo exterior no puede tocar a menos que nosotros se lo permitamos mediante nuestro juicio. Construir esta ciudadela requiere práctica diaria de desapego de las impresiones externas.
+ Marco Aurelio se recordaba constantemente que podíamos retirarnos a nuestra propia alma en cualquier momento. La <strong>Ciudadela Interior</strong> es ese espacio de conciencia que el mundo exterior no puede tocar a menos que nosotros se lo permitamos mediante nuestro juicio. Construir esta ciudadela requiere práctica diaria de desapego de las impresiones externas.
  </p>
 
  <h2 id="memento" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-stone-600" /> 5. Memento Mori: Claridad Radical
  </h2>
  <p>
- "Podrías dejar la vida ahora mismo; deja que eso determine lo que haces, dices y piensas". El **Memento Mori** no es morboso; es la herramienta existencial más poderosa para priorizar lo que de verdad importa. Elimina la vanidad, el rencor y la procrastinación. Si hoy fuera tu último día, ¿te importaría ese comentario en redes sociales? Probablemente no.
+ "Podrías dejar la vida ahora mismo; deja que eso determine lo que haces, dices y piensas". El <strong>Memento Mori</strong> no es morboso; es la herramienta existencial más poderosa para priorizar lo que de verdad importa. Elimina la vanidad, el rencor y la procrastinación. Si hoy fuera tu último día, ¿te importaría ese comentario en redes sociales? Probablemente no.
  </p>
 
  <h2 id="examen" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -204,14 +206,14 @@ export default function GuiaEstoicismo() {
  <div className="bg-stone-900 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Forja un Carácter <br className="hidden md:block" /> Inquebrantable
  </h2>
  <p className="text-stone-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  El mundo siempre será incierto, pero tu respuesta no tiene por qué serlo. Adopta la sabiduría de los siglos y conviértete en el soberano de tu propio reino mental. La libertad real no es hacer lo que quieras, sino querer solo aquello que depende de ti.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-stone-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-stone-200 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-stone-900 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-stone-200 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-stone-600 text-[10px] font-black uppercase tracking-widest pl-4">

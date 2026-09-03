@@ -33,7 +33,7 @@ export default function GuiaPrompts() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-blue-50 to-white py-24 border-b border-blue-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaPrompts() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- La Ingeniería de Prompts ha pasado de ser un &quot;arte oscuro&quot; a una disciplina técnica fundamental. En 2026, orquestar modelos de lenguaje masivos (LLMs) requiere entender la **Probabilidad Latente**, la **Tokenización Semántica** y las lógicas de **Auto-Atención**. Esta guía enciclopédica desglosa las estrategias de razonamiento estructurado (**Chain-of-Thought**, **Tree-of-Thoughts**), los marcos de seguridad para prevenir inyecciones y las herramientas de evaluación algorítmica para convertir la IA en un componente de producción determinista y confiable.
+ La Ingeniería de Prompts ha pasado de ser un &quot;arte oscuro&quot; a una disciplina técnica fundamental. En 2026, orquestar modelos de lenguaje masivos (LLMs) requiere entender la <strong>Probabilidad Latente</strong>, la <strong>Tokenización Semántica</strong> y las lógicas de <strong>Auto-Atención</strong>. Esta guía enciclopédica desglosa las estrategias de razonamiento estructurado (<strong>Chain-of-Thought</strong>, <strong>Tree-of-Thoughts</strong>), los marcos de seguridad para prevenir inyecciones y las herramientas de evaluación algorítmica para convertir la IA en un componente de producción determinista y confiable.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,41 +96,49 @@ export default function GuiaPrompts() {
  <Brain className="w-8 h-8 text-blue-600" /> 1. Psicología LLM: El Motor Probabilístico
  </h2>
  <p>
- Para dominar un prompt, debes entender que el modelo no &quot;sabe&quot; cosas; el modelo **predice la continuación más probable**. La Ingeniería de Prompts es el arte de reducir el espacio de búsqueda estadística del modelo. Al proporcionar un rol y un contexto, estás &quot;iluminando&quot; un camino específico en su red neural. En 2026, esto se mide mediante la **Perplejidad**: cuanto menor sea la perplejidad de tu prompt para el modelo, más determinista y precisa será su respuesta.
+ Para dominar un prompt, debes entender que el modelo no &quot;sabe&quot; cosas; el modelo <strong>predice la continuación más probable</strong>. La Ingeniería de Prompts es el arte de reducir el espacio de búsqueda estadística del modelo. Al proporcionar un rol y un contexto, estás &quot;iluminando&quot; un camino específico en su red neural. En 2026, esto se mide mediante la <strong>Perplejidad</strong>: cuanto menor sea la perplejidad de tu prompt para el modelo, más determinista y precisa será su respuesta.
  </p>
 
  <h2 id="cot" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-blue-600" /> 3. Chain-of-Thought (CoT): El Poder del Paso a Paso
  </h2>
  <p>
- La técnica más potente es obligar al modelo a utilizar tokens como &quot;memoria de trabajo&quot;. Al pedirle que **&quot;piense paso a paso antes de dar la respuesta final&quot;**, permites que el modelo genere los cálculos intermedios necesarios. 
- - **Zero-shot CoT:** Simplemente añadir &quot;Let's think step by step&quot;. 
- - **Few-shot CoT:** Proporcionar ejemplos donde el modelo muestra su razonamiento. 
- Esto reduce las alucinaciones matemáticas y lógicas en un 80% comparado con una respuesta directa.
- </p>
+La técnica más potente es obligar al modelo a utilizar tokens como &quot;memoria de trabajo&quot;. Al pedirle que <strong>&quot;piense paso a paso antes de dar la respuesta final&quot;</strong>, permites que el modelo genere los cálculos intermedios necesarios.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Zero-shot CoT:</strong> Simplemente añadir &quot;Let's think step by step&quot;.</li>
+  <li><strong>Few-shot CoT:</strong> Proporcionar ejemplos donde el modelo muestra su razonamiento.</li>
+</ul>
+<p>
+Esto reduce las alucinaciones matemáticas y lógicas en un 80% comparado con una respuesta directa.
+</p>
 
  <h2 id="meta" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Sparkles className="w-8 h-8 text-blue-600" /> 5. Meta-Prompting: La IA como Arquitecto
  </h2>
  <p>
- En 2026, los mejores ingenieros no escriben los prompts finales; escriben **Meta-Prompts**. Un Meta-Prompt es una instrucción que le pide al modelo generar el mejor prompt posible para una tarea específica. Esto aprovecha el conocimiento del modelo sobre su propia arquitectura para optimizar la estructura de las instrucciones, el uso de delimitadores y las técnicas de &quot;few-shot&quot; que mejor funcionan con ese modelo específico.
+ En 2026, los mejores ingenieros no escriben los prompts finales; escriben <strong>Meta-Prompts</strong>. Un Meta-Prompt es una instrucción que le pide al modelo generar el mejor prompt posible para una tarea específica. Esto aprovecha el conocimiento del modelo sobre su propia arquitectura para optimizar la estructura de las instrucciones, el uso de delimitadores y las técnicas de &quot;few-shot&quot; que mejor funcionan con ese modelo específico.
  </p>
 
  <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Shield className="w-8 h-8 text-blue-600" /> 7. Seguridad: Prompt Injection & Defense
  </h2>
  <p>
- Con el auge de los agentes que acceden a datos reales, la seguridad del prompt es vital. 
- - **DAN & Jailbreaking:** Intentos de saltarse los filtros éticos. 
- - **Indirect Prompt Injection:** Un hacker pone instrucciones maliciosas en un sitio web que tu agente de IA va a resumir. 
- Como pro, debes usar **System Prompts Blindados** con delimitadores de tipo XML o Markdown (`### INSTRUCTIONS`, `--- END ---`) y técnicas de &quot;Sandboxing&quot; para asegurar que el modelo nunca tome datos externos como comandos prioritarios.
- </p>
+Con el auge de los agentes que acceden a datos reales, la seguridad del prompt es vital.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>DAN & Jailbreaking:</strong> Intentos de saltarse los filtros éticos.</li>
+  <li><strong>Indirect Prompt Injection:</strong> Un hacker pone instrucciones maliciosas en un sitio web que tu agente de IA va a resumir.</li>
+</ul>
+<p>
+Como pro, debes usar <strong>System Prompts Blindados</strong> con delimitadores de tipo XML o Markdown (`### INSTRUCTIONS`, `--- END ---`) y técnicas de &quot;Sandboxing&quot; para asegurar que el modelo nunca tome datos externos como comandos prioritarios.
+</p>
 
  <h2 id="dspy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Code className="w-8 h-8 text-blue-600" /> 10. DSPy: El Fin del Prompting Manual
  </h2>
  <p>
- La frontera final en 2026 es el **Prompting Algorítmico**. Frameworks como **DSPy** permiten tratar a los prompts como código. Tú defines la firma de la función (qué entra y qué sale) y un optimizador (Teleprompter) busca automáticamente cuál es la mejor combinación de instrucciones y ejemplos para maximizar la métrica de éxito. Ya no editamos texto; compilamos lógica cognitiva.
+ La frontera final en 2026 es el <strong>Prompting Algorítmico</strong>. Frameworks como <strong>DSPy</strong> permiten tratar a los prompts como código. Tú defines la firma de la función (qué entra y qué sale) y un optimizador (Teleprompter) busca automáticamente cuál es la mejor combinación de instrucciones y ejemplos para maximizar la métrica de éxito. Ya no editamos texto; compilamos lógica cognitiva.
  </p>
 
  <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
@@ -192,14 +200,14 @@ export default function GuiaPrompts() {
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Domina el Diálogo <br className="hidden md:block" /> con la Inteligencia
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No te limites a chatear; programa la mente del silicio. Domina las leyes de la semántica computacional y lleva la inteligencia artificial al límite de lo posible. El futuro es de quienes saben dar las instrucciones correctas. Es hora de ser un Maestro del Prompt.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

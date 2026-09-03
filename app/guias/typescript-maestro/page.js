@@ -66,7 +66,7 @@ export default function GuiaTypeScript() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- TypeScript 2026 no es solo `string` y `number`. A continuación, vamos a explorar las profundidades de la **Programación a Nivel de Tipos**, desde las transformaciones de tipos condicionales y mapeados hasta la creación de DSLs internos (Domain Specific Languages) mediante Template Literal Types, la optimización de monorepos masivos y la integración contractual con validadores en runtime. 
+ TypeScript 2026 no es solo `string` y `number`. A continuación, vamos a explorar las profundidades de la <strong>Programación a Nivel de Tipos</strong>, desde las transformaciones de tipos condicionales y mapeados hasta la creación de DSLs internos (Domain Specific Languages) mediante Template Literal Types, la optimización de monorepos masivos y la integración contractual con validadores en runtime. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -103,10 +103,10 @@ export default function GuiaTypeScript() {
  <Scale className="w-8 h-8 text-blue-600" /> 1. El Dilema del Tipado: Estructural vs Branded Types
  </h2>
  <p>
- TypeScript por defecto es **estructural**: si dos objetos parecen iguales, son iguales para el compilador. Pero en aplicaciones de misión crítica, esto no es suficiente. No quieres que un `UserId` sea intercambiable con un `OrderId` solo porque ambos son strings. 
+ TypeScript por defecto es <strong>estructural</strong>: si dos objetos parecen iguales, son iguales para el compilador. Pero en aplicaciones de misión crítica, esto no es suficiente. No quieres que un `UserId` sea intercambiable con un `OrderId` solo porque ambos son strings. 
  </p>
  <p>
- En 2026, los maestros usan **Branded Types** (o tipado nominal simulado). Al añadir una propiedad "fantasma" que solo existe en tiempo de compilación, forzamos a TypeScript a tratar estos strings como tipos distintos. Esto elimina los errores de "pasar el argumento equivocado" de una vez por todas, garantizando que el flujo de datos en tu dominio sea siempre correcto y asertivo.
+ En 2026, los maestros usan <strong>Branded Types</strong> (o tipado nominal simulado). Al añadir una propiedad "fantasma" que solo existe en tiempo de compilación, forzamos a TypeScript a tratar estos strings como tipos distintos. Esto elimina los errores de "pasar el argumento equivocado" de una vez por todas, garantizando que el flujo de datos en tu dominio sea siempre correcto y asertivo.
  </p>
  <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-blue-300 leading-relaxed">
  <pre>
@@ -129,7 +129,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Activity className="w-8 h-8 text-blue-600" /> 2. El Poder de 'infer' y los Tipos Condicionales
  </h2>
  <p>
- Los tipos condicionales (`T extends U ? X : Y`) son el "if-else" de la programación de tipos. Pero el verdadero superpoder es la palabra clave **infer**. Nos permite "desempaquetar" tipos de estructuras complejas. 
+ Los tipos condicionales (`T extends U ? X : Y`) son el "if-else" de la programación de tipos. Pero el verdadero superpoder es la palabra clave <strong>infer</strong>. Nos permite "desempaquetar" tipos de estructuras complejas. 
  </p>
  <p>
  Imagina que tienes una librería de terceros que devuelve una Promesa anidada. Con `infer`, puedes extraer el tipo profundo de los datos automáticamente, haciendo que tus propias funciones de utilidad se adapten milimétricamente a cualquier entrada sin que tengas que definir tipos manualmente una y otra vez. Es la clave de la automatización en el sistema de tipos.
@@ -139,7 +139,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Code className="w-8 h-8 text-blue-600" /> 3. Template Literal Types: Strings con Inteligencia
  </h2>
  <p>
- Los **Template Literal Types** han cambiado la forma en que manejamos strings en 2026. Ahora podemos parsear cadenas de texto en tiempo de compilación. Esto es fundamental para crear routers de tipo seguro, traductores que verifican las claves de los idiomas o incluso validadores de CSS. 
+ Los <strong>Template Literal Types</strong> han cambiado la forma en que manejamos strings en 2026. Ahora podemos parsear cadenas de texto en tiempo de compilación. Esto es fundamental para crear routers de tipo seguro, traductores que verifican las claves de los idiomas o incluso validadores de CSS. 
  </p>
  <p>
  Si defines que una función solo acepta una cabecera HTTP válida (<code>`X-{"${string}"}`</code>), TypeScript te impedirá usar cualquier otra cosa. Estamos moviendo la lógica de validación que antes ocurría en runtime (donde el usuario ve el error) al tiempo de compilación (donde tú lo corriges instantáneamente).
@@ -149,7 +149,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Box className="w-8 h-8 text-blue-600" /> 4. Mapped Types y Mutabilidad: Transformando Formas
  </h2>
  <p>
- Los **Mapped Types** nos permiten crear tipos basados en las propiedades de otro tipo. Podemos convertir todas las propiedades en opcionales, en solo lectura (`readonly`), o incluso cambiar sus nombres dinámicamente usando la cláusula `as` (Key Remapping). 
+ Los <strong>Mapped Types</strong> nos permiten crear tipos basados en las propiedades de otro tipo. Podemos convertir todas las propiedades en opcionales, en solo lectura (`readonly`), o incluso cambiar sus nombres dinámicamente usando la cláusula `as` (Key Remapping). 
  </p>
  <p>
  En aplicaciones complejas de estado global (como Redux o Pinia en 2026), esto nos permite asegurar que los componentes solo puedan leer datos y que las mutaciones ocurran únicamente a través de canales autorizados, todo verificado matemáticamente por el lenguaje.
@@ -159,7 +159,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Cpu className="w-8 h-8 text-blue-600" /> 5. Programación a Nivel de Tipos: La Frontera del Silicio
  </h2>
  <p>
- TypeScript es **Turing Complete** en su sistema de tipos. Esto significa que podemos escribir "programas" que corren dentro del compilador. Podemos hacer aritmética elemental, concatenar listas de tipos o incluso verificar la validez de una consulta SQL simplemente analizando su string en tiempo de compilación. 
+ TypeScript es <strong>Turing Complete</strong> en su sistema de tipos. Esto significa que podemos escribir "programas" que corren dentro del compilador. Podemos hacer aritmética elemental, concatenar listas de tipos o incluso verificar la validez de una consulta SQL simplemente analizando su string en tiempo de compilación. 
  </p>
  <p>
  Aunque no debes abusar de esto por rendimiento, entender la programación a nivel de tipos te permite crear abstracciones tan potentes que tus compañeros de equipo sentirán que el código "se programa solo", con autocompletados inteligentes que conocen exactamente qué datos están fluyendo en cada punto.
@@ -169,7 +169,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Zap className="w-8 h-8 text-blue-600" /> 6. Satisfies y Narrowing Quirúrgico
  </h2>
  <p>
- El operador **satisfies** es una de las adiciones más subestimadas y potentes del lenguaje. Nos permite validar que un objeto cumple con un tipo sin "perder" la especificidad del valor original. 
+ El operador <strong>satisfies</strong> es una de las adiciones más subestimadas y potentes del lenguaje. Nos permite validar que un objeto cumple con un tipo sin "perder" la especificidad del valor original. 
  </p>
  <p>
  A diferencia de una declaración normal (`const x: Type`), `satisfies` nos deja mantener el tipo más estrecho posible, lo que significa que el IDE seguirá sabiendo que tu color es "red" (literal) y no solo "string" (genérico), permitiendo una precisión quirúrgica en la reutilización de constantes en toda tu aplicación.
@@ -179,14 +179,14 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <History className="w-8 h-8 text-blue-600" /> 7. Decoradores TC39: El Nuevo Estándar de 2026
  </h2>
  <p>
- Tras años de experimentación, los **Decoradores** son nativos y estables bajo el estándar TC39 Stage 3. Han pasado de ser una herramienta de "hackeo" a una pieza fundamental de la arquitectura contractual. Ahora podemos anotar clases y métodos para añadir logging, validación de permisos o inyección de dependencias con un tipado perfecto. Es la forma más limpia de aplicar programación orientada a aspectos en la web moderna.
+ Tras años de experimentación, los <strong>Decoradores</strong> son nativos y estables bajo el estándar TC39 Stage 3. Han pasado de ser una herramienta de "hackeo" a una pieza fundamental de la arquitectura contractual. Ahora podemos anotar clases y métodos para añadir logging, validación de permisos o inyección de dependencias con un tipado perfecto. Es la forma más limpia de aplicar programación orientada a aspectos en la web moderna.
  </p>
 
  <h2 id="contract" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldCheck className="w-8 h-8 text-blue-600" /> 8. Arquitectura Contractual con Zod y Valibot
  </h2>
  <p>
- TypeScript desaparece al compilar. Para proteger tu aplicación de los datos "sucios" del mundo exterior, usamos librerías de validación de esquemas como **Zod** o **Valibot**. Estas librerías crean un "contrato" en runtime que se sincroniza automáticamente con tus tipos estáticos. 
+ TypeScript desaparece al compilar. Para proteger tu aplicación de los datos "sucios" del mundo exterior, usamos librerías de validación de esquemas como <strong>Zod</strong> o <strong>Valibot</strong>. Estas librerías crean un "contrato" en runtime que se sincroniza automáticamente con tus tipos estáticos. 
  </p>
  <p>
  Si la API de producción cambia de repente, tu aplicación fallará de forma controlada en la frontera (al recibir el dato), en lugar de propagar valores corruptos que causen "White Screens" misteriosas en el navegador del usuario. Es el seguro de vida de tu software.
@@ -196,7 +196,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Layers className="w-8 h-8 text-blue-600" /> 10. Project References y Monorepos Industriales
  </h2>
  <p>
- En proyectos gigantes con cientos de miles de líneas de código, la compilación de TypeScript puede volverse lenta. Los **Project References** permiten dividir el proyecto en piezas pequeñas e independientes que se compilan incrementalmente. Esto es lo que permite que empresas como Google o Airbnb manejen monorepos masivos con un rendimiento de desarrollo fluido, orquestado por herramientas como Nx o Turborepo en 2026.
+ En proyectos gigantes con cientos de miles de líneas de código, la compilación de TypeScript puede volverse lenta. Los <strong>Project References</strong> permiten dividir el proyecto en piezas pequeñas e independientes que se compilan incrementalmente. Esto es lo que permite que empresas como Google o Airbnb manejen monorepos masivos con un rendimiento de desarrollo fluido, orquestado por herramientas como Nx o Turborepo en 2026.
  </p>
 
  <h2 id="performance" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -223,13 +223,13 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-blue-950 mb-4">Caso 1: El Refactor de un Millón de Líneas</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Una plataforma de e-commerce global migró su sistema de checkout de JS puro a **TypeScript con Project References**. Lograron cambiar la estructura de precios en todo el sistema y, gracias al compilador, identificaron 432 puntos donde el cambio hubiera roto la aplicación. El despliegue a producción fue, por primera vez en años, un evento aburrido sin errores.&quot;
+ &quot;Una plataforma de e-commerce global migró su sistema de checkout de JS puro a <strong>TypeScript con Project References</strong>. Lograron cambiar la estructura de precios en todo el sistema y, gracias al compilador, identificaron 432 puntos donde el cambio hubiera roto la aplicación. El despliegue a producción fue, por primera vez en años, un evento aburrido sin errores.&quot;
  </p>
  </div>
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-blue-950 mb-4">Caso 2: API Type-Safe de Extremo a Extremo</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un banco digital integró **tRPC y Zod** en su aplicación. Los desarrolladores de frontend ahora ven los cambios en la base de datos en tiempo real dentro de sus editores; si el backend cambia un campo de 'amount' a 'balance', el frontend se marca en rojo instantáneamente. El tiempo de integración manual se redujo a cero.&quot;
+ &quot;Un banco digital integró <strong>tRPC y Zod</strong> en su aplicación. Los desarrolladores de frontend ahora ven los cambios en la base de datos en tiempo real dentro de sus editores; si el backend cambia un campo de 'amount' a 'balance', el frontend se marca en rojo instantáneamente. El tiempo de integración manual se redujo a cero.&quot;
  </p>
  </div>
  </div>
@@ -283,14 +283,14 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Silicio Nunca <br className="hidden md:block" /> se equivoca con Tipos
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Protege tu creatividad con la red de seguridad más potente de la historia de la web. AldiaDeTodo te da los planos; tú tienes que construir el software que nunca falla. El futuro es tipado.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

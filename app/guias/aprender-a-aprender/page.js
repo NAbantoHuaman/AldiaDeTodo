@@ -34,7 +34,7 @@ export default function GuiaAprender() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-rose-50 to-white py-24 border-b border-rose-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-rose-600 hover:text-rose-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-rose-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-rose-600 hover:text-rose-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-rose-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -100,7 +100,7 @@ export default function GuiaAprender() {
  <Brain className="w-8 h-8 text-rose-600" /> 1. Neurobiología de la Maestría: La Era de la Mielina
  </h2>
  <p>
- Aprender no es acumular datos; es, en el sentido más físico y tangible, cablear de nuevo el hardware de tu cerebro. Cada vez que intentas comprender un concepto difícil, tus neuronas emiten señales eléctricas. Pero el secreto de la verdadera maestría no está en la neurona, sino en la **Mielina**. La mielina es una sustancia grasa y aislante que recubre los axones de las neuronas, aumentando la velocidad de transmisión de la señal hasta 100 veces.
+ Aprender no es acumular datos; es, en el sentido más físico y tangible, cablear de nuevo el hardware de tu cerebro. Cada vez que intentas comprender un concepto difícil, tus neuronas emiten señales eléctricas. Pero el secreto de la verdadera maestría no está en la neurona, sino en la <strong>Mielina</strong>. La mielina es una sustancia grasa y aislante que recubre los axones de las neuronas, aumentando la velocidad de transmisión de la señal hasta 100 veces.
  </p>
  <p>
  El aprendizaje deliberado —ese esfuerzo que se siente ligeramente incómodo y que requiere toda tu energía— activa las células gliales para que mielinicen esos circuitos específicos. Los maestros de una disciplina no tienen "más información" almacenada como un disco duro; tienen cables mejor aislados que permiten un procesamiento casi inconsciente y ultra-fluido. Aprender a aprender es, esencialmente, la técnica de dirigir tu atención para optimizar la mielinización de los circuitos intelectuales correctos. Sin mielina, el conocimiento es lento y frágil; con ella, es instintivo y eterno.
@@ -110,10 +110,10 @@ export default function GuiaAprender() {
  <Layers className="w-8 h-8 text-rose-600" /> 2. Carga Cognitiva: Gestionando tu RAM Mental
  </h2>
  <p>
- Tu "Memoria de Trabajo" es el cuello de botella físico de tu aprendizaje. Es como la memoria RAM de un ordenador: extremadamente rápida pero dramáticamente limitada. La ciencia muestra que solo podemos manejar entre 4 y 7 elementos de información a la vez. Cuando intentas aprender algo demasiado abstracto sin dividirlo, ocurre la **Sobrecarga Cognitiva**, y el cerebro simplemente deja de procesar: entras en un estado de parálisis por análisis.
+ Tu "Memoria de Trabajo" es el cuello de botella físico de tu aprendizaje. Es como la memoria RAM de un ordenador: extremadamente rápida pero dramáticamente limitada. La ciencia muestra que solo podemos manejar entre 4 y 7 elementos de información a la vez. Cuando intentas aprender algo demasiado abstracto sin dividirlo, ocurre la <strong>Sobrecarga Cognitiva</strong>, y el cerebro simplemente deja de procesar: entras en un estado de parálisis por análisis.
  </p>
  <p>
- Para aprender de forma de élite, debes dominar el **Chunking (Agrupamiento)**: convertir múltiples datos pequeños en una sola unidad de significado. Al aprender a programar, no recuerdas cada carácter; recuerdas patrones. Al aprender un idioma, no recuerdas sonidos aislados, sino bloques de significado. Diseñar tu aprendizaje para no saturar tu memoria de trabajo es la diferencia entre la frustración continua y el flujo cognitivo productivo. Tu objetivo es mover la carga de la RAM limitada al disco duro ilimitado (memoria a largo plazo) mediante la repetición y la asociación.
+ Para aprender de forma de élite, debes dominar el <strong>Chunking (Agrupamiento)</strong>: convertir múltiples datos pequeños en una sola unidad de significado. Al aprender a programar, no recuerdas cada carácter; recuerdas patrones. Al aprender un idioma, no recuerdas sonidos aislados, sino bloques de significado. Diseñar tu aprendizaje para no saturar tu memoria de trabajo es la diferencia entre la frustración continua y el flujo cognitivo productivo. Tu objetivo es mover la carga de la RAM limitada al disco duro ilimitado (memoria a largo plazo) mediante la repetición y la asociación.
  </p>
 
  <h2 id="metacognition" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -123,14 +123,14 @@ export default function GuiaAprender() {
  La metacognición es, simplemente, pensar sobre tu propio proceso de pensamiento. Es la capacidad de darte cuenta cuando "no estás entendiendo algo" y ajustar tu estrategia en tiempo real. Los aprendices mediocres leen un párrafo, no lo comprenden, y siguen leyendo por inercia. El aprendiz maestro se detiene, se pregunta "¿Por qué esto no tiene sentido?" y busca una analogía diferente, un video o un tutor.
  </p>
  <p>
- Este "observador interno" es lo que te permite evitar la peligrosa **Ilusión de Competencia**. Sentir que sabes algo porque el libro está abierto delante de ti o porque asientes mientras ves un video es una trampa cognitiva. La metacognición utiliza el auto-monitoreo constante para asegurar que el conocimiento se está integrando en tus estructuras mentales profundas, no solo flotando en la superficie de tu conciencia efímera.
+ Este "observador interno" es lo que te permite evitar la peligrosa <strong>Ilusión de Competencia</strong>. Sentir que sabes algo porque el libro está abierto delante de ti o porque asientes mientras ves un video es una trampa cognitiva. La metacognición utiliza el auto-monitoreo constante para asegurar que el conocimiento se está integrando en tus estructuras mentales profundas, no solo flotando en la superficie de tu conciencia efímera.
  </p>
 
  <h2 id="recall" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Magnet className="w-8 h-8 text-rose-600" /> 4. Active Recall: El Fin de la Lectura Pasiva
  </h2>
  <p>
- Releer tus notas es una pérdida de tiempo criminal. La neurociencia ha demostrado que releer genera una sensación de familiaridad que confundimos erróneamente con sabiduría. La única técnica que funciona de verdad para la retención a largo plazo es el **Active Recall (Recuerdo Activo)**. Consiste en cerrar el libro, apagar la pantalla y obligar a tu cerebro a recuperar la información desde dentro.
+ Releer tus notas es una pérdida de tiempo criminal. La neurociencia ha demostrado que releer genera una sensación de familiaridad que confundimos erróneamente con sabiduría. La única técnica que funciona de verdad para la retención a largo plazo es el <strong>Active Recall (Recuerdo Activo)</strong>. Consiste en cerrar el libro, apagar la pantalla y obligar a tu cerebro a recuperar la información desde dentro.
  </p>
  <p>
  Este proceso es difícil y a veces frustrante, y precisamente por eso funciona. Cada vez que extraes un dato de tu memoria, estás fortaleciendo el camino neuronal hacia él, haciéndolo más accesible para el futuro. Debes convertirte en un examinador implacable de ti mismo. No leas para aprender; hazte preguntas para recordar. Si no sientes que tu cerebro está "haciendo pesas", no estás aprendiendo, solo estás consumiendo.
@@ -140,7 +140,7 @@ export default function GuiaAprender() {
  <RefreshCw className="w-8 h-8 text-rose-600" /> 5. Spaced Repetition: Hackeando la Curva del Olvido
  </h2>
  <p>
- Hermann Ebbinghaus descubrió que el cerebro La **Repetición Espaciada (SRS)** es el antídoto tecnológico. En lugar de estudiar algo 5 horas en un solo día (lo cual tu cerebro borrará en una semana), lo estudias 10 minutos durante varios días espaciados: 1 día después, 4 días después, 15 días después, 3 meses después.
+ Hermann Ebbinghaus descubrió que el cerebro La <strong>Repetición Espaciada (SRS)</strong> es el antídoto tecnológico. En lugar de estudiar algo 5 horas en un solo día (lo cual tu cerebro borrará en una semana), lo estudias 10 minutos durante varios días espaciados: 1 día después, 4 días después, 15 días después, 3 meses después.
  </p>
  <p>
  Este sistema le envía una señal clara a tu hipocampo: "Oye, esta información sigue siendo requerida en diferentes contextos temporales, debe ser vital para nuestra supervivencia, pásala a la memoria permanente". En 2026, herramientas como Anki, RemNote o los sistemas integrados de Obsidian han automatizado estos calendarios, permitiéndote retener miles de datos técnicos con un esfuerzo diario mínimo pero constante y disciplinado.
@@ -150,7 +150,7 @@ export default function GuiaAprender() {
  <Zap className="w-8 h-8 text-rose-600" /> 6. Interleaving: El Poder de la Variedad en la Práctica
  </h2>
  <p>
- El cerebro aprende peor cuando se enfoca en una sola cosa repetitivamente (técnica conocida como Blocking). Si quieres aprender matemáticas, no hagas 50 problemas de sumas. El **Interleaving (Intercalado)** consiste en mezclar diferentes temas o habilidades en una misma sesión: una suma, una resta, una multiplicación, otra suma. 
+ El cerebro aprende peor cuando se enfoca en una sola cosa repetitivamente (técnica conocida como Blocking). Si quieres aprender matemáticas, no hagas 50 problemas de sumas. El <strong>Interleaving (Intercalado)</strong> consiste en mezclar diferentes temas o habilidades en una misma sesión: una suma, una resta, una multiplicación, otra suma. 
  </p>
  <p>
  Aunque el intercalado reduce el sentimiento de progreso a corto plazo (porque te equivocas más), aumenta masivamente la retención a largo plazo y la capacidad de transferir ese conocimiento a situaciones reales. Obliga al cerebro a elegir la técnica correcta en cada momento, entrenando la discriminación crítica y no solo la memoria rítmica. El desorden estratégico en el aprendizaje es el padre de la maestría operativa.
@@ -170,7 +170,7 @@ export default function GuiaAprender() {
  <Share2 className="w-8 h-8 text-rose-600" /> 8. Zettelkasten: Construyendo tu Conocimiento en Red
  </h2>
  <p>
- El sistema jerárquico tradicional de carpetas es rígido y poco natural para el cerebro humano. Nosotros funcionamos por asociación, no por listas. El método **Zettelkasten** (Caja de Notas) consiste en crear notas atómicas (una sola idea por nota) y conectarlas mediante enlaces bidireccionales.
+ El sistema jerárquico tradicional de carpetas es rígido y poco natural para el cerebro humano. Nosotros funcionamos por asociación, no por listas. El método <strong>Zettelkasten</strong> (Caja de Notas) consiste en crear notas atómicas (una sola idea por nota) y conectarlas mediante enlaces bidireccionales.
  </p>
  <p>
  Al crear estos vínculos, permites que tu conocimiento crezca de forma orgánica y exponencial. Con el tiempo, tu "Segundo Cerebro" empezará a mostrarte conexiones entre temas que nunca habrías imaginado (ej. una idea de economía conectada con una de termodinámica). Deja de acumular información en silos aislados y empieza a tejer una red intelectual resiliente que te otorgue una ventaja competitiva única.
@@ -180,7 +180,7 @@ export default function GuiaAprender() {
  <Activity className="w-8 h-8 text-rose-600" /> 9. Dopamina y los Circuitos de Recompensa
  </h2>
  <p>
- Aprender es un acto químico. La **Dopamina** no es la molécula del placer, sino la de la anticipación y la búsqueda. Cuando resuelves un problema difícil, tu cerebro libera dopamina, lo que refuerza la conducta de aprendizaje. Sin embargo, en la era de los videos cortos y las redes sociales, nuestros circuitos de recompensa están secuestrados.
+ Aprender es un acto químico. La <strong>Dopamina</strong> no es la molécula del placer, sino la de la anticipación y la búsqueda. Cuando resuelves un problema difícil, tu cerebro libera dopamina, lo que refuerza la conducta de aprendizaje. Sin embargo, en la era de los videos cortos y las redes sociales, nuestros circuitos de recompensa están secuestrados.
  </p>
  <p>
  Para aprender de verdad, debes realizar un "ayuno de dopamina barata" antes de tus sesiones de estudio profundo. Si tu cerebro está saturado de estímulos instantáneos, el esfuerzo lento y sostenido de aprender algo complejo le parecerá insoportable. Aprender a disfrutar de la fricción cognitiva es la habilidad psicológica más importante de 2026. La recompensa de la maestría es mucho más duradera que el pico de un minuto en una pantalla.
@@ -191,10 +191,10 @@ export default function GuiaAprender() {
  </h2>
  <p>
  Toda habilidad nueva atraviesa cuatro fases inevitables:
- 1. **Incompetencia Inconsciente:** No sabes que no sabes. Es la fase de la ignorancia feliz.
- 2. **Incompetencia Consciente:** Sabes exactamente lo que no sabes. Es la fase de la frustración y donde la mayoría abandona.
- 3. **Competencia Consciente:** Puedes hacerlo, pero requiere todo tu esfuerzo mental. No puedes hablar mientras lo haces.
- 4. **Competencia Inconsciente:** Lo haces de forma automática (mielina total). Es la fase del genio.
+ 1. <strong>Incompetencia Inconsciente:</strong> No sabes que no sabes. Es la fase de la ignorancia feliz.
+ 2. <strong>Incompetencia Consciente:</strong> Sabes exactamente lo que no sabes. Es la fase de la frustración y donde la mayoría abandona.
+ 3. <strong>Competencia Consciente:</strong> Puedes hacerlo, pero requiere todo tu esfuerzo mental. No puedes hablar mientras lo haces.
+ 4. <strong>Competencia Inconsciente:</strong> Lo haces de forma automática (mielina total). Es la fase del genio.
  </p>
  <p>
  Entender en qué fase te encuentras reduce la ansiedad. Si estás en la fase 2, el sentimiento de "ser torpe" es simplemente una señal de progreso, no un defecto de carácter. La perseverancia en la fase 2 es lo que separa a los aficionados de los profesionales de élite.
@@ -204,7 +204,7 @@ export default function GuiaAprender() {
  <Compass className="w-8 h-8 text-rose-600" /> 11. Modos Enfocado y Difuso: El Baile Creativo del Cerebro
  </h2>
  <p>
- Tu cerebro opera en dos redes neuronales distintas. El **Modo Enfocado** es atención tipo láser sobre un detalle específico. El **Modo Difuso** es una red de gran alcance que se activa cuando relajas la mente (paseando, duchándote o durmiendo). Los grandes avances creativos siempre ocurren cuando estas dos redes se turnan.
+ Tu cerebro opera en dos redes neuronales distintas. El <strong>Modo Enfocado</strong> es atención tipo láser sobre un detalle específico. El <strong>Modo Difuso</strong> es una red de gran alcance que se activa cuando relajas la mente (paseando, duchándote o durmiendo). Los grandes avances creativos siempre ocurren cuando estas dos redes se turnan.
  </p>
  <p>
  No puedes forzar una solución brillante solo mediante el modo enfocado; necesitas el modo difuso para permitir que conceptos lejanos colisionen y formen nuevas ideas. Aprender a descansar y a "desenfocar" no es perder el tiempo; es el proceso técnico necesario para que tu subconsciente termine el rompecabezas que tu mente consciente solo pudo empezar. El genio es 50% ejecución enfocada y 50% incubación difusa.
@@ -214,7 +214,7 @@ export default function GuiaAprender() {
  <History className="w-8 h-8 text-rose-600" /> 12. Consolidación: El Sueño como el Algoritmo de Escritura
  </h2>
  <p>
- Si no duermes, no estás aprendiendo; solo estás perdiendo tu valioso tiempo. Durante el sueño profundo y la fase REM, tu cerebro realiza la **Fijación de la Memoria**. Es el momento crítico en que se deciden qué conexiones neuronales se refuerzan permanentemente y cuáles se eliminan (Podado Sináptico). El sueño limpia las neurotoxinas metabólicas acumuladas y convierte los datos volátiles del hipocampo en estructuras permanentes en el neocórtex.
+ Si no duermes, no estás aprendiendo; solo estás perdiendo tu valioso tiempo. Durante el sueño profundo y la fase REM, tu cerebro realiza la <strong>Fijación de la Memoria</strong>. Es el momento crítico en que se deciden qué conexiones neuronales se refuerzan permanentemente y cuáles se eliminan (Podado Sináptico). El sueño limpia las neurotoxinas metabólicas acumuladas y convierte los datos volátiles del hipocampo en estructuras permanentes en el neocórtex.
  </p>
  <p>
  Estudiar sin dormir es como escribir en una pizarra mojada: la tinta nunca se secará. La falta de sueño destruye tu memoria y tu capacidad de enfoque, haciendo que el esfuerzo del día anterior sea prácticamente nulo. El descanso es, técnicamente, la etapa final de tu sesión de estudio. Si sacrificas sueño por estudio, estás robándote tu propio capital intelectual futuro.
@@ -224,7 +224,7 @@ export default function GuiaAprender() {
  <Target className="w-8 h-8 text-rose-600" /> 13. Ultralearning: La Inmersión Total en lo Complejo
  </h2>
  <p>
- El **Ultralearning** es una metodología de intensidad extrema para adquirir habilidades complejas en tiempo récord. Se basa en la inmersión: aprender haciendo la cosa real desde el primer día, sin filtros académicos. El metalearning es la base: dedicar el 10% de tu tiempo a mapear el territorio antes de empezar.
+ El <strong>Ultralearning</strong> es una metodología de intensidad extrema para adquirir habilidades complejas en tiempo récord. Se basa en la inmersión: aprender haciendo la cosa real desde el primer día, sin filtros académicos. El metalearning es la base: dedicar el 10% de tu tiempo a mapear el territorio antes de empezar.
  </p>
  <p>
  Identifica el punto más débil de tu cadena de conocimiento y "ataca el cuello de botella" mediante drills específicos. Es el método usado por polímatas para dominar idiomas en 3 meses o ingenierías en un año. Requiere una autodisciplina de hierro y una planificación milimétrica de los feedbacks externos, pero los resultados son órdenes de magnitud superiores a cualquier educación tradicional.
@@ -234,14 +234,14 @@ export default function GuiaAprender() {
  <Scale className="w-8 h-8 text-rose-600" /> 14. Mindset y Neuroplasticidad: Tu Cerebro es Maleable
  </h2>
  <p>
- "No soy bueno para esto" es una declaración biológicamente falsa. Gracias a la **Neuroplasticidad**, tu cerebro tiene la capacidad de cambiar físicamente sus conexiones hasta el último segundo de tu vida. La diferencia entre el éxito y el estancamiento es el **Mindset de Crecimiento**: ver el error no como un fallo de identidad, sino como un dato necesario para el ajuste neuronal. El talento natural es un mito conveniente para los que no quieren esforzarse; el esfuerzo deliberado sobre el sustrato plástico del cerebro es lo que realmente crea a los genios y visionarios.
+ "No soy bueno para esto" es una declaración biológicamente falsa. Gracias a la <strong>Neuroplasticidad</strong>, tu cerebro tiene la capacidad de cambiar físicamente sus conexiones hasta el último segundo de tu vida. La diferencia entre el éxito y el estancamiento es el <strong>Mindset de Crecimiento</strong>: ver el error no como un fallo de identidad, sino como un dato necesario para el ajuste neuronal. El talento natural es un mito conveniente para los que no quieren esforzarse; el esfuerzo deliberado sobre el sustrato plástico del cerebro es lo que realmente crea a los genios y visionarios.
  </p>
 
  <h2 id="ai-tutor" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-rose-600" /> 15. La IA como Tutor Socrático 2026: Tu Pareja Intelectual
  </h2>
  <p>
- En 2026, la IA no es para que te de la respuesta masticada; es para que te ayude a encontrarla mediante el diálogo. El uso correcto de los LLMs es como un **Tutor Socrático**. Configura tu IA para que te haga preguntas difíciles, para que detecte tus sesgos cognitivos y para que genere analogías personalizadas basadas en lo que ya sabes.
+ En 2026, la IA no es para que te de la respuesta masticada; es para que te ayude a encontrarla mediante el diálogo. El uso correcto de los LLMs es como un <strong>Tutor Socrático</strong>. Configura tu IA para que te haga preguntas difíciles, para que detecte tus sesgos cognitivos y para que genere analogías personalizadas basadas en lo que ya sabes.
  </p>
  <p>
  Este enfoque te mantiene en el rol activo y soberano del aprendizaje. La IA puede reducir drásticamente la barrera de entrada a temas esotéricos (como física cuántica o microeconomía) mediante un feedback instantáneo y una paciencia infinita. Eres el director; la IA es tu orquesta de datos. Utilízala para amplificar tu curiosidad, no para sustituir tu pensamiento.
@@ -254,13 +254,13 @@ export default function GuiaAprender() {
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-rose-950 mb-4">Caso 1: Dominando el Cálculo Multivariable en 6 semanas</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un estudiante con aversión a las matemáticas utilizó el **Interleaving** y el **Feynman Method**. En lugar de leer el libro, se grababa explicando cada teorema a una cámara. Al ver sus propias grabaciones, detectaba sus errores lógicos (Metacognición). Usó Anki para memorizar las identidades trigonométricas base y liberó su carga cognitiva para los problemas complejos. Aprobó con la nota más alta de su promoción.&quot;
+ &quot;Un estudiante con aversión a las matemáticas utilizó el <strong>Interleaving</strong> y el <strong>Feynman Method</strong>. En lugar de leer el libro, se grababa explicando cada teorema a una cámara. Al ver sus propias grabaciones, detectaba sus errores lógicos (Metacognición). Usó Anki para memorizar las identidades trigonométricas base y liberó su carga cognitiva para los problemas complejos. Aprobó con la nota más alta de su promoción.&quot;
  </p>
  </div>
  <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
  <h4 className="text-xl font-black text-rose-950 mb-4">Caso 2: El CEO que aprendió Programación vía Zettelkasten</h4>
  <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un directivo senior quería entender la infraestructura técnica de su empresa. Creó un **Zettelkasten** digital donde conectaba conceptos de gestión con patrones de software. Al ver la red de sus notas, descubrió que los problemas de comunicación en su equipo eran idénticos a los problemas de latencia en una arquitectura de microservicios. Ese 'insight' asociativo le permitió reestructurar toda su empresa con éxito.&quot;
+ &quot;Un directivo senior quería entender la infraestructura técnica de su empresa. Creó un <strong>Zettelkasten</strong> digital donde conectaba conceptos de gestión con patrones de software. Al ver la red de sus notas, descubrió que los problemas de comunicación en su equipo eran idénticos a los problemas de latencia en una arquitectura de microservicios. Ese 'insight' asociativo le permitió reestructurar toda su empresa con éxito.&quot;
  </p>
  </div>
  </div>
@@ -352,14 +352,14 @@ export default function GuiaAprender() {
  <div className="bg-rose-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Conocimiento es la <br className="hidden md:block" /> Moneda del Siglo XXI
  </h2>
  <p className="text-rose-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No te conformes con saber lo que todos saben. Domina el arte de asimilar información compleja y construye el activo más resiliente que existe en el universo: tu propia mente soberana. AldiaDeTodo te da los planos; el intelecto es tuyo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-rose-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-rose-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-rose-100 text-[10px] font-black uppercase tracking-widest pl-4">

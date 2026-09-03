@@ -33,7 +33,7 @@ export default function GuiaFuerza() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-teal-50 to-white py-24 border-b border-teal-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-600 hover:text-teal-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-teal-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-600 hover:text-teal-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-teal-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaFuerza() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Entrenar fuerza ha dejado de ser una actividad de nicho para &quot;culturistas&quot; y se ha convertido en la medicina preventiva más potente del siglo XXI. El músculo esquelético no solo nos mueve; es un órgano endocrino que libera miocinas antinflamatorias y regula todo nuestro metabolismo. Esta guía enciclopédica desglosa la **Fisiología de la Hipertrofia**, las leyes de la **Biomecánica**, la **Periodización Científica**, la **Nutrición para la Fuerza** y las estrategias de **Recuperación Total** necesarias para construir una estructura corporal resiliente, poderosa y diseñada para perdurar.
+ Entrenar fuerza ha dejado de ser una actividad de nicho para &quot;culturistas&quot; y se ha convertido en la medicina preventiva más potente del siglo XXI. El músculo esquelético no solo nos mueve; es un órgano endocrino que libera miocinas antinflamatorias y regula todo nuestro metabolismo. Esta guía enciclopédica desglosa la <strong>Fisiología de la Hipertrofia</strong>, las leyes de la <strong>Biomecánica</strong>, la <strong>Periodización Científica</strong>, la <strong>Nutrición para la Fuerza</strong> y las estrategias de <strong>Recuperación Total</strong> necesarias para construir una estructura corporal resiliente, poderosa y diseñada para perdurar.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -96,43 +96,49 @@ export default function GuiaFuerza() {
  <HeartPulse className="w-8 h-8 text-teal-600" /> 1. Fisiología: El Músculo como Órgano Proactivo
  </h2>
  <p>
- El músculo es el órgano metabólico por excelencia. Al contraerse, libera **miocinas**, proteínas de señalización que regulan la inflamación sistémica, la quema de grasa y la salud cerebral (BDNF). En 2026, entendemos que el entrenamiento de fuerza no es solo &quot;estética&quot;; es la forma en la que mantenemos la sensibilidad a la insulina y prevenimos la lipoinflamación crónica. El músculo es vida en su estado más funcional.
+ El músculo es el órgano metabólico por excelencia. Al contraerse, libera <strong>miocinas</strong>, proteínas de señalización que regulan la inflamación sistémica, la quema de grasa y la salud cerebral (BDNF). En 2026, entendemos que el entrenamiento de fuerza no es solo &quot;estética&quot;; es la forma en la que mantenemos la sensibilidad a la insulina y prevenimos la lipoinflamación crónica. El músculo es vida en su estado más funcional.
  </p>
 
  <h2 id="hypertrophy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <TrendingUp className="w-8 h-8 text-teal-600" /> 2. Los Mecanismos de la Hipertrofia Muscular
  </h2>
  <p>
- Para que un músculo crezca, debe percibir una amenaza a su homeostasis. 
- - **Tensión Mecánica:** El factor más importante. Cargar el músculo a través de un rango de movimiento completo. 
- - **Estrés Metabólico:** La acumulación de lactato y otros metabolitos (el famoso &quot;quemazón&quot;). 
- - **Daño Muscular:** Micro-roturas que señalizan a las **células satélite** para reparar y fortalecer la fibra. La hipertrofia es una respuesta de defensa ante el esfuerzo.
- </p>
+Para que un músculo crezca, debe percibir una amenaza a su homeostasis.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Tensión Mecánica:</strong> El factor más importante. Cargar el músculo a través de un rango de movimiento completo.</li>
+  <li><strong>Estrés Metabólico:</strong> La acumulación de lactato y otros metabolitos (el famoso &quot;quemazón&quot;).</li>
+  <li><strong>Daño Muscular:</strong> Micro-roturas que señalizan a las <strong>células satélite</strong> para reparar y fortalecer la fibra. La hipertrofia es una respuesta de defensa ante el esfuerzo.</li>
+</ul>
 
  <h2 id="biomechanics" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Scale className="w-8 h-8 text-teal-600" /> 4. Biomecánica: Ingeniería del Movimiento
  </h2>
  <p>
- No se trata de levantar peso; se trata de desafiar al músculo. La biomecánica nos enseña sobre los **Brazos de Momento** y los **Perfiles de Resistencia**. 
- - **Brazo de Momento:** La distancia perpendicular entre la línea de fuerza y la articulación. 
- - **Efecto Palanca:** Cómo posicionar tu cuerpo para que la carga sea máxima sobre el músculo objetivo y mínima sobre la articulación. Entrenar con biomecánica es entrenar de forma quirúrgica.
- </p>
+No se trata de levantar peso; se trata de desafiar al músculo. La biomecánica nos enseña sobre los <strong>Brazos de Momento</strong> y los <strong>Perfiles de Resistencia</strong>.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Brazo de Momento:</strong> La distancia perpendicular entre la línea de fuerza y la articulación.</li>
+  <li><strong>Efecto Palanca:</strong> Cómo posicionar tu cuerpo para que la carga sea máxima sobre el músculo objetivo y mínima sobre la articulación. Entrenar con biomecánica es entrenar de forma quirúrgica.</li>
+</ul>
 
  <h2 id="periodization" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-teal-600" /> 7. Periodización Maestro
  </h2>
  <p>
- El cuerpo no puede progresar de forma lineal para siempre. Necesitamos ciclos. 
- - **Mesociclo de Acumulación:** Aumento gradual del volumen. 
- - **Mesociclo de Intensificación:** Bajar repeticiones, subir carga. 
- - **Semana de Descarga (Deload):** Reducir el volumen a la mitad para permitir que el sistema nervioso se recupere. El progreso real ocurre durante el descanso, no durante el entrenamiento.
- </p>
+El cuerpo no puede progresar de forma lineal para siempre. Necesitamos ciclos.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Mesociclo de Acumulación:</strong> Aumento gradual del volumen.</li>
+  <li><strong>Mesociclo de Intensificación:</strong> Bajar repeticiones, subir carga.</li>
+  <li><strong>Semana de Descarga (Deload):</strong> Reducir el volumen a la mitad para permitir que el sistema nervioso se recupere. El progreso real ocurre durante el descanso, no durante el entrenamiento.</li>
+</ul>
 
  <h2 id="longevity" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <History className="w-8 h-8 text-teal-600" /> 9. Fuerza para la Longevidad: Vencer la Sarcopenia
  </h2>
  <p>
- A partir de los 35 años, empezamos a perder masa muscular si no hacemos nada. La **Sarcopenia** (pérdida de músculo) y la **Dinapenia** (pérdida de fuerza) son los predictores número uno de mortalidad. El entrenamiento de fuerza con sobrecarga progresiva es el único escudo real contra el declive biológico del tiempo. Eres tan joven como fuerte sean tus piernas.
+ A partir de los 35 años, empezamos a perder masa muscular si no hacemos nada. La <strong>Sarcopenia</strong> (pérdida de músculo) y la <strong>Dinapenia</strong> (pérdida de fuerza) son los predictores número uno de mortalidad. El entrenamiento de fuerza con sobrecarga progresiva es el único escudo real contra el declive biológico del tiempo. Eres tan joven como fuerte sean tus piernas.
  </p>
 
  <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
@@ -194,14 +200,14 @@ export default function GuiaFuerza() {
  <div className="bg-teal-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Construye una Armadura <br className="hidden md:block" /> Biológica Imbatible
  </h2>
  <p className="text-teal-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  La fuerza es la base de todas las demás capacidades físicas. No esperes a sentirte &quot;viejo&quot; para empezar. Entrena hoy, levanta pesado con técnica impecable y garantiza un futuro de autonomía, vitalidad y poder. El hierro nunca miente. Es hora de despertar al Maestro.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-teal-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-teal-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-teal-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-teal-100 text-[10px] font-black uppercase tracking-widest pl-4">

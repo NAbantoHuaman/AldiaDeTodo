@@ -33,7 +33,7 @@ export default function GuiaStorytelling() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-rose-50 to-white py-24 border-b border-rose-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-rose-700 hover:text-rose-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-rose-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-rose-700 hover:text-rose-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-rose-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -59,7 +59,7 @@ export default function GuiaStorytelling() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Desde que nos reuníamos alrededor de la fogata en las cavernas, las historias han sido nuestro pegamento social y nuestra forma de transmitir sabiduría. En 2026, el **Storytelling** no es solo para escritores; es la herramienta estratégica de los CEOs para alinear equipos, de los emprendedores para levantar capital y de los creativos para conquistar la economía de la atención. Esta guía enciclopédica desglosa las **Arquitecturas de la Trama**, el uso de los **Arquetipos de Jung**, la **Neurociencia de la Persuasión** y las técnicas de **Narrativa Transmedia** necesarias para que tus ideas no solo se entiendan, sino que se conviertan en mitos modernos.
+ Desde que nos reuníamos alrededor de la fogata en las cavernas, las historias han sido nuestro pegamento social y nuestra forma de transmitir sabiduría. En 2026, el <strong>Storytelling</strong> no es solo para escritores; es la herramienta estratégica de los CEOs para alinear equipos, de los emprendedores para levantar capital y de los creativos para conquistar la economía de la atención. Esta guía enciclopédica desglosa las <strong>Arquitecturas de la Trama</strong>, el uso de los <strong>Arquetipos de Jung</strong>, la <strong>Neurociencia de la Persuasión</strong> y las técnicas de <strong>Narrativa Transmedia</strong> necesarias para que tus ideas no solo se entiendan, sino que se conviertan en mitos modernos.
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -103,41 +103,49 @@ export default function GuiaStorytelling() {
  <Target className="w-8 h-8 text-rose-600" /> 2. Arquitectura: El Viaje del Héroe
  </h2>
  <p>
- Basado en Joseph Campbell, este es el patrón universal de todas las grandes historias. 
- - **Mundo Ordinario:** Presentas el problema actual. 
- - **Llamada a la Aventura:** El desafío que obliga al cambio. 
- - **El Mentor:** Tu marca o tu idea (Tú no eres el héroe, eres el Yoda que ayuda al cliente). 
- - **El Retorno con el Elixir:** La solución implementada y el beneficio final. En 2026, el protagonista de tus historias siempre debe ser tu audiencia.
- </p>
+Basado en Joseph Campbell, este es el patrón universal de todas las grandes historias.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Mundo Ordinario:</strong> Presentas el problema actual.</li>
+  <li><strong>Llamada a la Aventura:</strong> El desafío que obliga al cambio.</li>
+  <li><strong>El Mentor:</strong> Tu marca o tu idea (Tú no eres el héroe, eres el Yoda que ayuda al cliente).</li>
+  <li><strong>El Retorno con el Elixir:</strong> La solución implementada y el beneficio final. En 2026, el protagonista de tus historias siempre debe ser tu audiencia.</li>
+</ul>
 
  <h2 id="abt" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-rose-600" /> 4. El Método ABT: La Simplicidad Imbatible
  </h2>
  <p>
- Creado por Randy Olson, el **And, But, Therefore** es la forma más rápida de generar tensión: 
- - **And (Y):** Situación y contexto. 
- - **But (Pero):** El conflicto o la contradicción (Sin esto no hay historia). 
- - **Therefore (Por lo tanto):** La acción o solución. Ejemplo: &quot;Tenemos los mejores datos **Y** un gran equipo, **PERO** el mercado está cambiando, **POR LO TANTO** debemos usar esta nueva estrategia&quot;.
- </p>
+Creado por Randy Olson, el <strong>And, But, Therefore</strong> es la forma más rápida de generar tensión:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>And (Y):</strong> Situación y contexto.</li>
+  <li><strong>But (Pero):</strong> El conflicto o la contradicción (Sin esto no hay historia).</li>
+  <li><strong>Therefore (Por lo tanto):</strong> La acción o solución. Ejemplo: &quot;Tenemos los mejores datos <strong>Y</strong> un gran equipo, <strong>PERO</strong> el mercado está cambiando, <strong>POR LO TANTO</strong> debemos usar esta nueva estrategia&quot;.</li>
+</ul>
 
  <h2 id="business" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Scale className="w-8 h-8 text-rose-600" /> 5. Storytelling para Negocios (Corporate)
  </h2>
  <p>
- Las empresas que solo cuentan números son olvidadas. Las que cuentan **Origin Myths** triunfan. 
- - **Success Stories:** No cuentes características; cuenta cómo tu producto cambió la vida de un cliente real. 
- - **Pitch de la Visión:** Describe el futuro &quot;Post-Solución&quot; con tal detalle que la audiencia pueda sentirlo. El objetivo es que la idea deje de ser algo externo y pase a ser un deseo interno del oyente.
- </p>
+Las empresas que solo cuentan números son olvidadas. Las que cuentan <strong>Origin Myths</strong> triunfan.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Success Stories:</strong> No cuentes características; cuenta cómo tu producto cambió la vida de un cliente real.</li>
+  <li><strong>Pitch de la Visión:</strong> Describe el futuro &quot;Post-Solución&quot; con tal detalle que la audiencia pueda sentirlo. El objetivo es que la idea deje de ser algo externo y pase a ser un deseo interno del oyente.</li>
+</ul>
 
  <h2 id="neuroscience" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Shield className="w-8 h-8 text-rose-600" /> 6. Neurociencia: El Cóctel del Impacto
  </h2>
  <p>
- Una buena historia activa: 
- - **Dopamina:** Mediante el suspenso y la curiosidad. 
- - **Oxitocina:** Mediante la empatía con el personaje (esto genera confianza). 
- - **Endorfinas:** Mediante el alivio o el humor al final. En 2026, la ciencia confirma que recordamos un 22% más la información cuando se presenta en forma de historia que cuando se presenta como un dato aislado.
- </p>
+Una buena historia activa:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Dopamina:</strong> Mediante el suspenso y la curiosidad.</li>
+  <li><strong>Oxitocina:</strong> Mediante la empatía con el personaje (esto genera confianza).</li>
+  <li><strong>Endorfinas:</strong> Mediante el alivio o el humor al final. En 2026, la ciencia confirma que recordamos un 22% más la información cuando se presenta en forma de historia que cuando se presenta como un dato aislado.</li>
+</ul>
 
  <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
  <HelpCircle className="w-8 h-8 text-rose-600" /> FAQ: Consultoría de Maestría Narrativa
@@ -198,14 +206,14 @@ export default function GuiaStorytelling() {
  <div className="bg-rose-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Convierte tus Palabras <br className="hidden md:block" /> en Impacto Imparable
  </h2>
  <p className="text-rose-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que tus ideas mueran en el silencio. Aprende a narrar, a conectar y a liderar a través de la herramienta más antigua y poderosa de nuestra especie. El mundo está hecho de historias; tú eres quien debe escribir la siguiente. Es hora de despertar al Maestro.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-rose-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-rose-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-rose-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-rose-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-rose-100 text-[10px] font-black uppercase tracking-widest pl-4">

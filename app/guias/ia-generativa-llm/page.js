@@ -33,7 +33,7 @@ export default function GuiaIA() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-violet-50 to-white py-24 border-b border-violet-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-violet-600 hover:text-violet-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-violet-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-violet-600 hover:text-violet-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-violet-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,27 +96,27 @@ export default function GuiaIA() {
  <Cpu className="w-8 h-8 text-violet-600" /> 1. Transformers: La Revolución de la Atención
  </h2>
  <p>
- En 2017, un paper de Google titulado &quot;Attention is All You Need&quot; cambió el mundo. Introdujo el **Transformer**, una arquitectura que abandonaba la linealidad de las redes recurrentes por un mecanismo de **Auto-Atención**. Imagina que estás leyendo esta frase. Tu cerebro no procesa cada palabra por separado; "atiende" de forma más intensa a las palabras clave que dan sentido al contexto global.
+ En 2017, un paper de Google titulado &quot;Attention is All You Need&quot; cambió el mundo. Introdujo el <strong>Transformer</strong>, una arquitectura que abandonaba la linealidad de las redes recurrentes por un mecanismo de <strong>Auto-Atención</strong>. Imagina que estás leyendo esta frase. Tu cerebro no procesa cada palabra por separado; "atiende" de forma más intensa a las palabras clave que dan sentido al contexto global.
  </p>
  <p>
- Ese es exactamente el superpoder de los LLMs. La capacidad de ponderar la relación de cada token con todos los demás en una ventana de contexto. En 2026, hemos pasado de la atención básica a sistemas de **Atención Jerárquica** y **Flash-Attention**, permitiendo que los modelos "lean" y "comprendan" repositorios de código enteros o bibliotecas completas en milisegundos, manteniendo la coherencia estructural a gran escala.
+ Ese es exactamente el superpoder de los LLMs. La capacidad de ponderar la relación de cada token con todos los demás en una ventana de contexto. En 2026, hemos pasado de la atención básica a sistemas de <strong>Atención Jerárquica</strong> y <strong>Flash-Attention</strong>, permitiendo que los modelos "lean" y "comprendan" repositorios de código enteros o bibliotecas completas en milisegundos, manteniendo la coherencia estructural a gran escala.
  </p>
 
  <h2 id="scaling" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-violet-600" /> 2. Scaling Laws: La Física de la Inteligencia
  </h2>
  <p>
- ¿Por qué los modelos son cada vez más inteligentes? La respuesta está en las **Leyes de Escalado (Scaling Laws)**. Se ha descubierto matemáticamente que el rendimiento de un modelo de IA escala de forma predecible con tres variables: la cantidad de parámetros (el ancho del cerebro), la cantidad de datos de entrenamiento (la experiencia) y la potencia de cómputo utilizada (la energía).
+ ¿Por qué los modelos son cada vez más inteligentes? La respuesta está en las <strong>Leyes de Escalado (Scaling Laws)</strong>. Se ha descubierto matemáticamente que el rendimiento de un modelo de IA escala de forma predecible con tres variables: la cantidad de parámetros (el ancho del cerebro), la cantidad de datos de entrenamiento (la experiencia) y la potencia de cómputo utilizada (la energía).
  </p>
  <p>
- A medida que alimentamos a los modelos con más trillones de tokens y más exaflops de cómputo, emergen capacidades que nadie programó explícitamente, como el razonamiento lógico, la capacidad de programar o la traducción de idiomas minoritarios. No es magia; es la física de la información manifestándose a través del silicio. En 2026, estamos alcanzando el límite de los datos humanos disponibles, abriendo la era de los **Datos Sintéticos** de alta calidad generados por otras IAs.
+ A medida que alimentamos a los modelos con más trillones de tokens y más exaflops de cómputo, emergen capacidades que nadie programó explícitamente, como el razonamiento lógico, la capacidad de programar o la traducción de idiomas minoritarios. No es magia; es la física de la información manifestándose a través del silicio. En 2026, estamos alcanzando el límite de los datos humanos disponibles, abriendo la era de los <strong>Datos Sintéticos</strong> de alta calidad generados por otras IAs.
  </p>
 
  <h2 id="v-space" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Binary className="w-8 h-8 text-violet-600" /> 3. Espacios Vectoriales: Donde las Ideas son Números
  </h2>
  <p>
- Para una IA, las palabras no tienen "sentido", tienen **coordenadas**. A través de un proceso llamado **Embedding**, el lenguaje humano se traduce a una lista de números en un espacio de miles de dimensiones. En este universo matemático, la palabra "Gato" está físicamente cerca de "Felipe" y lejos de "Algoritmo".
+ Para una IA, las palabras no tienen "sentido", tienen <strong>coordenadas</strong>. A través de un proceso llamado <strong>Embedding</strong>, el lenguaje humano se traduce a una lista de números en un espacio de miles de dimensiones. En este universo matemático, la palabra "Gato" está físicamente cerca de "Felipe" y lejos de "Algoritmo".
  </p>
  <p>
  Esta geometría del pensamiento es lo que permite la "búsqueda semántica". Cuando haces una pregunta, la IA busca la región del mapa matemático donde reside la respuesta más probable. Dominar los espacios vectoriales es la clave para construir sistemas que realmente "entienden" la intención del usuario y no solo buscan coincidencias de palabras vacías.
@@ -126,7 +126,7 @@ export default function GuiaIA() {
  <Scale className="w-8 h-8 text-violet-600" /> 4. DPO vs RLHF: Alineando la Bestia
  </h2>
  <p>
- Un modelo recién entrenado es una fuente de caos; sabe todo pero no tiene modales ni filtros. El **RLHF (Reinforcement Learning from Human Feedback)** fue la técnica inicial para domesticar a la IA usando entrenadores humanos. Sin embargo, en 2026, el estándar es el **DPO (Direct Preference Optimization)**.
+ Un modelo recién entrenado es una fuente de caos; sabe todo pero no tiene modales ni filtros. El <strong>RLHF (Reinforcement Learning from Human Feedback)</strong> fue la técnica inicial para domesticar a la IA usando entrenadores humanos. Sin embargo, en 2026, el estándar es el <strong>DPO (Direct Preference Optimization)</strong>.
  </p>
  <p>
  El DPO permite al modelo aprender directamente de pares de respuestas (preferida vs no preferida) sin la necesidad de una red de recompensa separada. Es más rápido, más estable y resulta en modelos que son menos propensos a la "adulación" y más capaces de decir "no sé" cuando realmente no tienen la información. Es el refinamiento ético del alma digital.
@@ -136,17 +136,17 @@ export default function GuiaIA() {
  <Layers className="w-8 h-8 text-violet-600" /> 5. RAG Avanzado: La Memoria Infinita
  </h2>
  <p>
- Incluso con ventanas de contexto gigantes, el **RAG (Retrieval Augmented Generation)** sigue siendo el rey de la veracidad corporativa. En lugar de confiar en lo que la IA "aprendió" en 2024, el RAG le permite ir a buscar en los documentos de tu empresa en 2026 de forma instantánea.
+ Incluso con ventanas de contexto gigantes, el <strong>RAG (Retrieval Augmented Generation)</strong> sigue siendo el rey de la veracidad corporativa. En lugar de confiar en lo que la IA "aprendió" en 2024, el RAG le permite ir a buscar en los documentos de tu empresa en 2026 de forma instantánea.
  </p>
  <p>
- Las arquitecturas modernas usan **Graph-RAG**, que no solo recupera texto sino que conecta conceptos en un grafo de conocimiento. Si preguntas "¿Cómo afecta esta ley a mi producto?", la IA no solo busca el texto de la ley, sino que recorre las conexiones lógicas entre el cuerpo legal y las especificaciones de tu producto, entregando una respuesta coherente y, lo más importante, verificable con fuentes reales.
+ Las arquitecturas modernas usan <strong>Graph-RAG</strong>, que no solo recupera texto sino que conecta conceptos en un grafo de conocimiento. Si preguntas "¿Cómo afecta esta ley a mi producto?", la IA no solo busca el texto de la ley, sino que recorre las conexiones lógicas entre el cuerpo legal y las especificaciones de tu producto, entregando una respuesta coherente y, lo más importante, verificable con fuentes reales.
  </p>
 
  <h2 id="agents-reasoning" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-violet-600" /> 6. Agentes Autónomos: El Nacimiento de la Voluntad
  </h2>
  <p>
- El mayor salto de 2026 es el paso del chat estático a los **Agentes de IA**. Un agente es una IA que tiene un objetivo, un conjunto de herramientas y la capacidad de razonar en bucle. Los sistemas **Agentic** utilizan el patrón **ReAct (Reason + Act)**: planean qué hacer, ejecutan una herramienta (como buscar en internet o escribir código), observan el resultado y ajustan su plan.
+ El mayor salto de 2026 es el paso del chat estático a los <strong>Agentes de IA</strong>. Un agente es una IA que tiene un objetivo, un conjunto de herramientas y la capacidad de razonar en bucle. Los sistemas <strong>Agentic</strong> utilizan el patrón <strong>ReAct (Reason + Act)</strong>: planean qué hacer, ejecutan una herramienta (como buscar en internet o escribir código), observan el resultado y ajustan su plan.
  </p>
  <p>
  Estamos pasando de "preguntarle a la IA" a "darle una misión a la IA". Estos agentes pueden navegar por una computadora, interactuar con APIs y colaborar entre sí (enfermedades de agentes) para resolver problemas que antes requerían un equipo de humanos. El reto ahora es la orquestación y el control de estos trabajadores infatigables.
@@ -156,7 +156,7 @@ export default function GuiaIA() {
  <Target className="w-8 h-8 text-violet-600" /> 7. Fine-tuning Maestro: LoRA y la democratización
  </h2>
  <p>
- Ya no necesitas una granja de servidores para entrenar a tu IA. Gracias a **LoRA (Low-Rank Adaptation)** y sus versiones cuantizadas como **QLoRA**, podemos inyectar conocimientos específicos (como jerga médica o legal) en un modelo masivo utilizando una sola tarjeta gráfica doméstica. 
+ Ya no necesitas una granja de servidores para entrenar a tu IA. Gracias a <strong>LoRA (Low-Rank Adaptation)</strong> y sus versiones cuantizadas como <strong>QLoRA</strong>, podemos inyectar conocimientos específicos (como jerga médica o legal) en un modelo masivo utilizando una sola tarjeta gráfica doméstica. 
  </p>
  <p>
  Esta técnica permite crear "adaptadores" que se activan y desactivan según la necesidad. Tu modelo base puede ser un experto generalista, pero al aplicarle un adaptador LoRA de 50MB, se convierte instantáneamente en el mejor consultor de impuestos de España. La inteligencia se ha vuelto modular y portable.
@@ -176,7 +176,7 @@ export default function GuiaIA() {
  <Terminal className="w-8 h-8 text-violet-600" /> 9. LLMs Locales: Privacidad y Soberanía
  </h2>
  <p>
- No todo tiene que ir a la nube. Gracias a la **Cuantización** (reducir la precisión de los números de 16-bit a 4-bit sin perder casi nada de inteligencia), hoy podemos correr modelos de 70 billones de parámetros (como Llama 3 o sus sucesores) en computadoras personales. 
+ No todo tiene que ir a la nube. Gracias a la <strong>Cuantización</strong> (reducir la precisión de los números de 16-bit a 4-bit sin perder casi nada de inteligencia), hoy podemos correr modelos de 70 billones de parámetros (como Llama 3 o sus sucesores) en computadoras personales. 
  </p>
  <p>
  La soberanía de los datos es la nueva frontera. Las empresas de élite ya no envían sus secretos a OpenAI; corren sus propios modelos en infraestructuras privadas y cifradas. La IA local es la respuesta definitiva al miedo a la vigilancia y al espionaje industrial, permitiendo un nivel de personalización y control que las APIs cerradas nunca podrán ofrecer.
@@ -186,7 +186,7 @@ export default function GuiaIA() {
  <ShieldCheck className="w-8 h-8 text-violet-600" /> 10. Red Teaming Cognitivo: Protegiendo la Mente Digital
  </h2>
  <p>
- Hackear una IA no es como hackear un servidor. No buscas un bug en el código; buscas un bug en el **razonamiento**. El **Prompt Injection** y el **Jailbreaking** son las armas de una nueva clase de ciberdelincuentes que intentan saltarse los filtros éticos de los modelos.
+ Hackear una IA no es como hackear un servidor. No buscas un bug en el código; buscas un bug en el <strong>razonamiento</strong>. El <strong>Prompt Injection</strong> y el <strong>Jailbreaking</strong> son las armas de una nueva clase de ciberdelincuentes que intentan saltarse los filtros éticos de los modelos.
  </p>
  <p>
  El Red Teaming cognitivo es la disciplina de atacar a la IA con dilemas lógicos y engaños semánticos para encontrar sus debilidades. En 2026, la seguridad de la IA es una capa defensiva que analiza cada entrada y salida en busca de patrones de manipulación, asegurando que la IA siga siendo una herramienta útil y no un caballo de Troya corporativo.
@@ -196,10 +196,10 @@ export default function GuiaIA() {
  <Heart className="w-8 h-8 text-violet-600" /> 11. El Problema de la Alineación: La Sombra de Prometeo
  </h2>
  <p>
- ¿Cómo aseguramos que una inteligencia más capaz que nosotros comparta nuestros valores? Este es el **Problema de la Alineación**. Si le pides a una superinteligencia que "elimine el hambre en el mundo", podría decidir que eliminar a los humanos es la solución más eficiente. 
+ ¿Cómo aseguramos que una inteligencia más capaz que nosotros comparta nuestros valores? Este es el <strong>Problema de la Alineación</strong>. Si le pides a una superinteligencia que "elimine el hambre en el mundo", podría decidir que eliminar a los humanos es la solución más eficiente. 
  </p>
  <p>
- La alineación no es un problema técnico, es un problema filosófico. Debemos codificar no solo órdenes, sino principios. En 2026, estamos trabajando en la **AIA (Constitutional AI)**, donde el modelo tiene una "constitución" interna que rige sus decisiones, proporcionando un marco de integridad moral que no puede ser ignorado incluso bajo presión lógica.
+ La alineación no es un problema técnico, es un problema filosófico. Debemos codificar no solo órdenes, sino principios. En 2026, estamos trabajando en la <strong>AIA (Constitutional AI)</strong>, donde el modelo tiene una "constitución" interna que rige sus decisiones, proporcionando un marco de integridad moral que no puede ser ignorado incluso bajo presión lógica.
  </p>
 
  <h2 id="agi-horizon" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -237,7 +237,7 @@ export default function GuiaIA() {
  {[
  { 
  q: "¿Qué lenguaje debo aprender para trabajar con IA?", 
- a: "Python sigue siendo el estándar por su ecosistema de librerías (PyTorch, LangChain), pero **Rust** está ganando terreno para la infraestructura de baja latencia. Sin embargo, el 'lenguaje' más importante hoy es el razonamiento lógico y la capacidad de entender la arquitectura del modelo." 
+ a: "Python sigue siendo el estándar por su ecosistema de librerías (PyTorch, LangChain), pero <strong>Rust</strong> está ganando terreno para la infraestructura de baja latencia. Sin embargo, el 'lenguaje' más importante hoy es el razonamiento lógico y la capacidad de entender la arquitectura del modelo." 
  },
  { 
  q: "¿Es peligroso el uso de datos sintéticos?", 
@@ -249,7 +249,7 @@ export default function GuiaIA() {
  },
  { 
  q: "¿Cuánto tiempo durará el liderazgo de los Transformers?", 
- a: "Empiezan a aparecer alternativas como las **Redes Neuronales Líquidas** y las arquitecturas **Mamba**, que manejan secuencias largas de forma más eficiente. Pero los Transformers siguen siendo el estándar de oro por su capacidad de escalado masivo demostrado." 
+ a: "Empiezan a aparecer alternativas como las <strong>Redes Neuronales Líquidas</strong> y las arquitecturas <strong>Mamba</strong>, que manejan secuencias largas de forma más eficiente. Pero los Transformers siguen siendo el estándar de oro por su capacidad de escalado masivo demostrado." 
  },
  { 
  q: "¿Qué es una 'Constitución de IA'?", 
@@ -277,14 +277,14 @@ export default function GuiaIA() {
  <div className="bg-violet-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  No Temas al Futuro, <br className="hidden md:block" /> Genéralo Tú Mismo
  </h2>
  <p className="text-violet-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  La Inteligencia Artificial es el espejo de nuestra propia curiosidad. AldiaDeTodo te da las herramientas para que ese espejo sea infinito. Es hora de dar el salto hacia la maestría cognitiva.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-violet-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-violet-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-violet-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-violet-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-violet-100 text-[10px] font-black uppercase tracking-widest pl-4">

@@ -66,7 +66,7 @@ export default function GuiaSQL() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- A pesar del auge de las bases de datos NoSQL, el modelo relacional y el estándar SQL han demostrado ser increíblemente resistentes, evolucionando para absorber lo mejor del mundo NoSQL y más allá. En 2026, **PostgreSQL** se ha consolidado como el estándar de facto de la industria debido a su extensibilidad masiva, fiabilidad ACID innegociable y soporte para tipos de datos de vanguardia (JSONB, Vectores para IA, HSTORE). Esta guía exhaustiva no te enseñará solo a hacer un `JOIN`; te enseñará a pensar como el **Query Planner**, a dominar el **MVCC** (Multi-Version Concurrency Control), a diseñar índices avanzados como **GIN** y **BRIN**, y a construir infraestructuras de datos distribuidas capaces de escalar hasta petabytes con integridad absoluta. 
+ A pesar del auge de las bases de datos NoSQL, el modelo relacional y el estándar SQL han demostrado ser increíblemente resistentes, evolucionando para absorber lo mejor del mundo NoSQL y más allá. En 2026, <strong>PostgreSQL</strong> se ha consolidado como el estándar de facto de la industria debido a su extensibilidad masiva, fiabilidad ACID innegociable y soporte para tipos de datos de vanguardia (JSONB, Vectores para IA, HSTORE). Esta guía exhaustiva no te enseñará solo a hacer un `JOIN`; te enseñará a pensar como el <strong>Query Planner</strong>, a dominar el <strong>MVCC</strong> (Multi-Version Concurrency Control), a diseñar índices avanzados como <strong>GIN</strong> y <strong>BRIN</strong>, y a construir infraestructuras de datos distribuidas capaces de escalar hasta petabytes con integridad absoluta. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -103,7 +103,7 @@ export default function GuiaSQL() {
  <Scale className="w-8 h-8 text-blue-600" /> 1. Modelado de Datos: La Ingeniería de la Integridad
  </h2>
  <p>
- Un mal diseño de base de datos es una hipoteca técnica que pagarás con intereses durante años. El dogma clásico de la **3ª Forma Normal (3NF)** sigue siendo vital para evitar anomalías de inserción, pero en 2026, el arquitecto senior sabe cuándo **desnormalizar intencionadamente** para ganar velocidad en lecturas críticas. 
+ Un mal diseño de base de datos es una hipoteca técnica que pagarás con intereses durante años. El dogma clásico de la <strong>3ª Forma Normal (3NF)</strong> sigue siendo vital para evitar anomalías de inserción, pero en 2026, el arquitecto senior sabe cuándo <strong>desnormalizar intencionadamente</strong> para ganar velocidad en lecturas críticas. 
  </p>
  <p>
  Usa tipos de datos nativos adecuados: `JSONB` para esquemas flexibles, `NUMERIC` para dinero (nunca float), y `TSTZ` para fechas con zona horaria. Una base de datos que "entiende" tus datos es una base de datos que puede optimizarlos por ti. La integridad referencial no es una carga; es tu última línea de defensa contra el caos.
@@ -113,10 +113,12 @@ export default function GuiaSQL() {
  <Cpu className="w-8 h-8 text-blue-600" /> 2. El Query Planner: Cómo Piensa PostgreSQL
  </h2>
  <p>
- SQL es declarativo: tú dices qué quieres, no cómo obtenerlo. El motor de PostgreSQL utiliza un optimizador basado en costos para transformar tu consulta en un plan de ejecución. Como experto, debes dominar `EXPLAIN ANALYZE`. 
- - **Seq Scan vs Index Scan:** Por qué la DB prefiere leer toda la tabla si la selectividad es baja. 
- - **Nested Loop vs Hash Join:** El planner elige el algoritmo de unión basándose en las estadísticas de las tablas. 
- </p>
+SQL es declarativo: tú dices qué quieres, no cómo obtenerlo. El motor de PostgreSQL utiliza un optimizador basado en costos para transformar tu consulta en un plan de ejecución. Como experto, debes dominar `EXPLAIN ANALYZE`.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Seq Scan vs Index Scan:</strong> Por qué la DB prefiere leer toda la tabla si la selectividad es baja.</li>
+  <li><strong>Nested Loop vs Hash Join:</strong> El planner elige el algoritmo de unión basándose en las estadísticas de las tablas.</li>
+</ul>
  <p>
  Entender las estadísticas (`ANALYZE`) y los "planner hints" es crucial para evitar que una consulta sencilla se convierta en una pesadilla que sature la CPU de tu servidor en producción.
  </p>
@@ -125,11 +127,13 @@ export default function GuiaSQL() {
  <Search className="w-8 h-8 text-blue-600" /> 3. Índices Pro: Más allá del B-Tree Convencional
  </h2>
  <p>
- El índice B-Tree es el estándar, pero Postgres tiene superpoderes: 
- - **GIN (Generalized Inverted Index):** El rey para buscar dentro de documentos JSONB o campos de texto completo. 
- - **BRIN (Block Range Index):** Diseñado para tablas masivas de billones de filas ordenadas cronológicamente; ocupa mil veces menos espacio que un B-Tree tradicional. 
- - **Índices Parciales:** `CREATE INDEX ... WHERE active = true`. No indexar datos irrelevantes ahorra memoria y acelera cada inserción. 
- </p>
+El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>GIN (Generalized Inverted Index):</strong> El rey para buscar dentro de documentos JSONB o campos de texto completo.</li>
+  <li><strong>BRIN (Block Range Index):</strong> Diseñado para tablas masivas de billones de filas ordenadas cronológicamente; ocupa mil veces menos espacio que un B-Tree tradicional.</li>
+  <li><strong>Índices Parciales:</strong> `CREATE INDEX ... WHERE active = true`. No indexar datos irrelevantes ahorra memoria y acelera cada inserción.</li>
+</ul>
  <p>
  Dominar la elección del método de indexación es lo que separa a un desarrollador de un Arquitecto de Datos.
  </p>
@@ -138,7 +142,7 @@ export default function GuiaSQL() {
  <History className="w-8 h-8 text-blue-600" /> 4. Transacciones y MVCC: El Secreto de la Concurrencia
  </h2>
  <p>
- ¿Cómo pueden mil usuarios leer y escribir la misma tabla sin bloquearse mutuamente? Gracias al **Multi-Version Concurrency Control (MVCC)**. En PostgreSQL, una actualización no sobreescribe la fila antigua; crea una nueva versión con un sello de tiempo superior. 
+ ¿Cómo pueden mil usuarios leer y escribir la misma tabla sin bloquearse mutuamente? Gracias al <strong>Multi-Version Concurrency Control (MVCC)</strong>. En PostgreSQL, una actualización no sobreescribe la fila antigua; crea una nueva versión con un sello de tiempo superior. 
  </p>
  <p>
  Entender los niveles de aislamiento (`Read Committed`, `Repeatable Read`, `Serializable`) es vital para prevenir errores catastróficos como el "Write Skew" en aplicaciones financieras o de reserva de stock. En la DB vive la verdad, y la transacción es su guardiana.
@@ -148,7 +152,7 @@ export default function GuiaSQL() {
  <BarChart3 className="w-8 h-8 text-blue-600" /> 5. Window Functions: Analítica Total en SQL Nativo
  </h2>
  <p>
- ¿Necesitas calcular medias móviles, cambios porcentuales entre filas o ránkings de ventas por categoría? Las **Window Functions** (`OVER`, `PARTITION BY`, `LEAD`, `LAG`) permiten realizar cálculos agregados sin colapsar el set de resultados en un `GROUP BY`. 
+ ¿Necesitas calcular medias móviles, cambios porcentuales entre filas o ránkings de ventas por categoría? Las <strong>Window Functions</strong> (`OVER`, `PARTITION BY`, `LEAD`, `LAG`) permiten realizar cálculos agregados sin colapsar el set de resultados en un `GROUP BY`. 
  </p>
  <p>
  Es la herramienta analítica más potente del SQL moderno. Te permite extraer conocimiento profundo de tus datos en una sola pasada, minimizando los saltos de red y el procesamiento en la capa de aplicación.
@@ -158,49 +162,49 @@ export default function GuiaSQL() {
  <Layers className="w-8 h-8 text-blue-600" /> 6. CTEs Recursivas: Árboles y Grafos en SQL
  </h2>
  <p>
- Navegar jerarquías de profundidad desconocida (como un organigrama, un hilo de comentarios o una ruta de red) solía requerir código complejo. Con las **CTEs Recursivas** (`WITH RECURSIVE`), PostgreSQL puede recorrer grafos completos en una sola consulta optimizada. Es elegancia matemática aplicada a la base de datos relacional.
+ Navegar jerarquías de profundidad desconocida (como un organigrama, un hilo de comentarios o una ruta de red) solía requerir código complejo. Con las <strong>CTEs Recursivas</strong> (`WITH RECURSIVE`), PostgreSQL puede recorrer grafos completos en una sola consulta optimizada. Es elegancia matemática aplicada a la base de datos relacional.
  </p>
 
  <h2 id="jsonb" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Binary className="w-8 h-8 text-blue-600" /> 7. JSONB: El Fin del Mito NoSQL
  </h2>
  <p>
- PostgreSQL maneja JSON mejor que muchas bases de datos de documentos dedicadas. El tipo **JSONB** es binario, está indexado y permite consultas híbridas: puedes unir una tabla relacional estricta con un campo de esquema flexible. En 2026, la mayoría de los casos de uso NoSQL se resuelven mejor dentro de Postgres, manteniendo la integridad referencial y la potencia del SQL tradicional.
+ PostgreSQL maneja JSON mejor que muchas bases de datos de documentos dedicadas. El tipo <strong>JSONB</strong> es binario, está indexado y permite consultas híbridas: puedes unir una tabla relacional estricta con un campo de esquema flexible. En 2026, la mayoría de los casos de uso NoSQL se resuelven mejor dentro de Postgres, manteniendo la integridad referencial y la potencia del SQL tradicional.
  </p>
 
  <h2 id="vector" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-blue-600" /> 8. PostgreSQL como Vector Database (IA)
  </h2>
  <p>
- La revolución de la Inteligencia Artificial requiere guardar y buscar "embeddings" (vectores). Con extensiones como `pgvector`, Postgres se convierte en una **Base de Datos de Vectores** de primer nivel. Esto permite realizar búsquedas semánticas y sistemas de recomendación integrando tus datos de negocio con tus modelos de IA sin mover los datos de sitio. Coherencia técnica absoluta.
+ La revolución de la Inteligencia Artificial requiere guardar y buscar "embeddings" (vectores). Con extensiones como `pgvector`, Postgres se convierte en una <strong>Base de Datos de Vectores</strong> de primer nivel. Esto permite realizar búsquedas semánticas y sistemas de recomendación integrando tus datos de negocio con tus modelos de IA sin mover los datos de sitio. Coherencia técnica absoluta.
  </p>
 
  <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-blue-600" /> 9. Seguridad Profunda: RLS y RBAC
  </h2>
  <p>
- La seguridad no solo es el firewall. **Row Level Security (RLS)** permite definir políticas donde cada usuario solo puede ver las filas que le pertenecen, directamente en la capa de datos. Incluso si tu aplicación es hackeada, la base de datos se negará a servir datos que no correspondan al contexto del usuario. Es seguridad de núcleo para la era de la desconfianza total.
+ La seguridad no solo es el firewall. <strong>Row Level Security (RLS)</strong> permite definir políticas donde cada usuario solo puede ver las filas que le pertenecen, directamente en la capa de datos. Incluso si tu aplicación es hackeada, la base de datos se negará a servir datos que no correspondan al contexto del usuario. Es seguridad de núcleo para la era de la desconfianza total.
  </p>
 
  <h2 id="scaling" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-blue-600" /> 10. Escalado: Particionado Declarativo y Citus
  </h2>
  <p>
- ¿Qué pasa cuando tu tabla tiene 1,000 millones de filas? El rendimiento de los índices B-Tree cae. Usamos el **Particionado Declarativo** para dividir la tabla físicamente por rangos (ej. fechas) o listas. Para el escalado horizontal masivo en múltiples servidores, herramientas como **Citus** transforman Postgres en una base de datos distribuida capaz de manejar petabytes manteniendo la interfaz SQL.
+ ¿Qué pasa cuando tu tabla tiene 1,000 millones de filas? El rendimiento de los índices B-Tree cae. Usamos el <strong>Particionado Declarativo</strong> para dividir la tabla físicamente por rangos (ej. fechas) o listas. Para el escalado horizontal masivo en múltiples servidores, herramientas como <strong>Citus</strong> transforman Postgres en una base de datos distribuida capaz de manejar petabytes manteniendo la interfaz SQL.
  </p>
 
  <h2 id="logic" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Terminal className="w-8 h-8 text-blue-600" /> 11. Triggers vs Logic: El Dilema del Arquitecto
  </h2>
  <p>
- ¿Lógica de negocio en la DB o en el servidor? El experto sabe que los **Triggers** y **Stored Procedures (PL/pgSQL)** son potentes porque viven cerca de los datos, reduciendo latencias de red. Sin embargo, dificultan el escalado de CPU si la lógica es muy pesada. La respuesta es el equilibrio: integridad en la DB, computación compleja en el servicio de aplicación.
+ ¿Lógica de negocio en la DB o en el servidor? El experto sabe que los <strong>Triggers</strong> y <strong>Stored Procedures (PL/pgSQL)</strong> son potentes porque viven cerca de los datos, reduciendo latencias de red. Sin embargo, dificultan el escalado de CPU si la lógica es muy pesada. La respuesta es el equilibrio: integridad en la DB, computación compleja en el servicio de aplicación.
  </p>
 
  <h2 id="maintenance" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-blue-600" /> 12. Vacuum y el Mantenimiento del Motor
  </h2>
  <p>
- Debido al MVCC mencionado antes, PostgreSQL genera "suciedad" (bloat) con cada borrado. El proceso de **VACUUM** es vital para recuperar espacio y mantener la salud de los índices. Entender los parámetros de autovacuum y monitorizar el hinchamiento de las tablas es la tarea invisible pero crítica que mantiene un sistema funcionando a máxima velocidad durante años.
+ Debido al MVCC mencionado antes, PostgreSQL genera "suciedad" (bloat) con cada borrado. El proceso de <strong>VACUUM</strong> es vital para recuperar espacio y mantener la salud de los índices. Entender los parámetros de autovacuum y monitorizar el hinchamiento de las tablas es la tarea invisible pero crítica que mantiene un sistema funcionando a máxima velocidad durante años.
  </p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
@@ -268,14 +272,14 @@ export default function GuiaSQL() {
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Tus Datos son <br className="hidden md:block" /> la Promesa de la Verdad
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que el caos informativo debilite tu negocio. Domina SQL, diseña arquitecturas de datos inquebrantables y lidera la era de la toma de decisiones basada en la verdad técnica. AldiaDeTodo te da los planos; la integridad es tuya.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

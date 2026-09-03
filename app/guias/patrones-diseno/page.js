@@ -34,7 +34,7 @@ export default function GuiaArquitectura() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-blue-50 to-white py-24 border-b border-blue-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-blue-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -60,7 +60,7 @@ export default function GuiaArquitectura() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En 2026, donde la Inteligencia Artificial puede generar miles de líneas de código en segundos, la verdadera ventaja competitiva del ingeniero senior ha pasado de ser un "escritor de código" a un **Arquitecto de Sistemas**. Los patrones de diseño son soluciones destiladas durante décadas para resolver problemas recurrentes de forma elegante, mantenible y escalable. A continuación, vamos a diseccionar los principios SOLID como cimientos innegociables, los patrones clásicos del Gang of Four adaptados a la modernidad, las arquitecturas Clean y Hexagonal que permiten el desacoplamiento total, y los nuevos paradigmas reactivos y orientados a eventos (EDA). 
+ En 2026, donde la Inteligencia Artificial puede generar miles de líneas de código en segundos, la verdadera ventaja competitiva del ingeniero senior ha pasado de ser un "escritor de código" a un <strong>Arquitecto de Sistemas</strong>. Los patrones de diseño son soluciones destiladas durante décadas para resolver problemas recurrentes de forma elegante, mantenible y escalable. A continuación, vamos a diseccionar los principios SOLID como cimientos innegociables, los patrones clásicos del Gang of Four adaptados a la modernidad, las arquitecturas Clean y Hexagonal que permiten el desacoplamiento total, y los nuevos paradigmas reactivos y orientados a eventos (EDA). 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -97,13 +97,15 @@ export default function GuiaArquitectura() {
  <Shield className="w-8 h-8 text-blue-600" /> 1. Principios SOLID: El Pentágono de la Mantenibilidad
  </h2>
  <p>
- Introducidos por Robert C. Martin, estos cinco principios no son reglas opcionales; son las leyes físicas de la buena ingeniería. 
- - **S (Single Responsibility):** Una clase debe tener una sola razón para cambiar. Si tu clase maneja lógica de negocio y además envía emails, divídela. 
- - **O (Open/Closed):** El código debe estar abierto para extensión pero cerrado para modificación. Usa herencia o interfaces para añadir funciones sin tocar el código viejo. 
- - **L (Liskov Substitution):** Una subclase no debe romper el contrato de su padre. 
- - **I (Interface Segregation):** Mejor 10 interfaces pequeñas que 1 gigante. 
- - **D (Dependency Inversion):** Depende de abstracciones, no de detalles. 
- </p>
+Introducidos por Robert C. Martin, estos cinco principios no son reglas opcionales; son las leyes físicas de la buena ingeniería.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>S (Single Responsibility):</strong> Una clase debe tener una sola razón para cambiar. Si tu clase maneja lógica de negocio y además envía emails, divídela.</li>
+  <li><strong>O (Open/Closed):</strong> El código debe estar abierto para extensión pero cerrado para modificación. Usa herencia o interfaces para añadir funciones sin tocar el código viejo.</li>
+  <li><strong>L (Liskov Substitution):</strong> Una subclase no debe romper el contrato de su padre.</li>
+  <li><strong>I (Interface Segregation):</strong> Mejor 10 interfaces pequeñas que 1 gigante.</li>
+  <li><strong>D (Dependency Inversion):</strong> Depende de abstracciones, no de detalles.</li>
+</ul>
  <p>
  En 2026, SOLID es la cura contra el código rígido, frágil e innamovible que condena a las empresas a la irrelevancia técnica.
  </p>
@@ -112,21 +114,25 @@ export default function GuiaArquitectura() {
  <RefreshCw className="w-8 h-8 text-blue-600" /> 2. Patrones Creacionales: El Arte de Instanciar
  </h2>
  <p>
- Controlar cómo se crean los objetos es vital para el desacoplamiento. 
- - **Singleton:** Una sola instancia para todo el sistema (ej. conexión a base de datos). Úsalo con cuidado; es fácil que se convierta en un estado global peligroso. 
- - **Factory Method & Abstract Factory:** Delegan la creación a fábricas especializadas, permitiendo que tu código de negocio no sepa exactamente qué tipo de objeto está usando. 
- - **Builder:** La salvación para objetos complejos con 20 parámetros opcionales. Mejora la legibilidad del código de un 10% a un 90%.
- </p>
+Controlar cómo se crean los objetos es vital para el desacoplamiento.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Singleton:</strong> Una sola instancia para todo el sistema (ej. conexión a base de datos). Úsalo con cuidado; es fácil que se convierta en un estado global peligroso.</li>
+  <li><strong>Factory Method & Abstract Factory:</strong> Delegan la creación a fábricas especializadas, permitiendo que tu código de negocio no sepa exactamente qué tipo de objeto está usando.</li>
+  <li><strong>Builder:</strong> La salvación para objetos complejos con 20 parámetros opcionales. Mejora la legibilidad del código de un 10% a un 90%.</li>
+</ul>
 
  <h2 id="structural" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layout className="w-8 h-8 text-blue-600" /> 3. Patrones Estructurales: Composición sobre Herencia
  </h2>
  <p>
- La estructura del código define cómo las clases se unen para formar sistemas grandes. 
- - **Adapter:** El puente entre el código nuevo y los sistemas legacy (del pasado). 
- - **Decorator:** Permite añadir funcionalidades a un objeto de forma dinámica sin usar herencia (que es rígida). 
- - **Proxy:** El guardián que controla el acceso a un objeto pesado o remoto, añadiendo seguridad o caché de forma transparente. 
- </p>
+La estructura del código define cómo las clases se unen para formar sistemas grandes.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Adapter:</strong> El puente entre el código nuevo y los sistemas legacy (del pasado).</li>
+  <li><strong>Decorator:</strong> Permite añadir funcionalidades a un objeto de forma dinámica sin usar herencia (que es rígida).</li>
+  <li><strong>Proxy:</strong> El guardián que controla el acceso a un objeto pesado o remoto, añadiendo seguridad o caché de forma transparente.</li>
+</ul>
  <p>
  En 2026, favorecemos la composición sobre la herencia para mantener sistemas flexibles que puedan cambiar con el mercado.
  </p>
@@ -135,30 +141,36 @@ export default function GuiaArquitectura() {
  <Target className="w-8 h-8 text-blue-600" /> 4. Patrones de Comportamiento: Orquestando la Lógica
  </h2>
  <p>
- ¿Cómo se comunican los objetos cuando algo pasa? 
- - **Observer:** El corazón de React y los sistemas reactivos. Un objeto cambia, y todos los interesados son notificados automáticamente. 
- - **Strategy:** Permite intercambiar un algoritmo en tiempo de ejecución. Por ejemplo: procesar pagos con Stripe, PayPal o Cripto mediante una simple configuración sin tocar una sola línea de lógica comercial. 
- - **State:** Permite que un objeto cambie su comportamiento cuando su estado interno cambia, eliminando los interminables bloques 'if/else' que ensucian el código.
- </p>
+¿Cómo se comunican los objetos cuando algo pasa?
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Observer:</strong> El corazón de React y los sistemas reactivos. Un objeto cambia, y todos los interesados son notificados automáticamente.</li>
+  <li><strong>Strategy:</strong> Permite intercambiar un algoritmo en tiempo de ejecución. Por ejemplo: procesar pagos con Stripe, PayPal o Cripto mediante una simple configuración sin tocar una sola línea de lógica comercial.</li>
+  <li><strong>State:</strong> Permite que un objeto cambie su comportamiento cuando su estado interno cambia, eliminando los interminables bloques 'if/else' que ensucian el código.</li>
+</ul>
 
  <h2 id="functional" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <History className="w-8 h-8 text-blue-600" /> 5. Paradigma Funcional Moderno: Inmutabilidad y Results
  </h2>
  <p>
- En 2026, los patrones de programación funcional se han fusionado con la OOP. 
- - **Immutabilidad:** Los datos no cambian, se transforman en versiones nuevas. Esto elimina el 80% de los bugs de concurrencia. 
- - **Type Result/Optional:** Dejar de usar 'null' o 'exceptions' para el flujo normal. Devolvemos objetos que indican éxito o fallo, forzando al desarrollador a manejar el error de forma explícita y segura.
- </p>
+En 2026, los patrones de programación funcional se han fusionado con la OOP.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Immutabilidad:</strong> Los datos no cambian, se transforman en versiones nuevas. Esto elimina el 80% de los bugs de concurrencia.</li>
+  <li><strong>Type Result/Optional:</strong> Dejar de usar 'null' o 'exceptions' para el flujo normal. Devolvemos objetos que indican éxito o fallo, forzando al desarrollador a manejar el error de forma explícita y segura.</li>
+</ul>
 
  <h2 id="clean" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-blue-600" /> 6. Clean Architecture: La Separación de Preocupaciones
  </h2>
  <p>
- Inspirada por Robert C. Martin, la Arquitectura Limpia organiza el código en círculos concéntricos de dependencia. 
- - **Entidades:** En el centro, el negocio puro e intocable. 
- - **Usecases:** Lógica de flujo (orquestación). 
- - **Controllers/Adapters:** La unión con el mundo exterior. 
- </p>
+Inspirada por Robert C. Martin, la Arquitectura Limpia organiza el código en círculos concéntricos de dependencia.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Entidades:</strong> En el centro, el negocio puro e intocable.</li>
+  <li><strong>Usecases:</strong> Lógica de flujo (orquestación).</li>
+  <li><strong>Controllers/Adapters:</strong> La unión con el mundo exterior.</li>
+</ul>
  <p>
  La regla de oro: El círculo interior no sabe nada del exterior. Si cambias de base de datos SQL a NoSQL, o de REST a GraphQL, tus entidades y casos de uso NO se enteran. Es soberanía técnica total.
  </p>
@@ -167,53 +179,63 @@ export default function GuiaArquitectura() {
  <Map className="w-8 h-8 text-blue-600" /> 7. Hexagonal (Ports & Adapters): La API de tu Negocio
  </h2>
  <p>
- Tu aplicación es un hexágono donde el negocio vive dentro y el mundo (base de datos, internet, consola) está fuera. Nos comunicamos mediante **Puertos** (Interfaces) y **Adaptadores** (Implementaciones reales). Esto permite testear tu aplicación sin base de datos ni internet, simulando el mundo exterior con 'Mocks'. Es la máxima expresión del principio de inversión de dependencia.
+ Tu aplicación es un hexágono donde el negocio vive dentro y el mundo (base de datos, internet, consola) está fuera. Nos comunicamos mediante <strong>Puertos</strong> (Interfaces) y <strong>Adaptadores</strong> (Implementaciones reales). Esto permite testear tu aplicación sin base de datos ni internet, simulando el mundo exterior con 'Mocks'. Es la máxima expresión del principio de inversión de dependencia.
  </p>
 
  <h2 id="ddd" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Calculator className="w-8 h-8 text-blue-600" /> 8. DDD: Domain-Driven Design y Lenguaje Ubicuo
  </h2>
  <p>
- El software debe reflejar el negocio. En **DDD**, programadores y expertos de negocio usan el mismo lenguaje (Ubicuo). Dividimos sistemas gigantes en **Bounded Contexts** (ej. Ventas, Logística, Soporte) con límites claros. Esto evita que un error en el sistema de emails tire abajo el sistema de pagos. El código debe leerse como un manual del negocio, no como un manual técnico.
+ El software debe reflejar el negocio. En <strong>DDD</strong>, programadores y expertos de negocio usan el mismo lenguaje (Ubicuo). Dividimos sistemas gigantes en <strong>Bounded Contexts</strong> (ej. Ventas, Logística, Soporte) con límites claros. Esto evita que un error en el sistema de emails tire abajo el sistema de pagos. El código debe leerse como un manual del negocio, no como un manual técnico.
  </p>
 
  <h2 id="resilience" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldAlert className="w-8 h-8 text-blue-600" /> 9. Patrones de Resiliencia en Microservicios
  </h2>
  <p>
- En la nube, todo falla todo el tiempo. 
- - **Circuit Breaker:** Si un servicio externo está lento, "abrimos el circuito" para no saturar nuestro propio sistema. 
- - **Saga:** Gestionar una transacción que involucra 5 servicios diferentes, con acciones de compensación (rollback manual) si algo falla a mitad de camino. 
- - **Retry Pattern:** Reintentar peticiones fallidas con una espera exponencial para no matar al servidor de destino.
- </p>
+En la nube, todo falla todo el tiempo.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Circuit Breaker:</strong> Si un servicio externo está lento, "abrimos el circuito" para no saturar nuestro propio sistema.</li>
+  <li><strong>Saga:</strong> Gestionar una transacción que involucra 5 servicios diferentes, con acciones de compensación (rollback manual) si algo falla a mitad de camino.</li>
+  <li><strong>Retry Pattern:</strong> Reintentar peticiones fallidas con una espera exponencial para no matar al servidor de destino.</li>
+</ul>
 
  <h2 id="frontend" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-blue-600" /> 10. Patrones de Frontend Moderno: Signals y Hooks
  </h2>
  <p>
- El frontend ha dejado de ser "pintar botones" para ser gestión de estado compleja. 
- - **Signals:** Reactividad de grano fino que actualiza solo el pixel necesario sin re-renderizar toda la página. 
- - **Composition:** Unir piezas pequeñas y puras mediante Hooks o Higher Order Components. El frontend moderno es una orquesta de estados síncronos y asíncronos bien manejados.
- </p>
+El frontend ha dejado de ser "pintar botones" para ser gestión de estado compleja.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Signals:</strong> Reactividad de grano fino que actualiza solo el pixel necesario sin re-renderizar toda la página.</li>
+  <li><strong>Composition:</strong> Unir piezas pequeñas y puras mediante Hooks o Higher Order Components. El frontend moderno es una orquesta de estados síncronos y asíncronos bien manejados.</li>
+</ul>
 
  <h2 id="event" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Radio className="w-8 h-8 text-blue-600" /> 11. Event Sourcing y CQRS: El Poder del Tiempo
  </h2>
  <p>
- ¿Por qué guardar solo el estado actual si podemos guardar la historia? 
- - **Event Sourcing:** Almacenamos cada cambio como un evento inmutable. Podemos "rebobinar" el sistema a cualquier punto del tiempo. 
- - **CQRS:** Separar el modelo de escritura (Comando) del modelo de lectura (Query). Esto permite que las lecturas sean ultra-rápidas mientras las escrituras mantienen la integridad total.
- </p>
+¿Por qué guardar solo el estado actual si podemos guardar la historia?
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Event Sourcing:</strong> Almacenamos cada cambio como un evento inmutable. Podemos "rebobinar" el sistema a cualquier punto del tiempo.</li>
+  <li><strong>CQRS:</strong> Separar el modelo de escritura (Comando) del modelo de lectura (Query). Esto permite que las lecturas sean ultra-rápidas mientras las escrituras mantienen la integridad total.</li>
+</ul>
 
  <h2 id="refactor" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <RefreshCw className="w-8 h-8 text-blue-600" /> 12. Refactorización: El Arte de Matar el Spaguetti
  </h2>
  <p>
- La arquitectura no es estática; es un jardín que hay que podar. Usamos patrones para transformar código mediocre en obras maestras: 
- - **Extract Method:** Funciones pequeñas y descriptivas. 
- - **Replace Conditional with Polymorphism:** El polimorfismo es el fin de los 'if' gigantes. 
- En 2026, la IA es tu asistente para detectar "Code Smells" (malos olores), pero el arquitecto humano es quien decide el diseño final.
- </p>
+La arquitectura no es estática; es un jardín que hay que podar. Usamos patrones para transformar código mediocre en obras maestras:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Extract Method:</strong> Funciones pequeñas y descriptivas.</li>
+  <li><strong>Replace Conditional with Polymorphism:</strong> El polimorfismo es el fin de los 'if' gigantes.</li>
+</ul>
+<p>
+En 2026, la IA es tu asistente para detectar "Code Smells" (malos olores), pero el arquitecto humano es quien decide el diseño final.
+</p>
 
  <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
  <Footprints className="w-8 h-8 text-blue-600" /> Escenarios de Arquitectura Senior
@@ -280,14 +302,14 @@ export default function GuiaArquitectura() {
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Diseña Sistemas <br className="hidden md:block" /> que Soporten el Tiempo
  </h2>
  <p className="text-blue-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que el código mediocre frene tu capacidad de innovar. Domina los patrones, diseña con propósito y construye el software que definirá el éxito de la próxima década. AldiaDeTodo te da los planos; la maestría técnica es tuya.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-blue-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">

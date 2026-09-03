@@ -33,7 +33,7 @@ export default function GuiaKubernetes() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-indigo-50 to-white py-24 border-b border-indigo-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,27 +96,27 @@ export default function GuiaKubernetes() {
  <Cpu className="w-8 h-8 text-indigo-600" /> 1. Control Plane Internals: El Cerebro del Coloso
  </h2>
  <p>
- Kubernetes no es un orquestador monolítico, sino un conjunto de microservicios coordinados. El **Control Plane** es el mando central. El corazón es el **API Server**, el único que habla con la base de datos **etcd**. etcd es un almacén clave-valor distribuido basado en el algoritmo de consenso Raft; si etcd cae, el cluster muere. 
+ Kubernetes no es un orquestador monolítico, sino un conjunto de microservicios coordinados. El <strong>Control Plane</strong> es el mando central. El corazón es el <strong>API Server</strong>, el único que habla con la base de datos <strong>etcd</strong>. etcd es un almacén clave-valor distribuido basado en el algoritmo de consenso Raft; si etcd cae, el cluster muere. 
  </p>
  <p>
- En 2026, la salud del API Server y la latencia de etcd son las métricas más críticas para un Ingeniero de Plataformas. El **Scheduler** decide dónde vive cada Pod basándose en afinidades, tolerancias y recursos disponibles, mientras que el **Controller Manager** ejecuta bucles infinitos de comprobación. Dominar estos internals es la diferencia entre operar un cluster y entenderlo.
+ En 2026, la salud del API Server y la latencia de etcd son las métricas más críticas para un Ingeniero de Plataformas. El <strong>Scheduler</strong> decide dónde vive cada Pod basándose en afinidades, tolerancias y recursos disponibles, mientras que el <strong>Controller Manager</strong> ejecuta bucles infinitos de comprobación. Dominar estos internals es la diferencia entre operar un cluster y entenderlo.
  </p>
 
  <h2 id="reconciliation" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Activity className="w-8 h-8 text-indigo-600" /> 2. El Ciclo de Reconciliación: El Estado Deseado
  </h2>
  <p>
- La magia de Kubernetes reside en su naturaleza declarativa. Tú no dices "crea tres réplicas", dices "mi estado deseado es que existan tres réplicas". El sistema vive en un bucle infinito comparando el **Estado Real** con el **Estado Deseado**. 
+ La magia de Kubernetes reside en su naturaleza declarativa. Tú no dices "crea tres réplicas", dices "mi estado deseado es que existan tres réplicas". El sistema vive en un bucle infinito comparando el <strong>Estado Real</strong> con el <strong>Estado Deseado</strong>. 
  </p>
  <p>
- Si un nodo físico falla y se pierden dos réplicas, el Control Plane lo detecta instantáneamente y ordena al Scheduler crear dos nuevas réplicas en otros nodos sanos. Esta capacidad de **auto-reparación (self-healing)** es lo que permite que infraestructuras planetarias funcionen con mínima intervención humana durante años.
+ Si un nodo físico falla y se pierden dos réplicas, el Control Plane lo detecta instantáneamente y ordena al Scheduler crear dos nuevas réplicas en otros nodos sanos. Esta capacidad de <strong>auto-reparación (self-healing)</strong> es lo que permite que infraestructuras planetarias funcionen con mínima intervención humana durante años.
  </p>
 
  <h2 id="networking" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Globe className="w-8 h-8 text-indigo-600" /> 3. Networking: De CNI a Gateway API
  </h2>
  <p>
- La red en K8s es una abstracción sobre abstracción. Por debajo tenemos el **CNI (Container Network Interface)** como Cilium o Calico, que utiliza eBPF para un rendimiento masivo. Por encima, el sistema de **Services** (ClusterIP, NodePort) y el nuevo estándar **Gateway API**. 
+ La red en K8s es una abstracción sobre abstracción. Por debajo tenemos el <strong>CNI (Container Network Interface)</strong> como Cilium o Calico, que utiliza eBPF para un rendimiento masivo. Por encima, el sistema de <strong>Services</strong> (ClusterIP, NodePort) y el nuevo estándar <strong>Gateway API</strong>. 
  </p>
  <p>
  A diferencia del antiguo Ingress, Gateway API es más expresivo y permite separar la infraestructura de red pura de las reglas de negocio de enrutamiento. Entender el flujo de un paquete desde el Load Balancer externo hasta el contenedor dentro de un Pod es fundamental para el debugging de aplicaciones distribuidas a gran escala.
@@ -126,7 +126,7 @@ export default function GuiaKubernetes() {
  <Zap className="w-8 h-8 text-indigo-600" /> 4. Escalado Elástico: Karpenter y el 'Just-in-Time'
  </h2>
  <p>
- Escalar réplicas de Pods con **HPA (Horizontal Pod Autoscaler)** es el nivel básico. El reto real es escalar la infraestructura física (los nodos). En 2026, el estándar para clusters en la nube es **Karpenter** (especialmente en AWS). 
+ Escalar réplicas de Pods con <strong>HPA (Horizontal Pod Autoscaler)</strong> es el nivel básico. El reto real es escalar la infraestructura física (los nodos). En 2026, el estándar para clusters en la nube es <strong>Karpenter</strong> (especialmente en AWS). 
  </p>
  <p>
  Karpenter no espera a que un grupo de auto-escalado se sature; analiza directamente los Pods que están en estado "Pending" (esperando recursos) y aprovisiona instantáneamente el tipo de instancia exacto (CPU, RAM, GPU, Spot vs On-demand) que esos Pods necesitan. Luego, cuando el tráfico baja, consolida los Pods en menos nodos para apagar los servidores innecesarios y reducir la factura a la mitad.
@@ -136,11 +136,13 @@ export default function GuiaKubernetes() {
  <Layers className="w-8 h-8 text-indigo-600" /> 5. Service Mesh: La Capa de Control Total
  </h2>
  <p>
- Cuando tienes cientos de microservicios, la red se vuelve ingobernable. Un **Service Mesh (como Istio o Linkerd)** inyecta un sidecar (proxy) junto a cada servicio para tomar el control total. 
- - **mTLS:** Cifra automáticamente todas las comunicaciones internas sin que los desarrolladores toquen una línea de código. 
- - **Observabilidad:** Traza cada petición de un servicio a otro. 
- - **Traffic Shifting:** Permite despliegues tipo Canary (enviar el 5% del tráfico a la nueva versión para testear). 
- </p>
+Cuando tienes cientos de microservicios, la red se vuelve ingobernable. Un <strong>Service Mesh (como Istio o Linkerd)</strong> inyecta un sidecar (proxy) junto a cada servicio para tomar el control total.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>mTLS:</strong> Cifra automáticamente todas las comunicaciones internas sin que los desarrolladores toquen una línea de código.</li>
+  <li><strong>Observabilidad:</strong> Traza cada petición de un servicio a otro.</li>
+  <li><strong>Traffic Shifting:</strong> Permite despliegues tipo Canary (enviar el 5% del tráfico a la nueva versión para testear).</li>
+</ul>
  <p>
  En 2026, el Service Mesh ya no es un lujo; es el sistema inmunitario de los sistemas distribuidos modernos.
  </p>
@@ -149,17 +151,17 @@ export default function GuiaKubernetes() {
  <Database className="w-8 h-8 text-indigo-600" /> 6. Storage: CSI y la Persistencia de Datos
  </h2>
  <p>
- Kubernetes nació para aplicaciones sin estado (stateless), pero hoy domina los datos. Mediante el **CSI (Container Storage Interface)**, K8s habla con discos persistentes de cualquier nube. 
+ Kubernetes nació para aplicaciones sin estado (stateless), pero hoy domina los datos. Mediante el <strong>CSI (Container Storage Interface)</strong>, K8s habla con discos persistentes de cualquier nube. 
  </p>
  <p>
- Los **StatefulSets** permiten gestionar bases de datos como PostgreSQL, MongoDB o Kafka con identidad persistente. Entender los **PersistentVolumeClaims (PVC)** y cómo se orquestan los backups atómicos es vital para mover cargas de trabajo críticas que no pueden permitirse perder un solo byte.
+ Los <strong>StatefulSets</strong> permiten gestionar bases de datos como PostgreSQL, MongoDB o Kafka con identidad persistente. Entender los <strong>PersistentVolumeClaims (PVC)</strong> y cómo se orquestan los backups atómicos es vital para mover cargas de trabajo críticas que no pueden permitirse perder un solo byte.
  </p>
 
  <h2 id="gitops" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <History className="w-8 h-8 text-indigo-600" /> 7. GitOps: Tu Repositorio es Tu Cluster
  </h2>
  <p>
- Olvídate de `kubectl apply`. En 2026, la infraestructura se gestiona mediante **GitOps (ArgoCD o Flux)**. Todo el estado deseado vive en un repositorio Git. Un agente dentro del cluster vigila ese repositorio y, al detectar un cambio, reconcilia el cluster automáticamente. 
+ Olvídate de `kubectl apply`. En 2026, la infraestructura se gestiona mediante <strong>GitOps (ArgoCD o Flux)</strong>. Todo el estado deseado vive en un repositorio Git. Un agente dentro del cluster vigila ese repositorio y, al detectar un cambio, reconcilia el cluster automáticamente. 
  </p>
  <p>
  Esto garantiza que el cluster nunca sufra "Configuration Drift" (desviación de configuración) y permite que cualquier desastre se solucione simplemente redesplegando desde el último commit de Git. La fuente de verdad ya no es el cerebro del administrador, es el código versionado.
@@ -169,34 +171,36 @@ export default function GuiaKubernetes() {
  <ShieldAlert className="w-8 h-8 text-indigo-600" /> 8. Seguridad: RBAC y Zero Trust
  </h2>
  <p>
- La superficie de ataque en un cluster es inmensa. La defensa en profundidad es la única opción. 
- - **RBAC:** Roles y RoleBindings para limitar estrictamente quién puede hacer qué. 
- - **Network Policies:** Por defecto K8s es una red abierta; debes cerrarla para que solo el tráfico autorizado fluya entre Pods. 
- - **Pod Security Admission:** Asegurarse de que ningún contenedor se ejecute como `root` o con privilegios innecesarios. 
- </p>
+La superficie de ataque en un cluster es inmensa. La defensa en profundidad es la única opción.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>RBAC:</strong> Roles y RoleBindings para limitar estrictamente quién puede hacer qué.</li>
+  <li><strong>Network Policies:</strong> Por defecto K8s es una red abierta; debes cerrarla para que solo el tráfico autorizado fluya entre Pods.</li>
+  <li><strong>Pod Security Admission:</strong> Asegurarse de que ningún contenedor se ejecute como `root` o con privilegios innecesarios.</li>
+</ul>
  <p>
- En 2026, usamos **OPA (Open Policy Agent)** o **Kyverno** para forzar reglas de gobernanza: "Si tu imagen de contenedor no ha sido escaneada hoy, no entras al cluster".
+ En 2026, usamos <strong>OPA (Open Policy Agent)</strong> o <strong>Kyverno</strong> para forzar reglas de gobernanza: "Si tu imagen de contenedor no ha sido escaneada hoy, no entras al cluster".
  </p>
 
  <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <BarChart3 className="w-8 h-8 text-indigo-600" /> 9. Observabilidad: Ver lo Invisible
  </h2>
  <p>
- No puedes arreglar lo que no puedes medir. El stack estándar **Prometheus + Grafana + Loki** se ha vuelto universal. Prometheus raspa métricas cada pocos segundos, mientras que Grafana permite visualizar el "Golden Signals" de tus microservicios: Latencia, Tráfico, Errores y Saturación. Para clusters de escala masiva, usamos **Thanos** o **Cortex** para almacenar métricas a largo plazo de forma distribuida.
+ No puedes arreglar lo que no puedes medir. El stack estándar <strong>Prometheus + Grafana + Loki</strong> se ha vuelto universal. Prometheus raspa métricas cada pocos segundos, mientras que Grafana permite visualizar el "Golden Signals" de tus microservicios: Latencia, Tráfico, Errores y Saturación. Para clusters de escala masiva, usamos <strong>Thanos</strong> o <strong>Cortex</strong> para almacenar métricas a largo plazo de forma distribuida.
  </p>
 
  <h2 id="operators" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Target className="w-8 h-8 text-indigo-600" /> 10. Operadores: Automatizando el Ingenio Humano
  </h2>
  <p>
- Un **Operador** es software que encapsula el conocimiento de un experto humano en un programa que corre dentro de Kubernetes. Por ejemplo, un operador de Redis sabe cómo hacer un failover, cómo rotar certificados y cómo escalar el almacenamiento por sí solo. Los operadores extienden la funcionalidad base de K8s para manejar aplicaciones complejas con estado, permitiendo que la infraestructura se gestione a sí misma mientras tú te centras en el valor de negocio.
+ Un <strong>Operador</strong> es software que encapsula el conocimiento de un experto humano en un programa que corre dentro de Kubernetes. Por ejemplo, un operador de Redis sabe cómo hacer un failover, cómo rotar certificados y cómo escalar el almacenamiento por sí solo. Los operadores extienden la funcionalidad base de K8s para manejar aplicaciones complejas con estado, permitiendo que la infraestructura se gestione a sí misma mientras tú te centras en el valor de negocio.
  </p>
 
  <h2 id="finops" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Calculator className="w-8 h-8 text-indigo-600" /> 11. FinOps: El Arte de no Arruinarse en la Nube
  </h2>
  <p>
- Kubernetes es una máquina de gastar dinero si no se configura bien. El **FinOps** inmobiliario consiste en ajustar las `Requests` (lo que reservas) y los `Limits` (lo que puedes usar) de los contenedores basándose en el uso real. Herramientas como **Kubecost** permiten ver cuánto te cuesta cada microservicio o cada equipo en tiempo real, permitiendo una gobernanza financiera impecable en entornos multi-tenant.
+ Kubernetes es una máquina de gastar dinero si no se configura bien. El <strong>FinOps</strong> inmobiliario consiste en ajustar las `Requests` (lo que reservas) y los `Limits` (lo que puedes usar) de los contenedores basándose en el uso real. Herramientas como <strong>Kubecost</strong> permiten ver cuánto te cuesta cada microservicio o cada equipo en tiempo real, permitiendo una gobernanza financiera impecable en entornos multi-tenant.
  </p>
 
  <h2 id="ai-workloads" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -271,14 +275,14 @@ export default function GuiaKubernetes() {
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Futuro será <br className="hidden md:block" /> Orquestado o no será
  </h2>
  <p className="text-indigo-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No te limites a programar; construye los mundos donde vive el código. Domina Kubernetes y conviértete en el arquitecto de la infraestructura del mañana. AldiaDeTodo te da los planos; el control es todo tuyo.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-indigo-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-indigo-100 text-[10px] font-black uppercase tracking-widest pl-4">

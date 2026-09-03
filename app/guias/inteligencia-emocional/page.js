@@ -33,7 +33,7 @@ export default function GuiaInteligencia() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-amber-50 to-white py-24 border-b border-amber-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -96,14 +96,14 @@ export default function GuiaInteligencia() {
  <Target className="w-8 h-8 text-amber-600" /> 1. Amygdala Hijack: El Secuestro Límbico
  </h2>
  <p>
- Cuando alguien te critica o te insulta, la información llega a la amígdala antes que al neocórtex racional. Este &quot;atajo&quot; evolutivo produce el **Amygdala Hijack**: una respuesta de lucha o huida de segundos de duración que puede destruir reputaciones o relaciones. La maestría emocional comienza por reconocer la señal física del secuestro (corazón acelerado, calor en el cuello) y aplicar la pausa consciente de 6 segundos para dejar que la lógica retome el mando.
+ Cuando alguien te critica o te insulta, la información llega a la amígdala antes que al neocórtex racional. Este &quot;atajo&quot; evolutivo produce el <strong>Amygdala Hijack</strong>: una respuesta de lucha o huida de segundos de duración que puede destruir reputaciones o relaciones. La maestría emocional comienza por reconocer la señal física del secuestro (corazón acelerado, calor en el cuello) y aplicar la pausa consciente de 6 segundos para dejar que la lógica retome el mando.
  </p>
 
  <h2 id="granularity" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Eye className="w-8 h-8 text-amber-600" /> 2. Granularidad Emocional: Nombrar es Dominar
  </h2>
  <p>
- No estás &quot;mal&quot;; quizás estás melancólico, frustrado, ignorado o decepcionado. Según la neurocientífica Lisa Feldman Barrett, la **Granularidad Emocional** es la capacidad de distinguir entre emociones sutiles. Cuanto más preciso sea tu vocabulario emocional, más eficiente será tu cerebro para construir una respuesta adaptativa. Nombrar una emoción con precisión reduce inmediatamente la activación de la amígdala.
+ No estás &quot;mal&quot;; quizás estás melancólico, frustrado, ignorado o decepcionado. Según la neurocientífica Lisa Feldman Barrett, la <strong>Granularidad Emocional</strong> es la capacidad de distinguir entre emociones sutiles. Cuanto más preciso sea tu vocabulario emocional, más eficiente será tu cerebro para construir una respuesta adaptativa. Nombrar una emoción con precisión reduce inmediatamente la activación de la amígdala.
  </p>
 
  <h2 id="nvc" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -111,10 +111,10 @@ export default function GuiaInteligencia() {
  </h2>
  <p>
  La mayoría de las discusiones fallan porque atacamos en lugar de expresar necesidades. El framework CNV requiere:
- 1. **Observación:** &quot;Veo que llegaste 20 min tarde&quot; (Hechos, no juicios).
- 2. **Sentimiento:** &quot;Me siento ansioso y poco valorado&quot;.
- 3. **Necesidad:** &quot;Porque necesito previsibilidad y respeto por mi tiempo&quot;.
- 4. **Petición:** &quot;¿Podrías avisarme si vas a retrasarte más de 5 min?&quot;.
+ 1. <strong>Observación:</strong> &quot;Veo que llegaste 20 min tarde&quot; (Hechos, no juicios).
+ 2. <strong>Sentimiento:</strong> &quot;Me siento ansioso y poco valorado&quot;.
+ 3. <strong>Necesidad:</strong> &quot;Porque necesito previsibilidad y respeto por mi tiempo&quot;.
+ 4. <strong>Petición:</strong> &quot;¿Podrías avisarme si vas a retrasarte más de 5 min?&quot;.
  Este sistema desarma la defensa del otro y abre la puerta a la resolución real.
  </p>
 
@@ -122,32 +122,36 @@ export default function GuiaInteligencia() {
  <HeartHandshake className="w-8 h-8 text-amber-600" /> 5. Empatía vs Compasión vs Distrés
  </h2>
  <p>
- La empatía pura puede llevar al **Burnout Empático**. Si sientes el dolor del otro como propio, te bloqueas. La **Compasión**, sin embargo, implica notar el dolor, sentir el deseo de ayudar y mantener un límite saludable. Un profesional con alta IE no se &quot;ahoga&quot; con el otro; le lanza un salvavidas desde la orilla firme de su propia estabilidad emocional.
+ La empatía pura puede llevar al <strong>Burnout Empático</strong>. Si sientes el dolor del otro como propio, te bloqueas. La <strong>Compasión</strong>, sin embargo, implica notar el dolor, sentir el deseo de ayudar y mantener un límite saludable. Un profesional con alta IE no se &quot;ahoga&quot; con el otro; le lanza un salvavidas desde la orilla firme de su propia estabilidad emocional.
  </p>
 
  <h2 id="gilbert" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Compass className="w-8 h-8 text-amber-600" /> 9. Los 3 Sistemas de Paul Gilbert
  </h2>
  <p>
- Tu cerebro opera bajo tres sistemas que deben estar en equilibrio:
- - **Sistema de Amenaza (Rojo):** Enfoque en protección y seguridad (Cortisol).
- - **Sistema de Logro (Azul):** Enfoque en obtener recursos y estatus (Dopamina).
- - **Sistema de Calma (Verde):** Enfoque en conexión, paz y restauración (Oxitocina).
- La mayoría de los problemas de salud mental modernos vienen de un exceso de Rojo/Azul y una total ausencia de Verde.
- </p>
+Tu cerebro opera bajo tres sistemas que deben estar en equilibrio:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Sistema de Amenaza (Rojo):</strong> Enfoque en protección y seguridad (Cortisol).</li>
+  <li><strong>Sistema de Logro (Azul):</strong> Enfoque en obtener recursos y estatus (Dopamina).</li>
+  <li><strong>Sistema de Calma (Verde):</strong> Enfoque en conexión, paz y restauración (Oxitocina).</li>
+</ul>
+<p>
+La mayoría de los problemas de salud mental modernos vienen de un exceso de Rojo/Azul y una total ausencia de Verde.
+</p>
 
  <h2 id="vulnerability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Flame className="w-8 h-8 text-amber-600" /> 7. Vulnerabilidad Radical: La Medida del Coraje
  </h2>
  <p>
- Brené Brown demostró que la vulnerabilidad no es debilidad; es la medida más precisa del coraje. Admitir un error, decir &quot;No sé&quot; o pedir ayuda son actos de alta inteligencia emocional que generan **Seguridad Psicológica** en los equipos y permiten conexiones humanas reales que el perfeccionismo digital impide.
+ Brené Brown demostró que la vulnerabilidad no es debilidad; es la medida más precisa del coraje. Admitir un error, decir &quot;No sé&quot; o pedir ayuda son actos de alta inteligencia emocional que generan <strong>Seguridad Psicológica</strong> en los equipos y permiten conexiones humanas reales que el perfeccionismo digital impide.
  </p>
 
  <h2 id="leadership" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Crown className="w-8 h-8 text-amber-600" /> 8. Liderazgo Resonante vs Disonante
  </h2>
  <p>
- Un líder diconante crea una atmósfera de miedo y tensión (cortisol), lo que apaga la creatividad del equipo. Un líder **Resonante** sintoniza con las emociones del grupo, valida sus miedos y proyecta una calma contagiosa. El coeficiente intelectual te consigue el trabajo, pero tu coeficiente emocional decide qué tan alto llegarás y cuántas personas querrán seguirte por el camino.
+ Un líder diconante crea una atmósfera de miedo y tensión (cortisol), lo que apaga la creatividad del equipo. Un líder <strong>Resonante</strong> sintoniza con las emociones del grupo, valida sus miedos y proyecta una calma contagiosa. El coeficiente intelectual te consigue el trabajo, pero tu coeficiente emocional decide qué tan alto llegarás y cuántas personas querrán seguirte por el camino.
  </p>
 
  <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
@@ -209,14 +213,14 @@ export default function GuiaInteligencia() {
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  El Poder de la <br className="hidden md:block" /> Humanidad Consciente
  </h2>
  <p className="text-amber-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Al dominar tus emociones, dejas de ser un pasajero del azar para convertirte en el capitán de tu destino social y personal. En AldiaDeTodo te damos las llaves para que habites tu mente con plenitud y propósito.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-50 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-amber-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-amber-50 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-amber-100 text-[10px] font-black uppercase tracking-widest pl-4">

@@ -34,7 +34,7 @@ export default function GuiaNoSQL() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-emerald-50 to-white py-24 border-b border-emerald-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -113,11 +113,11 @@ export default function GuiaNoSQL() {
  <Share2 className="w-8 h-8 text-emerald-600" /> 2. Teorema CAP: Las Leyes de la Física de Datos
  </h2>
  <p>
- Eric Brewer nos dio la brújula fundamental de los sistemas distribuidos: el **Teorema CAP**. Dice que en presencia de una **Partición de red** (P) —la cual es inevitable en sistemas que cruzan continentes—, solo puedes elegir entre garantizar la **Consistencia** (C) o garantizar la **Disponibilidad** (A). No puedes tener las tres simultáneamente en un sistema distribuido real.
+ Eric Brewer nos dio la brújula fundamental de los sistemas distribuidos: el <strong>Teorema CAP</strong>. Dice que en presencia de una <strong>Partición de red</strong> (P) —la cual es inevitable en sistemas que cruzan continentes—, solo puedes elegir entre garantizar la <strong>Consistencia</strong> (C) o garantizar la <strong>Disponibilidad</strong> (A). No puedes tener las tres simultáneamente en un sistema distribuido real.
  </p>
  <ul>
- <li>**CP (Consistencia y Partición):** Tu sistema rechazará escrituras si no puede garantizar que todos los nodos vean lo mismo al instante. Ideal para banca y finanzas.</li>
- <li>**AP (Disponibilidad y Partición):** Tu sistema aceptará la escritura pero algunos usuarios verán datos ligeramente "antiguos" durante unos milisegundos. Ideal para redes sociales y feeds.</li>
+ <li><strong>CP (Consistencia y Partición):</strong> Tu sistema rechazará escrituras si no puede garantizar que todos los nodos vean lo mismo al instante. Ideal para banca y finanzas.</li>
+ <li><strong>AP (Disponibilidad y Partición):</strong> Tu sistema aceptará la escritura pero algunos usuarios verán datos ligeramente "antiguos" durante unos milisegundos. Ideal para redes sociales y feeds.</li>
  </ul>
  <p>
  En 2026, la mayoría de los sistemas web prefieren la Disponibilidad (A) porque un sitio que "parece funcionar perfecto para el usuario" es infinitely superior a un sitio que muestra un error 500 al intentar realizar una acción trivial. La consistencia es hoy un gradiente, no un binario.
@@ -127,7 +127,7 @@ export default function GuiaNoSQL() {
  <Activity className="w-8 h-8 text-emerald-600" /> 3. PACELC: La Realidad de la Latencia en Tiempo de Paz
  </h2>
  <p>
- El teorema CAP solo describe qué pasa cuando algo falla catastróficamente. El teorema **PACELC** describe el comportamiento durante la operación normal: "If there is a **P**artition, choose between **A**vailability and **C**onsistency; **E**lse (otherwise), choose between **L**atency and **C**onsistency". 
+ El teorema CAP solo describe qué pasa cuando algo falla catastróficamente. El teorema <strong>PACELC</strong> describe el comportamiento durante la operación normal: "If there is a <strong>P</strong>artition, choose between <strong>A</strong>vailability and <strong>C</strong>onsistency; <strong>E</strong>lse (otherwise), choose between <strong>L</strong>atency and <strong>C</strong>onsistency". 
  </p>
  <p>
  Incluso cuando la red funciona a la perfección, cada vez que exiges una consistencia fuerte (que todos los nodos confirmen la escritura antes de responder al usuario), estás inyectando milisegundos de latencia por cada salto de red. Un arquitecto NoSQL maestro debe decidir si el "Like" de Instagram de un usuario realmente necesita ser consistente de inmediato (C) o si prefiere que la aplicación se sienta instantánea (L). Esta negociación constante de "latencia vs verdad" es la base de la ingeniería de datos moderna de alto impacto.
@@ -137,19 +137,19 @@ export default function GuiaNoSQL() {
  <ShieldAlert className="w-8 h-8 text-emerald-600" /> 4. BASE: El Nuevo Contrato Social de la Persistencia
  </h2>
  <p>
- Frente al modelo ACID (Atómico, Consistente, Aislado, Duradero) de SQL, NoSQL propone **BASE**: Basically Available, Soft state, Eventual consistency. Es una filosofía de humildad tecnológica: aceptamos que es físicamente imposible conocer la verdad absoluta en todo el planeta al mismo tiempo debido a la velocidad de la luz y los fallos de hardware. A cambio, obtenemos sistemas resilientes que "nunca mueren". 
+ Frente al modelo ACID (Atómico, Consistente, Aislado, Duradero) de SQL, NoSQL propone <strong>BASE</strong>: Basically Available, Soft state, Eventual consistency. Es una filosofía de humildad tecnológica: aceptamos que es físicamente imposible conocer la verdad absoluta en todo el planeta al mismo tiempo debido a la velocidad de la luz y los fallos de hardware. A cambio, obtenemos sistemas resilientes que "nunca mueren". 
  </p>
  <p>
- La **Consistencia Eventual** garantiza que, si dejas de escribir datos nuevos, eventualmente todos los nodos del clúster coincidirán en la misma versión de la realidad. Para servicios como Netflix o Amazon, es mucho más rentable que un usuario vea una recomendación con 2 segundos de retraso a que no pueda ver nada en absoluto por culpa de un bloqueo de base de datos. BASE es la base de la arquitectura de la abundancia digital.
+ La <strong>Consistencia Eventual</strong> garantiza que, si dejas de escribir datos nuevos, eventualmente todos los nodos del clúster coincidirán en la misma versión de la realidad. Para servicios como Netflix o Amazon, es mucho más rentable que un usuario vea una recomendación con 2 segundos de retraso a que no pueda ver nada en absoluto por culpa de un bloqueo de base de datos. BASE es la base de la arquitectura de la abundancia digital.
  </p>
 
  <h2 id="kv-doc" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Layers className="w-8 h-8 text-emerald-600" /> 5. Modelos: Documentos, Clave-Valor y Flexibilidad
  </h2>
- <p>
- - **Clave-Valor (Redis, DynamoDB):** Son los sistemas más rápidos conocidos. Funcionan como un diccionario gigante en memoria o disco persistente. Son la herramienta definitiva para sesiones de usuario, carritos de compra activos y cachés de alta velocidad que requieren millones de operaciones por segundo sin latencia.
- - **Documentales (MongoDB, CouchDB):** Guardan datos en formato JSON/BSON. Son los más versátiles porque permiten esquemas dinámicos (Polimorfismo de datos). En lugar de tablas vinculadas por claves foráneas costosas, usamos la **Denormalización**: guardamos todo el contexto de un pedido (cliente, productos, dirección) dentro de un solo documento atómico. Esto permite recuperar toda la información en una única lectura de disco, eliminando las Joins distributed que matan el rendimiento.
- </p>
+ <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Clave-Valor (Redis, DynamoDB):</strong> Son los sistemas más rápidos conocidos. Funcionan como un diccionario gigante en memoria o disco persistente. Son la herramienta definitiva para sesiones de usuario, carritos de compra activos y cachés de alta velocidad que requieren millones de operaciones por segundo sin latencia.</li>
+  <li><strong>Documentales (MongoDB, CouchDB):</strong> Guardan datos en formato JSON/BSON. Son los más versátiles porque permiten esquemas dinámicos (Polimorfismo de datos). En lugar de tablas vinculadas por claves foráneas costosas, usamos la <strong>Denormalización</strong>: guardamos todo el contexto de un pedido (cliente, productos, dirección) dentro de un solo documento atómico. Esto permite recuperar toda la información en una única lectura de disco, eliminando las Joins distributed que matan el rendimiento.</li>
+</ul>
 
  <h2 id="column" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <HardDrive className="w-8 h-8 text-emerald-600" /> 6. Wide-Column Stores: Cassandra y la Inmutabilidad de Escritura
@@ -158,7 +158,7 @@ export default function GuiaNoSQL() {
  Las bases de datos de familia de columnas (Apache Cassandra, ScyllaDB) están diseñadas para el desafío de las escrituras masivas constantes. Facebook diseñó este modelo para asegurar que su sistema de mensajería nunca se bloqueara. En lugar de filas horizontales, los datos se agrupan en columnas en el disco físico. 
  </p>
  <p>
- Estas bases de datos utilizan un motor de almacenamiento de tipo **LSM-Tree** (Log-Structured Merge-Tree). Nunca sobreescriben un dato existente; simplemente añaden el nuevo valor (timestamp) al final de un log secuencial. Esto permite velocidades de escritura que humillan a cualquier sistema relacional tradicional. Luego, un proceso inteligente de fondo llamado "Compaction" limpia las versiones antiguas. Es la infraestructura preferida para servicios de streaming masivo, series temporales de IoT y logs de eventos a escala planetaria.
+ Estas bases de datos utilizan un motor de almacenamiento de tipo <strong>LSM-Tree</strong> (Log-Structured Merge-Tree). Nunca sobreescriben un dato existente; simplemente añaden el nuevo valor (timestamp) al final de un log secuencial. Esto permite velocidades de escritura que humillan a cualquier sistema relacional tradicional. Luego, un proceso inteligente de fondo llamado "Compaction" limpia las versiones antiguas. Es la infraestructura preferida para servicios de streaming masivo, series temporales de IoT y logs de eventos a escala planetaria.
  </p>
 
  <h2 id="graphs" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -175,7 +175,7 @@ export default function GuiaNoSQL() {
  <Microchip className="w-8 h-8 text-emerald-600" /> 8. Bases de Datos Vectoriales: La Nueva Memoria de la IA
  </h2>
  <p>
- En 2026, la gran revolución silenciosa son las **DBs Vectoriales** (Pinecone, Weaviate, Milvus). Estas ya no guardan texto o números tradicionales; guardan **Embeddings**: coordenadas matemáticas en espacios de altísima dimensionalidad (ej. 1536 dimensiones) que capturan el "significado" semántico de la información. 
+ En 2026, la gran revolución silenciosa son las <strong>DBs Vectoriales</strong> (Pinecone, Weaviate, Milvus). Estas ya no guardan texto o números tradicionales; guardan <strong>Embeddings</strong>: coordenadas matemáticas en espacios de altísima dimensionalidad (ej. 1536 dimensiones) que capturan el "significado" semántico de la información. 
  </p>
  <p>
  Permiten realizar búsquedas por contexto: si buscas "vehículo ecológico de dos ruedas", la base de datos encontrará "Bicicleta" no porque las palabras coincidan, sino porque sus vectores matemáticos están geográficamente cerca en el espacio de conocimiento. Son el motor crítico del RAG (Retrieval Augmented Generation), dotando a los modelos de lenguaje de una memoria externa masiva, veraz, privada y de bajísima latencia.
@@ -185,17 +185,17 @@ export default function GuiaNoSQL() {
  <Key className="w-8 h-8 text-emerald-600" /> 9. Sharding: La Física de Dividir el Universo de Datos
  </h2>
  <p>
- Cuando una base de datos supera los límites físicos de un solo servidor de gama alta, aplicamos **Sharding**: repartir los datos en trozos lógicos ("shards") a través de múltiples máquinas. La clave del éxito es elegir una **Shard Key** que distribuya el trabajo de forma uniforme. Si por error eliges una clave como "País", tu servidor de "España" colapsará bajo el tráfico mientras los servidores de países pequeños estarán ociosos. 
+ Cuando una base de datos supera los límites físicos de un solo servidor de gama alta, aplicamos <strong>Sharding</strong>: repartir los datos en trozos lógicos ("shards") a través de múltiples máquinas. La clave del éxito es elegir una <strong>Shard Key</strong> que distribuya el trabajo de forma uniforme. Si por error eliges una clave como "País", tu servidor de "España" colapsará bajo el tráfico mientras los servidores de países pequeños estarán ociosos. 
  </p>
  <p>
- Utilizamos el **Hashing Consistente** para asegurar que, al añadir 10 o 100 servidores nuevos, solo tengamos que mover una fracción mínima de los datos totales, manteniendo la estabilidad operativa del sistema bajo fuego. El Sharding es la "Cirugía Mayor" de las bases de datos: peligrosa pero necesaria para la supervivencia a gran escala.
+ Utilizamos el <strong>Hashing Consistente</strong> para asegurar que, al añadir 10 o 100 servidores nuevos, solo tengamos que mover una fracción mínima de los datos totales, manteniendo la estabilidad operativa del sistema bajo fuego. El Sharding es la "Cirugía Mayor" de las bases de datos: peligrosa pero necesaria para la supervivencia a gran escala.
  </p>
 
  <h2 id="raft" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldCheck className="w-8 h-8 text-emerald-600" /> 10. Consenso: Raft vs Paxos y el Milagro del Acuerdo Máquina
  </h2>
  <p>
- En un sistema distribuido, ¿cómo sabemos quién es el líder? ¿Cómo evitamos que dos servidores crean que mandan al mismo tiempo después de un fallo de red (**Split Brain**)? Usamos algoritmos de consenso político-digital como **Raft** o **Paxos**. 
+ En un sistema distribuido, ¿cómo sabemos quién es el líder? ¿Cómo evitamos que dos servidores crean que mandan al mismo tiempo después de un fallo de red (<strong>Split Brain</strong>)? Usamos algoritmos de consenso político-digital como <strong>Raft</strong> o <strong>Paxos</strong>. 
  </p>
  <p>
  Raft permite que un grupo de servidores (clúster) elija a un líder democráticamente y replique un diario de operaciones (Log) de forma segura en la mayoría de los nodos (Quórum). Si el líder muere, el sistema elige uno nuevo en milisegundos sin intervención humana. Es lo que mantiene la integridad de sistemas críticos como Kubernetes, etcd o CockroachDB. Entender el consenso es entender cómo se construye la "verdad colectiva" en un entorno de red inherentemente caótico.
@@ -205,26 +205,28 @@ export default function GuiaNoSQL() {
  <RefreshCw className="w-8 h-8 text-violet-600" /> 11. Resolución de Conflictos: CRDTs y Vector Clocks
  </h2>
  <p>
- ¿Qué sucede si Juan en Londres y María en Nueva York actualizan simultáneamente la misma celda de una hoja de cálculo compartida estando offline? No podemos elegir un "ganador" arbitrario. Usamos **CRDTs (Conflict-free Replicated Data Types)**: estructuras de datos matemáticas diseñadas para que las actualizaciones se puedan fusionar en cualquier orden y siempre produzcan exactamente el mismo resultado final. 
+ ¿Qué sucede si Juan en Londres y María en Nueva York actualizan simultáneamente la misma celda de una hoja de cálculo compartida estando offline? No podemos elegir un "ganador" arbitrario. Usamos <strong>CRDTs (Conflict-free Replicated Data Types)</strong>: estructuras de datos matemáticas diseñadas para que las actualizaciones se puedan fusionar en cualquier orden y siempre produzcan exactamente el mismo resultado final. 
  </p>
  <p>
- También usamos **Vector Clocks** para rastrear la causalidad lógica: saber qué evento ocurrió ANTES de qué otro evento sin depender jamás de los relojes físicos de los servidores, los cuales siempre presentan variaciones (drift) que romperían la consistencia transaccional. La resolución automática de conflictos es la magia que permite que Google Docs o Notion funcionen de forma colaborativa sin errores de guardado.
+ También usamos <strong>Vector Clocks</strong> para rastrear la causalidad lógica: saber qué evento ocurrió ANTES de qué otro evento sin depender jamás de los relojes físicos de los servidores, los cuales siempre presentan variaciones (drift) que romperían la consistencia transaccional. La resolución automática de conflictos es la magia que permite que Google Docs o Notion funcionen de forma colaborativa sin errores de guardado.
  </p>
 
  <h2 id="engines" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Terminal className="w-8 h-8 text-emerald-600" /> 12. Motores de Almacenamiento: El Triunfo de los LSM-Trees
  </h2>
  <p>
- La diferencia radical de rendimiento entre bases de datos suele estar en su motor de bajo nivel. 
- - **B+ Trees (Predominante en SQL):** Organizan los datos en páginas balanceadas. Son excelentes para lecturas aleatorias rápidas pero sufren en escrituras masivas porque deben mover el cabezal del disco (o reescribir bloques SSD) a muchas ubicaciones dispersas (Random I/O).
- - **LSM-Trees (El secreto NoSQL):** Escriben todo de forma secuencial al final de archivos llamados SSTables. Convertir escrituras aleatorias en secuenciales es lo que permite que sistemas como Cassandra o BigTable gestionen millones de escrituras por segundo. El NoSQL es, en su esencia más pura, una optimización matemática de la física del hardware moderno.
- </p>
+La diferencia radical de rendimiento entre bases de datos suele estar en su motor de bajo nivel.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>B+ Trees (Predominante en SQL):</strong> Organizan los datos en páginas balanceadas. Son excelentes para lecturas aleatorias rápidas pero sufren en escrituras masivas porque deben mover el cabezal del disco (o reescribir bloques SSD) a muchas ubicaciones dispersas (Random I/O).</li>
+  <li><strong>LSM-Trees (El secreto NoSQL):</strong> Escriben todo de forma secuencial al final de archivos llamados SSTables. Convertir escrituras aleatorias en secuenciales es lo que permite que sistemas como Cassandra o BigTable gestionen millones de escrituras por segundo. El NoSQL es, en su esencia más pura, una optimización matemática de la física del hardware moderno.</li>
+</ul>
 
  <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Gauge className="w-8 h-8 text-emerald-600" /> 13. Observabilidad y la Tiranía del P99
  </h2>
  <p>
- En los sistemas distribuidos masivos, el "promedio" de latencia es una estadística inútil y peligrosa. Lo que realmente importa es el **P99** (Percentil 99): el tiempo de respuesta que experimenta el 1% de tus usuarios con peor suerte. El NoSQL a veces sufre de "latidos" de lentitud debido a la compactación de logs o la recolección de basura del sistema. 
+ En los sistemas distribuidos masivos, el "promedio" de latencia es una estadística inútil y peligrosa. Lo que realmente importa es el <strong>P99</strong> (Percentil 99): el tiempo de respuesta que experimenta el 1% de tus usuarios con peor suerte. El NoSQL a veces sufre de "latidos" de lentitud debido a la compactación de logs o la recolección de basura del sistema. 
  </p>
  <p>
  Un arquitecto de élite no diseña para el caso medio; diseña para mitigar la cola de latencia. Implementa estrategias como los "Hedging Requests" (lanzar la misma petición a dos nodos y quedarse con la primera que responda) para asegurar que la experiencia sea "instantánea" para el 100% de los usuarios, el 100% del tiempo.
@@ -234,21 +236,23 @@ export default function GuiaNoSQL() {
  <FastForward className="w-8 h-8 text-emerald-600" /> 14. Polyglot Persistence: El Diseño de Microservicios Élite
  </h2>
  <p>
- En 2026, ya no elegimos "una única base de datos" para toda la empresa. Elegimos un ecosistema especializado. En una arquitectura de microservicios madura:
- - Las transacciones financieras críticas van a un **SQL robusto** o **NewSQL** (PostgreSQL/CockroachDB).
- - El catálogo de productos masivo va a un **NoSQL Documental** (MongoDB).
- - El sistema de amigos y redes de influencia a un **Grafo** (Neo4j).
- - Las sesiones e inventario ultra-volátil van a un **Key-Value** in-memory (Redis).
- </p>
+En 2026, ya no elegimos "una única base de datos" para toda la empresa. Elegimos un ecosistema especializado. En una arquitectura de microservicios madura:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li>Las transacciones financieras críticas van a un <strong>SQL robusto</strong> o <strong>NewSQL</strong> (PostgreSQL/CockroachDB).</li>
+  <li>El catálogo de productos masivo va a un <strong>NoSQL Documental</strong> (MongoDB).</li>
+  <li>El sistema de amigos y redes de influencia a un <strong>Grafo</strong> (Neo4j).</li>
+  <li>Las sesiones e inventario ultra-volátil van a un <strong>Key-Value</strong> in-memory (Redis).</li>
+</ul>
  <p>
- Esto es la **Persistencia Políglota**. Consiste en usar la herramienta técnica exacta para la naturaleza específica de cada tipo de dato. Si intentas meter un grafo de conexiones en una tabla SQL, estás condenando tu sistema a la ineficiencia perpetua.
+ Esto es la <strong>Persistencia Políglota</strong>. Consiste en usar la herramienta técnica exacta para la naturaleza específica de cada tipo de dato. Si intentas meter un grafo de conexiones en una tabla SQL, estás condenando tu sistema a la ineficiencia perpetua.
  </p>
 
  <h2 id="newsql" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Zap className="w-8 h-8 text-emerald-600" /> 15. NewSQL: El Futuro del Diseño Híbrido
  </h2>
  <p>
- La frontera final es el **NewSQL** (Google Spanner, TiDB, CockroachDB). Estos sistemas intentan ofrecer lo mejor de ambos mundos: la escalabilidad horizontal infinita y el Sharding automático de NoSQL, pero manteniendo la interfaz SQL familiar y las transacciones ACID fuertes (Consistencia total). 
+ La frontera final es el <strong>NewSQL</strong> (Google Spanner, TiDB, CockroachDB). Estos sistemas intentan ofrecer lo mejor de ambos mundos: la escalabilidad horizontal infinita y el Sharding automático de NoSQL, pero manteniendo la interfaz SQL familiar y las transacciones ACID fuertes (Consistencia total). 
  </p>
  <p>
  Logran esto mediante el uso de relojes atómicos y sincronización por GPS en sus centros de datos para resolver el problema del tiempo distribuido. Para aplicaciones que requieren escalabilidad global pero no pueden permitirse ni un milisegundo de inconsistencia (ej. sistemas de reserva de vuelos o trading), NewSQL es el estándar de oro de la próxima década.
@@ -258,7 +262,7 @@ export default function GuiaNoSQL() {
  <Trophy className="w-8 h-8 text-emerald-600" /> 18. El Manifiesto del Arquitecto NoSQL Maestro
  </h2>
  <p>
- Diseñar sistemas distribuidos es, por encima de todo, un ejercicio profundo de humildad ante las leyes de la física. Has aprendido que no es posible tenerlo todo: consistencia total, disponibilidad infinita y baja latencia son objetivos que siempre estarán en tensión. El papel fundamental del arquitecto no es encontrar la "solución perfecta" (que no existe), sino elegir con sabiduría técnica los **trade-offs** correctos para el contexto específico de su usuario y su negocio. 
+ Diseñar sistemas distribuidos es, por encima de todo, un ejercicio profundo de humildad ante las leyes de la física. Has aprendido que no es posible tenerlo todo: consistencia total, disponibilidad infinita y baja latencia son objetivos que siempre estarán en tensión. El papel fundamental del arquitecto no es encontrar la "solución perfecta" (que no existe), sino elegir con sabiduría técnica los <strong>trade-offs</strong> correctos para el contexto específico de su usuario y su negocio. 
  </p>
  <p>
  Has terminado esta guía técnica de inmersión, pero tu verdadera carrera como constructor de sistemas que operan a la escala de la civilización apenas comienza. La escala es el último examen de la ingeniería de software profesional. AldiaDeTodo te ha proporcionado los planos maestros; ahora es tu turno de construir las catedrales digitales resilientes del futuro.
@@ -369,14 +373,14 @@ export default function GuiaNoSQL() {
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Diseña el Cerebro de <br className="hidden md:block" /> la Próxima Revolución
  </h2>
  <p className="text-emerald-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  Los datos son la materia prima del futuro. No los guardes; dales una arquitectura que les permita fluir a la velocidad de la luz hacia cada rincón del planeta. Conviértete en el arquitecto de lo imposible. AldiaDeTodo es tu guía en la frontera del conocimiento.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-emerald-100 text-[10px] font-black uppercase tracking-widest pl-4">

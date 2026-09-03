@@ -103,7 +103,7 @@ export default function GuiaAhorrar() {
  <Brain className="w-8 h-8 text-emerald-600" /> 1. La Neurociencia del Gasto: La Guerra por tu Dopamina
  </h2>
  <p>
- El marketing moderno ya no son carteles bonitos; es análisis de datos y neurociencia aplicada para disparar dopamina en tu cerebro. Comprar cosas nuevas nos da un subidón momentáneo del que el cerebro se vuelve adicto. Sin embargo, la felicidad por un objeto nuevo dura apenas 48 horas debido a la **Adaptación Hedónica**. 
+ El marketing moderno ya no son carteles bonitos; es análisis de datos y neurociencia aplicada para disparar dopamina en tu cerebro. Comprar cosas nuevas nos da un subidón momentáneo del que el cerebro se vuelve adicto. Sin embargo, la felicidad por un objeto nuevo dura apenas 48 horas debido a la <strong>Adaptación Hedónica</strong>. 
  </p>
  <p>
  Entender que el impulso de compra es un fallo químico en tu cerebro es el primer paso para la libertad. Debes pasar de ser un consumidor reactivo que compra para huir del estrés a ser un arquitecto proactivo que utiliza el dinero como una herramienta de construcción de paz mental. El ahorro real comienza en la mente, no en la hoja de Excel.
@@ -113,7 +113,7 @@ export default function GuiaAhorrar() {
  <Zap className="w-8 h-8 text-emerald-600" /> 2. El Protocolo Sagrado: Págate a ti Primero
  </h2>
  <p>
- No confíes en tu fuerza de voluntad; es un recurso finito que se agota para el final del día. El secreto de los millonarios no es la autodisciplina, sino la **automatización**. Configura una orden de transferencia automática el mismo día que recibes tu nómina. 
+ No confíes en tu fuerza de voluntad; es un recurso finito que se agota para el final del día. El secreto de los millonarios no es la autodisciplina, sino la <strong>automatización</strong>. Configura una orden de transferencia automática el mismo día que recibes tu nómina. 
  </p>
  <p>
  Si el dinero sale de tu cuenta antes de que tengas oportunidad de gastarlo, tu cerebro se adaptará a vivir con el resto. Es la "Ley de Parkinson" aplicada a tu favor: si tienes menos dinero disponible para gastar, gastarás menos sin sentir que te estás privando de nada. Tú eres el empleado más importante de tu vida; asegúrate de ser el primero en cobrar.
@@ -126,24 +126,26 @@ export default function GuiaAhorrar() {
  La riqueza no se escapa por la ventana en grandes compras; se escapa por las grietas de los pequeños gastos diarios. Suscripciones que no usas, comisiones bancarias, delivery por pereza y compras por aburrimiento. 
  </p>
  <p>
- Realiza una auditoría cada 3 meses: cancela todo lo que no te traiga una alegría genuina o un valor utilitario real. Usa la **Regla de las 48 horas** para compras online: si algo te gusta, mételo en el carrito pero no lo compres hasta que pasen dos días. El 80% de las veces, el deseo habrá desaparecido. Eso es ahorro inteligente.
+ Realiza una auditoría cada 3 meses: cancela todo lo que no te traiga una alegría genuina o un valor utilitario real. Usa la <strong>Regla de las 48 horas</strong> para compras online: si algo te gusta, mételo en el carrito pero no lo compres hasta que pasen dos días. El 80% de las veces, el deseo habrá desaparecido. Eso es ahorro inteligente.
  </p>
 
  <h2 id="rule" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Compass className="w-8 h-8 text-emerald-600" /> 4. La Regla 50/30/20 Optimizada para el 2026
  </h2>
  <p>
- En un mundo de costes crecientes, la regla clásica necesita una actualización: 
- - **50% Necesidades:** Vivienda, comida real, servicios básicos. Si este número es mayor, necesitas atacar los gastos estructurales (cambiar de casa, reducir transporte). 
- - **30% Deseos:** Ocio, cultura, cenas. No es pecado gastar aquí, pero es donde más se puede recortar en tiempos de guerra financiera. 
- - **20% Libertad:** Ahorro e inversión. En 2026, si tu tasa de ahorro es inferior al 10%, estás en la zona de peligro de fragilidad financiera.
- </p>
+En un mundo de costes crecientes, la regla clásica necesita una actualización:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>50% Necesidades:</strong> Vivienda, comida real, servicios básicos. Si este número es mayor, necesitas atacar los gastos estructurales (cambiar de casa, reducir transporte).</li>
+  <li><strong>30% Deseos:</strong> Ocio, cultura, cenas. No es pecado gastar aquí, pero es donde más se puede recortar en tiempos de guerra financiera.</li>
+  <li><strong>20% Libertad:</strong> Ahorro e inversión. En 2026, si tu tasa de ahorro es inferior al 10%, estás en la zona de peligro de fragilidad financiera.</li>
+</ul>
 
  <h2 id="emergency" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <ShieldCheck className="w-8 h-8 text-emerald-600" /> 5. Del Fondo de Emergencia al Fondo de Libertad
  </h2>
  <p>
- Un fondo de emergencia de 3 meses se queda corto en la era de la automatización por IA. Necesitas pasar a un **Fondo de Libertad** de 6 a 12 meses de gastos. Este dinero no es para comprar un coche; es el precio de tu libertad para decir "NO". 
+ Un fondo de emergencia de 3 meses se queda corto en la era de la automatización por IA. Necesitas pasar a un <strong>Fondo de Libertad</strong> de 6 a 12 meses de gastos. Este dinero no es para comprar un coche; es el precio de tu libertad para decir "NO". 
  </p>
  <p>
  Poder dejar un trabajo que detestas o sobrevivir a un despido inesperado sin entrar en pánico es el dividendo más alto que el dinero puede pagar. Trata este fondo como una póliza de seguro de vida propia. No se toca, no se arriesga; simplemente está ahí para que duermas tranquilo.
@@ -156,7 +158,7 @@ export default function GuiaAhorrar() {
  Los Reyes Magos no son un imprevisto. El seguro del coche no es un imprevisto. El mantenimiento de la caldera no es un imprevisto. Son gastos ciertos de fecha incierta. 
  </p>
  <p>
- Usa **Sinking Funds**: cuentas separadas o "huchas" digitales donde ahorras un poco cada mes para estos eventos. Cuando llegue la factura de 1,000€, el dinero ya estará allí, esperándote. Esto elimina el estrés financiero de tu vida para siempre.
+ Usa <strong>Sinking Funds</strong>: cuentas separadas o "huchas" digitales donde ahorras un poco cada mes para estos eventos. Cuando llegue la factura de 1,000€, el dinero ya estará allí, esperándote. Esto elimina el estrés financiero de tu vida para siempre.
  </p>
 
  <h2 id="inflation" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -166,7 +168,7 @@ export default function GuiaAhorrar() {
  Si tienes 10,000€ guardados debajo del colchón o en una cuenta que no te paga intereses, estás perdiendo dinero cada día. Con una inflación del 4%, en 10 años tu dinero valdrá casi la mitad. 
  </p>
  <p>
- El ahorro es solo la primera fase; la segunda es la **Preservación**. Debes buscar cuentas remuneradas de alto rendimiento (HYSA) o fondos monetarios que al menos cubran la pérdida de poder adquisitivo. Ahorrar es defensa; invertir es ataque. Necesitas ambos para ganar el juego.
+ El ahorro es solo la primera fase; la segunda es la <strong>Preservación</strong>. Debes buscar cuentas remuneradas de alto rendimiento (HYSA) o fondos monetarios que al menos cubran la pérdida de poder adquisitivo. Ahorrar es defensa; invertir es ataque. Necesitas ambos para ganar el juego.
  </p>
 
  <h2 id="frugality" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -183,10 +185,10 @@ export default function GuiaAhorrar() {
  <Activity className="w-8 h-8 text-emerald-600" /> 9. Sesgos Cognitivos: Anclaje y Prueba Social
  </h2>
  <p>
- ¿Por qué compramos cosas en rebajas que no necesitamos? Por el **Sesgo de Anclaje**. Al ver el precio anterior "tachado", nuestro cerebro percibe un beneficio falso. 
+ ¿Por qué compramos cosas en rebajas que no necesitamos? Por el <strong>Sesgo de Anclaje</strong>. Al ver el precio anterior "tachado", nuestro cerebro percibe un beneficio falso. 
  </p>
  <p>
- ¿Por qué compramos el teléfono que tienen todos nuestros amigos? Por la **Prueba Social**. Entender estos sesgos te permite entrar en una tienda y ver las estanterías no como productos puestos para ayudarte, sino como trampas psicológicas diseñadas para extraer tu capital. La frialdad analítica es tu mejor herramienta de ahorro.
+ ¿Por qué compramos el teléfono que tienen todos nuestros amigos? Por la <strong>Prueba Social</strong>. Entender estos sesgos te permite entrar en una tienda y ver las estanterías no como productos puestos para ayudarte, sino como trampas psicológicas diseñadas para extraer tu capital. La frialdad analítica es tu mejor herramienta de ahorro.
  </p>
 
  <h2 id="negotiation" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -283,14 +285,14 @@ export default function GuiaAhorrar() {
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Tu Mañana se <br className="hidden md:block" /> Fabrica Hoy
  </h2>
  <p className="text-emerald-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la gratificación instantánea te robe tu libertad perpetua. Automatiza tu éxito, domina tus impulsos y construye la vida que realmente mereces. AldiaDeTodo te da los planos; tú decides cuándo empezar la obra.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-emerald-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-emerald-100 text-[10px] font-black uppercase tracking-widest pl-4">

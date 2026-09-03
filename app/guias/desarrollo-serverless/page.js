@@ -34,7 +34,7 @@ export default function GuiaServerless() {
  {/* Hero Header */}
  <div className="bg-gradient-to-b from-sky-50 to-white py-24 border-b border-sky-100">
  <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-sky-600 hover:text-sky-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-sky-100">
+ <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-sky-600 hover:text-sky-800 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-sky-100">
  <ChevronLeft className="w-4 h-4" /> Todas las Guías
  </Link>
  <div className="flex justify-center items-center gap-3 mb-10">
@@ -60,7 +60,7 @@ export default function GuiaServerless() {
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- Lo que comenzó como un experimento con AWS Lambda hoy es el motor que mueve aplicaciones globales de mil millones de usuarios con escalado horizontal infinito y costo marginal cero en reposo. En 2026, operamos bajo el paradigma de la **Nube Invisible**, donde la infraestructura se disuelve para dejar solo el valor de negocio: tu código. A continuación, vamos a diseccionar las entrañas de las arquitecturas orientadas a eventos (EDA), la optimización técnica de los Cold Starts mediante SnapStart y compilación nativa, la revolución del Edge Computing con Cloudflare Workers, la persistencia de datos distribuida y las estrategias de seguridad Zero-Trust en entornos efímeros. 
+ Lo que comenzó como un experimento con AWS Lambda hoy es el motor que mueve aplicaciones globales de mil millones de usuarios con escalado horizontal infinito y costo marginal cero en reposo. En 2026, operamos bajo el paradigma de la <strong>Nube Invisible</strong>, donde la infraestructura se disuelve para dejar solo el valor de negocio: tu código. A continuación, vamos a diseccionar las entrañas de las arquitecturas orientadas a eventos (EDA), la optimización técnica de los Cold Starts mediante SnapStart y compilación nativa, la revolución del Edge Computing con Cloudflare Workers, la persistencia de datos distribuida y las estrategias de seguridad Zero-Trust en entornos efímeros. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -107,27 +107,27 @@ export default function GuiaServerless() {
  <Activity className="w-8 h-8 text-sky-600" /> 2. Arquitectura Orientada a Eventos (EDA): El Latido Digital
  </h2>
  <p>
- En el mundo serverless, tu aplicación está "durmiendo" hasta que recibe un estímulo. Este estímulo es un **Evento**. Un evento puede ser una subida de imagen, un mensaje en una cola, un cambio en una base de datos o una petición HTTP. 
+ En el mundo serverless, tu aplicación está "durmiendo" hasta que recibe un estímulo. Este estímulo es un <strong>Evento</strong>. Un evento puede ser una subida de imagen, un mensaje en una cola, un cambio en una base de datos o una petición HTTP. 
  </p>
  <p>
- Desacoplar tus servicios mediante un **Event Bus (como Amazon EventBridge)** es la clave para la escalabilidad. Si una parte de tu sistema recibe una carga masiva, las funciones se dispararán para manejar el impacto sin afectar la latencia del resto del sistema. Es la diferencia entre una cadena rígida que se rompe bajo presión y una red elástica que se adapta.
+ Desacoplar tus servicios mediante un <strong>Event Bus (como Amazon EventBridge)</strong> es la clave para la escalabilidad. Si una parte de tu sistema recibe una carga masiva, las funciones se dispararán para manejar el impacto sin afectar la latencia del resto del sistema. Es la diferencia entre una cadena rígida que se rompe bajo presión y una red elástica que se adapta.
  </p>
 
  <h2 id="lambda" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-sky-600" /> 3. AWS Lambda Internals: Firecracker y el Aislamiento Millonario
  </h2>
  <p>
- ¿Cómo garantiza AWS que el código de miles de usuarios corra de forma segura en las mismas máquinas? Mediante **Firecracker**, un sistema de micro-VMs de código abierto diseñado exclusivamente para serverless. Estas micro-VMs arrancan en menos de 100ms y consumen una fracción de la RAM de un contenedor tradicional. 
+ ¿Cómo garantiza AWS que el código de miles de usuarios corra de forma segura en las mismas máquinas? Mediante <strong>Firecracker</strong>, un sistema de micro-VMs de código abierto diseñado exclusivamente para serverless. Estas micro-VMs arrancan en menos de 100ms y consumen una fracción de la RAM de un contenedor tradicional. 
  </p>
  <p>
- Entender el **Event Source Mapping** es vital: no invoques Lambdas manualmente; deja que AWS las invoque cuando un dato llegue a SQS, Kinesis o DynamoDB Streams. Aprovecha los reintentos automáticos y el manejo de fallos nativo para construir sistemas robustos sin código de infraestructura manual.
+ Entender el <strong>Event Source Mapping</strong> es vital: no invoques Lambdas manualmente; deja que AWS las invoque cuando un dato llegue a SQS, Kinesis o DynamoDB Streams. Aprovecha los reintentos automáticos y el manejo de fallos nativo para construir sistemas robustos sin código de infraestructura manual.
  </p>
 
  <h2 id="edge" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Globe className="w-8 h-8 text-sky-600" /> 4. Edge Computing: V8 Isolates y el Sueño de la Latencia Cero
  </h2>
  <p>
- Las Lambdas tradicionales viven en regiones (ej. Virginia). El **Edge Computing (Cloudflare Workers, V8 Isolates)** vive en el nodo de red más cercano al usuario. Al no usar contenedores pesados sino "Isolates" del motor de Google Chrome, el arranque es inferior a 1ms. 
+ Las Lambdas tradicionales viven en regiones (ej. Virginia). El <strong>Edge Computing (Cloudflare Workers, V8 Isolates)</strong> vive en el nodo de red más cercano al usuario. Al no usar contenedores pesados sino "Isolates" del motor de Google Chrome, el arranque es inferior a 1ms. 
  </p>
  <p>
  En 2026, usamos el borde no solo para caché, sino para lógica pesada: personalización instantánea de UI, procesamiento de vídeo en vuelo y autenticación Zero-Latency. Si tu usuario está en Madrid, su código se ejecuta en un servidor en Madrid. Es física pura ganando la batalla contra la distancia.
@@ -137,11 +137,13 @@ export default function GuiaServerless() {
  <Zap className="w-8 h-8 text-sky-600" /> 5. El Problema del Cold Start: SnapStart y Optimización de Élite
  </h2>
  <p>
- El "Cold Start" ocurre cuando tu función lleva tiempo sin usarse y debe arrancar de cero. En 2026, tenemos armas contra esto: 
- - **SnapStart:** AWS toma un "pantallazo" de la memoria de tu aplicación ya inicializada y la restaura en milisegundos para nuevas ejecuciones. 
- - **Compilación Nativa:** Usar Rust o Go en lugar de Node.js pesado para que el binario arranque de forma instantánea. 
- - **Provisioned Concurrency:** Mantener instancias calientes si tu presupuesto lo permite. 
- </p>
+El "Cold Start" ocurre cuando tu función lleva tiempo sin usarse y debe arrancar de cero. En 2026, tenemos armas contra esto:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>SnapStart:</strong> AWS toma un "pantallazo" de la memoria de tu aplicación ya inicializada y la restaura en milisegundos para nuevas ejecuciones.</li>
+  <li><strong>Compilación Nativa:</strong> Usar Rust o Go en lugar de Node.js pesado para que el binario arranque de forma instantánea.</li>
+  <li><strong>Provisioned Concurrency:</strong> Mantener instancias calientes si tu presupuesto lo permite.</li>
+</ul>
  <p>
  Optimizar el tamaño del paquete (bundle) y minimizar las dependencias en la fase de inicialización es el arte que separa a un desarrollador serverless senior de un principiante.
  </p>
@@ -150,11 +152,13 @@ export default function GuiaServerless() {
  <Database className="w-8 h-8 text-sky-600" /> 6. Database Serverless: El Fin del Pool de Conexiones
  </h2>
  <p>
- El mayor escollo del serverless ha sido la base de datos SQL tradicional, diseñada para conexiones persistentes. En 2026, la solución ha llegado: 
- - **Data APIs:** Acceso a base de datos vía HTTP (como DynamoDB o Supabase) que elimina la necesidad de gestionar conexiones complejas. 
- - **Upstash:** Redis nativo para serverless. 
- - **PlanetScale/TiDB:** Bases de datos SQL distribuidas que escalan hasta el infinito sin que el desarrollador toque una configuración de disco. 
- </p>
+El mayor escollo del serverless ha sido la base de datos SQL tradicional, diseñada para conexiones persistentes. En 2026, la solución ha llegado:
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>Data APIs:</strong> Acceso a base de datos vía HTTP (como DynamoDB o Supabase) que elimina la necesidad de gestionar conexiones complejas.</li>
+  <li><strong>Upstash:</strong> Redis nativo para serverless.</li>
+  <li><strong>PlanetScale/TiDB:</strong> Bases de datos SQL distribuidas que escalan hasta el infinito sin que el desarrollador toque una configuración de disco.</li>
+</ul>
  <p>
  La persistencia debe ser tan elástica como el cómputo. Si tu base de datos no puede subir de 0 a 100,000 peticiones por segundo en un instante, no es serverless.
  </p>
@@ -163,10 +167,10 @@ export default function GuiaServerless() {
  <History className="w-8 h-8 text-sky-600" /> 7. Orquestación: Step Functions y el Patrón Saga
  </h2>
  <p>
- Una sola función es simple; una cadena de 10 funciones es un caos de fallos. Usamos **AWS Step Functions** para orquestar la lógica de negocio larga y compleja. 
+ Una sola función es simple; una cadena de 10 funciones es un caos de fallos. Usamos <strong>AWS Step Functions</strong> para orquestar la lógica de negocio larga y compleja. 
  </p>
  <p>
- El **Patrón Saga** permite gestionar transacciones distribuidas: si la función de "Cobro" falla, Step Functions dispara las funciones de "Compensación" para cancelar el envío y notificar al cliente de forma atómica. Es el cerebro que coordina las piezas sueltas de tu rompecabezas serverless.
+ El <strong>Patrón Saga</strong> permite gestionar transacciones distribuidas: si la función de "Cobro" falla, Step Functions dispara las funciones de "Compensación" para cancelar el envío y notificar al cliente de forma atómica. Es el cerebro que coordina las piezas sueltas de tu rompecabezas serverless.
  </p>
 
  <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -176,24 +180,26 @@ export default function GuiaServerless() {
  En serverless, la seguridad es de grano fino. Cada función debe tener un rol IAM con los permisos exactos e implecables para lo que necesita. No le des permiso de "Lectura en S3" a una función si solo necesita leer un archivo específico. 
  </p>
  <p>
- Además, surge una nueva amenaza: el **Denial of Wallet**. Un atacante puede disparar millones de peticiones para agotar tu presupuesto. Configurar límites de concurrencia y alarmas de costo en tiempo real es tu única defensa financiera en el mundo del pago por uso.
+ Además, surge una nueva amenaza: el <strong>Denial of Wallet</strong>. Un atacante puede disparar millones de peticiones para agotar tu presupuesto. Configurar límites de concurrencia y alarmas de costo en tiempo real es tu única defensa financiera en el mundo del pago por uso.
  </p>
 
  <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <BarChart3 className="w-8 h-8 text-sky-600" /> 9. Observabilidad: Monitorizando lo Invisible
  </h2>
  <p>
- Si tu aplicación no tiene servidores, ¿cómo ves lo que pasa? Mediante **Trazado Distribuido (OpenTelemetry)**. Cada petición lleva un `TraceID` que une los logs de 20 funciones diferentes en una sola línea temporal. Herramientas como Lumigo o Epsagon permiten ver en un mapa visual dónde está el cuello de botella o por qué una función en cadena falló hace tres minutos. En serverless, la visibilidad es la única forma de control.
+ Si tu aplicación no tiene servidores, ¿cómo ves lo que pasa? Mediante <strong>Trazado Distribuido (OpenTelemetry)</strong>. Cada petición lleva un `TraceID` que une los logs de 20 funciones diferentes en una sola línea temporal. Herramientas como Lumigo o Epsagon permiten ver en un mapa visual dónde está el cuello de botella o por qué una función en cadena falló hace tres minutos. En serverless, la visibilidad es la única forma de control.
  </p>
 
  <h2 id="iac" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Terminal className="w-8 h-8 text-sky-600" /> 10. IaC: Frameworks, SST y el Poder del CDK
  </h2>
  <p>
- Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la consola del proveedor. Tu infraestructura *debe* ser código. 
- - **SST (Serverless Stack):** El estándar moderno para aplicaciones Full-Stack en AWS con debug en local. 
- - **CDK:** El poder de TypeScript o Python para definir infraestructura de nube compleja. 
- </p>
+Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la consola del proveedor. Tu infraestructura *debe* ser código.
+</p>
+<ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+  <li><strong>SST (Serverless Stack):</strong> El estándar moderno para aplicaciones Full-Stack en AWS con debug en local.</li>
+  <li><strong>CDK:</strong> El poder de TypeScript o Python para definir infraestructura de nube compleja.</li>
+</ul>
  <p>
  La reproducibilidad es lo que permite que un equipo pequeño gestione miles de recursos de nube sin entrar en el caos.
  </p>
@@ -202,7 +208,7 @@ export default function GuiaServerless() {
  <Box className="w-8 h-8 text-sky-600" /> 11. Global State: Durable Objects en el Edge
  </h2>
  <p>
- El serverless solía ser puramente efímero (stateless). Cloudflare ha roto esa barrera con los **Durable Objects**: piezas de código que mantienen un estado persistente y coordinado geográficamente en el borde. Esto permite construir aplicaciones en tiempo real como editores colaborativos, juegos masivos o gestores de inventario global con latencias de milisegundos, sin necesidad de una base de datos centralizada pesada.
+ El serverless solía ser puramente efímero (stateless). Cloudflare ha roto esa barrera con los <strong>Durable Objects</strong>: piezas de código que mantienen un estado persistente y coordinado geográficamente en el borde. Esto permite construir aplicaciones en tiempo real como editores colaborativos, juegos masivos o gestores de inventario global con latencias de milisegundos, sin necesidad de una base de datos centralizada pesada.
  </p>
 
  <h2 id="finops" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -277,14 +283,14 @@ export default function GuiaServerless() {
  <div className="bg-sky-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
  <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 text-white leading-tight">
+ <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
  Libera tu Aplicación <br className="hidden md:block" /> de los Cables
  </h2>
  <p className="text-sky-50 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
  No permitas que la gestión de infraestructura limite el alcance de tu ambición. Construye sistemas que escalan al infinito por sí solos, optimiza cada recurso y lidera la era de la nube invisible. AldiaDeTodo te da los planos; el éxito está en tu código.
  </p>
  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="bg-white text-sky-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
+ <Link href="/guias" className="no-underline bg-white text-sky-600 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-100 transition-all shadow-2xl flex items-center gap-3">
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-sky-100 text-[10px] font-black uppercase tracking-widest pl-4">
