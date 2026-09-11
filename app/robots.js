@@ -4,12 +4,12 @@ export default function robots() {
       {
         // AdSense crawler — block ALL non-original content paths
         userAgent: 'Mediapartners-Google',
-        allow: ['/', '/guias/', '/articulos/'],
+        allow: ['/', '/guias/', '/articulos/', '/categoria/'],
         disallow: ['/api/'],
       },
       {
         userAgent: '*',
-        allow: ['/', '/guias/', '/articulos/'],
+        allow: ['/', '/guias/', '/articulos/', '/categoria/'],
         disallow: ['/api/'],
       },
     ],

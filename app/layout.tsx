@@ -54,7 +54,13 @@ export default async function RootLayout({
 
   return (
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head />
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5266241351956416"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body
         className={`${inter.variable} ${outfit.variable} antialiased font-inter text-slate-900 bg-white min-h-screen flex flex-col`}
         suppressHydrationWarning
