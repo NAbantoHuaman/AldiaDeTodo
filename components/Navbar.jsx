@@ -4,9 +4,11 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Search } from 'lucide-react';
+import SearchModal from './SearchModal';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -14,6 +16,18 @@ const Navbar = () => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Hotkey: Ctrl+K or Cmd+K to open search
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const navLinks = [
@@ -73,20 +87,32 @@ const Navbar = () => {
 
             {/* Actions */}
             <div className="hidden md:flex items-center gap-4 border-l border-slate-200 pl-8 ml-2">
-               <Link href="/articulos" aria-label="Explorar artículos y búsqueda" className="p-2 text-slate-400 hover:text-indigo-600 transition-colors">
+               <button 
+                 onClick={() => setIsSearchOpen(true)}
+                 aria-label="Buscar" 
+                 className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-slate-100/60 rounded-xl transition-all flex items-center justify-center cursor-pointer"
+                 title="Buscar"
+               >
                   <Search className="w-5 h-5" />
-               </Link>
+               </button>
                <Link href="/#newsletter" className="bg-slate-950 text-white px-5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-indigo-600 transition-all shadow-md active:scale-95 inline-block">
                   Suscribir
                </Link>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="flex items-center md:hidden">
+            {/* Mobile buttons */}
+            <div className="flex items-center gap-1 md:hidden">
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                aria-label="Buscar"
+                className="p-2.5 rounded-2xl bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all cursor-pointer"
+              >
+                <Search className="h-5 w-5" />
+              </button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
-                className="p-2.5 rounded-2xl bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all outline-none"
+                className="p-2.5 rounded-2xl bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all outline-none cursor-pointer"
               >
                 {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
@@ -125,6 +151,9 @@ const Navbar = () => {
           </div>
         )}
       </nav>
+
+      {/* Global Search Modal */}
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 };

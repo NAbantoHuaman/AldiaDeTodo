@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ArticleCard from '@/components/ArticleCard';
+import { Search, X } from 'lucide-react';
 
 // Helper to convert "19 Feb 2026" to "2026-02-19" for comparison with native date input
 function toIsoDate(dateStr) {
@@ -19,9 +20,12 @@ function toIsoDate(dateStr) {
 export default function ArticleListClient({ initialArticles, categories }) {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('categoria');
+  const queryParam = searchParams.get('q') || '';
 
   const [selectedCategory, setSelectedCategory] = useState(categoryParam || "Todos");
   const [prevCategoryParam, setPrevCategoryParam] = useState(categoryParam);
+  const [searchQuery, setSearchQuery] = useState(queryParam);
+  const [prevQueryParam, setPrevQueryParam] = useState(queryParam);
   const [selectedDate, setSelectedDate] = useState(""); // empty string means no date filter
   const [visibleCount, setVisibleCount] = useState(9);
 
@@ -31,10 +35,25 @@ export default function ArticleListClient({ initialArticles, categories }) {
     setVisibleCount(9);
   }
 
+  if (queryParam !== prevQueryParam) {
+    setPrevQueryParam(queryParam);
+    setSearchQuery(queryParam);
+    setVisibleCount(9);
+  }
+
   // Filter by category
   let filteredArticles = selectedCategory === "Todos"
     ? initialArticles
     : initialArticles.filter(a => a.category === selectedCategory);
+
+  // Filter by search query
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase().trim();
+    filteredArticles = filteredArticles.filter(a =>
+      a.title.toLowerCase().includes(q) ||
+      (a.excerpt && a.excerpt.toLowerCase().includes(q))
+    );
+  }
 
   // Filter by date
   if (selectedDate) {
@@ -63,6 +82,32 @@ export default function ArticleListClient({ initialArticles, categories }) {
   return (
     <>
       <div className="flex flex-col items-center gap-6 mb-12">
+        {/* Search Bar Input */}
+        <div className="relative w-full max-w-md">
+          <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(9);
+            }}
+            placeholder="Buscar artículos por título o palabra clave..."
+            className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => {
+                setSearchQuery("");
+                setVisibleCount(9);
+              }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full cursor-pointer"
+              aria-label="Limpiar búsqueda"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
         {/* Category Filter Tabs */}
         <div className="flex flex-wrap justify-center gap-2">
           <button

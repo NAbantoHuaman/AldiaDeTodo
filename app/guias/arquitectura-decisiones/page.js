@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
   title: "Guía Definitiva de Arquitectura de Decisiones | AldiaDeTodo",
@@ -91,6 +92,7 @@ export default function GuidePage() {
             Convertirse en un buen arquitecto de decisiones es una meta-habilidad; es una habilidad que mejora todas tus otras habilidades y resultados. Empieza pequeño: audita las 5 decisiones repetitivas más frustrantes de tu semana y aplica un principio de diseño para automatizarlas, restringirlas o crear un filtro estricto. Al reducir el ruido de las decisiones de bajo impacto, liberarás el espacio mental necesario para ejecutar con brillantez cuando haya mucho en juego.
           </p>
         </div>
+        <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
 
         {/* Footer Navigation */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex justify-between items-center">

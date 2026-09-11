@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
   title: "Planificación Financiera Asimétrica | AldiaDeTodo",
@@ -93,6 +94,7 @@ export default function GuidePage() {
             Se trata de configurar tus finanzas de tal manera que las inevitables recesiones económicas, pandemias o colapsos de mercado no sean amenazas catastróficas, sino inconvenientes menores e incluso oportunidades para desplegar capital cuando los precios están bajos. Al limitar tus pérdidas máximas a través de estructuras asimétricas, aseguras que el tiempo y la paciencia trabajen incondicionalmente a tu favor.
           </p>
         </div>
+        <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
 
         {/* Footer Navigation */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex justify-between items-center">
