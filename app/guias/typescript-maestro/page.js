@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShieldCheck, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Code, Layers, Zap, Globe, Activity, Scale, Box, History, ShieldAlert, Heart, Footprints, Wind, Trophy, ArrowUpCircle } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
@@ -6,7 +7,7 @@ import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "TypeScript Maestro: El Manual de la Ingeniería de Tipos (2026)",
- description: "La exploración profunda sobre TypeScript avanzado. De la programación a nivel de tipos a arquitecturas de monorepos. Más de 3,500 palabras de sabiduría técnica.",
+ description: "La exploración profunda sobre TypeScript avanzado. De la programación a nivel de tipos a arquitecturas de monorepos. Guía paso a paso con enfoque práctico. técnica.",
  openGraph: {
  title: "TypeScript Maestro: El Manual de la Ingeniería de Tipos (2026)",
  description: "No es solo un compilador; es tu red de seguridad arquitectónica. Domina TypeScript al nivel de los arquitectos de sistemas globales.",
@@ -27,7 +28,7 @@ export default function GuiaTypeScript() {
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
  datePublished: '2026-05-29',
- dateModified: '2026-05-29',
+ dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/typescript-maestro',
  }
  ];
@@ -61,12 +62,15 @@ export default function GuiaTypeScript() {
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/typescript.png" alt="TypeScript Maestro" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;TypeScript no es solo un compilador que añade tipos a JavaScript; es un sistema de ingeniería formal que permite modelar la realidad del software antes de que se ejecute un solo milisegundo de código. En 2026, la diferencia entre un desarrollador junior y un arquitecto senior es la capacidad de usar el Type System para hacer que las categorías de errores más comunes sean físicamente imposibles de escribir. Bienvenido al manual de la robustez absoluta.&quot;
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- TypeScript 2026 no es solo `string` y `number`. A continuación, vamos a explorar las profundidades de la <strong>Programación a Nivel de Tipos</strong>, desde las transformaciones de tipos condicionales y mapeados hasta la creación de DSLs internos (Domain Specific Languages) mediante Template Literal Types, la optimización de monorepos masivos y la integración contractual con validadores en runtime. 
+ TypeScript 2026 no es solo <code>string</code> y <code>number</code>. A continuación, vamos a explorar las profundidades de la <strong>Programación a Nivel de Tipos</strong>, desde las transformaciones de tipos condicionales y mapeados hasta la creación de DSLs internos (Domain Specific Languages) mediante Template Literal Types, la optimización de monorepos masivos y la integración contractual con validadores en runtime. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -103,7 +107,7 @@ export default function GuiaTypeScript() {
  <Scale className="w-8 h-8 text-blue-600" /> 1. El Dilema del Tipado: Estructural vs Branded Types
  </h2>
  <p>
- TypeScript por defecto es <strong>estructural</strong>: si dos objetos parecen iguales, son iguales para el compilador. Pero en aplicaciones de misión crítica, esto no es suficiente. No quieres que un `UserId` sea intercambiable con un `OrderId` solo porque ambos son strings. 
+ TypeScript por defecto es <strong>estructural</strong>: si dos objetos parecen iguales, son iguales para el compilador. Pero en aplicaciones de misión crítica, esto no es suficiente. No quieres que un <code>UserId</code> sea intercambiable con un <code>OrderId</code> solo porque ambos son strings. 
  </p>
  <p>
  En 2026, los maestros usan <strong>Branded Types</strong> (o tipado nominal simulado). Al añadir una propiedad "fantasma" que solo existe en tiempo de compilación, forzamos a TypeScript a tratar estos strings como tipos distintos. Esto elimina los errores de "pasar el argumento equivocado" de una vez por todas, garantizando que el flujo de datos en tu dominio sea siempre correcto y asertivo.
@@ -129,10 +133,10 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Activity className="w-8 h-8 text-blue-600" /> 2. El Poder de 'infer' y los Tipos Condicionales
  </h2>
  <p>
- Los tipos condicionales (`T extends U ? X : Y`) son el "if-else" de la programación de tipos. Pero el verdadero superpoder es la palabra clave <strong>infer</strong>. Nos permite "desempaquetar" tipos de estructuras complejas. 
+ Los tipos condicionales (<code>T extends U ? X : Y</code>) son el "if-else" de la programación de tipos. Pero el verdadero superpoder es la palabra clave <strong>infer</strong>. Nos permite "desempaquetar" tipos de estructuras complejas. 
  </p>
  <p>
- Imagina que tienes una librería de terceros que devuelve una Promesa anidada. Con `infer`, puedes extraer el tipo profundo de los datos automáticamente, haciendo que tus propias funciones de utilidad se adapten milimétricamente a cualquier entrada sin que tengas que definir tipos manualmente una y otra vez. Es la clave de la automatización en el sistema de tipos.
+ Imagina que tienes una librería de terceros que devuelve una Promesa anidada. Con <code>infer</code>, puedes extraer el tipo profundo de los datos automáticamente, haciendo que tus propias funciones de utilidad se adapten milimétricamente a cualquier entrada sin que tengas que definir tipos manualmente una y otra vez. Es la clave de la automatización en el sistema de tipos.
  </p>
 
  <h2 id="template-literals" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -149,7 +153,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <Box className="w-8 h-8 text-blue-600" /> 4. Mapped Types y Mutabilidad: Transformando Formas
  </h2>
  <p>
- Los <strong>Mapped Types</strong> nos permiten crear tipos basados en las propiedades de otro tipo. Podemos convertir todas las propiedades en opcionales, en solo lectura (`readonly`), o incluso cambiar sus nombres dinámicamente usando la cláusula `as` (Key Remapping). 
+ Los <strong>Mapped Types</strong> nos permiten crear tipos basados en las propiedades de otro tipo. Podemos convertir todas las propiedades en opcionales, en solo lectura (<code>readonly</code>), o incluso cambiar sus nombres dinámicamente usando la cláusula <code>as</code> (Key Remapping). 
  </p>
  <p>
  En aplicaciones complejas de estado global (como Redux o Pinia en 2026), esto nos permite asegurar que los componentes solo puedan leer datos y que las mutaciones ocurran únicamente a través de canales autorizados, todo verificado matemáticamente por el lenguaje.
@@ -172,7 +176,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  El operador <strong>satisfies</strong> es una de las adiciones más subestimadas y potentes del lenguaje. Nos permite validar que un objeto cumple con un tipo sin "perder" la especificidad del valor original. 
  </p>
  <p>
- A diferencia de una declaración normal (`const x: Type`), `satisfies` nos deja mantener el tipo más estrecho posible, lo que significa que el IDE seguirá sabiendo que tu color es "red" (literal) y no solo "string" (genérico), permitiendo una precisión quirúrgica en la reutilización de constantes en toda tu aplicación.
+ A diferencia de una declaración normal (<code>const x: Type</code>), <code>satisfies</code> nos deja mantener el tipo más estrecho posible, lo que significa que el IDE seguirá sabiendo que tu color es "red" (literal) y no solo "string" (genérico), permitiendo una precisión quirúrgica en la reutilización de constantes en toda tu aplicación.
  </p>
 
  <h2 id="decorators" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -203,7 +207,7 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
  <ArrowUpCircle className="w-8 h-8 text-blue-600" /> 11. Performance: Diagnosticando el Compilador
  </h2>
  <p>
- ¿Tu VS Code se queda "pensando" en los tipos? Probablemente tengas un problema de recursividad excesiva o uniones gigantes. En 2026, los ingenieros senior usan las herramientas de diagnóstico integradas (`--generateTrace`) para identificar qué tipos están consumiendo más tiempo de CPU en el proceso de compilación, optimizando el "Type Health" de su base de código para mantener la productividad al máximo.
+ ¿Tu VS Code se queda "pensando" en los tipos? Probablemente tengas un problema de recursividad excesiva o uniones gigantes. En 2026, los ingenieros senior usan las herramientas de diagnóstico integradas (<code>--generateTrace</code>) para identificar qué tipos están consumiendo más tiempo de CPU en el proceso de compilación, optimizando el "Type Health" de su base de código para mantener la productividad al máximo.
  </p>
 
  <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -278,7 +282,23 @@ deleteUser(orderId); // TypeScript te PROTEGE aquí.`}
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">TypeScript Official Handbook</a></li>
+ <li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/overview.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">TypeScript Release Notes</a></li>
+ <li><a href="https://www.totaltypescript.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Total TypeScript – Type Transformations</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

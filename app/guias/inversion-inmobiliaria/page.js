@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Landmark, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Shield, TrendingUp, Home, PieChart, Coins, Briefcase, Activity, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Inversión Inmobiliaria: El Manual del Propietario Soberano (2026)",
- description: "La análisis completo sobre inversión en bienes raíces. Del apalancamiento estratégico a la tokenización y coliving. Más de 3,500 palabras de nivel experto.",
+ description: "El análisis completo sobre inversión en bienes raíces. Del apalancamiento estratégico a la tokenización y coliving. Guía paso a paso con ejemplos reales.",
  openGraph: {
  title: "Inversión Inmobiliaria: El Manual del Propietario Soberano (2026)",
  description: "Construye riqueza generacional con activos reales. Domina el arte del ladrillo con la guía más completa para inversores en 2026.",
@@ -22,7 +25,7 @@ export default function GuiaInversion() {
  description: 'Guía completa sobre inversión en bienes raíces, métricas financieras, apalancamiento, modelos de coliving y fiscalidad inmobiliaria.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-23', dateModified: '2026-05-23',
+ datePublished: '2026-05-23', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/inversion-inmobiliaria',
  };
 
@@ -42,7 +45,7 @@ export default function GuiaInversion() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Inversión <span className="text-emerald-600 text-glow">Inmobiliaria</span>: Elite Pass
+ Inversión <span className="text-emerald-600 text-glow">Inmobiliaria</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Home className="w-4 h-4 text-emerald-500" /> Real Estate Master</span>
@@ -53,7 +56,14 @@ export default function GuiaInversion() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Inversión Inmobiliaria" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/inmobiliaria.png" alt="Inversión Inmobiliaria" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-emerald-500 pl-8 bg-emerald-50 py-8 rounded-r-3xl pr-6">
  &quot;El alquiler se paga cada mes, la inflación sube cada año, pero el suelo es finito. Invertir en inmuebles no es una apuesta rápida; es la construcción de un portaaviones patrimonial. En 2026, el ladrillo sigue siendo la base de la riqueza física en un mundo digitalmente volátil.&quot;
  </p>
@@ -100,7 +110,7 @@ El inversor aficionado solo pregunta "¿cuánto me pagará el inquilino?". El ar
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>Cap Rate (Tasa de Capitalización):</strong> Es la rentabilidad de la propiedad si la pagaras íntegramente al contado. Es una métrica de la calidad intrínseca del activo.</li>
-  <li><strong>Cash-on-Cash Return:</strong> Es la métrica reina. Cuántos euros recibes limpios al año por cada euro que *realmente* ha salido de tu bolsillo. Si pones 20,000€ para un piso de 100,000€ y recibes 2,000€ limpios al año tras gastos e hipoteca, tu Cash-on-Cash es del 10%.</li>
+  <li><strong>Cash-on-Cash Return:</strong> Es la métrica reina. Cuántos euros recibes limpios al año por cada euro que <em>realmente</em> ha salido de tu bolsillo. Si pones 20,000€ para un piso de 100,000€ y recibes 2,000€ limpios al año tras gastos e hipoteca, tu Cash-on-Cash es del 10%.</li>
 </ul>
  <p>
  Invertir en inmobiliaria es un negocio de <strong>Flujo de Caja</strong>. Si la propiedad no genera efectivo positivo después de pagar todos los gastos (IBI, seguro, comunidad, reparaciones y letra del banco), no tienes una inversión; tienes un pasivo que consume tus recursos.
@@ -279,7 +289,25 @@ El miedo al impago paraliza a muchos, pero tiene solución técnica:
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Investor.gov – Real Estate Investment Basics</a></li>
+ <li><a href="https://www.oecd.org/en/data/datasets/housing-prices.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OECD – Housing Market Indicators</a></li>
+ <li><a href="https://clientebancario.bde.es/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Banco de España – Guía del Mercado Hipotecario</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-interes-compuesto" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Interés Compuesto
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="inversion-inmobiliaria" />
 
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

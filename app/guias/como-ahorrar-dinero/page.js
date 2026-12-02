@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { TrendingUp, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Lightbulb, Wallet, BarChart4, PiggyBank, HelpCircle, ArrowRight, ShieldCheck, Zap, Target, History, Activity, Compass, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Brain } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
@@ -6,7 +7,7 @@ import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Ahorro e Inversión: El Manual de la Libertad Financiera (2026)",
- description: "La análisis completo sobre ahorro y finanzas personales. Del dominio de la dopamina al interés compuesto y la automatización. Descubre todo lo que necesitas saber.",
+ description: "El análisis completo sobre ahorro y finanzas personales. Del dominio de la dopamina al interés compuesto y la automatización. Descubre todo lo que necesitas saber.",
  openGraph: {
  title: "Ahorro e Inversión: El Manual de la Libertad Financiera (2026)",
  description: "Deja de trabajar por dinero y haz que el dinero trabaje para ti. Domina tu capital hoy para ser libre mañana. La guía más completa de 2026.",
@@ -27,7 +28,7 @@ export default function GuiaAhorrar() {
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
  datePublished: '2026-03-31',
- dateModified: '2026-03-31',
+ dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/como-ahorrar-dinero',
  }
  ];
@@ -48,12 +49,12 @@ export default function GuiaAhorrar() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Ingeniería del <span className="text-emerald-600 text-glow">Ahorro</span>: Elite Pass
+ Ingeniería del <span className="text-emerald-600 text-glow">Ahorro</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Wallet className="w-4 h-4 text-emerald-500" /> Wealth Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Wallet className="w-4 h-4 text-emerald-500" /> Guía Financiera</span>
  
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-emerald-500" /> Nivel Avanzado</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-emerald-500" /> Enfoque Práctico</span>
  </div>
  </div>
  </div>
@@ -61,6 +62,12 @@ export default function GuiaAhorrar() {
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/ahorro.png" alt="Cómo Ahorrar Dinero" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-emerald-500 pl-8 bg-emerald-50 py-8 rounded-r-3xl pr-6">
  &quot;Ahorrar no es simplemente gastar menos; es comprar tu libertad futura un día a la vez. En 2026, el ahorro no se trata de privación o tacañería, sino de una optimización técnica de tus sistemas y el dominio absoluto de la dopamina del consumo impulsivo. Quien controla su ahorro, controla su destino.&quot;
  </p>
@@ -280,7 +287,23 @@ En un mundo de costes crecientes, la regla clásica necesita una actualización:
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.oecd.org/en/topics/financial-education.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OECD – Financial Literacy & Personal Finance</a></li>
+ <li><a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Consumer Financial Protection Bureau (CFPB) – Saving Guides</a></li>
+ <li><a href="https://www.finanzasparatodos.es/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Banco de España – Finanzas Para Todos</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-50-30-20" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Presupuesto 50/30/20
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
 
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

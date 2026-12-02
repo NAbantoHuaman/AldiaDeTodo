@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Brain, ChevronLeft, CheckCircle, Users, MessageCircle, Lightbulb, HeartHandshake, Eye, Target, Zap, HelpCircle, ArrowRight, BookOpen, Shield, Activity, Compass, Flame, Crown } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -22,7 +25,7 @@ export default function GuiaInteligencia() {
  description: 'Guía completa sobre inteligencia emocional, granularidad afectiva, comunicación no violenta y liderazgo resonante.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-23', dateModified: '2026-05-23',
+ datePublished: '2026-05-23', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/inteligencia-emocional',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaInteligencia() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Inteligencia Emocional" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/inteligencia.png" alt="Inteligencia Emocional" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-amber-500 pl-8 bg-amber-50 py-8 rounded-r-3xl pr-6">
  &quot;En un siglo dominado por la inteligencia artificial, tu única ventaja competitiva real es tu inteligencia humana: la capacidad de sentir, empatizar y orquestar el complejo flujo de las emociones sociales.&quot;
  </p>
@@ -208,7 +215,25 @@ La mayoría de los problemas de salud mental modernos vienen de un exceso de Roj
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.ycei.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Yale Center for Emotional Intelligence (RULER)</a></li>
+ <li><a href="https://www.apa.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Emotional Intelligence Overview</a></li>
+ <li><a href="https://hbr.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Emotional Intelligence</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="inteligencia-emocional" />
 
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

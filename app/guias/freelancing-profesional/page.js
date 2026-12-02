@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Briefcase, DollarSign, Users, Clock, Target, Rocket, ArrowRight, CheckCircle, BarChart3, FileText } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Freelancing Profesional: Guía para Construir tu Carrera Independiente | AldiaDeTodo',
+ title: 'Freelancing Profesional: Guía para Construir tu Carrera Independiente',
  description: 'Guía completa para iniciar y escalar una carrera freelance exitosa. Encuentra clientes, fija precios justos, gestiona tus finanzas y construye una reputación sólida como profesional independiente.',
  keywords: ['freelancing', 'trabajo independiente', 'freelancer', 'conseguir clientes', 'precios freelance', 'carrera independiente'],
  openGraph: {
@@ -21,7 +24,7 @@ export default function GuiaFreelancingProfesional() {
  headline: 'Freelancing Profesional: Guía para Construir tu Carrera Independiente',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/freelancing-profesional',
  };
 
@@ -68,7 +71,11 @@ export default function GuiaFreelancingProfesional() {
  </div>
  </nav>
 
+ <Breadcrumbs title="Freelancing Profesional" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/emprendimiento.png" alt="Freelancing Profesional" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
 
  <section id="realidad">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Briefcase className="w-7 h-7 text-emerald-500" /> La realidad del freelancing en 2026</h2>
@@ -173,7 +180,25 @@ export default function GuiaFreelancingProfesional() {
 
  </div>
 
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.sba.gov/business-guide" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">SBA – Independent Contractor & Freelance Planning</a></li>
+ <li><a href="https://www.oecd.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OECD – Self-Employment and Platform Work</a></li>
+ <li><a href="https://hbr.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Managing Yourself as a Freelancer</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-tarifa-freelance" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Tarifa Freelance por Hora
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="freelancing-profesional" />
 
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

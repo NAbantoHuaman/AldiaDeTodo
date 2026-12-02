@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Target, ChevronLeft, BookOpen, AlertTriangle, Infinity, CircleDollarSign, HelpingHand, ArrowRight, LineChart, CandlestickChart, PieChart, TrendingUp, Landmark, CheckCircle, HelpCircle, Brain, Globe, Shield, Activity, BarChart3, Footprints, Wind, Trophy, Heart, ShieldAlert, Scale, Calculator, Zap } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Inversión en ETFs y Bolsa: El Manual de la Riqueza Generacional (2026)",
- description: "La análisis completo sobre inversión indexada y ETFs. De la teoría de carteras a la optimización fiscal y Smart Beta. Más de 3,500 palabras de nivel experto.",
+ description: "El análisis completo sobre inversión indexada y ETFs. De la teoría de carteras a la optimización fiscal y Smart Beta. Guía paso a paso con ejemplos reales.",
  openGraph: {
  title: "Inversión en ETFs y Bolsa: El Manual de la Riqueza Generacional (2026)",
  description: "No intentes ganar al mercado, sé el mercado. Construye un patrimonio indestructible con los principios de los Bogleheads y la ingeniería financiera moderna.",
@@ -22,7 +25,7 @@ export default function GuiaETFs() {
  description: 'Guía completa sobre inversión indexada, ETFs, teoría de carteras, Smart Beta y gestión de activos para el largo plazo.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-04-29',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/inversion-etfs-bolsa',
  };
 
@@ -42,7 +45,7 @@ export default function GuiaETFs() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Inversión en <span className="text-emerald-600 text-glow">ETFs & Bolsa</span>: Elite Pass
+ Inversión en <span className="text-emerald-600 text-glow">ETFs & Bolsa</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><PieChart className="w-4 h-4 text-emerald-500" /> Portfolio Architect</span>
@@ -53,7 +56,14 @@ export default function GuiaETFs() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Inversión Mínima: ETFs y Fondos" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/etfs.png" alt="Inversión Mínima: ETFs y Fondos" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-emerald-500 pl-8 bg-emerald-50 py-8 rounded-r-3xl pr-6">
  &quot;No busques la aguja en el pajar; simplemente compra el pajar completo. En 2026, la inversión indexada no es solo una estrategia financiera; es la única defensa matemática contra la inflación, la ineficiencia de la gestión activa y la volatilidad emocional que destruye patrimonios. La riqueza real no se gana adivinando el futuro, sino poseyendo el presente global.&quot;
  </p>
@@ -278,7 +288,25 @@ En 2026, la transparencia es total, y no hay excusa para pagar de más por un pr
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-1" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Investor.gov (SEC) – Exchange-Traded Funds (ETFs)</a></li>
+ <li><a href="https://www.bogleheads.org/wiki/Getting_started" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Bogleheads Wiki – Index Investing Basics</a></li>
+ <li><a href="https://www.cnmv.es/portal/inversor/Indice.aspx" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CNMV – Educación Financiera sobre Inversión</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-interes-compuesto" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Interés Compuesto
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="inversion-etfs-bolsa" />
 
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

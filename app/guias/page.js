@@ -6,11 +6,11 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: "Guías — AldiaDeTodo",
-  description: "Explora nuestras guías completas y gratuitas sobre crecimiento personal, productividad, finanzas y tecnología. Aprende paso a paso con los expertos de AldiaDeTodo.",
+  title: "Guías Prácticas",
+  description: "Explora nuestras guías completas y gratuitas sobre crecimiento personal, productividad, finanzas, bienestar y tecnología.",
   openGraph: {
-    title: "Guías — AldiaDeTodo",
-    description: "Artículos educativos masivos sobre desarrollo, arquitectura, salud y crecimiento personal.",
+    title: "Guías Prácticas | AldiaDeTodo",
+    description: "Guías educativas paso a paso sobre programación, finanzas personales, salud y crecimiento personal.",
     url: "https://aldiadetodo.com/guias",
     type: "website",
   },
@@ -152,9 +152,12 @@ export default function GuiasIndexPage() {
           <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-8 font-outfit">
             Centro de<span className="text-indigo-500 text-glow"> Conocimiento</span>
           </h1>
-          <p className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
-            Domina el futuro con nuestras guías expertas. De programación avanzada a bienestar integral.
+          <p className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium mb-8">
+            Aprende paso a paso con nuestras guías prácticas sobre tecnología, finanzas personales, productividad y bienestar.
           </p>
+          <Link href="/herramientas" className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition shadow-lg">
+            Probar Herramientas Interactivas <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
@@ -231,9 +234,9 @@ export default function GuiasIndexPage() {
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
           <h2 className="text-2xl md:text-3xl font-black font-outfit mb-4">¿Quieres más contenido como este?</h2>
           <p className="text-slate-400 mb-8 max-w-lg mx-auto">
-            Publicamos nuevas guías y artículos originales cada semana. Suscríbete a nuestro newsletter para no perderte nada.
+            Publicamos nuevas guías, herramientas y artículos prácticos continuamente. Suscríbete a nuestro newsletter para enterarte primero.
           </p>
-          <Link href="/contacto" className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-400 hover:text-white transition-all shadow-xl">
+          <Link href="/#newsletter" className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-400 hover:text-white transition-all shadow-xl">
             Suscribirme <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

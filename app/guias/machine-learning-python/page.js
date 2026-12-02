@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Cpu, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Binary, Database, Activity, Code, Target, History, Scale, ShieldCheck, Heart, Footprints, Wind, Trophy } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Machine Learning Maestro: El Manual de la Inteligencia de Datos (2026)",
- description: "La manual práctico sobre Machine Learning con Python. De las matemáticas del gradiente al Deep Learning y MLOps. Más de 3,500 palabras de nivel experto.",
+ description: "El manual práctico sobre Machine Learning con Python. De las matemáticas del gradiente al Deep Learning y MLOps. Guía paso a paso con ejemplos reales.",
  openGraph: {
  title: "Machine Learning Maestro: El Manual de la Inteligencia de Datos (2026)",
  description: "No es magia; es estadística a escala planetaria. Domina la ciencia de los datos con esta guía definitiva.",
@@ -22,7 +25,7 @@ export default function GuiaML() {
  description: 'Guía completa sobre aprendizaje automático, procesamiento de datos, matemáticas para ML, arquitecturas neuronales y ciclo de vida MLOps.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-03', dateModified: '2026-05-03',
+ datePublished: '2026-05-03', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/machine-learning-python',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaML() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Machine Learning 101" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/ml.png" alt="Machine Learning 101" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-teal-500 pl-8 bg-teal-50 py-8 rounded-r-3xl pr-6">
  &quot;El Machine Learning no es solo el futuro del software; es la única forma en que el software podrá manejar la complejidad de un mundo inundado de datos. En 2026, si tu código no aprende, tu código está muerto. La diferencia entre un programador y un ingeniero de Machine Learning es la capacidad de pasar de la lógica determinista a la inferencia probabilística. Bienvenido al corazón de la IA.&quot;
  </p>
@@ -264,7 +271,45 @@ Cada tipo de dato requiere una estructura diferente.
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Pipeline Sin Fuga de Datos en scikit-learn</h2>
+  <p>Encapsular el escalado y el modelo dentro de un <code>Pipeline</code> evita contaminar el conjunto de validación con estadísticas del entrenamiento:</p>
+  <pre><code>{`from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+modelo.fit(X_train, y_train)
+pred = modelo.predict(X_test)
+print(classification_report(y_test, pred))`}</code></pre>
+</section>
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">scikit-learn User Guide</a></li>
+ <li><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">PyTorch Official Tutorials</a></li>
+ <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Google Machine Learning Crash Course</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="machine-learning-python" />
 
  <div className="bg-teal-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Rocket, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Smartphone, Sparkles, Layout, Code, Monitor, Activity, ShieldCheck, History, ShieldAlert, Heart, Footprints, Wind, Trophy } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Flutter Pro: El Manual del Maestro Multiplataforma (2026)",
- description: "La exploración profunda sobre Flutter y Dart. Del motor Impeller a arquitecturas Clean y despliegue corporativo. Más de 3,500 palabras de ingeniería móvil.",
+ description: "La exploración profunda sobre Flutter y Dart. Del motor Impeller a arquitecturas Clean y despliegue corporativo. Más de Guía práctica completa. de ingeniería móvil.",
  openGraph: {
  title: "Flutter Pro: El Manual del Maestro Multiplataforma (2026)",
  description: "Pinta cada píxel con la precisión de un artesano. Domina el framework de UI líder en el mundo con esta guía definitiva.",
@@ -22,7 +25,7 @@ export default function GuiaFlutter() {
  description: 'Guía completa sobre el desarrollo móvil y multiplataforma usando Flutter, Dart 4.0, Impeller y arquitecturas reactivas avanzadas.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-03-30', dateModified: '2026-03-30',
+ datePublished: '2026-03-30', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/flutter-pro',
  };
 
@@ -45,7 +48,7 @@ export default function GuiaFlutter() {
  Flutter <span className="text-blue-600 text-glow">Pro</span> Maestro
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-blue-500" /> Mobile Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-blue-500" /> Guía Móvil</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-blue-500" /> Guía Práctica</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaFlutter() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Flutter Multiplataforma" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/flutter.png" alt="Flutter Multiplataforma" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;Flutter ha cambiado la conversación de la programación móvil. Ya no preguntamos '¿es nativo?', preguntamos '¿es fluido, hermoso y mantenible?'. En 2026, pintar cada píxel con total control es la libertad definitiva para un desarrollador. No estamos construyendo aplicaciones; estamos diseñando experiencias que fluyen a través de cualquier pantalla, desde el reloj en tu muñeca hasta el panel de control de un centro de datos.&quot;
  </p>
@@ -114,7 +121,7 @@ Flutter no renderiza widgets; renderiza píxeles. Para lograrlo, orquesta tres �
   <li><strong>RenderObject Tree:</strong> El trabajador que calcula geometrías y dibuja realmente en pantalla.</li>
 </ul>
  <p>
- Entender que el `Widget` es inmutable y ligero, mientras que el `Element` es persistente, es la clave para una optimización de memoria real. Un arquitecto senior sabe cuándo usar `const` constructores para que Flutter ignore partes enteras del árbol durante la reconstrucción, ahorrando ciclos de CPU valiosos en cada frame.
+ Entender que el <code>Widget</code> es inmutable y ligero, mientras que el <code>Element</code> es persistente, es la clave para una optimización de memoria real. Un arquitecto senior sabe cuándo usar <code>const</code> constructores para que Flutter ignore partes enteras del árbol durante la reconstrucción, ahorrando ciclos de CPU valiosos en cada frame.
  </p>
 
  <h2 id="state" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -136,7 +143,7 @@ La gestión de estado ha evolucionado hacia la simplicidad asertiva.
  <Code className="w-8 h-8 text-blue-600" /> 4. Dart 4.0: Macros y la Muerte del Boilerplate
  </h2>
  <p>
- Dart 4.0 ha traído la característica más esperada: <strong>Metaprogramación Nativa con Macros</strong>. Se acabaron los días de esperar a que `build_runner` generara miles de líneas de código para serialización JSON. Ahora, las macros generan ese código de forma instantánea e invisible durante la compilación.
+ Dart 4.0 ha traído la característica más esperada: <strong>Metaprogramación Nativa con Macros</strong>. Se acabaron los días de esperar a que <code>build_runner</code> generara miles de líneas de código para serialización JSON. Ahora, las macros generan ese código de forma instantánea e invisible durante la compilación.
  </p>
  <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-cyan-300 leading-relaxed">
  <pre>
@@ -150,7 +157,7 @@ class Product {
  </pre>
  </div>
  <p>
- Esto permite que los proyectos de Flutter sean mucho más limpios, rápidos de compilar y, sobre todo, mucho más fáciles de mantener al eliminar la dependencia de archivos generados `.g.dart` que solían ensuciar los repositorios.
+ Esto permite que los proyectos de Flutter sean mucho más limpios, rápidos de compilar y, sobre todo, mucho más fáciles de mantener al eliminar la dependencia de archivos generados <code>.g.dart</code> que solían ensuciar los repositorios.
  </p>
 
  <h2 id="animations" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -265,7 +272,25 @@ class Product {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://docs.flutter.dev/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Flutter Official Documentation</a></li>
+ <li><a href="https://dart.dev/language" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Dart Language Tour</a></li>
+ <li><a href="https://docs.flutter.dev/perf/best-practices" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Flutter Performance Best Practices</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="flutter-pro" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -281,7 +306,7 @@ class Product {
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-blue-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Layout className="w-4 h-4" /> UI Logic Mastery</span>
+ <span className="flex items-center gap-2"><Layout className="w-4 h-4" /> UI Dominio de la Lógica</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> Wasm Ready</span>
  </div>
  </div>

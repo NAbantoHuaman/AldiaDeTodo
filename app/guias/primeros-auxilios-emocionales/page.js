@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, Brain, Shield, Zap, Sun, Moon, Sparkles, ArrowRight, CheckCircle, AlertTriangle } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Primeros Auxilios Emocionales: Guía Práctica para Crisis Internas | AldiaDeTodo',
+ title: 'Primeros Auxilios Emocionales: Guía Práctica para Crisis Internas',
  description: 'Aprende técnicas basadas en evidencia para manejar ataques de ansiedad, episodios depresivos, crisis de pánico y sobrecarga emocional. Herramientas prácticas para cuando necesitas ayuda ahora.',
  keywords: ['primeros auxilios emocionales', 'crisis de ansiedad', 'ataque de pánico', 'manejo del estrés', 'salud mental', 'regulación emocional'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function GuiaPrimerosAuxiliosEmocionales() {
  description: 'Técnicas basadas en evidencia para manejar crisis emocionales de manera inmediata y efectiva.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/primeros-auxilios-emocionales',
  };
 
@@ -73,7 +76,14 @@ export default function GuiaPrimerosAuxiliosEmocionales() {
  </div>
  </nav>
 
+ <Breadcrumbs title="Primeros Auxilios Emocionales" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/bienestar.png" alt="Primeros Auxilios Emocionales" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
 
  <section id="que-son">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Heart className="w-7 h-7 text-pink-500" /> ¿Qué son los primeros auxilios emocionales?</h2>
@@ -187,7 +197,25 @@ export default function GuiaPrimerosAuxiliosEmocionales() {
 
  </div>
 
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.who.int/publications/i/item/9789241548205" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">WHO – Psychological First Aid Guide</a></li>
+ <li><a href="https://www.apa.org/topics/anxiety" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Managing Acute Stress and Anxiety</a></li>
+ <li><a href="https://www.nimh.nih.gov/health/find-help" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIMH – Help for Mental Illnesses</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="primeros-auxilios-emocionales" />
 
  <div className="bg-pink-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Shield, Lock, Eye, AlertTriangle, CheckCircle, Fingerprint, Wifi, ArrowRight, ShieldCheck, Smartphone } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Ciberseguridad Personal: Protege tu Vida Digital en 2026 | AldiaDeTodo',
+ title: 'Ciberseguridad Personal: Protege tu Vida Digital en 2026',
  description: 'Guía completa y práctica de ciberseguridad para personas no técnicas. Aprende a proteger tus contraseñas, datos bancarios, privacidad y dispositivos contra las amenazas digitales más comunes de 2026.',
  keywords: ['ciberseguridad personal', 'proteger contraseñas', 'privacidad digital', 'seguridad en internet', 'phishing', 'estafas online'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function GuiaCiberseguridadPersonal() {
  description: 'Guía práctica de ciberseguridad para personas no técnicas. Contraseñas, phishing, VPN, autenticación y más.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/ciberseguridad-personal',
  };
 
@@ -77,7 +80,11 @@ export default function GuiaCiberseguridadPersonal() {
  </div>
  </nav>
 
+ <Breadcrumbs title="Ciberseguridad Personal" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/seguridad.png" alt="Ciberseguridad Personal" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
 
  <section id="amenazas">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><AlertTriangle className="w-7 h-7 text-red-500" /> Las amenazas reales de 2026</h2>
@@ -181,7 +188,25 @@ export default function GuiaCiberseguridadPersonal() {
  </div>
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://pages.nist.gov/800-63-4/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIST Digital Identity Guidelines (SP 800-63B)</a></li>
+ <li><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CISA – Secure Our World Cybersecurity Tips</a></li>
+ <li><a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">FIDO Alliance – Passkeys Overview</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/generador-contrasenas" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Generador de Contraseñas Seguras
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="ciberseguridad-personal" />
 
  {/* CTA */}
  <div className="bg-red-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">

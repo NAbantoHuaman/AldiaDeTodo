@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calculator, ArrowRight, FileText, PiggyBank, Landmark, ShieldCheck } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Gestión de Impuestos para Freelancers | AldiaDeTodo',
+ title: 'Gestión de Impuestos para Freelancers',
  description: 'Deja de perder dinero en multas y aprende a gestionar tus impuestos como profesional independiente. Deducciones, facturación y legalidad fiscal.',
  keywords: ['impuestos', 'freelance', 'finanzas', 'autónomo', 'deducciones', 'contabilidad'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function Guia() {
  description: 'Guía de finanzas e impuestos para autónomos e independientes.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/impuestos-freelance',
  };
 
@@ -45,7 +48,14 @@ export default function Guia() {
  </header>
 
  <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
+ <Breadcrumbs title="Gestión de Impuestos Freelance" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/impuestos.png" alt="Gestión de Impuestos Freelance" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <section id="terror" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><ShieldCheck className="w-7 h-7 text-orange-500" /> Venciendo el Terror Fiscal de Independiente</h2>
  <p>La transición de ser un empleado en planilla corporativa a ser un trabajador independiente (freelancer o consultor) conlleva un shock brutal que nadie te advierte: la ilusión óptica del salario bruto. Cuando un cliente te paga 5,000 dólares por un proyecto completo, tu instinto natural de ex-empleado es mirar tu cuenta bancaria, sentirte rico de repente y creer que esos 5,000 dólares te pertenecen íntegramente. <strong>Ese es el error novato más peligroso, costoso y común que quiebra negocios unipersonales en el primer año.</strong></p>
@@ -70,7 +80,25 @@ export default function Guia() {
  </section>
  </div>
 
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">IRS – Self-Employed Individuals Tax Center (Referencia general)</a></li>
+ <li><a href="https://sede.agenciatributaria.gob.es/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Agencia Tributaria (España) – Autónomos</a></li>
+ <li><a href="https://www.sat.gob.mx/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">SAT (México) – Régimen Simplificado de Confianza</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-tarifa-freelance" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Tarifa Freelance por Hora
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="impuestos-freelance" />
  </div>
  </article>
  );

@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Sparkles, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Layers, Globe, MessageSquare, Target, History, Scale, Eye, Footprints, Wind, Trophy, Binary, Activity, ShieldCheck, Heart } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "IA Generativa Maestra: El Manual de la Civilización Cognitiva (2026)",
- description: "La guía paso a paso sobre LLMs, Agentes Autónomos y arquitecturas RAG. De Transformers a la AGI. Más de 3,500 palabras de sabiduría de vanguardia.",
+ description: "La guía paso a paso sobre LLMs, Agentes Autónomos y arquitecturas RAG. De Transformers a la AGI. Guía paso a paso con enfoque práctico. de vanguardia.",
  openGraph: {
  title: "IA Generativa Maestra: El Manual de la Civilización Cognitiva (2026)",
  description: "No es una herramienta; es el núcleo del futuro. Domina la orquestación de inteligencia con esta guía definitiva.",
@@ -22,7 +25,7 @@ export default function GuiaIA() {
  description: 'Guía completa sobre Inteligencia Artificial Generativa, Large Language Models (LLMs), arquitecturas RAG, Agentes y ética de la alineación.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-03', dateModified: '2026-05-03',
+ datePublished: '2026-05-03', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/ia-generativa-llm',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaIA() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="IA Generativa para Devs" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/ia.png" alt="IA Generativa para Devs" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-violet-500 pl-8 bg-violet-50 py-8 rounded-r-3xl pr-6">
  &quot;La Inteligencia Artificial Generativa no es el fin del trabajo humano, es el fin de las tareas mundanas. Por primera vez en la historia, hemos logrado externalizar no solo la fuerza física y el cálculo matemático, sino el razonamiento simbólico. En 2026, si no estás orquestando inteligencia, estás siendo orquestado por ella. No aprendas a usar la IA; aprende a diseñar ecosistemas cognitivos.&quot;
  </p>
@@ -272,7 +279,41 @@ export default function GuiaIA() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Llamada Estructurada a un LLM con Esquema JSON</h2>
+  <p>En producción nunca confíes en texto libre sin validar; solicita salida JSON estructurada y valídala antes de usarla en tu aplicación:</p>
+  <pre><code>{`const response = await fetch('https://api.tu-proveedor.example/v1/responses', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.API_KEY },
+  body: JSON.stringify({
+    model: 'llm-standard',
+    input: 'Resume en 3 puntos los riesgos de seguridad en APIs REST.',
+    response_format: { type: 'json_object' }
+  })
+});
+const data = await response.json();`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OpenAI Platform – Prompt & API Guides</a></li>
+ <li><a href="https://docs.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Anthropic Documentation – Building Effective Agents</a></li>
+ <li><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Google Gemini API Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="ia-generativa-llm" />
 
  <div className="bg-violet-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -288,7 +329,7 @@ export default function GuiaIA() {
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-violet-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Sparkles className="w-4 h-4" /> Cognitive Architect</span>
+ <span className="flex items-center gap-2"><Sparkles className="w-4 h-4" /> Guía de Aprendizaje</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> AI Ready 2026</span>
  </div>
  </div>

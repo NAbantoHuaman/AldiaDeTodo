@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Boxes, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Layers, Share2, Binary, Database, ShieldCheck, Globe, Activity, ShieldAlert, Key, Footprints, Wind, Trophy, RefreshCw, Scale, Microchip, Microscope, History, Gauge, FastForward, Heart, HardDrive, Sparkles, Shield, Server } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Arquitectura NoSQL Maestra: Sistemas Distribuidos a Escala Planetaria (2026)",
- description: "La guía detallada sobre bases de datos NoSQL y sistemas distribuidos. De CAP y Raft a bases vectoriales para IA. +4,500 palabras de ingeniería real.",
+ description: "La guía detallada sobre bases de datos NoSQL y sistemas distribuidos. De CAP y Raft a bases vectoriales para IA. Guía práctica completa. de ingeniería real.",
  openGraph: {
  title: "Arquitectura NoSQL Maestra: Sistemas Distribuidos a Escala Planetaria (2026)",
  description: "No es solo guardar datos; es el arte de la escalabilidad masiva. Domina la persistencia políglota con esta guía definitiva.",
@@ -23,7 +25,7 @@ export default function GuiaNoSQL() {
  description: 'Guía completa sobre bases de datos no relacionales, algoritmos de consenso, teorema PACELC y arquitectura de sistemas distribuidos.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-27', dateModified: '2026-05-27',
+ datePublished: '2026-05-27', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/arquitectura-nosql',
  };
 
@@ -46,15 +48,19 @@ export default function GuiaNoSQL() {
  Arquitectura <span className="text-emerald-600 text-glow">NoSQL</span> Planetaria
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Share2 className="w-4 h-4 text-emerald-500" /> Planet-Scale Data Architecture</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-emerald-500" /> +4,500 Palabras</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Share2 className="w-4 h-4 text-emerald-500" /> Planet-Arquitectura de Datos</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-emerald-500" /> Guía práctica completa.</span>
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-emerald-500" /> Guía Completa</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Bases de Datos NoSQL" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/nosql.png" alt="Bases de Datos NoSQL" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-emerald-500 pl-8 bg-emerald-50 py-8 rounded-r-3xl pr-6">
  &quot;En los sistemas distribuidos, la red es un entorno hostil y la latencia es la ley física inquebrantable. El movimiento NoSQL no nació como una alternativa estética al SQL, sino como una respuesta evolutiva de la infraestructura ante los límites físicos infranqueables de un solo servidor. En el momento en que tus datos deben vivir en más de una máquina, las leyes de la termodinámica de la información te obligan a tomar decisiones imposibles. Bienvenido al complejo arte de la persistencia políglota y la alta disponibilidad planetaria.&quot;
  </p>
@@ -368,7 +374,48 @@ En 2026, ya no elegimos "una única base de datos" para toda la empresa. Elegimo
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Modelado por Patrón de Acceso (MongoDB + Redis TTL)</h2>
+  <p>En NoSQL el diseño sigue a las consultas reales. Un documento de pedido embebe el snapshot de precios, mientras Redis cachea lecturas frecuentes con expiración automática:</p>
+  <pre><code>{`// Documento embebido en MongoDB (evita JOINs para historial inmutable)
+{
+  "_id": "ord_94821",
+  "usuarioId": "usr_102",
+  "estado": "confirmado",
+  "items": [
+    { "sku": "PRO-2026", "nombre": "Plan Anual", "precioUnitario": 99.00, "cantidad": 1 }
+  ],
+  "total": 99.00,
+  "creadoEn": "2026-12-01T15:00:00Z"
+}
+
+// Patrón Cache-Aside en Redis (Node.js)
+const cached = await redis.get("catalogo:destacados");
+if (cached) return JSON.parse(cached);
+const datos = await db.collection("productos").find({ destacado: true }).toArray();
+await redis.set("catalogo:destacados", JSON.stringify(datos), { EX: 300 });`}</code></pre>
+</section>
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MongoDB Data Modeling Documentation</a></li>
+ <li><a href="https://redis.io/docs/latest/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Redis Documentation – Data Types & Caching</a></li>
+ <li><a href="https://martinfowler.com/nosql.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Martin Fowler – NoSQL Distilled Overview</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="arquitectura-nosql" />
 
  <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -384,7 +431,7 @@ En 2026, ya no elegimos "una única base de datos" para toda la empresa. Elegimo
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-emerald-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Systems Architect</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Guía de Sistemas</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

@@ -32,9 +32,9 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Inicio", path: "/" },
+    { name: "Herramientas", path: "/herramientas" },
     { name: "Guías", path: "/guias" },
     { name: "Artículos", path: "/articulos" },
-    { name: "Categorías", path: "/categoria" },
     { name: "Nosotros", path: "/acerca" },
     { name: "Contacto", path: "/contacto" },
   ];

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Database, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Layers, Binary, Target, History, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Calculator, BarChart3, Activity } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
@@ -6,7 +7,7 @@ import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "SQL Moderno Maestro: El Manual de la Verdad de Datos (2026)",
- description: "La recorrido a fondo sobre SQL avanzado y PostgreSQL. De Window Functions y CTEs recursivas a índices GIN/BRIN, MVCC y vectores de IA. +3,500 palabras.",
+ description: "La recorrido a fondo sobre SQL avanzado y PostgreSQL. De Window Functions y CTEs recursivas a índices GIN/BRIN, MVCC y vectores de IA. Guía práctica completa.",
  openGraph: {
  title: "SQL Moderno Maestro: El Manual de la Verdad de Datos (2026)",
  description: "Domina el lenguaje universal de los datos. Construye arquitecturas relacionales indestructibles y optimiza consultas a escala planetaria.",
@@ -27,7 +28,7 @@ export default function GuiaSQL() {
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
  datePublished: '2026-04-25',
- dateModified: '2026-04-25',
+ dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/sql-avanzado',
  }
  ];
@@ -48,7 +49,7 @@ export default function GuiaSQL() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- SQL <span className="text-blue-600 text-glow">Maestro</span>: Elite Pass
+ SQL <span className="text-blue-600 text-glow">Maestro</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-blue-500" /> Database Architect</span>
@@ -61,12 +62,15 @@ export default function GuiaSQL() {
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/sql.png" alt="SQL Moderno Avanzado" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;En un mundo obsesionado con lo nuevo, el SQL sigue siendo la herramienta más potente y estable para gestionar la verdad de los datos. No se trata solo de consultar filas; se trata de diseñar la estructura misma de la realidad digital y optimizar el acceso al conocimiento a escala planetaria.&quot;
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- A pesar del auge de las bases de datos NoSQL, el modelo relacional y el estándar SQL han demostrado ser increíblemente resistentes, evolucionando para absorber lo mejor del mundo NoSQL y más allá. En 2026, <strong>PostgreSQL</strong> se ha consolidado como el estándar de facto de la industria debido a su extensibilidad masiva, fiabilidad ACID innegociable y soporte para tipos de datos de vanguardia (JSONB, Vectores para IA, HSTORE). Esta guía exhaustiva no te enseñará solo a hacer un `JOIN`; te enseñará a pensar como el <strong>Query Planner</strong>, a dominar el <strong>MVCC</strong> (Multi-Version Concurrency Control), a diseñar índices avanzados como <strong>GIN</strong> y <strong>BRIN</strong>, y a construir infraestructuras de datos distribuidas capaces de escalar hasta petabytes con integridad absoluta. 
+ A pesar del auge de las bases de datos NoSQL, el modelo relacional y el estándar SQL han demostrado ser increíblemente resistentes, evolucionando para absorber lo mejor del mundo NoSQL y más allá. En 2026, <strong>PostgreSQL</strong> se ha consolidado como el estándar de facto de la industria debido a su extensibilidad masiva, fiabilidad ACID innegociable y soporte para tipos de datos de vanguardia (JSONB, Vectores para IA, HSTORE). Esta guía exhaustiva no te enseñará solo a hacer un <code>JOIN</code>; te enseñará a pensar como el <strong>Query Planner</strong>, a dominar el <strong>MVCC</strong> (Multi-Version Concurrency Control), a diseñar índices avanzados como <strong>GIN</strong> y <strong>BRIN</strong>, y a construir infraestructuras de datos distribuidas capaces de escalar hasta petabytes con integridad absoluta. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -106,21 +110,21 @@ export default function GuiaSQL() {
  Un mal diseño de base de datos es una hipoteca técnica que pagarás con intereses durante años. El dogma clásico de la <strong>3ª Forma Normal (3NF)</strong> sigue siendo vital para evitar anomalías de inserción, pero en 2026, el arquitecto senior sabe cuándo <strong>desnormalizar intencionadamente</strong> para ganar velocidad en lecturas críticas. 
  </p>
  <p>
- Usa tipos de datos nativos adecuados: `JSONB` para esquemas flexibles, `NUMERIC` para dinero (nunca float), y `TSTZ` para fechas con zona horaria. Una base de datos que "entiende" tus datos es una base de datos que puede optimizarlos por ti. La integridad referencial no es una carga; es tu última línea de defensa contra el caos.
+ Usa tipos de datos nativos adecuados: <code>JSONB</code> para esquemas flexibles, <code>NUMERIC</code> para dinero (nunca float), y <code>TSTZ</code> para fechas con zona horaria. Una base de datos que "entiende" tus datos es una base de datos que puede optimizarlos por ti. La integridad referencial no es una carga; es tu última línea de defensa contra el caos.
  </p>
 
  <h2 id="planner" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Cpu className="w-8 h-8 text-blue-600" /> 2. El Query Planner: Cómo Piensa PostgreSQL
  </h2>
  <p>
-SQL es declarativo: tú dices qué quieres, no cómo obtenerlo. El motor de PostgreSQL utiliza un optimizador basado en costos para transformar tu consulta en un plan de ejecución. Como experto, debes dominar `EXPLAIN ANALYZE`.
+SQL es declarativo: tú dices qué quieres, no cómo obtenerlo. El motor de PostgreSQL utiliza un optimizador basado en costos para transformar tu consulta en un plan de ejecución. Como experto, debes dominar <code>EXPLAIN ANALYZE</code>.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>Seq Scan vs Index Scan:</strong> Por qué la DB prefiere leer toda la tabla si la selectividad es baja.</li>
   <li><strong>Nested Loop vs Hash Join:</strong> El planner elige el algoritmo de unión basándose en las estadísticas de las tablas.</li>
 </ul>
  <p>
- Entender las estadísticas (`ANALYZE`) y los "planner hints" es crucial para evitar que una consulta sencilla se convierta en una pesadilla que sature la CPU de tu servidor en producción.
+ Entender las estadísticas (<code>ANALYZE</code>) y los "planner hints" es crucial para evitar que una consulta sencilla se convierta en una pesadilla que sature la CPU de tu servidor en producción.
  </p>
 
  <h2 id="indexing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -132,7 +136,7 @@ El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>GIN (Generalized Inverted Index):</strong> El rey para buscar dentro de documentos JSONB o campos de texto completo.</li>
   <li><strong>BRIN (Block Range Index):</strong> Diseñado para tablas masivas de billones de filas ordenadas cronológicamente; ocupa mil veces menos espacio que un B-Tree tradicional.</li>
-  <li><strong>Índices Parciales:</strong> `CREATE INDEX ... WHERE active = true`. No indexar datos irrelevantes ahorra memoria y acelera cada inserción.</li>
+  <li><strong>Índices Parciales:</strong> <code>CREATE INDEX ... WHERE active = true</code>. No indexar datos irrelevantes ahorra memoria y acelera cada inserción.</li>
 </ul>
  <p>
  Dominar la elección del método de indexación es lo que separa a un desarrollador de un Arquitecto de Datos.
@@ -145,14 +149,14 @@ El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
  ¿Cómo pueden mil usuarios leer y escribir la misma tabla sin bloquearse mutuamente? Gracias al <strong>Multi-Version Concurrency Control (MVCC)</strong>. En PostgreSQL, una actualización no sobreescribe la fila antigua; crea una nueva versión con un sello de tiempo superior. 
  </p>
  <p>
- Entender los niveles de aislamiento (`Read Committed`, `Repeatable Read`, `Serializable`) es vital para prevenir errores catastróficos como el "Write Skew" en aplicaciones financieras o de reserva de stock. En la DB vive la verdad, y la transacción es su guardiana.
+ Entender los niveles de aislamiento (<code>Read Committed</code>, <code>Repeatable Read</code>, <code>Serializable</code>) es vital para prevenir errores catastróficos como el "Write Skew" en aplicaciones financieras o de reserva de stock. En la DB vive la verdad, y la transacción es su guardiana.
  </p>
 
  <h2 id="window" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <BarChart3 className="w-8 h-8 text-blue-600" /> 5. Window Functions: Analítica Total en SQL Nativo
  </h2>
  <p>
- ¿Necesitas calcular medias móviles, cambios porcentuales entre filas o ránkings de ventas por categoría? Las <strong>Window Functions</strong> (`OVER`, `PARTITION BY`, `LEAD`, `LAG`) permiten realizar cálculos agregados sin colapsar el set de resultados en un `GROUP BY`. 
+ ¿Necesitas calcular medias móviles, cambios porcentuales entre filas o ránkings de ventas por categoría? Las <strong>Window Functions</strong> (<code>OVER</code>, <code>PARTITION BY</code>, <code>LEAD</code>, <code>LAG</code>) permiten realizar cálculos agregados sin colapsar el set de resultados en un <code>GROUP BY</code>. 
  </p>
  <p>
  Es la herramienta analítica más potente del SQL moderno. Te permite extraer conocimiento profundo de tus datos en una sola pasada, minimizando los saltos de red y el procesamiento en la capa de aplicación.
@@ -162,7 +166,7 @@ El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
  <Layers className="w-8 h-8 text-blue-600" /> 6. CTEs Recursivas: Árboles y Grafos en SQL
  </h2>
  <p>
- Navegar jerarquías de profundidad desconocida (como un organigrama, un hilo de comentarios o una ruta de red) solía requerir código complejo. Con las <strong>CTEs Recursivas</strong> (`WITH RECURSIVE`), PostgreSQL puede recorrer grafos completos en una sola consulta optimizada. Es elegancia matemática aplicada a la base de datos relacional.
+ Navegar jerarquías de profundidad desconocida (como un organigrama, un hilo de comentarios o una ruta de red) solía requerir código complejo. Con las <strong>CTEs Recursivas</strong> (<code>WITH RECURSIVE</code>), PostgreSQL puede recorrer grafos completos en una sola consulta optimizada. Es elegancia matemática aplicada a la base de datos relacional.
  </p>
 
  <h2 id="jsonb" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -176,7 +180,7 @@ El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
  <Zap className="w-8 h-8 text-blue-600" /> 8. PostgreSQL como Vector Database (IA)
  </h2>
  <p>
- La revolución de la Inteligencia Artificial requiere guardar y buscar "embeddings" (vectores). Con extensiones como `pgvector`, Postgres se convierte en una <strong>Base de Datos de Vectores</strong> de primer nivel. Esto permite realizar búsquedas semánticas y sistemas de recomendación integrando tus datos de negocio con tus modelos de IA sin mover los datos de sitio. Coherencia técnica absoluta.
+ La revolución de la Inteligencia Artificial requiere guardar y buscar "embeddings" (vectores). Con extensiones como <code>pgvector</code>, Postgres se convierte en una <strong>Base de Datos de Vectores</strong> de primer nivel. Esto permite realizar búsquedas semánticas y sistemas de recomendación integrando tus datos de negocio con tus modelos de IA sin mover los datos de sitio. Coherencia técnica absoluta.
  </p>
 
  <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -267,7 +271,52 @@ El índice B-Tree es el estándar, pero Postgres tiene superpoderes:
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: CTEs, Funciones de Ventana e Índice Parcial en PostgreSQL</h2>
+  <p>Las funciones de ventana permiten calcular rankings por categoría sin colapsar filas ni usar subconsultas lentas:</p>
+  <pre><code>{`-- Top 3 clientes por gasto dentro de cada país usando DENSE_RANK
+WITH gasto_por_cliente AS (
+  SELECT
+    c.pais,
+    c.id AS cliente_id,
+    SUM(p.total) AS total_gastado
+  FROM clientes c
+  JOIN pedidos p ON p.cliente_id = c.id
+  WHERE p.estado = 'pagado'
+  GROUP BY c.pais, c.id
+)
+SELECT
+  pais,
+  cliente_id,
+  total_gastado,
+  DENSE_RANK() OVER (PARTITION BY pais ORDER BY total_gastado DESC) AS ranking
+FROM gasto_por_cliente;
+
+-- Índice parcial solo sobre pedidos activos para consultas rápidas
+CREATE INDEX idx_pedidos_pendientes ON pedidos (fecha_creacion)
+WHERE estado = 'pendiente';`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">PostgreSQL Official Documentation</a></li>
+ <li><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Use The Index, Luke! – SQL Indexing & Tuning</a></li>
+ <li><a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">PostgreSQL EXPLAIN Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="sql-avanzado" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

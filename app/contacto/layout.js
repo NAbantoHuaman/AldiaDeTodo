@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Contáctanos — AldiaDeTodo",
+  title: "Contáctanos",
   description: "¿Tienes una pregunta, sugerencia o propuesta de colaboración? Escríbenos. Respondemos en 24-48 horas hábiles.",
   openGraph: {
     title: "Contáctanos | AldiaDeTodo",

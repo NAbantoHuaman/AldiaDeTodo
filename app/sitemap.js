@@ -1,44 +1,49 @@
 import prisma from '../lib/prisma';
+import { guidesData } from '../lib/guidesData';
+import { toolsData } from '../lib/toolsData';
 
 export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://aldiadetodo.com';
 
-// Static publication dates for guides (avoid sending new Date() which signals fake freshness)
-const GUIDE_PUBLISH_DATE = new Date('2026-04-18');
+const REFRESH_DATE = new Date('2026-12-01');
 const SITE_LAUNCH_DATE = new Date('2026-03-01');
 
 export default async function sitemap() {
-  // Static pages — use realistic dates, not new Date()
   const staticPages = [
     {
       url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
+      lastModified: REFRESH_DATE,
+      changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
+      url: `${BASE_URL}/herramientas`,
+      lastModified: REFRESH_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/guias`,
-      lastModified: GUIDE_PUBLISH_DATE,
+      lastModified: REFRESH_DATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/articulos`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
+      lastModified: REFRESH_DATE,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
-    // Removed /horoscopo, /deportes, /tiempo, /finanzas — Low value API widgets
     {
       url: `${BASE_URL}/categoria`,
-      lastModified: SITE_LAUNCH_DATE,
+      lastModified: REFRESH_DATE,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${BASE_URL}/acerca`,
-      lastModified: SITE_LAUNCH_DATE,
+      lastModified: REFRESH_DATE,
       changeFrequency: 'yearly',
       priority: 0.4,
     },
@@ -50,85 +55,32 @@ export default async function sitemap() {
     },
     {
       url: `${BASE_URL}/privacidad`,
-      lastModified: SITE_LAUNCH_DATE,
+      lastModified: REFRESH_DATE,
       changeFrequency: 'yearly',
       priority: 0.2,
     },
     {
       url: `${BASE_URL}/terms`,
-      lastModified: SITE_LAUNCH_DATE,
+      lastModified: REFRESH_DATE,
       changeFrequency: 'yearly',
       priority: 0.2,
     },
   ];
 
-  // All guide slugs (complete, deduplicated list — previously 'typescript-maestro' was duplicated)
-  const allGuideSlugs = [
-    'python-moderno',
-    'javascript-es2026',
-    'seguridad-desarrolladores',
-    'alimentacion-saludable',
-    'aprender-a-programar',
-    'comunicacion-efectiva',
-    'emprendimiento-digital',
-    'como-ahorrar-dinero',
-    'habitos-productivos',
-    'bienestar-mental',
-    'inteligencia-emocional',
-    'typescript-maestro',
-    'rust-seguridad',
-    'go-microservicios',
-    'sql-avanzado',
-    'arquitectura-nosql',
-    'react-19-rsc',
-    'devsecops-pipeline',
-    'ia-generativa-llm',
-    'patrones-diseno',
-    'kubernetes-escala',
-    'flutter-pro',
-    'hacking-etico',
-    'gamedev-unity-godot',
-    'machine-learning-python',
-    'biohacking-longevidad',
-    'estoicismo-practico',
-    'cocina-nutricion-batch',
-    'inversion-inmobiliaria',
-    'narrativa-storytelling',
-    'inversion-etfs-bolsa',
-    'psicologia-dinero',
-    'cripto-web3-seguro',
-    'gestion-tiempo-avanzada',
-    'liderazgo-remoto',
-    'aprender-a-aprender',
-    'optimizacion-sueno',
-    'entrenamiento-fuerza',
-    'ingenieria-prompts',
-    'desarrollo-serverless',
-    'ciberseguridad-personal',
-    'primeros-auxilios-emocionales',
-    'freelancing-profesional',
-    'lectura-veloz-retencion',
-    'minimalismo-digital',
-    'nutricion-antiinflamatoria',
-    'negociacion-salarial',
-    'ia-para-creativos',
-    'mindfulness-practico',
-    'espacios-trabajo-productivos',
-    'privacidad-redes-sociales',
-    'impuestos-freelance',
-    'arquitectura-decisiones',
-    'planificacion-financiera-asimetrica',
-  ];
-
-  // Guide pages (original content — high priority)
-  const guidePages = allGuideSlugs.map(slug => ({
-    url: `${BASE_URL}/guias/${slug}`,
-    lastModified: GUIDE_PUBLISH_DATE,
+  const toolPages = toolsData.map((tool) => ({
+    url: `${BASE_URL}/herramientas/${tool.slug}`,
+    lastModified: REFRESH_DATE,
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
-  // Dynamic article pages from database (ORIGINAL content only)
+  const guidePages = guidesData.map((guide) => ({
+    url: `${BASE_URL}/guias/${guide.slug}`,
+    lastModified: REFRESH_DATE,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
   const articles = await prisma.article.findMany({
     where: { isNews: false },
     select: { slug: true, updatedAt: true },
@@ -141,18 +93,19 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  // Category pages
   const categories = await prisma.category.findMany({
+    where: {
+      articles: { some: { isNews: false } },
+    },
     select: { name: true },
   });
 
-  const categoryPages = categories
-    .map((cat) => ({
-      url: `${BASE_URL}/categoria/${encodeURIComponent(cat.name.toLowerCase().replace(/\s+/g, '-'))}`,
-      lastModified: SITE_LAUNCH_DATE,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    }));
+  const categoryPages = categories.map((cat) => ({
+    url: `${BASE_URL}/categoria/${encodeURIComponent(cat.name.toLowerCase().replace(/\s+/g, '-'))}`,
+    lastModified: REFRESH_DATE,
+    changeFrequency: 'monthly',
+    priority: 0.5,
+  }));
 
-  return [...staticPages, ...guidePages, ...articlePages, ...categoryPages];
+  return [...staticPages, ...toolPages, ...guidePages, ...articlePages, ...categoryPages];
 }

@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
-  title: "Planificación Financiera Asimétrica | AldiaDeTodo",
+  title: "Planificación Financiera Asimétrica",
   description: "Estrategias de inversión para minimizar riesgos catastróficos y maximizar oportunidades de crecimiento asimétrico.",
   alternates: {
     canonical: 'https://aldiadetodo.com/guias/planificacion-financiera-asimetrica',
@@ -38,7 +40,11 @@ export default function GuidePage() {
 
       {/* Content */}
       <div className="max-w-3xl mx-auto px-6 py-20 text-lg text-slate-700 leading-relaxed">
-        <div className="prose prose-lg prose-emerald max-w-none">
+        <Breadcrumbs title="Planificación Financiera Asimétrica" />
+ <div className="prose prose-lg prose-emerald max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
           <p className="lead text-2xl text-slate-900 font-light mb-12">
             La sabiduría financiera tradicional se basa en la falsa premisa de la simetría: te enseñan que para obtener mayores rendimientos debes asumir mayores riesgos de ruina. La planificación financiera asimétrica desafía este dogma estructuralmente. Se trata de buscar, identificar y posicionarse en apuestas donde el lado negativo (la pérdida) esté rígidamente limitado, mientras que el lado positivo (la ganancia) no tenga un techo definido.
           </p>
@@ -94,7 +100,25 @@ export default function GuidePage() {
             Se trata de configurar tus finanzas de tal manera que las inevitables recesiones económicas, pandemias o colapsos de mercado no sean amenazas catastróficas, sino inconvenientes menores e incluso oportunidades para desplegar capital cuando los precios están bajos. Al limitar tus pérdidas máximas a través de estructuras asimétricas, aseguras que el tiempo y la paciencia trabajen incondicionalmente a tu favor.
           </p>
         </div>
-        <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CFPB – Building an Emergency Fund & Financial Resilience</a></li>
+ <li><a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Investor.gov – Asset Allocation & Risk Management</a></li>
+ <li><a href="https://www.oecd.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OECD – Household Financial Resilience</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-fondo-emergencia" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Fondo de Emergencia
+ </Link>
+ </div>
+ </section>
+
+        <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="planificacion-financiera-asimetrica" />
 
         {/* Footer Navigation */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex justify-between items-center">

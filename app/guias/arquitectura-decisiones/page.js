@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
-  title: "Guía Definitiva de Arquitectura de Decisiones | AldiaDeTodo",
+  title: "Guía Definitiva de Arquitectura de Decisiones",
   description: "Cómo estructurar opciones para tomar mejores decisiones bajo presión y evitar la parálisis por análisis.",
   alternates: {
     canonical: 'https://aldiadetodo.com/guias/arquitectura-decisiones',
@@ -38,7 +40,8 @@ export default function GuidePage() {
 
       {/* Content */}
       <div className="max-w-3xl mx-auto px-6 py-20 text-lg text-slate-700 leading-relaxed">
-        <div className="prose prose-lg prose-indigo max-w-none">
+        <Breadcrumbs title="Arquitectura de Decisiones" />
+ <div className="prose prose-lg prose-indigo max-w-none">
           <p className="lead text-2xl text-slate-900 font-light mb-12">
             Cada día tomamos aproximadamente 35,000 decisiones. La mayoría son triviales (qué desayunar, qué ruta tomar al trabajo), pero unas pocas tienen el poder de alterar radicalmente la trayectoria de nuestras vidas, nuestras carreras y nuestras empresas. El problema es que nuestro cerebro utiliza el mismo hardware para procesar ambos tipos de decisiones, lo que nos lleva a la fatiga de decisión y a resultados subóptimos.
           </p>
@@ -92,7 +95,25 @@ export default function GuidePage() {
             Convertirse en un buen arquitecto de decisiones es una meta-habilidad; es una habilidad que mejora todas tus otras habilidades y resultados. Empieza pequeño: audita las 5 decisiones repetitivas más frustrantes de tu semana y aplica un principio de diseño para automatizarlas, restringirlas o crear un filtro estricto. Al reducir el ruido de las decisiones de bajo impacto, liberarás el espacio mental necesario para ejecutar con brillantez cuando haya mucho en juego.
           </p>
         </div>
-        <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.nobelprize.org/prizes/economic-sciences/2002/kahneman/facts/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Nobel Prize – Daniel Kahneman (Judgment and Decision-Making)</a></li>
+ <li><a href="https://hbr.org/topic/subject/decision-making" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Decision Making</a></li>
+ <li><a href="https://plato.stanford.edu/entries/decision-theory/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Stanford Encyclopedia of Philosophy – Decision Theory</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+        <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="arquitectura-decisiones" />
 
         {/* Footer Navigation */}
         <div className="mt-20 pt-10 border-t border-slate-200 flex justify-between items-center">

@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Atom, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Layers, Globe, Activity, ShieldCheck, History } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -22,7 +25,7 @@ export default function GuiaReact() {
  description: 'Guía completa sobre las últimas innovaciones en React y Next.js, centrado en RSC, Streaming, Server Actions y el Compilador Forget.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-17', dateModified: '2026-05-17',
+ datePublished: '2026-05-17', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/react-19-rsc',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaReact() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="React 19 & RSC" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/react.png" alt="React 19 & RSC" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-indigo-500 pl-8 bg-indigo-50 py-8 rounded-r-3xl pr-6">
  &quot;React 19 no es solo una actualización; es el fin de la era del Single Page Application (SPA) tradicional. Hemos pasado de manipular el DOM en el cliente a orquestar una sinfonía entre servidor y cliente donde el código vive donde es más eficiente.&quot;
  </p>
@@ -96,7 +103,7 @@ export default function GuiaReact() {
  <Cpu className="w-8 h-8 text-indigo-600" /> 1. React Compiler: El Fin de useMemo
  </h2>
  <p>
- React 19 introduce el <strong>React Compiler</strong> (anteriormente React Forget). Históricamente, debíamos optimizar manualmente el rendimiento usando `useMemo`, `useCallback` y `memo`. Esto era propenso a errores y aumentaba la complejidad del código. El nuevo compilador analiza el árbol de componentes y inyecta automáticamente la memorización necesaria. En 2026, escribir código React &quot;sucio&quot; es casi imposible: el compilador garantiza que solo los componentes que realmente han cambiado se re-rendericen, logrando un rendimiento que antes requería horas de micro-optimización manual.
+ React 19 introduce el <strong>React Compiler</strong> (anteriormente React Forget). Históricamente, debíamos optimizar manualmente el rendimiento usando <code>useMemo</code>, <code>useCallback</code> y <code>memo</code>. Esto era propenso a errores y aumentaba la complejidad del código. El nuevo compilador analiza el árbol de componentes y inyecta automáticamente la memorización necesaria. En 2026, escribir código React &quot;sucio&quot; es casi imposible: el compilador garantiza que solo los componentes que realmente han cambiado se re-rendericen, logrando un rendimiento que antes requería horas de micro-optimización manual.
  </p>
 
  <h2 id="rsc" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -106,8 +113,8 @@ export default function GuiaReact() {
 Los RSC son componentes que se ejecutan <strong>solo</strong> en el servidor.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-  <li><strong>Eliminación de dependencias:</strong> Si usas una librería pesada como `moment.js` o `marked` en un RSC, el código de esa librería nunca se descarga en el navegador del usuario.</li>
-  <li><strong>Acceso directo a datos:</strong> Haz `db.query()` directamente dentro del componente.</li>
+  <li><strong>Eliminación de dependencias:</strong> Si usas una librería pesada como <code>moment.js</code> o <code>marked</code> en un RSC, el código de esa librería nunca se descarga en el navegador del usuario.</li>
+  <li><strong>Acceso directo a datos:</strong> Haz <code>db.query()</code> directamente dentro del componente.</li>
   <li><strong>Serialización:</strong> Los RSC envían al cliente un stream de datos plano (Payload RSC) que React usa para &quot;pintar&quot; la UI sin necesidad de ejecutar lógica pesada. Es la muerte oficial del &quot;Loading Spinner&quot; infinito.</li>
 </ul>
 
@@ -118,7 +125,7 @@ Los RSC son componentes que se ejecutan <strong>solo</strong> en el servidor.
 React 19 trata las mutaciones de datos como ciudadanos de primera clase. Con las <strong>Server Actions</strong>, puedes definir una función en el servidor e invocarla directamente desde un formulario o un botón en el cliente.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-  <li><strong>useActionState:</strong> Reemplaza al antiguo `useFormState`. Maneja el estado de la acción (loading, error, success) de forma automática.</li>
+  <li><strong>useActionState:</strong> Reemplaza al antiguo <code>useFormState</code>. Maneja el estado de la acción (loading, error, success) de forma automática.</li>
   <li><strong>Invocación programática:</strong> Puedes llamar a una acción desde cualquier parte del código, garantizando que los datos sean validados y persistidos en el servidor sin exponer la lógica al cliente.</li>
 </ul>
 
@@ -126,7 +133,7 @@ React 19 trata las mutaciones de datos como ciudadanos de primera clase. Con las
  <Activity className="w-8 h-8 text-indigo-600" /> 4. useOptimistic para UX Instantánea
  </h2>
  <p>
- Nadie quiere esperar a que un servidor responda &quot;OK&quot; para ver su propio comentario publicado. El hook `useOptimistic` permite actualizar la interfaz inmediatamente con el resultado esperado, mientras la acción de servidor se completa en segundo plano. Si la acción falla, React revierte automáticamente la UI al estado anterior. Es la técnica definitiva de las &quot;interfaces que se sienten vivas&quot; en 2026.
+ Nadie quiere esperar a que un servidor responda &quot;OK&quot; para ver su propio comentario publicado. El hook <code>useOptimistic</code> permite actualizar la interfaz inmediatamente con el resultado esperado, mientras la acción de servidor se completa en segundo plano. Si la acción falla, React revierte automáticamente la UI al estado anterior. Es la técnica definitiva de las &quot;interfaces que se sienten vivas&quot; en 2026.
  </p>
 
  <h2 id="streaming" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -201,7 +208,52 @@ El renderizado progresivo permite que Next.js envíe el HTML al cliente en &quot
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Server Component + Server Action con Revalidación</h2>
+  <p>Los React Server Components consultan datos directamente en el servidor sin enviar librerías de base de datos al navegador del usuario:</p>
+  <pre><code>{`// app/tareas/page.tsx (Server Component)
+import prisma from '@/lib/prisma';
+import { revalidatePath } from 'next/cache';
+
+async function crearTarea(formData: FormData) {
+  'use server';
+  const titulo = String(formData.get('titulo') || '').trim();
+  if (!titulo) return;
+  await prisma.task.create({ data: { titulo } });
+  revalidatePath('/tareas');
+}
+
+export default async function TareasPage() {
+  const tareas = await prisma.task.findMany({ orderBy: { id: 'desc' } });
+  return (
+    <form action={crearTarea}>
+      <input name="titulo" required />
+      <button type="submit">Guardar</button>
+    </form>
+  );
+}`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://react.dev/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">React Official Documentation</a></li>
+ <li><a href="https://react.dev/reference/rsc/server-components" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">React Server Components Reference</a></li>
+ <li><a href="https://nextjs.org/docs/app" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Next.js App Router Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="react-19-rsc" />
 
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

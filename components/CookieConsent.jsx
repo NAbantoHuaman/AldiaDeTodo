@@ -15,13 +15,26 @@ export default function CookieConsent() {
     }
   }, []);
 
+  const updateGtagConsent = (accepted) => {
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        ad_storage: accepted ? "granted" : "denied",
+        ad_user_data: accepted ? "granted" : "denied",
+        ad_personalization: accepted ? "granted" : "denied",
+        analytics_storage: accepted ? "granted" : "denied",
+      });
+    }
+  };
+
   const handleAccept = () => {
     localStorage.setItem("cookie-consent", "accepted");
+    updateGtagConsent(true);
     setVisible(false);
   };
 
   const handleReject = () => {
     localStorage.setItem("cookie-consent", "rejected");
+    updateGtagConsent(false);
     setVisible(false);
   };
 

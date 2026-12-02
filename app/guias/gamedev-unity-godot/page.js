@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Gamepad2, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Sparkles, Activity, Code, Target, History, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Box, BarChart3, Calculator, Layout, Music, Mic2, Brain, Ship } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Game Dev Pro: El Manual Maestro de Unity y Godot (2026)",
- description: "La exploración profunda sobre desarrollo de videojuegos. De Unity DOTS y ECS a Godot 4, matemáticas vectoriales y shaders avanzados. +3,500 palabras.",
+ description: "La exploración profunda sobre desarrollo de videojuegos. De Unity DOTS y ECS a Godot 4, matemáticas vectoriales y shaders avanzados. Guía práctica completa.",
  openGraph: {
  title: "Game Dev Pro: El Manual Maestro de Unity y Godot (2026)",
  description: "Convierte tus ideas en mundos interactivos. Domina la ingeniería, el arte técnico y la publicación de videojuegos comerciales en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaGameDev() {
  description: 'Guía completa sobre desarrollo de videojuegos, matemáticas vectoriales, IA, sombreadores, y publicación estratégica en 2026.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-28', dateModified: '2026-04-28',
+ datePublished: '2026-04-28', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/gamedev-unity-godot',
  };
 
@@ -43,10 +45,10 @@ export default function GuiaGameDev() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Game Dev <span className="text-amber-600 text-glow">Mastery</span>: Elite Pass
+ Game Dev <span className="text-amber-600 text-glow">Mastery</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-amber-500" /> Lead Game Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-amber-500" /> Lead Guía de Videojuegos</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-amber-500" /> Guía Completa</span>
  </div>
@@ -54,7 +56,11 @@ export default function GuiaGameDev() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Gamedev con Unity/Godot" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/gamedev.png" alt="Gamedev con Unity/Godot" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-amber-500 pl-8 bg-amber-50 py-8 rounded-r-3xl pr-6">
  &quot;Desarrollar un videojuego es la forma última de expresión técnica y artística. Es la disciplina donde la física, las matemáticas vectoriales, la narrativa y la optimización de hardware convergen para crear mundos donde antes solo había vacío. En 2026, la tecnología no es el límite; tu capacidad de orquestar estos elementos es lo que define el alma de tu obra.&quot;
  </p>
@@ -275,8 +281,48 @@ A 60 FPS, tienes exactamente 16.6 milisegundos para hacerlo todo. Usamos el <str
  </div>
 
 
- {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+ ___PROTECTED_BLOCK_1___
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Movimiento Independiente del Framerate en Godot 4 (GDScript)</h2>
+  <p>Multiplicar velocidades por <code>delta</code> o usar <code>_physics_process</code> garantiza que la física del personaje sea idéntica a 60 FPS y a 144 FPS:</p>
+  <pre><code>{`extends CharacterBody2D
+
+@export var speed: float = 280.0
+@export var jump_velocity: float = -420.0
+var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y += gravity * delta
+
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = jump_velocity
+
+	var direction := Input.get_axis("ui_left", "ui_right")
+	velocity.x = direction * speed
+	move_and_slide()`}</code></pre>
+</section>
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://docs.godotengine.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Godot Engine Official Documentation</a></li>
+ <li><a href="https://docs.unity3d.com/Manual/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Unity Manual & Best Practices</a></li>
+ <li><a href="https://gameprogrammingpatterns.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Game Programming Patterns (Robert Nystrom)</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="gamedev-unity-godot" />
 
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -292,7 +338,7 @@ A 60 FPS, tienes exactamente 16.6 milisegundos para hacerlo todo. Usamos el <str
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-amber-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Game Master Engineer</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Desarrollo 2D/3D Engineer</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

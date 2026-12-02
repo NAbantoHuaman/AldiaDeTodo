@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Facebook, Instagram, Twitter } from 'lucide-react';
 import { toast } from 'sonner';
-const CATEGORIES = ["Crecimiento Personal", "Productividad", "Finanzas", "Salud Mental", "Relaciones", "Tecnología", "Ciencia", "Cultura"];
+const CATEGORIES = ["Finanzas", "Productividad", "Tecnología", "Crecimiento Personal", "Salud Mental"];
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -90,7 +90,9 @@ const Footer = () => {
           <div className="md:col-span-2 lg:col-span-2">
             <h3 className="text-[10px] font-black text-slate-100 uppercase tracking-[0.3em] mb-8 font-outfit">Enlaces</h3>
             <ul className="space-y-4">
+              <li><Link href="/herramientas" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Herramientas</Link></li>
               <li><Link href="/guias" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Guías</Link></li>
+              <li><Link href="/categoria" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Categorías</Link></li>
               <li><Link href="/privacidad" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Privacidad</Link></li>
               <li><Link href="/terms" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Términos</Link></li>
               <li><Link href="/acerca" className="text-slate-400 hover:text-indigo-400 text-sm transition-colors font-medium">Nosotros</Link></li>

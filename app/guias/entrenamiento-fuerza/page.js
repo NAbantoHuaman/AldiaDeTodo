@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Dumbbell, ChevronLeft, BookOpen, CheckCircle, Activity, AlertTriangle, ShieldPlus, HelpCircle, ArrowRight, HeartPulse, Bone, BrainCircuit, Zap, TrendingUp, Layers, Target, History, Scale, Eye } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -7,7 +10,7 @@ export const metadata = {
  description: "Manual definitivo sobre Entrenamiento de Fuerza. De la fisiología de la hipertrofia y biomecánica a la periodización avanzada, nutrición pro y longevidad en 2026.",
  openGraph: {
  title: "Entrenamiento de Fuerza Maestro: Ciencia, Salud y Longevidad (2026)",
- description: "Crea tu armadura biológica. La manual práctico para atletas y entusiastas que buscan fuerza máxima y salud metabólica integral.",
+ description: "Crea tu armadura biológica. El manual práctico para atletas y entusiastas que buscan fuerza máxima y salud metabólica integral.",
  url: "https://aldiadetodo.com/guias/entrenamiento-fuerza",
  type: "article",
  images: [{ url: '/images/guias/fuerza.png' }]
@@ -22,7 +25,7 @@ export default function GuiaFuerza() {
  description: 'Guía completa sobre entrenamiento de fuerza, hipertrofia muscular, biomecánica del ejercicio, periodización y salud metabólica.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-05-08',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/entrenamiento-fuerza',
  };
 
@@ -45,7 +48,7 @@ export default function GuiaFuerza() {
  Entrenamiento <br /> <span className="text-teal-600 text-glow">Fuerza</span> Maestro
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Activity className="w-4 h-4 text-teal-500" /> Human Performance Specialist</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Activity className="w-4 h-4 text-teal-500" /> Human Guía de Entrenamiento</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-teal-500" /> Versión 2026</span>
  </div>
@@ -53,7 +56,14 @@ export default function GuiaFuerza() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Entrenamiento de Fuerza Metabólico" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/fuerza.png" alt="Entrenamiento de Fuerza Metabólico" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-teal-500 pl-8 bg-teal-50 py-8 rounded-r-3xl pr-6">
  &quot;El músculo es el órgano de la longevidad. Levantar pesas no es una cuestión de vanidad; es una póliza de seguro de vida contra la fragilidad, la diabetes y el declive cognitivo. En 2026, la fuerza es el marcador de salud más importante de nuestra especie.&quot;
  </p>
@@ -195,7 +205,25 @@ El cuerpo no puede progresar de forma lineal para siempre. Necesitamos ciclos.
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">WHO – Physical Activity Guidelines for Adults</a></li>
+ <li><a href="https://www.acsm.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">ACSM – Resistance Training Guidelines</a></li>
+ <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CDC – Muscle-Strengthening Activities</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="entrenamiento-fuerza" />
 
  <div className="bg-teal-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -211,7 +239,7 @@ El cuerpo no puede progresar de forma lineal para siempre. Necesitamos ciclos.
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-teal-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Activity className="w-4 h-4" /> Physical Mastery</span>
+ <span className="flex items-center gap-2"><Activity className="w-4 h-4" /> Entrenamiento Físico</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> Iron Verified</span>
  </div>
  </div>

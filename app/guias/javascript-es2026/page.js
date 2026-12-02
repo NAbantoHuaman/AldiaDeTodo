@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Code, ChevronLeft, BookOpen, CheckCircle, Lightbulb, Zap, Box, Cpu, Globe, Infinity, HelpCircle, ArrowRight, Boxes, Terminal, History, Activity, Compass, Scale, ShieldCheck, Database, Footprints, Wind, Trophy } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "JavaScript Maestro: El Manual del Runtime Universal (ES2026+)",
- description: "La exploración profunda sobre JavaScript moderno. Del motor V8 a los Signals nativos y WebAssembly 2.0. Más de 3,500 palabras de ingeniería pura.",
+ description: "La exploración profunda sobre JavaScript moderno. Del motor V8 a los Signals nativos y WebAssembly 2.0. Más de Guía práctica completa. de ingeniería pura.",
  openGraph: {
  title: "JavaScript Maestro: El Manual del Runtime Universal (ES2026+)",
  description: "No es solo un lenguaje; es el sistema operativo de la web. Domina JavaScript al nivel de los arquitectos de Silicon Valley.",
@@ -22,7 +25,7 @@ export default function GuiaJSModerno() {
  description: 'Guía completa sobre JavaScript moderno, motores V8, reactividad nativa, WebAssembly y arquitectura de sistemas de software.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-04', dateModified: '2026-04-04',
+ datePublished: '2026-04-04', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/javascript-es2026',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaJSModerno() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="JavaScript ES2026+: Ecosistema" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/javascript.png" alt="JavaScript ES2026+: Ecosistema" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-yellow-500 pl-8 bg-yellow-50 py-8 rounded-r-3xl pr-6">
  &quot;JavaScript ha dejado de ser el lenguaje con el que se hacían animaciones sencillas para convertirse en el runtime universal sobre el cual corre la civilización digital moderna. En 2026, dominar JS no es conocer su sintaxis; es entender cómo el motor V8 optimiza tu código en tiempo real, cómo los Signals nativos eliminan la necesidad de comparaciones de estado innecesarias y cómo el lenguaje se fusiona con el metal a través de WebAssembly.&quot;
  </p>
@@ -130,17 +137,17 @@ count.set(10); // Dispara solo la computación necesaria`}
  <History className="w-8 h-8 text-yellow-600" /> 3. Temporal API: Adiós al Caos de Date
  </h2>
  <p>
- El objeto `Date` original de JavaScript fue uno de los errores de diseño más grandes del lenguaje (copiado apresuradamente de Java). Era mutable y confuso. La <strong>Temporal API</strong> es la solución inmutable y robusta de 2026. 
+ El objeto <code>Date</code> original de JavaScript fue uno de los errores de diseño más grandes del lenguaje (copiado apresuradamente de Java). Era mutable y confuso. La <strong>Temporal API</strong> es la solución inmutable y robusta de 2026. 
  </p>
  <p>
- Permite manejar zonas horarias, calendarios no gregorianos y aritmética de fechas sin la necesidad de librerías externas como Moment.js. `Temporal` separa claramente entre instantes absolutos (`ZonedDateTime`) y tiempos locales de pared (`PlainDate`), evitando los clásicos errores de "un día de diferencia" al cruzar meridianos.
+ Permite manejar zonas horarias, calendarios no gregorianos y aritmética de fechas sin la necesidad de librerías externas como Moment.js. <code>Temporal</code> separa claramente entre instantes absolutos (<code>ZonedDateTime</code>) y tiempos locales de pared (<code>PlainDate</code>), evitando los clásicos errores de "un día de diferencia" al cruzar meridianos.
  </p>
 
  <h2 id="pipeline" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Infinity className="w-8 h-8 text-yellow-600" /> 4. Pipeline Operator: El Flujo de Datos Puro
  </h2>
  <p>
- El operador Pipeline (`|&gt;`) ha cambiado la forma en que escribimos transformaciones de datos. Nos permite pasar de un anidamiento confuso de funciones a una estructura lineal y legible. 
+ El operador Pipeline (<code>|&gt;</code>) ha cambiado la forma en que escribimos transformaciones de datos. Nos permite pasar de un anidamiento confuso de funciones a una estructura lineal y legible. 
  </p>
  <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-yellow-500 leading-relaxed">
  <pre>
@@ -161,7 +168,7 @@ const result = rawData
  <Scale className="w-8 h-8 text-yellow-600" /> 5. Pattern Matching: Más allá del Switch
  </h2>
  <p>
- El <strong>Pattern Matching</strong> es la joya de la corona de las actualizaciones lógicas. Nos permite desestructurar y comparar formas de datos complejas de un solo vistazo. Ya no necesitamos largas cadenas de `if-else` o `switch` mediocres.
+ El <strong>Pattern Matching</strong> es la joya de la corona de las actualizaciones lógicas. Nos permite desestructurar y comparar formas de datos complejas de un solo vistazo. Ya no necesitamos largas cadenas de <code>if-else</code> o <code>switch</code> mediocres.
  </p>
  <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-emerald-400 leading-relaxed">
  <pre>
@@ -286,7 +293,25 @@ match (response) {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN Web Docs – Guía de JavaScript</a></li>
+ <li><a href="https://tc39.es/proposals/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">TC39 – ECMAScript Proposals</a></li>
+ <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN – Temporal API Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="javascript-es2026" />
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

@@ -10,8 +10,8 @@ import {
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Categorías — Explora por Tema | AldiaDeTodo',
-  description: 'Navega por todas nuestras categorías de artículos: crecimiento personal, finanzas, productividad, salud mental y más.',
+  title: 'Categorías — Explora por Tema',
+  description: 'Navega por todas nuestras categorías de artículos: crecimiento personal, finanzas, productividad, tecnología, salud y más.',
   openGraph: {
     title: 'Categorías | AldiaDeTodo',
     description: 'Explora artículos por categoría en AldiaDeTodo.',

@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Ship, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Shield, Activity, Target, History, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Database, BarChart3, Calculator } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -22,7 +25,7 @@ export default function GuiaKubernetes() {
  description: 'Guía completa sobre orquestación de contenedores, K8s Control Plane, Service Mesh, GitOps y seguridad de infraestructura cloud-native.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-24', dateModified: '2026-05-24',
+ datePublished: '2026-05-24', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/kubernetes-escala',
  };
 
@@ -42,10 +45,10 @@ export default function GuiaKubernetes() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Kubernetes <span className="text-indigo-600 text-glow">Maestro</span>: Elite Pass
+ Kubernetes <span className="text-indigo-600 text-glow">Maestro</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-indigo-500" /> Platform Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-indigo-500" /> Guía de Desarrollo</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-indigo-500" /> Actualizado 2026</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaKubernetes() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Kubernetes & Docker" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/kubernetes.png" alt="Kubernetes & Docker" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-indigo-500 pl-8 bg-indigo-50 py-8 rounded-r-3xl pr-6">
  &quot;Kubernetes no es solo un orquestador de contenedores; es el sistema operativo de la nube distribuida y el lenguaje universal de la infraestructura moderna. En 2026, dominar K8s no es una opción, es la base sobre la que se construyen los imperios de software resilientes, autogestionados y elásticos a nivel planetario.&quot;
  </p>
@@ -161,7 +168,7 @@ Cuando tienes cientos de microservicios, la red se vuelve ingobernable. Un <stro
  <History className="w-8 h-8 text-indigo-600" /> 7. GitOps: Tu Repositorio es Tu Cluster
  </h2>
  <p>
- Olvídate de `kubectl apply`. En 2026, la infraestructura se gestiona mediante <strong>GitOps (ArgoCD o Flux)</strong>. Todo el estado deseado vive en un repositorio Git. Un agente dentro del cluster vigila ese repositorio y, al detectar un cambio, reconcilia el cluster automáticamente. 
+ Olvídate de <code>kubectl apply</code>. En 2026, la infraestructura se gestiona mediante <strong>GitOps (ArgoCD o Flux)</strong>. Todo el estado deseado vive en un repositorio Git. Un agente dentro del cluster vigila ese repositorio y, al detectar un cambio, reconcilia el cluster automáticamente. 
  </p>
  <p>
  Esto garantiza que el cluster nunca sufra "Configuration Drift" (desviación de configuración) y permite que cualquier desastre se solucione simplemente redesplegando desde el último commit de Git. La fuente de verdad ya no es el cerebro del administrador, es el código versionado.
@@ -176,7 +183,7 @@ La superficie de ataque en un cluster es inmensa. La defensa en profundidad es l
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>RBAC:</strong> Roles y RoleBindings para limitar estrictamente quién puede hacer qué.</li>
   <li><strong>Network Policies:</strong> Por defecto K8s es una red abierta; debes cerrarla para que solo el tráfico autorizado fluya entre Pods.</li>
-  <li><strong>Pod Security Admission:</strong> Asegurarse de que ningún contenedor se ejecute como `root` o con privilegios innecesarios.</li>
+  <li><strong>Pod Security Admission:</strong> Asegurarse de que ningún contenedor se ejecute como <code>root</code> o con privilegios innecesarios.</li>
 </ul>
  <p>
  En 2026, usamos <strong>OPA (Open Policy Agent)</strong> o <strong>Kyverno</strong> para forzar reglas de gobernanza: "Si tu imagen de contenedor no ha sido escaneada hoy, no entras al cluster".
@@ -200,7 +207,7 @@ La superficie de ataque en un cluster es inmensa. La defensa en profundidad es l
  <Calculator className="w-8 h-8 text-indigo-600" /> 11. FinOps: El Arte de no Arruinarse en la Nube
  </h2>
  <p>
- Kubernetes es una máquina de gastar dinero si no se configura bien. El <strong>FinOps</strong> inmobiliario consiste en ajustar las `Requests` (lo que reservas) y los `Limits` (lo que puedes usar) de los contenedores basándose en el uso real. Herramientas como <strong>Kubecost</strong> permiten ver cuánto te cuesta cada microservicio o cada equipo en tiempo real, permitiendo una gobernanza financiera impecable en entornos multi-tenant.
+ Kubernetes es una máquina de gastar dinero si no se configura bien. El <strong>FinOps</strong> inmobiliario consiste en ajustar las <code>Requests</code> (lo que reservas) y los <code>Limits</code> (lo que puedes usar) de los contenedores basándose en el uso real. Herramientas como <strong>Kubecost</strong> permiten ver cuánto te cuesta cada microservicio o cada equipo en tiempo real, permitiendo una gobernanza financiera impecable en entornos multi-tenant.
  </p>
 
  <h2 id="ai-workloads" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -270,7 +277,63 @@ La superficie de ataque en un cluster es inmensa. La defensa en profundidad es l
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Deployment Seguro con Probes y Límites de Recursos</h2>
+  <p>Nunca despliegues un contenedor en Kubernetes sin definir <code>requests</code>, <code>limits</code> y sondas de salud:</p>
+  <pre><code>{`apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-pagos
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api-pagos
+  template:
+    metadata:
+      labels:
+        app: api-pagos
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/org/api-pagos:1.4.2
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Kubernetes Official Documentation</a></li>
+ <li><a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Docker Official Documentation</a></li>
+ <li><a href="https://www.cncf.io/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CNCF Cloud Native Trail Map</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="kubernetes-escala" />
 
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -286,7 +349,7 @@ La superficie de ataque en un cluster es inmensa. La defensa en profundidad es l
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-indigo-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Cloud Architect</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Guía Cloud</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

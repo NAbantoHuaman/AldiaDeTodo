@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Terminal, ChevronLeft, BookOpen, CheckCircle, Zap, MessageSquare, Shield, ArrowRight, HelpCircle, Cpu, Layers, Sparkles, Brain, Code, Lightbulb, Bot, Target, History, Scale } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -7,7 +10,7 @@ export const metadata = {
  description: "Manual definitivo sobre Ingeniería de Prompts. De lógicas de tokens y Chain-of-Thought a Meta-Prompting, seguridad adversarial y optimización con DSPy.",
  openGraph: {
  title: "Ingeniería de Prompts Maestro: Manual de Programación Cognitiva (2026)",
- description: "Domina el lenguaje de la nueva computación. La tutorial exhaustivo para extraer el máximo rendimiento de los modelos de inteligencia artificial.",
+ description: "Domina el lenguaje de la nueva computación. El tutorial exhaustivo para extraer el máximo rendimiento de los modelos de inteligencia artificial.",
  url: "https://aldiadetodo.com/guias/ingenieria-prompts",
  type: "article",
  images: [{ url: '/images/guias/prompts.png' }]
@@ -22,7 +25,7 @@ export default function GuiaPrompts() {
  description: 'Guía completa sobre ingeniería de instrucciones, estrategias de razonamiento para LLMs, seguridad de prompts y optimización algorítmica de la comunicación con IA.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-05-21',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/ingenieria-prompts',
  };
 
@@ -45,7 +48,7 @@ export default function GuiaPrompts() {
  Ingeniería de <span className="text-blue-600 text-glow">Prompts</span> Maestro
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-blue-500" /> Cognitive Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-blue-500" /> Guía de Aprendizaje</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-blue-500" /> Versión 2026</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaPrompts() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Ingeniería de Prompts Estructurados" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/prompts.png" alt="Ingeniería de Prompts Estructurados" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;En la era de la IA, el lenguaje es el nuevo lenguaje de programación. Un prompt bien diseñado no es una petición; es una arquitectura lógica que guía al silicio hacia la excelencia cognitiva.&quot;
  </p>
@@ -131,7 +138,7 @@ Con el auge de los agentes que acceden a datos reales, la seguridad del prompt e
   <li><strong>Indirect Prompt Injection:</strong> Un hacker pone instrucciones maliciosas en un sitio web que tu agente de IA va a resumir.</li>
 </ul>
 <p>
-Como pro, debes usar <strong>System Prompts Blindados</strong> con delimitadores de tipo XML o Markdown (`### INSTRUCTIONS`, `--- END ---`) y técnicas de &quot;Sandboxing&quot; para asegurar que el modelo nunca tome datos externos como comandos prioritarios.
+Como pro, debes usar <strong>System Prompts Blindados</strong> con delimitadores de tipo XML o Markdown (<code>### INSTRUCTIONS</code>, <code>--- END ---</code>) y técnicas de &quot;Sandboxing&quot; para asegurar que el modelo nunca tome datos externos como comandos prioritarios.
 </p>
 
  <h2 id="dspy" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -195,7 +202,41 @@ Como pro, debes usar <strong>System Prompts Blindados</strong> con delimitadores
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Plantilla Estructurada con Rol, Contexto, Restricciones y Formato</h2>
+  <p>Separar claramente las instrucciones del texto a procesar reduce alucinaciones y mejora la consistencia de la respuesta:</p>
+  <pre><code>{`<rol>Eres un editor técnico especializado en documentación de APIs REST.</rol>
+<tarea>Extrae los endpoints, métodos HTTP y códigos de error del siguiente fragmento.</tarea>
+<reglas>
+- Si un campo no aparece en el texto, escribe "No especificado".
+- No inventes parámetros ni ejemplos que no estén respaldados por el texto.
+- Devuelve únicamente JSON válido.
+</reglas>
+<texto_fuente>
+  ...pegar especificación aquí...
+</texto_fuente>`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OpenAI Prompt Engineering Guide</a></li>
+ <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Anthropic Prompt Engineering Overview</a></li>
+ <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Google Gemini Prompt Design Strategies</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="ingenieria-prompts" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

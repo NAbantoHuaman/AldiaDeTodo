@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Fingerprint, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Shield, Zap, Globe, Lock, Eye, Activity, ShieldAlert, Target, History, Scale, Footprints, Wind, Trophy, Heart, HeartHandshake, Box, BarChart3, Calculator, Layout, Map, Radio, LifeBuoy, Layers } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Hacking Ético Maestro: El Manual del Guerrero Digital (2026)",
- description: "La manual práctico sobre Pentesting, OSINT, OWASP y seguridad ofensiva. Domina el arte de proteger vulnerando en la era de la IA. +3,500 palabras.",
+ description: "El manual práctico sobre Pentesting, OSINT, OWASP y seguridad ofensiva. Domina el arte de proteger vulnerando en la era de la IA. Guía práctica completa.",
  openGraph: {
  title: "Hacking Ético Maestro: El Manual del Guerrero Digital (2026)",
  description: "Para ganar a un hacker, debes pensar como uno. Domina las herramientas, metodologías y el código de ética de la ciberseguridad ofensiva.",
@@ -23,7 +25,7 @@ export default function GuiaHacking() {
  description: 'Guía completa sobre seguridad ofensiva, metodologías de pentesting, hacking de nubes, seguridad en IA y estrategias de defensa Zero Trust.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-03-10', dateModified: '2026-03-10',
+ datePublished: '2026-03-10', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/hacking-etico',
  };
 
@@ -43,18 +45,22 @@ export default function GuiaHacking() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Hacking <span className="text-slate-600 text-glow">Ético</span>: Elite Pass
+ Hacking <span className="text-slate-600 text-glow">Ético</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Shield className="w-4 h-4 text-slate-600" /> Offensive Security Expert</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-slate-600" /> +3,500 Palabras</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-slate-600" /> Nivel Avanzado</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Shield className="w-4 h-4 text-slate-600" /> Guía de Ciberseguridad</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-slate-600" /> Guía práctica completa.</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-slate-600" /> Enfoque Práctico</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Ethical Hacking" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/hacking.png" alt="Ethical Hacking" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-slate-500 pl-8 bg-slate-50 py-8 rounded-r-3xl pr-6">
  &quot;En un mundo donde la superficie de ataque es infinita y los criminales utilizan Inteligencia Artificial para automatizar intrusiones, el Hacking Ético no es solo una profesión; es el sistema inmunológico de la civilización digital. Para ganar a un hacker, debes ser capaz de pensar como uno, ver lo invisible y moverte entre las sombras con un código de ética inquebrantable.&quot;
  </p>
@@ -176,7 +182,7 @@ En 2026, los datos están en el Cloud. Hackear la nube no es hackear a Amazon; e
  </p>
 
  <h2 id="social" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Eye className="w-8 h-8 text-slate-600" /> 8. Social Engineering 2.0: IA y Phishing de Precisión
+ <Eye className="w-8 h-8 text-slate-600" /> 8. Ingeniería Social 2.0: IA y Phishing de Precisión
  </h2>
  <p>
  ¿Por qué hackear un firewall de 1 millón de dólares si puedes hackear al que tiene la llave? La <strong>Ingeniería Social</strong> en 2026 utiliza <strong>IA Generativa</strong> para crear correos electrónicos de phishing perfectos en cualquier idioma y <strong>Deepfakes</strong> de voz para engañar a empleados en llamadas de soporte. El "hackeo humano" sigue siendo el vector número uno, y auditarlo requiere empatía, psicología y un fuerte marco ético.
@@ -270,7 +276,40 @@ En 2026, los datos están en el Cloud. Hackear la nube no es hackear a Amazon; e
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Prevención de Inyección SQL (Vulnerable vs. Seguro)</h2>
+  <p>En auditorías éticas autorizadas, las consultas parametrizadas son la defensa estándar recomendada por OWASP frente a SQL Injection:</p>
+  <pre><code>{`// ❌ VULNERABLE: concatenación directa de entrada del usuario
+const queryInsegura = "SELECT id, email FROM users WHERE email = '" + userInput + "'";
+
+// ✅ SEGURO: consulta parametrizada (Prepared Statement)
+const resultado = await pool.query(
+  'SELECT id, email FROM users WHERE email =
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OWASP Top 10 Web Application Security Risks</a></li>
+ <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIST Cybersecurity Framework</a></li>
+ <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MITRE ATT&CK Knowledge Base</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/generador-contrasenas" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Generador de Contraseñas Seguras
+ </Link>
+ </div>
+ </section>
+ 
+ <AuthorBox LIMIT 1',
+  [userInput]
+);`}</code></pre>
+</section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="hacking-etico" />
 
  <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -286,7 +325,7 @@ En 2026, los datos están en el Cloud. Hackear la nube no es hackear a Amazon; e
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-white/40 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Cyber Architect</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Guía de Ciberseguridad</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

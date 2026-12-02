@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Infinity as InfinityIcon, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Shield, Zap, Layers, Globe, Lock, Activity, Eye, Target, History, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Box, BarChart3, Calculator } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "DevSecOps Maestro: El Manual del Pipeline Blindado (2026)",
- description: "La manual práctico sobre DevSecOps. De la cultura Shift Left y Seguridad de Contenedores a Policy as Code (OPA), SBOM y seguridad de la cadena de suministro. +3,500 palabras.",
+ description: "El manual práctico sobre DevSecOps. De la cultura Shift Left y Seguridad de Contenedores a Policy as Code (OPA), SBOM y seguridad de la cadena de suministro. Guía práctica completa.",
  openGraph: {
  title: "DevSecOps Maestro: El Manual del Pipeline Blindado (2026)",
  description: "La seguridad ya no es el final del camino; es el motor del desarrollo. Domina la ingeniería de seguridad automatizada en 2026.",
@@ -22,7 +25,7 @@ export default function GuiaDevSecOps() {
  description: 'Guía completa sobre la integración de seguridad en el ciclo de vida de desarrollo de software (SDLC) mediante automatización, cultura y herramientas avanzadas.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-09', dateModified: '2026-04-09',
+ datePublished: '2026-04-09', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/devsecops-pipeline',
  };
 
@@ -42,10 +45,10 @@ export default function GuiaDevSecOps() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- DevSecOps <span className="text-slate-600 text-glow">Maestro</span>: Elite Pass
+ DevSecOps <span className="text-slate-600 text-glow">Maestro</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Shield className="w-4 h-4 text-slate-500" /> Security Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Shield className="w-4 h-4 text-slate-500" /> Guía de Seguridad</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-slate-500" /> Guía Completa</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaDevSecOps() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="DevSecOps & CI/CD" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/devsecops.png" alt="DevSecOps & CI/CD" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-slate-500 pl-8 bg-slate-50 py-8 rounded-r-3xl pr-6">
  &quot;En el pasado, la seguridad era la puerta que se cerraba al final del desarrollo. En 2026, la seguridad es la fibra que se teje en cada línea de código. Si tu seguridad no es invisible, fluida y totalmente automatizada, simplemente no es segura.&quot;
  </p>
@@ -161,7 +168,7 @@ Tu pipeline de CI/CD debe ser un embudo de calidad implacable.
  <Lock className="w-8 h-8 text-slate-600" /> 7. Secrets Management: Del Vault a la Inyección Dinámica
  </h2>
  <p>
- Guardar claves en archivos `.env` es una negligencia en 2026. Usamos <strong>HashiCorp Vault</strong> o alternativas nativas de nube. Los secretos no existen en repositorios; se inyectan en memoria en el momento del arranque del pod. 
+ Guardar claves en archivos <code>.env</code> es una negligencia en 2026. Usamos <strong>HashiCorp Vault</strong> o alternativas nativas de nube. Los secretos no existen en repositorios; se inyectan en memoria en el momento del arranque del pod. 
  </p>
  <p>
  La maestría total se alcanza con los <strong>Secretos Dinámicos</strong>: Vault genera una contraseña temporal para la base de datos que solo dura 1 hora y se borra sola. Si un hacker entra en tu aplicación, su acceso tendrá fecha de caducidad antes de que pueda hacer daño.
@@ -182,7 +189,7 @@ Un contenedor es una caja negra peligrosa.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>Vulnerability Scanning:</strong> Herramientas como Trivy escanean la imagen del contenedor buscando parches de seguridad pendientes en el SO base.</li>
-  <li><strong>Image Signing (Cosign):</strong> Firmas digitalmente la imagen que has validado en el pipeline. El cluster de Kubernetes se configura para que *solo* acepte imágenes firmadas por tu pipeline. Esto evita ataques de intercambio de imagen en el registro.</li>
+  <li><strong>Image Signing (Cosign):</strong> Firmas digitalmente la imagen que has validado en el pipeline. El cluster de Kubernetes se configura para que <em>solo</em> acepte imágenes firmadas por tu pipeline. Esto evita ataques de intercambio de imagen en el registro.</li>
 </ul>
 
  <h2 id="supply-chain" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -266,7 +273,47 @@ Un contenedor es una caja negra peligrosa.
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Flujo CI/CD con Escaneo SAST y Auditoría de Dependencias</h2>
+  <p>Integrar controles de seguridad automáticos en cada Pull Request detiene vulnerabilidades antes de llegar a producción:</p>
+  <pre><code>{`name: DevSecOps Security Gate
+on: [pull_request]
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias limpias
+        run: npm ci
+      - name: Auditoría de vulnerabilidades en paquetes
+        run: npm audit --audit-level=high
+      - name: Análisis estático (Semgrep)
+        uses: returntocorp/semgrep-action@v1`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OWASP DevSecOps Guideline</a></li>
+ <li><a href="https://csrc.nist.gov/projects/ssdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIST Secure Software Development Framework (SSDF)</a></li>
+ <li><a href="https://docs.github.com/en/actions/security-for-github-actions" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">GitHub Actions Security Hardening</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/generador-contrasenas" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Generador de Contraseñas Seguras
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="devsecops-pipeline" />
 
  <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group border border-slate-700">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>

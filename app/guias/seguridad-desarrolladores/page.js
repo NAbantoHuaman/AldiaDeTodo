@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Shield, ChevronLeft, BookOpen, CheckCircle, Lightbulb, Lock, EyeOff, Terminal, Cpu, Globe, AlertTriangle, HelpCircle, ArrowRight, Fingerprint, Target, History, Scale, Eye, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Box, BarChart3, Calculator, Layout, Map, Radio, LifeBuoy, Key, Zap, Activity, Layers } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Seguridad para Desarrolladores: El Manual del Código Blindado (2026)",
- description: "La guía paso a paso sobre ciberseguridad aplicada al desarrollo. De OWASP Top 10 y WebAuthn a Criptografía Post-Cuántica y DevSecOps. +3,500 palabras.",
+ description: "La guía paso a paso sobre ciberseguridad aplicada al desarrollo. De OWASP Top 10 y WebAuthn a Criptografía Post-Cuántica y DevSecOps. Guía práctica completa.",
  openGraph: {
  title: "Seguridad para Desarrolladores: El Manual del Código Blindado (2026)",
  description: "La seguridad no es un departamento, es una disciplina de ingeniería. Domina el arte de construir software indestructible en la era de la IA.",
@@ -23,7 +25,7 @@ export default function GuiaSeguridadDevs() {
  description: 'Guía completa sobre ciberseguridad aplicada al desarrollo de software, criptografía, OWASP Top 10, DevSecOps y seguridad en modelos de IA.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-09', dateModified: '2026-04-09',
+ datePublished: '2026-04-09', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/seguridad-desarrolladores',
  };
 
@@ -43,7 +45,7 @@ export default function GuiaSeguridadDevs() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Seguridad <span className="text-blue-600 text-glow">Mastery</span>: Elite Pass
+ Seguridad <span className="text-blue-600 text-glow">Mastery</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Lock className="w-4 h-4 text-blue-500" /> Cyber Defense Architect</span>
@@ -54,13 +56,17 @@ export default function GuiaSeguridadDevs() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Seguridad para Desarrolladores" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/seguridad.png" alt="Seguridad para Desarrolladores" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;En una era donde la Inteligencia Artificial puede descubrir vulnerabilidades de día cero en nanosegundos, la seguridad del software ya no es un checklist final; es la fibra misma de la ingeniería. Un código que no es seguro, simplemente no es código de producción. Tu responsabilidad como desarrollador ha trascendido la funcionalidad para entrar en el terreno de la protección de la integridad digital humana.&quot;
  </p>
 
  <p className="mb-12 font-medium text-slate-700">
- En 2026, el enfoque de la industria ha virado radicalmente hacia la filosofía <strong>Shift Left</strong>: la seguridad ya no es un muro que se salta al desplegar, sino una disciplina que reside en cada pulsación del teclado. Desde el blindaje de APIs contra ataques de lógica de negocio hasta la implementación de protocolos de autenticación post-contraseña como WebAuthn, este recurso enciclopédico de más de 3,500 palabras disecciona el ecosistema de amenazas moderno y proporciona las defensas técnicas necesarias para construir software indestructible. Vamos a explorar el OWASP Top 10 2026, los secretos del modelado de amenazas, el blindaje de la cadena de suministro y la criptografía post-cuántica. 
+ En 2026, el enfoque de la industria ha virado radicalmente hacia la filosofía <strong>Shift Left</strong>: la seguridad ya no es un muro que se salta al desplegar, sino una disciplina que reside en cada pulsación del teclado. Desde el blindaje de APIs contra ataques de lógica de negocio hasta la implementación de protocolos de autenticación post-contraseña como WebAuthn, este recurso enciclopédico de más de Guía práctica completa. disecciona el ecosistema de amenazas moderno y proporciona las defensas técnicas necesarias para construir software indestructible. Vamos a explorar el OWASP Top 10 2026, los secretos del modelado de amenazas, el blindaje de la cadena de suministro y la criptografía post-cuántica. 
  </p>
 
  <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -296,7 +302,40 @@ Modelar amenazas es "jugar a ser el malo" durante el diseño. Usamos el modelo <
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Validación de Entradas y Cabeceras Seguras en APIs Web</h2>
+  <p>Nunca renderices HTML sin sanitizar ni confíes en el cuerpo de una petición sin validarlo contra un esquema estricto:</p>
+  <pre><code>{`// Defensa básica en endpoints Node/Next.js
+export async function POST(req) {
+  const payload = await req.json();
+  const email = typeof payload?.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return Response.json({ error: 'Formato de correo inválido' }, { status: 400 });
+  }
+  return Response.json({ ok: true });
+}`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OWASP Cheat Sheet Series</a></li>
+ <li><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">OWASP Top 10 for LLM Applications</a></li>
+ <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN Web Security Guidelines</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/generador-contrasenas" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Generador de Contraseñas Seguras
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="seguridad-desarrolladores" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

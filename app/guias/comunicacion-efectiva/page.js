@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { MessageSquare, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Users, Heart, Zap, HelpCircle, ArrowRight, Mic, MessageCircle, Target, History, Scale, Eye, Activity, Brain, Shield, Handshake, Globe, Layers, Cpu, Radio, Sparkles, Smile, Footprints, Trophy, Search, Star, PenTool, UserCheck, ShieldCheck, ShieldAlert, ZapIcon } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Comunicación Efectiva Maestro: El Arte del Impacto Interpersonal Radical (2026)",
- description: "La recorrido a fondo sobre comunicación humana. +5,000 palabras de profundidad técnica sobre neurobiología, persuasión y resolución de conflictos.",
+ description: "La recorrido a fondo sobre comunicación humana. Guía técnica con enfoque práctico. sobre neurobiología, persuasión y resolución de conflictos.",
  openGraph: {
  title: "Comunicación Efectiva Maestro: El Arte del Impacto Interpersonal Radical (2026)",
  description: "Domina el lenguaje de la conexión humana. La guía definitiva para líderes, negociadores y arquitectos sociales en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaComunicacion() {
  description: 'Guía completa sobre habilidades de comunicación, neurobiología de la influencia, negociación estratégica, oratoria moderna y resolución de conflictos.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-07', dateModified: '2026-05-07',
+ datePublished: '2026-05-07', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/comunicacion-efectiva',
  };
 
@@ -46,15 +48,19 @@ export default function GuiaComunicacion() {
  Comunicación <span className="text-blue-600 text-glow">Radical</span> Master
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Users className="w-4 h-4 text-blue-500" /> Human Relations Master</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-blue-500" /> +5,000 Palabras</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Users className="w-4 h-4 text-blue-500" /> Human Habilidades Sociales</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-blue-500" /> Guía práctica completa.</span>
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-blue-500" /> Elite Edition 2026</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Comunicación Efectiva" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/comunicacion.png" alt="Comunicación Efectiva" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-blue-500 pl-8 bg-blue-50 py-8 rounded-r-3xl pr-6">
  &quot;Saber lo que dices es inteligencia; saber cómo decirlo es sabiduría; saber cuándo callar es maestría. En un mundo saturado de ruido digital y algoritmos que compiten por tu atención, la capacidad de conectar de forma auténtica, persuasiva y profunda con otro ser humano es el superpoder más escaso y valioso del siglo XXI. Esta no es una guía de 'consejos'; es el manual de ingeniería social para los arquitectos del impacto en la nueva era.&quot;
  </p>
@@ -95,7 +101,7 @@ export default function GuiaComunicacion() {
  { id: "13", label: "Carisma: Se nace o se hace (La Ciencia)", href: "#carisma" },
  { id: "14", label: "Comunicación Digital e IA en 2026", href: "#digital" },
  { id: "15", label: "Retórica de Aristóteles a la Web3", href: "#retorica" },
- { id: "16", label: "Social Engineering Defense (Defensa)", href: "#defensa" },
+ { id: "16", label: "Ingeniería Social Defense (Defensa)", href: "#defensa" },
  { id: "17", label: "Liderazgo por Empatía Radical", href: "#liderazgo" },
  { id: "18", label: "Plan de Maestría de 90 días", href: "#plan" },
  ].map((item) => (
@@ -140,7 +146,7 @@ export default function GuiaComunicacion() {
  <li><strong>Nivel 2: Escucha Informativa.</strong> Buscas datos. Útil para tareas técnicas pero fría emocionalmente. &quot;¿A qué hora ocurrió?&quot;.</li>
  <li><strong>Nivel 3: Escucha Enfocada.</strong> Atención total a las palabras pero sin contexto emocional. Es una escucha &quot;de cabeza&quot;.</li>
  <li><strong>Nivel 4: Escucha Empática.</strong> El nivel de la conexión. Escuchas el corazón. Detectas la emoción detrás de la palabra. &quot;Pareces frustrado por esto, ¿verdad?&quot;.</li>
- <li><strong>Nivel 5: Escucha Generativa.</strong> El nivel maestro. Escuchas el potencial. No solo oyes lo que dicen, sino lo que *están tratando de llegar a decir*. Eres un partero de las ideas del otro.</li>
+ <li><strong>Nivel 5: Escucha Generativa.</strong> El nivel maestro. Escuchas el potencial. No solo oyes lo que dicen, sino lo que <em>están tratando de llegar a decir</em>. Eres un partero de las ideas del otro.</li>
  </ol>
  <p>
  La herramienta definitiva de la escucha nivel 5 es el <strong>Etiquetado Táctico</strong> (técnica de Chris Voss, negociador del FBI). En lugar de preguntar &quot;¿Por qué estás enfadado?&quot; (que suena a interrogatorio), di &quot;Parece que hay algo en esta propuesta que no te termina de encajar...&quot;. Esta etiqueta permite que el otro descargue su amígdala y la lógica vuelva a la mesa.
@@ -295,7 +301,7 @@ export default function GuiaComunicacion() {
  <History className="w-8 h-8 text-blue-600" /> 18. Plan de Maestría de 90 Días: De Practicante a Maestro
  </h2>
  <p>
- El conocimiento sin práctica es solo ruido mental. Para integrar estas 5,000 palabras en tu sistema nervioso, te propongo este plan de entrenamiento:
+ El conocimiento sin práctica es solo ruido mental. Para integrar estas Guía práctica completa. en tu sistema nervioso, te propongo este plan de entrenamiento:
  </p>
  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
  <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
@@ -459,7 +465,25 @@ export default function GuiaComunicacion() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.pon.harvard.edu/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Program on Negotiation – Active Listening</a></li>
+ <li><a href="https://www.cnvc.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Center for Nonviolent Communication (CNVC)</a></li>
+ <li><a href="https://hbr.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Communication Skills</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="comunicacion-efectiva" />
 
  <div className="bg-blue-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

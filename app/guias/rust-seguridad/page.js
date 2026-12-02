@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Settings, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Shield, Zap, Layers, Target, History, Scale, Eye } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -22,7 +25,7 @@ export default function GuiaRust() {
  description: 'Guía completa sobre Rust, sistemas de bajo nivel, seguridad de memoria garantizada (Memory Safety), concurrencia moderna y WebAssembly.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-03-26', dateModified: '2026-03-26',
+ datePublished: '2026-03-26', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/rust-seguridad',
  };
 
@@ -45,7 +48,7 @@ export default function GuiaRust() {
  Rust <span className="text-orange-600 text-glow">Maestro</span> & Seguridad
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Cpu className="w-4 h-4 text-orange-500" /> Systems Engineering Expert</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Cpu className="w-4 h-4 text-orange-500" /> Guía de Sistemas</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-orange-500" /> Versión 2026</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaRust() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Rust para Sistemas" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/rust.png" alt="Rust para Sistemas" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-orange-500 pl-8 bg-orange-50 py-8 rounded-r-3xl pr-6">
  &quot;En Rust, el compilador no es tu enemigo; es tu abogado defensor. Te impide cometer los errores de memoria que han causado el 70% de las vulnerabilidades del software en los últimos 20 años. Seguridad total sin sacrificar un solo ciclo de CPU.&quot;
  </p>
@@ -196,7 +203,46 @@ Rust utiliza los rasgos <strong>Send</strong> y <strong>Sync</strong> para marca
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Ownership, Borrowing y Manejo Seguro de Errores en Rust</h2>
+  <p>El compilador verifica en tiempo de compilación que no existan referencias colgantes ni condiciones de carrera, usando <code>Result</code> en lugar de excepciones ocultas:</p>
+  <pre><code>{`use std::fs;
+use std::io;
+
+fn contar_lineas_archivo(ruta: &str) -> Result<usize, io::Error> {
+    // El operador ? propaga el error sin panics ni fugas de memoria
+    let contenido = fs::read_to_string(ruta)?;
+    Ok(contenido.lines().count())
+}
+
+fn main() {
+    match contar_lineas_archivo("config.toml") {
+        Ok(total) => println!("Líneas leídas: {}", total),
+        Err(err) => eprintln!("No se pudo leer el archivo: {}", err),
+    }
+}`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">The Rust Programming Language (The Book)</a></li>
+ <li><a href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Rustonomicon – Memory Safety & Ownership</a></li>
+ <li><a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Rust Standard Library Docs</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="rust-seguridad" />
 
  <div className="bg-orange-600 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

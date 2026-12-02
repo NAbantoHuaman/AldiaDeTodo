@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Zap, ChevronLeft, BookOpen, CheckCircle, Activity, Brain, Heart, Wind, Shield, Target, History, Scale, Eye, Activity as ActivityIcon, Droplets, FlaskConical, Beaker, HelpCircle, ArrowRight, Microscope, Fingerprint, Dna, Sparkles, Footprints, Trophy, Search, Star, PenTool, UserCheck, ShieldCheck, ShieldAlert, ZapIcon, Gauge, FastForward, HardDrive, Share2, Moon, Sun, Filter, Thermometer, Database, Layout, Flame } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Biohacking & Longevidad Maestro: La Guía de Medicina 3.0 (2026)",
- description: "La análisis completo sobre optimización biológica y extensión de la vida. De los senolíticos y la autofagia a la medicina de precisión genómica. +5,500 palabras de profundidad técnica.",
+ description: "El análisis completo sobre optimización biológica y extensión de la vida. De los senolíticos y la autofagia a la medicina de precisión genómica. Guía técnica con enfoque práctico.",
  openGraph: {
  title: "Biohacking & Longevidad Maestro: La Guía de Medicina 3.0 (2026)",
  description: "No solo vivas más; vive mejor. Hackea tu biología con la guía más profunda sobre longevidad y rendimiento humano en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaBiohacking() {
  description: 'Guía completa sobre biohacking, longevidad radical, medicina de precisión, optimización mitocondrial y extensión de la salud.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-03-26', dateModified: '2026-03-26',
+ datePublished: '2026-03-26', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/biohacking-longevidad',
  };
 
@@ -46,15 +48,22 @@ export default function GuiaBiohacking() {
  Longevidad <span className="text-cyan-600 text-glow">Radical</span> 3.0
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Microscope className="w-4 h-4 text-cyan-500" /> Biological Systems Engineer</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-cyan-500" /> +5,500 Palabras Elocuentes</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><ZapIcon className="w-4 h-4 text-cyan-500" /> Edición 2026 Pro Elite</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Microscope className="w-4 h-4 text-cyan-500" /> Guía de Bienestar</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-cyan-500" /> Guía Práctica Completa</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><ZapIcon className="w-4 h-4 text-cyan-500" /> Actualizada 2026</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Biohacking & Longevidad" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/biohacking.png" alt="Biohacking & Longevidad" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-cyan-500 pl-8 bg-cyan-50 py-8 rounded-r-3xl pr-6">
  &quot;Envejecer no es un destino inevitable, sino una enfermedad metabólica que estamos empezando a descodificar. En 2026, el biohacking ha dejado de ser una actividad marginal para Silicon Valley y se ha convertido en la base de la Medicina 3.0: pasar del tratamiento reactivo de síntomas a la optimización proactiva de sistemas biológicos. Tu ADN es el código; tu estilo de vida es el compilador; tu longevidad es el resultado del software que decidas ejecutar hoy. Esta guía es el plano maestro de ingeniería para tu hardware biológico.&quot;
  </p>
@@ -62,10 +71,10 @@ export default function GuiaBiohacking() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Era de la Soberanía Biológica</h2>
  <p>
- Bienvenido a la manual práctico sobre el hackeo de la vida. El ser humano lleva miles de años buscando la &quot;fuente de la juventud&quot;, pero es ahora, gracias a la convergencia de la Inteligencia Artificial, la edición genética CRISPR y el monitoreo biométrico en tiempo real, cuando finalmente tenemos las herramientas para no solo vivir más años, sino para que esos años sean de una vitalidad absoluta. El objetivo del biohacking moderno es la <strong>Compresión de la Morbilidad</strong>: vivir al 100% de nuestras capacidades físicas y cognitivas hasta un momento muy cercano a la muerte, eliminando las décadas de decadencia asistida que caracterizan el final de la vida en el siglo XX.
+ Bienvenido al manual práctico sobre el hackeo de la vida. El ser humano lleva miles de años buscando la &quot;fuente de la juventud&quot;, pero es ahora, gracias a la convergencia de la Inteligencia Artificial, la edición genética CRISPR y el monitoreo biométrico en tiempo real, cuando finalmente tenemos las herramientas para no solo vivir más años, sino para que esos años sean de una vitalidad absoluta. El objetivo del biohacking moderno es la <strong>Compresión de la Morbilidad</strong>: vivir al 100% de nuestras capacidades físicas y cognitivas hasta un momento muy cercano a la muerte, eliminando las décadas de decadencia asistida que caracterizan el final de la vida en el siglo XX.
  </p>
  <p>
- En este manual de más de 5,500 palabras, vamos a explorar las fronteras más extremas de la biología humana. No nos limitaremos a consejos genéricos sobre &quot;comer bien y dormir&quot;; profundizaremos en los <strong>12 Hallmarks del Envejecimiento</strong>, estudiaremos el poder de la hormesis (el estrés controlado que fortalece el sistema), entenderemos la farmacología de los senolíticos y aprenderemos a manipular nuestra expresión genética a través de la nutrigenómica y la peptidergia de élite. 
+ En este manual de más de Guía práctica completa., vamos a explorar las fronteras más extremas de la biología humana. No nos limitaremos a consejos genéricos sobre &quot;comer bien y dormir&quot;; profundizaremos en los <strong>12 Hallmarks del Envejecimiento</strong>, estudiaremos el poder de la hormesis (el estrés controlado que fortalece el sistema), entenderemos la farmacología de los senolíticos y aprenderemos a manipular nuestra expresión genética a través de la nutrigenómica y la peptidergia de élite. 
  </p>
  <p>
  El biohacking no es &quot;jugar a ser Dios&quot;; es reclamar la propiedad sobre nuestra propia biología. Es reconocer que el cuerpo es un sistema dinámico de flujos de energía e información que puede ser optimizado mediante la intervención consciente. Si estás listo para dejar de ser un pasajero pasivo de tu propio declive y convertirte en el ingeniero jefe de tus células, esta es la información operativa que necesitas para 2026.
@@ -81,7 +90,7 @@ export default function GuiaBiohacking() {
  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
  {[
  { id: "01", label: "Bioquímica: Los 12 Hallmarks del Envejecimiento", href: "#hallmarks" },
- { id: "02", label: "Ingeniería Mitocondrial: La Batería de la Inmortalidad", href: "#mitocondria" },
+ { id: "02", label: "Ingeniería Mitocondrial: La optimización energética celular", href: "#mitocondria" },
  { id: "03", label: "Senescencia Celular: El Fin de las Células Zombi", href: "#senescencia" },
  { id: "04", label: "Epigenética: Relojes de Horvath y Morgan", href: "#relojes" },
  { id: "05", label: "Hormesis: Maestría del Frío, Calor e Hipoxia", href: "#hormesis" },
@@ -97,7 +106,7 @@ export default function GuiaBiohacking() {
  { id: "15", label: "Sarcopenia: El Músculo como Órgano Endocrino", href: "#musculo" },
  { id: "16", label: "IA y Gemelos Digitales Biológicos", href: "#ia" },
  { id: "17", label: "Filosofía del Transhumanismo Ético", href: "#filosofia" },
- { id: "18", label: "Plan de Acción Longevidad Master 1 Año", href: "#plan" },
+ { id: "18", label: "Plan de Acción Hábitos Saludables 1 Año", href: "#plan" },
  ].map((item) => (
  <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-cyan-500/30">
  <span className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-black">{item.id}</span>
@@ -142,7 +151,7 @@ export default function GuiaBiohacking() {
 
  <section className="mb-24">
  <h2 id="mitocondria" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Zap className="w-8 h-8 text-cyan-600" /> 2. Ingeniería Mitocondrial: La Batería de la Vida Eterna
+ <Zap className="w-8 h-8 text-cyan-600" /> 2. Ingeniería Mitocondrial: La Salud Mitocondrial
  </h2>
  <p>
  Toda la energía que usas para pensar, amar o correr proviene de tus mitocondrias. Son antiguas bacterias que viven en simbiosis dentro de nosotros y se encargan de producir ATP. Cuando envejecemos, nuestras mitocondrias se vuelven disfuncionales: producen menos energía y emiten una gran cantidad de subproductos oxidativos que dañan las membranas celulares.
@@ -153,7 +162,7 @@ export default function GuiaBiohacking() {
  <ol>
  <li><strong>Mitofagia:</strong> El proceso de reciclaje de mitocondrias dañadas. Se activa masivamente mediante el ayuno prolongado (&gt;24h), el ejercicio de alta intensidad (HIIT) y compuestos como la <strong>Urolitina A</strong>.</li>
  <li><strong>Biogénesis Mitocondrial:</strong> Crear fábricas nuevas. Se estimula mediante el estrés térmico (sauna y hielo) y el ejercicio aeróbico de zona 2, que aumenta la densidad mitocondrial en el tejido muscular.</li>
- <li><strong>Suplementación con Precursores de NAD+:</strong> El NAD+ es la moneda de cambio para la reparación del ADN y el funcionamiento mitocondrial. Al envejecer, sus niveles caen un 50%. El uso estratégico de <strong>NMN (Nicotinamida Mononucleótido)</strong> o <strong>NR (Ribósido de Nicotinamida)</strong> puede devolver la vitalidad celular de una persona de 30 años a un sujeto de 60.</li>
+ <li><strong>Suplementación con Precursores de NAD+:</strong> El NAD+ es la moneda de cambio para la reparación del ADN y el funcionamiento mitocondrial. Al envejecer, sus niveles caen un 50%. El uso estratégico de <strong>NMN (Nicotinamida Mononucleótido)</strong> o <strong>NR (Ribósido de Nicotinamida)</strong> puede apoyar el metabolismo energético celular en adultos mayores.</li>
  </ol>
  <p>
  Si tus mitocondrias están sanas, tu metabolismo es flexible y tu cerebro permanece lúcido. Mantener la &quot;salud mitocondrial&quot; es probablemente la intervención más productiva que puedes hacer por tu longevidad. Es el equivalente a cambiar el motor de un coche viejo por uno nuevo de hidrógeno; el hardware responde con una potencia renovada.
@@ -434,7 +443,25 @@ export default function GuiaBiohacking() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.nia.nih.gov/health/healthy-aging" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">National Institute on Aging (NIH) – Biology of Aging</a></li>
+ <li><a href="https://www.who.int/news-room/fact-sheets/detail/ageing-and-health" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">WHO – Healthy Ageing and Functional Ability</a></li>
+ <li><a href="https://pubmed.ncbi.nlm.nih.gov/36599349/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">PubMed – Hallmarks of Aging (López-Otín et al.)</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="biohacking-longevidad" />
 
  <div className="bg-cyan-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

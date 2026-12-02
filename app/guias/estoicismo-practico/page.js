@@ -1,5 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Anchor, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Globe, Layers, Shield, Heart, Scale, Crown, History, MessageCircle, Compass } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
@@ -22,7 +25,7 @@ export default function GuiaEstoicismo() {
  description: 'Guía completa sobre la filosofía estoica, gestión del control, virtudes cardinales y ejercicios prácticos de fortaleza mental.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-23', dateModified: '2026-05-23',
+ datePublished: '2026-05-23', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/estoicismo-practico',
  };
 
@@ -53,7 +56,11 @@ export default function GuiaEstoicismo() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Estoicismo Práctico" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/estoicismo.png" alt="Estoicismo Práctico" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-stone-500 pl-8 bg-stone-50 py-8 rounded-r-3xl pr-6">
  &quot;No es que el mundo sea caótico; es que tus juicios sobre el mundo lo hacen parecer así. El estoicismo no es una doctrina de resignación, sino de poder absoluto sobre lo único que realmente posees: tu propia mente.&quot;
  </p>
@@ -116,7 +123,7 @@ Vivir según la naturaleza significa vivir con <strong>Aretê</strong> (excelenc
  <Heart className="w-8 h-8 text-stone-600" /> 3. Amor Fati: El Obstáculo es el Camino
  </h2>
  <p>
- No es solo aceptar lo que sucede; es <strong>amarlo</strong>. El concepto de *Amor Fati* sugiere que cada evento es el combustible necesario para tu crecimiento. Si la vida te arroja un problema, no es un castigo, es material de entrenamiento para tu virtud. Como decía Marco Aurelio: "Lo que impide la acción, favorece la acción. Lo que se interpone en el camino, se convierte en el camino".
+ No es solo aceptar lo que sucede; es <strong>amarlo</strong>. El concepto de <em>Amor Fati</em> sugiere que cada evento es el combustible necesario para tu crecimiento. Si la vida te arroja un problema, no es un castigo, es material de entrenamiento para tu virtud. Como decía Marco Aurelio: "Lo que impide la acción, favorece la acción. Lo que se interpone en el camino, se convierte en el camino".
  </p>
 
  <h2 id="ciudadela" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -201,7 +208,25 @@ Vivir según la naturaleza significa vivir con <strong>Aretê</strong> (excelenc
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://plato.stanford.edu/entries/stoicism/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Stanford Encyclopedia of Philosophy – Stoicism</a></li>
+ <li><a href="https://iep.utm.edu/stoicism/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Internet Encyclopedia of Philosophy – Stoicism</a></li>
+ <li><a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Cognitive Behavioral Therapy Foundations</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="estoicismo-practico" />
 
  <div className="bg-stone-900 rounded-[40px] p-10 md:p-20 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-40 -mt-40"></div>

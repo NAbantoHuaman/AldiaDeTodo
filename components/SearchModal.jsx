@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Search, X, BookOpen, FileText, ArrowRight, Loader2, Sparkles } from 'lucide-react';
+import { Search, X, BookOpen, FileText, ArrowRight, Loader2, Sparkles, Wrench } from 'lucide-react';
 
 const POPULAR_TAGS = [
   'Productividad',
@@ -16,7 +16,7 @@ const POPULAR_TAGS = [
 
 export default function SearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState({ articles: [], guides: [] });
+  const [results, setResults] = useState({ articles: [], guides: [], tools: [] });
   const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
 
@@ -30,7 +30,7 @@ export default function SearchModal({ isOpen, onClose }) {
     } else {
       document.body.style.overflow = 'unset';
       setQuery('');
-      setResults({ articles: [], guides: [] });
+      setResults({ articles: [], guides: [], tools: [] });
     }
     return () => {
       document.body.style.overflow = 'unset';
@@ -51,7 +51,7 @@ export default function SearchModal({ isOpen, onClose }) {
   // Debounced search
   useEffect(() => {
     if (!query.trim() || query.trim().length < 2) {
-      setResults({ articles: [], guides: [] });
+      setResults({ articles: [], guides: [], tools: [] });
       setLoading(false);
       return;
     }
@@ -76,7 +76,10 @@ export default function SearchModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const totalResults = results.articles.length + results.guides.length;
+  const totalResults =
+    (results.articles?.length || 0) +
+    (results.guides?.length || 0) +
+    (results.tools?.length || 0);
   const hasSearched = query.trim().length >= 2;
 
   return (
@@ -147,6 +150,45 @@ export default function SearchModal({ isOpen, onClose }) {
               <p className="text-xs text-slate-400">
                 Prueba buscando términos generales como <em>finanzas</em>, <em>productividad</em>, <em>python</em> o <em>hábitos</em>.
               </p>
+            </div>
+          )}
+
+          {/* Herramientas Results */}
+          {results.tools && results.tools.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-slate-400 mb-3">
+                <span className="flex items-center gap-2 text-amber-600">
+                  <Wrench className="w-4 h-4" />
+                  Herramientas Interactivas ({results.tools.length})
+                </span>
+                <Link
+                  href="/herramientas"
+                  onClick={onClose}
+                  className="text-slate-400 hover:text-indigo-600 transition font-bold"
+                >
+                  Ver todas →
+                </Link>
+              </div>
+              <div className="space-y-2">
+                {results.tools.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={`/herramientas/${t.slug}`}
+                    onClick={onClose}
+                    className="group flex items-start justify-between p-3.5 rounded-2xl hover:bg-amber-50/60 border border-transparent hover:border-amber-100 transition"
+                  >
+                    <div className="pr-4">
+                      <h4 className="font-bold text-slate-900 text-sm group-hover:text-amber-700 transition">
+                        {t.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-1 line-clamp-1">{t.description}</p>
+                    </div>
+                    <span className="flex-shrink-0 text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-100">
+                      {t.category}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 

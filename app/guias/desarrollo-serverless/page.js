@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { CloudLightning, ChevronLeft, BookOpen, CheckCircle, Server, Zap, Database, Globe, ArrowRight, Shield, AlertTriangle, HelpCircle, Code, Layers, Cpu, Activity, History, Target, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Box, BarChart3, Calculator, Layout, Terminal } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Desarrollo Serverless & Edge: El Manual de la Nube Invisible (2026)",
- description: "La tutorial exhaustivo sobre arquitectura Serverless. De AWS Lambda a Cloudflare Workers, bases de datos vectoriales y escalado a nivel milisegundo. +3,500 palabras.",
+ description: "El tutorial exhaustivo sobre arquitectura Serverless. De AWS Lambda a Cloudflare Workers, bases de datos vectoriales y escalado a nivel milisegundo. Guía práctica completa.",
  openGraph: {
  title: "Desarrollo Serverless & Edge: El Manual de la Nube Invisible (2026)",
  description: "Deja de gestionar servidores y empieza a orquestar el futuro. Domina el escalado infinito y la latencia mínima en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaServerless() {
  description: 'Guía completa sobre arquitecturas serverless, edge computing, bases de datos distribuidas y observabilidad en la nube.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-05-02',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/desarrollo-serverless',
  };
 
@@ -43,10 +45,10 @@ export default function GuiaServerless() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Serverless <span className="text-sky-600 text-glow">& Edge</span>: Elite Pass
+ Serverless <span className="text-sky-600 text-glow">& Edge</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-sky-500" /> Cloud Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-sky-500" /> Guía Cloud</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Globe className="w-4 h-4 text-sky-500" /> A Fondo</span>
  </div>
@@ -54,7 +56,11 @@ export default function GuiaServerless() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Bases del Entorno Serverless Edge" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/serverless.png" alt="Bases del Entorno Serverless Edge" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-sky-500 pl-8 bg-sky-50 py-8 rounded-r-3xl pr-6">
  &quot;Si tu código no está en el borde de la red, está llegando tarde. En 2026, el serverless no es una simple opción de infraestructura; es el sistema operativo global donde el cómputo fluye hacia donde el usuario lo necesita, eliminando para siempre la carga de gestionar servidores y liberando tu potencial creativo.&quot;
  </p>
@@ -74,7 +80,7 @@ export default function GuiaServerless() {
  { id: "01", label: "Filosofía: De Servidores a Eventos", href: "#philosophy" },
  { id: "02", label: "EDA: El Corazón del Sistema", href: "#eda" },
  { id: "03", label: "AWS Lambda Internals: Firecracker", href: "#lambda" },
- { id: "04", label: "Edge Computing: V8 Isolates Mastery", href: "#edge" },
+ { id: "04", label: "Edge Computing: V8 Dominio de Isolates", href: "#edge" },
  { id: "05", label: "Cold Starts: SnapStart & Optimización", href: "#coldstarts" },
  { id: "06", label: "Database: SQL Serverless & Upstash", href: "#data" },
  { id: "07", label: "Orquestación: Step Functions & Sagas", href: "#orchestration" },
@@ -187,14 +193,14 @@ El mayor escollo del serverless ha sido la base de datos SQL tradicional, diseñ
  <BarChart3 className="w-8 h-8 text-sky-600" /> 9. Observabilidad: Monitorizando lo Invisible
  </h2>
  <p>
- Si tu aplicación no tiene servidores, ¿cómo ves lo que pasa? Mediante <strong>Trazado Distribuido (OpenTelemetry)</strong>. Cada petición lleva un `TraceID` que une los logs de 20 funciones diferentes en una sola línea temporal. Herramientas como Lumigo o Epsagon permiten ver en un mapa visual dónde está el cuello de botella o por qué una función en cadena falló hace tres minutos. En serverless, la visibilidad es la única forma de control.
+ Si tu aplicación no tiene servidores, ¿cómo ves lo que pasa? Mediante <strong>Trazado Distribuido (OpenTelemetry)</strong>. Cada petición lleva un <code>TraceID</code> que une los logs de 20 funciones diferentes en una sola línea temporal. Herramientas como Lumigo o Epsagon permiten ver en un mapa visual dónde está el cuello de botella o por qué una función en cadena falló hace tres minutos. En serverless, la visibilidad es la única forma de control.
  </p>
 
  <h2 id="iac" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
  <Terminal className="w-8 h-8 text-sky-600" /> 10. IaC: Frameworks, SST y el Poder del CDK
  </h2>
  <p>
-Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la consola del proveedor. Tu infraestructura *debe* ser código.
+Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la consola del proveedor. Tu infraestructura <em>debe</em> ser código.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>SST (Serverless Stack):</strong> El estándar moderno para aplicaciones Full-Stack en AWS con debug en local.</li>
@@ -278,7 +284,49 @@ Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la 
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Handler Serverless Idempotente con Validación</h2>
+  <p>En entornos serverless las peticiones pueden reintentarse automáticamente; usar claves de idempotencia evita duplicados:</p>
+  <pre><code>{`export async function handler(event) {
+  const idempotencyKey = event.headers?.['x-idempotency-key'];
+  if (!idempotencyKey) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Falta x-idempotency-key' }) };
+  }
+
+  const body = JSON.parse(event.body || '{}');
+  if (!body.email) {
+    return { statusCode: 422, body: JSON.stringify({ error: 'Email requerido' }) };
+  }
+
+  // Verificar si idempotencyKey ya fue procesada antes de ejecutar la acción
+  return {
+    statusCode: 200,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ok: true, key: idempotencyKey }),
+  };
+}`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">AWS Lambda Developer Guide</a></li>
+ <li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Cloudflare Workers Documentation</a></li>
+ <li><a href="https://vercel.com/docs/functions" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Vercel Functions Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="desarrollo-serverless" />
 
  <div className="bg-sky-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -294,7 +342,7 @@ Nunca, bajo ninguna circunstancia, crees funciones serverless manualmente en la 
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-sky-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Cloud Architect</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Guía Cloud</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Briefcase, ArrowRight, DollarSign, TrendingUp, Handshake, Eye } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata = {
- title: 'Negociación Salarial: Cobra lo que Vales | AldiaDeTodo',
+ title: 'Negociación Salarial: Cobra lo que Vales',
  description: 'Estrategias probadas para negociar tu salario, aumentos y beneficios. Supera el síndrome del impostor y usa datos para respaldar tu valor.',
  keywords: ['salario', 'negociación', 'finanzas', 'carrera', 'aumento'],
  openGraph: {
@@ -23,7 +25,7 @@ export default function Guia() {
  description: 'Guía táctica para negociar un aumento de sueldo.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/negociacion-salarial',
  };
 
@@ -46,7 +48,11 @@ export default function Guia() {
  </header>
 
  <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
+ <Breadcrumbs title="Negociación Salarial: Cobra lo que Vales" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/negociacion.png" alt="Negociación Salarial: Cobra lo que Vales" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <section id="mindset" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Eye className="w-7 h-7 text-emerald-500" /> El Mindset del Negociador</h2>
  <p>La razón principal por la que los profesionales no negocian su salario inicial o no piden aumentos no es la falta de habilidades o resultados; es una barrera psicológica profunda. Sentimos que pedir más dinero es "de mala educación", nos da terror que nos retiren la oferta o sufrimos del síndrome del impostor. Romper estas falsas creencias es el paso cero.</p>
@@ -76,7 +82,23 @@ export default function Guia() {
  </section>
  </div>
 
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.pon.harvard.edu/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Program on Negotiation (PON)</a></li>
+ <li><a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">U.S. Bureau of Labor Statistics – Occupational Outlook</a></li>
+ <li><a href="https://hbr.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Salary Negotiation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-tarifa-freelance" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Tarifa Freelance por Hora
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
  <RelatedGuides currentSlug="negociacion-salarial" />
  </div>
  </article>

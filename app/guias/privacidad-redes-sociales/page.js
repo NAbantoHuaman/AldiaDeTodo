@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { EyeOff, ArrowRight, ShieldAlert, Fingerprint, Database, UserX } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Privacidad en Redes Sociales en 2026 | AldiaDeTodo',
+ title: 'Privacidad en Redes Sociales en 2026',
  description: 'Audita y protege tus perfiles sociales. Descubre qué datos están recolectando sobre ti y cómo limitar tu exposición digital frente a la IA.',
  keywords: ['privacidad', 'seguridad digital', 'redes sociales', 'datos personales', 'osint'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function Guia() {
  description: 'Guía de defensa y privacidad en plataformas sociales.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/privacidad-redes-sociales',
  };
 
@@ -45,7 +48,11 @@ export default function Guia() {
  </header>
 
  <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
+ <Breadcrumbs title="Privacidad en Redes Sociales en 2026" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/privacidad-social.png" alt="Privacidad en Redes Sociales en 2026" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <section id="economia" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Database className="w-7 h-7 text-red-500" /> El Nuevo Paradigma de la Extracción de Datos</h2>
  <p>Durante años se popularizó el adagio: "Si el producto es gratis, tú eres el producto". En 2026, esta frase ha evolucionado. Ya no eres un simple "producto" empaquetado para anunciantes; tú eres el <strong>conjunto de datos de entrenamiento crudo</strong> (training dataset) que alimenta modelos algorítmicos predictivos sin tu consentimiento explícito. Meta, TikTok, X y otras plataformas gigantes no solo venden la atención de tus ojos, sino que utilizan el rastro completo de tu comportamiento, biometría, tono de voz y patrones de relaciones personales para entrenar sistemas de Inteligencia Artificial que luego comercializan o utilizan para fines estratégicos cerrados.</p>
@@ -54,7 +61,7 @@ export default function Guia() {
 
  <section id="auditoria" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Fingerprint className="w-7 h-7 text-red-500" /> Auditoría de tu Huella OSINT Personal</h2>
- <p>OSINT (Open Source Intelligence) es el término que usan los investigadores y hackers éticos para referirse a la recolección de datos públicos. Lo que los cibercriminales y estafadores necesitan para robar tu identidad o realizar ataques de *Spear Phishing* dirigidos contra tu empleador probablemente ya está disponible públicamente de forma gratuita debido a tu propio exceso de compartición (oversharing).</p>
+ <p>OSINT (Open Source Intelligence) es el término que usan los investigadores y hackers éticos para referirse a la recolección de datos públicos. Lo que los cibercriminales y estafadores necesitan para robar tu identidad o realizar ataques de <em>Spear Phishing</em> dirigidos contra tu empleador probablemente ya está disponible públicamente de forma gratuita debido a tu propio exceso de compartición (oversharing).</p>
  <p><strong>El ejercicio de auto-hackeo:</strong> Tómate una hora este fin de semana para buscar tu nombre completo entre comillas ("Nombre Apellido") en un navegador en modo incógnito usando un buscador enfocado en privacidad como DuckDuckGo o Brave Search. Revisa las imágenes asociadas a ti. ¿Es fácil deducir el nombre de tu mascota actual (frecuentemente usado como contraseña de recuperación)? ¿Es obvio cuál es el colegio de tus hijos por los escudos en las fotos escolares públicas? ¿Está visible públicamente en LinkedIn tu fecha y año de nacimiento exactos, la cual es una pieza clave para la ingeniería social bancaria?</p>
  <p>Si la respuesta a cualquiera de estas preguntas es sí, tu perímetro de exposición digital es críticamente vulnerable. La mitigación no consiste en borrar tu cuenta (lo cual es poco realista en el ámbito profesional actual), sino en reducir drásticamente el área de superficie de ataque de la información que ofreces voluntariamente.</p>
  </section>
@@ -79,7 +86,25 @@ export default function Guia() {
  </section>
  </div>
 
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://ssd.eff.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Electronic Frontier Foundation (EFF) – Surveillance Self-Defense</a></li>
+ <li><a href="https://www.incibe.es/ciudadania" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">INCIBE – Guía de privacidad y seguridad en redes</a></li>
+ <li><a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">CISA – Social Media Cybersecurity</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/generador-contrasenas" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Generador de Contraseñas Seguras
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="privacidad-redes-sociales" />
  </div>
  </article>
  );

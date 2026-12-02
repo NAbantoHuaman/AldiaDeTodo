@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Sparkles, ArrowRight, Wand2, Palette, Cpu, Lightbulb } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Inteligencia Artificial para Creativos | AldiaDeTodo',
+ title: 'Inteligencia Artificial para Creativos',
  description: 'Cómo integrar herramientas generativas en tu flujo de trabajo creativo sin perder tu estilo único. De Midjourney a la automatización de tareas.',
  keywords: ['IA', 'diseño', 'creatividad', 'midjourney', 'chatgpt', 'arte digital'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function Guia() {
  description: 'Integra la IA en el diseño.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/ia-para-creativos',
  };
 
@@ -45,7 +48,11 @@ export default function Guia() {
  </header>
 
  <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
+ <Breadcrumbs title="IA para Creativos y Diseñadores" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/ia-creativa.png" alt="IA para Creativos y Diseñadores" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <section id="revolucion" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Wand2 className="w-7 h-7 text-violet-500" /> La Revolución del Paradigma Creativo</h2>
  <p>La adopción explosiva de modelos fundacionales de Inteligencia Artificial Generativa (como Midjourney, DALL-E, Stable Diffusion, y los LLMs para copy) ha sacudido a la industria creativa hasta sus cimientos. La reacción inicial de muchos diseñadores gráficos, ilustradores y directores de arte fue una mezcla justificada de temor por los derechos de autor y pánico existencial sobre la obsolescencia de sus carreras.</p>
@@ -74,7 +81,25 @@ export default function Guia() {
  </section>
  </div>
 
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">U.S. Copyright Office – AI and Copyright Guidance</a></li>
+ <li><a href="https://deepmind.google/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Google DeepMind – Creative AI Research</a></li>
+ <li><a href="https://contentauthenticity.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Adobe Content Authenticity Initiative</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="ia-para-creativos" />
  </div>
  </article>
  );

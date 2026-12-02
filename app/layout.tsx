@@ -20,29 +20,26 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: "AldiaDeTodo - Crecimiento Personal, Finanzas y Productividad",
+    default: "AldiaDeTodo - Guías, Herramientas y Artículos en Español",
     template: "%s | AldiaDeTodo",
   },
-  description: "Tu dosis diaria de inspiración, consejos prácticos de productividad, finanzas personales, salud mental y crecimiento personal. Artículos originales en español.",
-  keywords: ["crecimiento personal", "productividad", "finanzas personales", "salud mental", "autoestima", "hábitos", "motivación", "superación personal", "artículos en español"],
-  authors: [{ name: "Nestor Abanto Huaman" }],
-  creator: "Nestor Abanto Huaman",
+  description: "Guías prácticas, herramientas interactivas gratuitas y artículos en español sobre finanzas personales, productividad, tecnología, salud y crecimiento personal.",
+  keywords: ["crecimiento personal", "productividad", "finanzas personales", "tecnología", "herramientas online", "guías prácticas", "salud mental", "hábitos", "artículos en español"],
+  authors: [{ name: "Néstor Abanto Huamán" }],
+  creator: "Néstor Abanto Huamán",
   metadataBase: new URL("https://aldiadetodo.com"),
   openGraph: {
     type: "website",
     locale: "es_ES",
     url: "https://aldiadetodo.com",
     siteName: "AldiaDeTodo",
-    title: "AldiaDeTodo - Crecimiento Personal, Finanzas y Productividad",
-    description: "Tu dosis diaria de inspiración, consejos prácticos y crecimiento personal.",
+    title: "AldiaDeTodo - Guías, Herramientas y Artículos en Español",
+    description: "Guías prácticas, calculadoras gratuitas y artículos en español sobre finanzas, productividad, tecnología y bienestar.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AldiaDeTodo - Crecimiento Personal y Finanzas",
-    description: "Tu dosis diaria de inspiración, consejos prácticos y crecimiento personal.",
-  },
-  alternates: {
-    canonical: 'https://aldiadetodo.com',
+    title: "AldiaDeTodo - Guías, Herramientas y Artículos en Español",
+    description: "Guías prácticas, herramientas gratuitas y artículos sobre tecnología, finanzas, productividad y bienestar.",
   },
 };
 

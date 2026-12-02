@@ -1,5 +1,6 @@
 import prisma from '@/lib/prisma';
 import { guidesData } from '@/lib/guidesData';
+import { toolsData } from '@/lib/toolsData';
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +11,7 @@ export async function GET(request) {
     const query = (searchParams.get('q') || '').trim();
 
     if (!query || query.length < 2) {
-      return NextResponse.json({ articles: [], guides: [] });
+      return NextResponse.json({ articles: [], guides: [], tools: [] });
     }
 
     const lowerQuery = query.toLowerCase();
@@ -55,6 +56,23 @@ export async function GET(request) {
         readTime: g.readTime,
       }));
 
+    // 3. Search Interactive Tools
+    const tools = toolsData
+      .filter((t) => {
+        const titleMatch = t.title.toLowerCase().includes(lowerQuery);
+        const descMatch = t.description.toLowerCase().includes(lowerQuery);
+        const tagMatch = t.tags.some((tag) => tag.toLowerCase().includes(lowerQuery));
+        const catMatch = t.category.toLowerCase().includes(lowerQuery);
+        return titleMatch || descMatch || tagMatch || catMatch;
+      })
+      .slice(0, 4)
+      .map((t) => ({
+        title: t.title,
+        slug: t.slug,
+        description: t.description,
+        category: t.category,
+      }));
+
     return NextResponse.json({
       articles: articles.map((a) => ({
         id: a.id,
@@ -64,9 +82,13 @@ export async function GET(request) {
         category: a.category?.name || 'General',
       })),
       guides,
+      tools,
     });
   } catch (error) {
     console.error('Error in /api/search:', error);
-    return NextResponse.json({ error: 'Error al buscar contenido', articles: [], guides: [] }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Error al buscar contenido', articles: [], guides: [], tools: [] },
+      { status: 500 }
+    );
   }
 }

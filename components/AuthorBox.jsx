@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const AuthorBox = ({ 
   datePublished = "2026",
-  dateReviewed = "Mayo 2026"
+  dateReviewed = "Diciembre 2026"
 }) => {
   return (
     <div className="not-prose bg-gradient-to-br from-slate-50 via-white to-slate-50/60 rounded-3xl p-8 md:p-10 border border-slate-200/80 shadow-sm mt-16 transition-all">
@@ -36,7 +36,7 @@ const AuthorBox = ({
           </p>
           
           <p className="text-sm text-slate-600 leading-relaxed mb-5">
-            Fundador de AldiaDeTodo. Investigo, contrasto fuentes y sintetizo temas de tecnología, bienestar, finanzas personales y productividad para convertirlos en guías claras, prácticas y fáciles de aplicar en el día a día.
+            Creador y editor de AldiaDeTodo. Reúno documentación técnica, referencias públicas y herramientas prácticas sobre tecnología, finanzas personales, productividad y bienestar en guías claras en español.
           </p>
           
           {/* Metadata & Link */}

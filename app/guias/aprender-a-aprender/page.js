@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Lightbulb, ChevronLeft, BookOpen, CheckCircle, Target, AlertTriangle, Infinity, HelpCircle, ArrowRight, Brain, Magnet, Zap, Layers, Sparkles, Book, Binary, Map, Search, Compass, Share2, Eye, Footprints, Wind, Trophy, RefreshCw, Cpu, Activity, Scale, Microchip, Microscope, History, FastForward, Heart, ShieldCheck } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Aprender a Aprender Maestro: El Manual de la Superpotencia Cognitiva (2026)",
- description: "La exploración profunda sobre aprendizaje acelerado y metacognición. De la neurobiología de la mielina al Zettelkasten y la IA como tutor. +4,000 palabras.",
+ description: "La exploración profunda sobre aprendizaje acelerado y metacognición. De la neurobiología de la mielina al Zettelkasten y la IA como tutor. Guía práctica completa.",
  openGraph: {
  title: "Aprender a Aprender Maestro: El Manual de la Superpotencia Cognitiva (2026)",
  description: "No es un curso; es la arquitectura de tu intelecto. Domina la asimilación de conocimiento complejo y conviértete en un aprendiz imparable.",
@@ -23,7 +25,7 @@ export default function GuiaAprender() {
  description: 'Guía completa sobre técnicas de aprendizaje acelerado, neurociencia cognitiva, sistemas de gestión del conocimiento y metacognición.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-04-26',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/aprender-a-aprender',
  };
 
@@ -47,14 +49,18 @@ export default function GuiaAprender() {
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-rose-500" /> Cognitive Sovereignty</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-rose-500" /> +4,000 Palabras</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-rose-500" /> Guía práctica completa.</span>
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-rose-500" /> Guía Completa</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Metacognición: Aprender a Aprender" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/aprender.png" alt="Metacognición: Aprender a Aprender" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-rose-500 pl-8 bg-rose-50 py-8 rounded-r-3xl pr-6">
  &quot;En un siglo donde la información es infinita pero la atención es el recurso más escaso del planeta, aprender a aprender no es un lujo académico; es la técnica de supervivencia fundamental. La capacidad de asimilar conceptos complejos, desaprender obsoletos y aplicar la maestría en tiempo real es el único activo que no puede ser automatizado. Ya no eres lo que sabes, sino la velocidad a la que eres capaz de convertir la curiosidad en competencia operativa.&quot;
  </p>
@@ -73,7 +79,7 @@ export default function GuiaAprender() {
  {[
  { id: "01", label: "Neurobiología: La Vía de la Mielina", href: "#neuro" },
  { id: "02", label: "Carga Cognitiva y RAM Mental", href: "#load" },
- { id: "03", label: "Metacognición: El Director de Orquesta", href: "#metacognition" },
+ { id: "03", label: "Metacognición: Guía Práctica de Orquesta", href: "#metacognition" },
  { id: "04", label: "Active Recall: El Arte del Recupero", href: "#recall" },
  { id: "05", label: "Spaced Repetition: Hack del Olvido", href: "#spaced" },
  { id: "06", label: "Interleaving: Variedad y Retención", href: "#interleaving" },
@@ -117,7 +123,7 @@ export default function GuiaAprender() {
  </p>
 
  <h2 id="metacognition" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Infinity className="w-8 h-8 text-rose-600" /> 3. Metacognición: El Director de Orquesta del Intelecto
+ <Infinity className="w-8 h-8 text-rose-600" /> 3. Metacognición: Guía Práctica de Orquesta del Intelecto
  </h2>
  <p>
  La metacognición es, simplemente, pensar sobre tu propio proceso de pensamiento. Es la capacidad de darte cuenta cuando "no estás entendiendo algo" y ajustar tu estrategia en tiempo real. Los aprendices mediocres leen un párrafo, no lo comprenden, y siguen leyendo por inercia. El aprendiz maestro se detiene, se pregunta "¿Por qué esto no tiene sentido?" y busca una analogía diferente, un video o un tutor.
@@ -347,7 +353,25 @@ export default function GuiaAprender() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://barbaraoakley.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Barbara Oakley – Learning How to Learn</a></li>
+ <li><a href="https://www.apa.org/ed/schools/teaching-learning" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Applying Science of Learning in Education</a></li>
+ <li><a href="https://www.learningscientists.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">The Learning Scientists – Spaced Practice & Retrieval</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="aprender-a-aprender" />
 
  <div className="bg-rose-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -363,7 +387,7 @@ export default function GuiaAprender() {
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-rose-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Cognitive Architect</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Guía de Aprendizaje</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>

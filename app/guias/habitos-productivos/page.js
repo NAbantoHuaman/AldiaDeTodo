@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Sparkles, ChevronLeft, BookOpen, CheckCircle, Clock, Zap, Target, Moon, Sun, Coffee, HelpCircle, ArrowRight, Brain, Kanban, ShieldCheck, UserMinus, MonitorOff, Activity, Heart, RefreshCw, Layers, Database, ShieldAlert, Cpu, Footprints, Flame, Wind, Trophy, History } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Hábitos Productivos Maestro: El Sistema Definitivo de Alto Rendimiento (2026)",
- description: "La exploración profunda sobre productividad. De la neurociencia del hábito al diseño de sistemas de élite. Más de 3,500 palabras de contenido puro y transformador.",
+ description: "La exploración profunda sobre productividad. De la neurociencia del hábito al diseño de sistemas de élite. Más de Guía práctica completa. de contenido puro y transformador.",
  openGraph: {
  title: "Hábitos Productivos Maestro: El Sistema Definitivo de Alto Rendimiento (2026)",
  description: "No es una lista de consejos; es el manual de ingeniería de tu comportamiento. Domina tu enfoque y multiplica tu impacto.",
@@ -22,7 +25,7 @@ export default function GuiaProductividad() {
  description: 'Guía completa sobre productividad humana, neurociencia aplicada y arquitectura de sistemas de comportamiento.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-13', dateModified: '2026-05-13',
+ datePublished: '2026-05-13', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/habitos-productivos',
  };
 
@@ -45,7 +48,7 @@ export default function GuiaProductividad() {
  Hábitos <span className="text-indigo-600 text-glow">Maestros</span> de Productividad
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-indigo-500" /> Behavioral Engineering</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-indigo-500" /> Diseño de Hábitos</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-indigo-500" /> Edición 2026</span>
  </div>
@@ -53,7 +56,11 @@ export default function GuiaProductividad() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="10 Hábitos Productivos" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/habitos.png" alt="10 Hábitos Productivos" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-indigo-500 pl-8 bg-indigo-50 py-8 rounded-r-3xl pr-6">
  &quot;Si estás buscando el 'atribuyo secreto' de la productividad, estás mirando en la dirección equivocada. No se trata de más café, aplicaciones de tareas o motivación efímera. Se trata de entender que eres un sistema biológico operando en un entorno diseñado para distraerte. Ser productivo no es una virtud moral; es una victoria de diseño ambiental sobre la pulsión biológica.&quot;
  </p>
@@ -109,7 +116,7 @@ export default function GuiaProductividad() {
  Tu cerebro es una máquina de supervivencia afinada durante 200,000 años para ahorrar energía. Para tus ancestros, gastar energía innecesariamente podía significar la muerte por inanición. Hoy, ese mismo mecanismo se manifiesta como procrastinación. Tu cerebro no "odia" trabajar; simplemente quiere asegurar que el gasto calórico de tu corteza prefrontal vale la pena.
  </p>
  <p>
- Aquí entra en juego el <strong>Sistema Dopaminérgico</strong>. La dopamina no es placer; es <strong>promesa</strong>. Tu cerebro te inunda de dopamina cuando *anticipas* revisar Instagram, no cuando lo estás mirando. Para hackear esto, debemos aprender a asociar la dopamina con el *proceso* de trabajo, no solo con el resultado final. El "flujo" es, en esencia, un estado neuroquímico donde la dopamina alimenta la curiosidad y la concentración pura.
+ Aquí entra en juego el <strong>Sistema Dopaminérgico</strong>. La dopamina no es placer; es <strong>promesa</strong>. Tu cerebro te inunda de dopamina cuando <em>anticipas</em> revisar Instagram, no cuando lo estás mirando. Para hackear esto, debemos aprender a asociar la dopamina con el <em>proceso</em> de trabajo, no solo con el resultado final. El "flujo" es, en esencia, un estado neuroquímico donde la dopamina alimenta la curiosidad y la concentración pura.
  </p>
 
  <h2 id="identity" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -272,7 +279,25 @@ export default function GuiaProductividad() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://jamesclear.com/habits" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">James Clear – Habits & Behavior Change Research</a></li>
+ <li><a href="https://newsinhealth.nih.gov/2012/01/breaking-bad-habits" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIH – Creating Healthy Habits</a></li>
+ <li><a href="https://www.apa.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Habit Formation Science</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="habitos-productivos" />
 
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

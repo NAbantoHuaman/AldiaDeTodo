@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Brain, ArrowRight, Wind, Timer, Zap, Anchor, ShieldCheck, CheckCircle2, Sparkles, Activity, Clock } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata = {
-  title: 'Mindfulness para Gente Ocupada: Manual de Atención Plena (2026) | AldiaDeTodo',
+  title: 'Mindfulness para Gente Ocupada: Manual de Atención Plena (2026)',
   description: 'Técnicas de atención plena respaldadas por neurobiología que puedes aplicar en 3 a 5 minutos al día. Reduce el cortisol, frena la rumiación mental y recupera tu enfoque profundo sin aislarte en un retiro.',
   keywords: ['mindfulness práctico', 'atención plena', 'reducir estrés', 'neurociencia meditación', 'ansiedad laboral', 'enfoque mental'],
   openGraph: {
@@ -27,7 +28,7 @@ export default function GuiaMindfulness() {
     author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-05-18',
-    dateModified: '2026-09-02',
+    dateModified: '2026-12-01',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/mindfulness-practico',
   };
 
@@ -68,6 +69,9 @@ export default function GuiaMindfulness() {
       {/* Main Content */}
       <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
         <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/mindfulness.png" alt="Mindfulness para Gente Ocupada" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
           
           {/* Lead Quote */}
           <p className="text-xl text-slate-700 leading-relaxed mb-12 font-medium italic border-l-4 border-teal-500 pl-6 bg-teal-50/50 py-6 rounded-r-3xl">
@@ -181,7 +185,23 @@ export default function GuiaMindfulness() {
         </div>
 
         {/* Author Box & Related Guides */}
-        <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Septiembre 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.apa.org/topics/mindfulness/meditation" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Mindfulness Meditation: A Research-Proven Way to Reduce Stress</a></li>
+ <li><a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-what-you-need-to-know" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NCCIH (NIH) – Meditation and Mindfulness: What You Need To Know</a></li>
+ <li><a href="https://www.umassmemorialhealthcare.org/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">UMass Memorial Center for Mindfulness</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+        <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
         <RelatedGuides currentSlug="mindfulness-practico" />
       </div>
     </article>

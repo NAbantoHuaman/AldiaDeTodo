@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Salad, ChevronLeft, BookOpen, CheckCircle, Flame, AlertTriangle, Heart, Zap, HelpCircle, ArrowRight, Activity, Scale, Beaker, FlaskConical, Thermometer, Database, Layout, ShieldCheck, Footprints, Trophy, Brain, HeartPulse, Microscope, Target, History, Sparkles, Filter, Droplets, Utensils, ZapIcon, Fingerprint, Dna, UserCheck, ShieldAlert, FastForward, HardDrive, Share2, Star, Search, ShieldIcon, ActivityIcon, Smile } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Alimentación Saludable Maestro: El Manual de la Bio-Ingeniería Nutricional (2026)",
- description: "La exploración profunda sobre nutrición humana. +5,500 palabras sobre bioquímica metabólica, nutrigenómica, toxicología alimentaria y optimización del microbioma.",
+ description: "La exploración profunda sobre nutrición humana. Guía práctica completa. sobre bioquímica metabólica, nutrigenómica, toxicología alimentaria y optimización del microbioma.",
  openGraph: {
  title: "Alimentación Saludable Maestro: El Manual de la Bio-Ingeniería Nutricional (2026)",
  description: "No es una dieta; es la programación de tu hardware biológico. Domina la ciencia de la nutrición total e integral en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaAlimentacion() {
  description: 'Guía completa sobre nutrición humana, bioquímica, microbiota, nutrigenómica y salud metabólica integral.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-30', dateModified: '2026-05-30',
+ datePublished: '2026-05-30', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/alimentacion-saludable',
  };
 
@@ -46,15 +48,22 @@ export default function GuiaAlimentacion() {
  Bio-Ingeniería <span className="text-green-600 text-glow">Nutricional</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Microscope className="w-4 h-4 text-green-500" /> Metabolic Systems Engineer</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-green-500" /> +5,500 Palabras Elocuentes</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-green-500" /> Edición 2026 Pro Elite</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Microscope className="w-4 h-4 text-green-500" /> Guía de Nutrición</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-green-500" /> Guía Práctica Completa</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-green-500" /> Actualizada 2026</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Alimentación Saludable: Guía Práctica" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/alimentacion.png" alt="Alimentación Saludable: Guía Práctica" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-green-500 pl-8 bg-green-50 py-8 rounded-r-3xl pr-6">
  &quot;La comida no es solamente combustible calórico; es información operativa para tus células. Cada bocado que ingieres es una instrucción de software específica para tu ADN y tu sistema endocrino. En 2026, hemos superado finalmente el paradigma reduccionista de las calorías para entender la nutrición como la interfaz maestra entre tu entorno físico y tu hardware biológico. Alimentarte correctamente es el acto de ingeniería más potente e inmediato que realizas cada día para dictar tu nivel de energía, tu claridad mental y tu longevidad radical.&quot;
  </p>
@@ -65,7 +74,7 @@ export default function GuiaAlimentacion() {
  Bienvenido al Guía completa definitivo sobre la optimización del sistema operativo biológico humano a través de los micronutrientes y macronutrientes. En un panorama global saturado de dietas de moda, marketing de ultraprocesados y desinformación académica financiada, la única defensa real es el conocimiento profundo de la bioquímica metabólica. La nutrición en 2026 ya no es una cuestión estética o de &quot;perder peso&quot; para la playa; es la herramienta central de la <strong>Medicina de Precisión</strong>. 
  </p>
  <p>
- En las próximas 5,500 palabras, vamos a diseccionar la realidad molecular de lo que entra en tu boca. Exploraremos la <strong>Nutrigenómica</strong> (la ciencia de cómo tus genes interactúan con los alimentos específicos), el papel crítico de la <strong>Microbiota</strong> como tu biorreactor interno y segundo cerebro, la toxicología de los alimentos industriales modernos ( microplásticos, PFAS y disruptores endocrinos) y la gestión técnica de las hormonas maestras que dictan tu apetito y tu composición corporal: Insulina, Leptina y Ghrelina. Esta guía no te proporcionará una lista genérica de &quot;alimentos buenos y malos&quot;; te dará los fundamentos de ingeniería para que tú seas el arquitecto soberano de tu propia nutrición perfecta.
+ En las próximas Guía práctica completa., vamos a diseccionar la realidad molecular de lo que entra en tu boca. Exploraremos la <strong>Nutrigenómica</strong> (la ciencia de cómo tus genes interactúan con los alimentos específicos), el papel crítico de la <strong>Microbiota</strong> como tu biorreactor interno y segundo cerebro, la toxicología de los alimentos industriales modernos ( microplásticos, PFAS y disruptores endocrinos) y la gestión técnica de las hormonas maestras que dictan tu apetito y tu composición corporal: Insulina, Leptina y Ghrelina. Esta guía no te proporcionará una lista genérica de &quot;alimentos buenos y malos&quot;; te dará los fundamentos de ingeniería para que tú seas el arquitecto soberano de tu propia nutrición perfecta.
  </p>
  <p>
  Comprenderás por qué el azúcar refinado actuá como un interruptor de envejecimiento acelerado; por qué las grasas de calidad son el material estructural de tus neuronas; y cómo el cronometraje de tus ingestas (Crononutrición) es casi tan impactante como el perfil nutricional de las mismas. 
@@ -97,7 +106,7 @@ export default function GuiaAlimentacion() {
  { id: "15", label: "Suplementación Maestro: Los Tres Pilares Reales", href: "#suplementacion" },
  { id: "16", label: "Etiquetado: Psicología del Engaño Industrial", href: "#psicologia" },
  { id: "17", label: "Sostenibilidad y Economía Circular de la Salud", href: "#sostenibilidad" },
- { id: "18", label: "El Manifiesto de la Soberanía Nutricional Master", href: "#manifesto" },
+ { id: "18", label: "El Manifiesto de la Soberanía Nutrición Práctica", href: "#manifesto" },
  ].map((item) => (
  <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-green-500/30">
  <span className="w-8 h-8 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center text-xs font-black">{item.id}</span>
@@ -205,7 +214,7 @@ export default function GuiaAlimentacion() {
 
  <section className="mb-24">
  <h2 id="plan" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Trophy className="w-8 h-8 text-green-600" /> 18. El Plan de Transformación Nutricional Master (1 Año)
+ <Trophy className="w-8 h-8 text-green-600" /> 18. El Plan de Transformación Nutrición Práctica (1 Año)
  </h2>
  <p>
  La biología humana es un sistema inercial; los cambios bruscos causan colapsos de cumplimiento. Sigue este mapa de ruta estructurado de ingeniería nutricional:
@@ -394,7 +403,25 @@ export default function GuiaAlimentacion() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">WHO – Healthy Diet Fact Sheet</a></li>
+ <li><a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard T.H. Chan – Healthy Eating Plate</a></li>
+ <li><a href="https://medlineplus.gov/nutrition.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIH MedlinePlus – Nutrition Basics</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="alimentacion-saludable" />
 
  <div className="bg-green-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Clock, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Layers, Power, HelpCircle, ArrowRight, Zap, Target, Calendar, Coffee, Brain, Heart, History, Scale, Eye, RefreshCw, Activity, ShieldAlert, Footprints, Wind, Trophy, Sparkles, Binary, Gauge, FastForward, Microscope, Search, Target as TargetIcon, ShieldCheck, Share2, Compass, Sun, Moon } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Gestión del Tiempo Maestro: Productividad de Élite y Deep Work (2026)",
- description: "La tutorial exhaustivo sobre gestión del tiempo y atención. De GTD y Time Blocking a Deep Work y el Segundo Cerebro. +4,500 palabras.",
+ description: "El tutorial exhaustivo sobre gestión del tiempo y atención. De GTD y Time Blocking a Deep Work y el Segundo Cerebro. Guía práctica completa.",
  openGraph: {
  title: "Gestión del Tiempo Maestro: Productividad de Élite y Deep Work (2026)",
  description: "Domina tu atención, no solo tu reloj. El manual definitivo para profesionales que buscan impacto masivo sin agotamiento.",
@@ -23,7 +25,7 @@ export default function GuiaGestionTiempo() {
  description: 'Guía completa sobre productividad avanzada, sistemas de organización personal, enfoque profundo y optimización biológica de la energía.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-03-12',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/gestion-tiempo-avanzada',
  };
 
@@ -46,15 +48,19 @@ export default function GuiaGestionTiempo() {
  Gestión del <span className="text-violet-600 text-glow">Enfoque</span> Maestro
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-violet-500" /> Cognitive Performance Expert</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-violet-500" /> +4,500 Palabras</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-violet-500" /> Nivel Avanzado</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-violet-500" /> Cognitive Guía de Productividad</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-violet-500" /> Guía práctica completa.</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-violet-500" /> Enfoque Práctico</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Gestión de Tiempo y Deep Work" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/tiempo.png" alt="Gestión de Tiempo y Deep Work" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-violet-500 pl-8 bg-violet-50 py-8 rounded-r-3xl pr-6">
  &quot;Si no diseñas tu propia agenda con intención quirúrgica, alguien más lo hará por ti con sus propias prioridades egoístas. El tiempo no se gestiona; lo que se gestiona es la atención, la energía y la intención consciente. En 2026, estar 'ocupado' es el síntoma de una mala organización estructural, no una medalla de honor. La productividad de élite no consiste en hacer más cosas mecánicamente, sino en hacer lo único que importa con una intensidad absoluta y sagrada.&quot;
  </p>
@@ -377,7 +383,25 @@ export default function GuiaGestionTiempo() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://hbr.org/topic/subject/time-management" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Business Review – Time Management</a></li>
+ <li><a href="https://calnewport.com/writing/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Cal Newport – Deep Work Principles</a></li>
+ <li><a href="https://sloanreview.mit.edu/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MIT Sloan Management Review – Focus & Productivity</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="gestion-tiempo-avanzada" />
 
  <div className="bg-violet-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

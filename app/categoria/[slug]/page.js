@@ -1,14 +1,9 @@
 import prisma from '@/lib/prisma';
 import ArticleCard from '@/components/ArticleCard';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { parseSpanishDate } from '@/lib/dateUtils';
 
-// Generate category slug from name
-function toSlug(name) {
-  return name.toLowerCase().replace(/\s+/g, '-');
-}
-
-// Reverse: slug → search pattern
 function fromSlug(slug) {
   return decodeURIComponent(slug).replace(/-/g, ' ');
 }
@@ -18,18 +13,35 @@ export async function generateMetadata({ params }) {
   const { slug } = resolvedParams;
   const searchName = fromSlug(slug);
 
-  const category = await prisma.category.findFirst({
-    where: { name: { contains: searchName, mode: 'insensitive' } },
+  let category = await prisma.category.findFirst({
+    where: {
+      name: { equals: searchName, mode: 'insensitive' },
+      articles: { some: { isNews: false } },
+    },
   });
+  if (!category) {
+    category = await prisma.category.findFirst({
+      where: {
+        name: { contains: searchName, mode: 'insensitive' },
+        articles: { some: { isNews: false } },
+      },
+    });
+  }
 
-  const name = category?.name || searchName;
+  if (!category) {
+    return {
+      title: 'Categoría no encontrada',
+      description: 'La categoría solicitada no existe.',
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
-    title: `${name} — Artículos y Guías | AldiaDeTodo`,
-    description: `Explora todos nuestros artículos sobre ${name}. Consejos prácticos, guías y reflexiones para mejorar tu vida.`,
+    title: `${category.name} — Artículos y Guías`,
+    description: `Explora todos nuestros artículos sobre ${category.name}. Consejos prácticos, guías y herramientas para tu día a día.`,
     openGraph: {
-      title: `${name} | AldiaDeTodo`,
-      description: `Artículos sobre ${name} — tu fuente de inspiración diaria.`,
+      title: `${category.name} | AldiaDeTodo`,
+      description: `Artículos sobre ${category.name} en AldiaDeTodo.`,
       url: `https://aldiadetodo.com/categoria/${slug}`,
       type: 'website',
     },
@@ -47,40 +59,54 @@ export default async function CategoryPage({ params }) {
   const { slug } = resolvedParams;
   const searchName = fromSlug(slug);
 
-  // Find category (exact match first, then fallback)
   let category = await prisma.category.findFirst({
-    where: { name: { equals: searchName, mode: 'insensitive' } },
+    where: {
+      name: { equals: searchName, mode: 'insensitive' },
+      articles: { some: { isNews: false } },
+    },
   });
   if (!category) {
     category = await prisma.category.findFirst({
-      where: { name: { contains: searchName, mode: 'insensitive' } },
+      where: {
+        name: { contains: searchName, mode: 'insensitive' },
+        articles: { some: { isNews: false } },
+      },
     });
   }
 
   if (!category) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">Categoría no encontrada</h2>
-        <p className="text-gray-600 mb-6">La categoría &quot;{searchName}&quot; no existe.</p>
-        <Link href="/categoria" className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
-          Ver todas las categorías
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   const articles = await prisma.article.findMany({
     where: { categoryId: category.id, isNews: false },
-    include: { category: true },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      date: true,
+      time: true,
+      image: true,
+      content: true,
+      category: { select: { name: true } },
+    },
   });
 
   const sortedArticles = articles
     .sort((a, b) => parseSpanishDate(b.date) - parseSpanishDate(a.date))
-    .map((a) => ({
-      ...a,
-      category: a.category.name,
-      excerpt: a.content.replace(/<[^>]+>/g, '').substring(0, 150) + '...',
-    }));
+    .map((a) => {
+      const plainText = a.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return {
+        id: a.id,
+        title: a.title,
+        slug: a.slug,
+        date: a.date,
+        time: a.time,
+        image: a.image,
+        category: a.category.name,
+        excerpt: plainText.substring(0, 150) + '...',
+      };
+    });
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,40 +128,29 @@ export default async function CategoryPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Header */}
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 uppercase tracking-widest mb-4">
           <span className="w-2 h-2 bg-indigo-600 rounded-full"></span>
           Categoría
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 font-outfit">
           {category.name}
         </h1>
         <p className="text-gray-500 max-w-2xl mx-auto">
-          {sortedArticles.length} artículo{sortedArticles.length !== 1 ? 's' : ''} disponible{sortedArticles.length !== 1 ? 's' : ''}
+          {sortedArticles.length} artículo{sortedArticles.length !== 1 ? 's' : ''} disponible
+          {sortedArticles.length !== 1 ? 's' : ''}
         </p>
       </div>
 
-      {/* Articles Grid */}
-      {sortedArticles.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {sortedArticles.map((article, index) => (
-            <div key={article.id}>
-              <ArticleCard article={article} />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16">
-          <p className="text-gray-500 text-lg mb-6">Aún no hay artículos en esta categoría.</p>
-          <Link href="/articulos" className="text-indigo-600 hover:text-indigo-800 font-medium">
-            Explorar todos los artículos →
-          </Link>
-        </div>
-      )}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedArticles.map((article) => (
+          <div key={article.id}>
+            <ArticleCard article={article} />
+          </div>
+        ))}
+      </div>
 
-      {/* Back link */}
-      <div className="mt-8 text-center">
+      <div className="mt-10 text-center">
         <Link href="/categoria" className="text-sm text-gray-500 hover:text-indigo-600 transition">
           ← Ver todas las categorías
         </Link>

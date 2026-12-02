@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Smartphone, ArrowRight, CheckCircle, Brain, Shield, Clock } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: 'Minimalismo Digital: Recupera tu Atención | AldiaDeTodo',
+ title: 'Minimalismo Digital: Recupera tu Atención',
  description: 'Guía práctica para implementar el minimalismo digital. Elimina distracciones, recupera horas de tu día y construye una relación intencional con la tecnología.',
  keywords: ['productividad', 'bienestar', 'atención', 'minimalismo digital'],
  openGraph: {
@@ -22,7 +25,7 @@ export default function Guia() {
  description: 'Guía práctica para implementar el minimalismo digital.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-18', dateModified: '2026-05-18',
+ datePublished: '2026-05-18', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/minimalismo-digital',
  };
 
@@ -46,7 +49,11 @@ export default function Guia() {
  </header>
 
  <div className="container mx-auto max-w-4xl px-4 py-16 md:py-24">
+ <Breadcrumbs title="Minimalismo Digital: Recupera tu Atención" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/minimalismo.png" alt="Minimalismo Digital: Recupera tu Atención" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <section id="que-es" className="mb-12">
  <h2 className="text-3xl font-black font-outfit mt-0 flex items-center gap-3"><Brain className="w-7 h-7 text-slate-500" /> ¿Qué es el Minimalismo Digital?</h2>
  <p>Acuñado por el autor Cal Newport, el minimalismo digital es una filosofía de uso tecnológico en la cual enfocas tu tiempo en línea en un número pequeño y cuidadosamente seleccionado de actividades óptimas que apoyan fuertemente las cosas que valoras, y felizmente te pierdes de todo lo demás.</p>
@@ -78,9 +85,64 @@ export default function Guia() {
  </ul>
  <p>Por ejemplo, si valoras "mantener el contacto con familiares lejanos", Facebook apoya ese valor. ¿Pero es la mejor forma? No. Una videollamada semanal o un grupo de chat familiar exclusivo es superior y menos propenso a la distracción algorítmica.</p>
  </section>
+
+ <section id="reglas-operativas" className="mb-12">
+ <h2 className="text-3xl font-black font-outfit mt-0">5 reglas operativas para sostener el hábito</h2>
+ <p>Para no recaer después de la limpieza inicial, define procedimientos estándar claros en tus dispositivos:</p>
+ <table>
+ <thead>
+ <tr>
+ <th>Área digital</th>
+ <th>Regla minimalista</th>
+ <th>Impacto en tu atención</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Notificaciones móviles</td>
+ <td>Solo llamadas y mensajes directos de personas reales</td>
+ <td>Elimina interrupciones algorítmicas constantes</td>
+ </tr>
+ <tr>
+ <td>Redes sociales</td>
+ <td>Acceso únicamente desde navegador de escritorio con horario fijo</td>
+ <td>Rompe el reflejo automático de desbloquear el móvil</td>
+ </tr>
+ <tr>
+ <td>Dormitorio</td>
+ <td>Teléfono cargando fuera de la habitación y uso de despertador físico</td>
+ <td>Protege las primeras y últimas horas del sueño</td>
+ </tr>
+ <tr>
+ <td>Bloques de trabajo</td>
+ <td>Sesiones cronometradas de 25 o 50 minutos en modo No Molestar</td>
+ <td>Aumenta la concentración profunda en tareas clave</td>
+ </tr>
+ </tbody>
+ </table>
+ <p>Si buscas una estructura diaria para proteger tu atención laboral, combina estas reglas con bloques de trabajo cronometrados en nuestro <Link href="/herramientas/temporizador-pomodoro">Temporizador Pomodoro y Deep Work</Link>.</p>
+ </section>
  </div>
 
- <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Mayo 2026" />
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://calnewport.com/writing/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Cal Newport – Digital Minimalism (Autor del concepto)</a></li>
+ <li><a href="https://www.apa.org/topics/social-media-internet" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Media Use, Attention and Well-being</a></li>
+ <li><a href="https://www.humanetech.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Center for Humane Technology</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+
+ <AuthorBox category="crecimiento" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="minimalismo-digital" />
 
  <div className="not-prose bg-slate-900 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden">
  <div className="relative z-10 text-center md:text-left">

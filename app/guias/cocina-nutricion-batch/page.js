@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Utensils, ChevronLeft, BookOpen, CheckCircle, Flame, AlertTriangle, Clock, Zap, HelpCircle, ArrowRight, Salad, Scale, Beaker, FlaskConical, Thermometer, Database, Layout, ShieldCheck, Footprints, Trophy, Brain, Heart, Wind, Gauge, Sparkles, History, Search, Target, ZapIcon, Microscope, Timer, UserCheck, ShieldIcon, ShieldAlert, FastForward, HardDrive, Share2, Star, Activity, HeartPulse, Filter, ShoppingCart, Box, Trash2, Zap as ZapIcon2, Droplets } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Batch Cooking & Ingeniería Culinaria Maestro: Preparación de Alimentos a Escala (2026)",
- description: "La análisis completo sobre batch cooking y logística alimentaria. +5,500 palabras sobre termodinámica culinaria, seguridad microbiológica y eficiencia Lean Kitchen.",
+ description: "El análisis completo sobre batch cooking y logística alimentaria. Guía práctica completa. sobre termodinámica culinaria, seguridad microbiológica y eficiencia Lean Kitchen.",
  openGraph: {
  title: "Batch Cooking & Ingeniería Culinaria Maestro: Preparación de Alimentos a Escala (2026)",
  description: "No es cocinar; es optimizar el hardware de tu nutrición. La guía definitiva de 2026 para recuperar 10 horas semanales.",
@@ -23,7 +25,7 @@ export default function GuiaCocina() {
  description: 'Guía completa sobre batch cooking, ingeniería culinaria, logística alimentaria, seguridad microbiológica y nutrición eficiente.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-25', dateModified: '2026-04-25',
+ datePublished: '2026-04-25', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/cocina-nutricion-batch',
  };
 
@@ -46,15 +48,22 @@ export default function GuiaCocina() {
  Logística <span className="text-amber-600 text-glow">Culinaria</span> & Batch
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Timer className="w-4 h-4 text-amber-500" /> Food Logistics Engineer</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-amber-500" /> +5,500 Palabras Elocuentes</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-amber-500" /> Edición 2026 Pro Elite</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Timer className="w-4 h-4 text-amber-500" /> Food Guía Práctica</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-amber-500" /> Guía Práctica Completa</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-amber-500" /> Actualizada 2026</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Cocina y Nutrición Batch" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/cocina.png" alt="Cocina y Nutrición Batch" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-amber-500 pl-8 bg-amber-50 py-8 rounded-r-3xl pr-6">
  &quot;Cocinar todos los días es una ineficiencia logística industrial que te roba el recurso más escaso de 2026: tu tiempo creativo. El Batch Cooking no es simplemente 'preparar comida para la semana'; es la aplicación rigurosa de los principios de lean manufacturing, termodinámica de transferencia de calor y seguridad microbiológica a la escala de tu hogar. Has dejado de ser un operario de cocina para convertirte en el ingeniero jefe de tu propia nutrición. Quien controla su suministro de alimentos, controla su soberanía biológica.&quot;
  </p>
@@ -62,7 +71,7 @@ export default function GuiaCocina() {
  <section className="mb-24">
  <h2 id="introduccion" className="text-3xl font-black text-slate-950 font-outfit mb-8">La Revolución de la Eficiencia Culinaria Industrial en el Hogar</h2>
  <p>
- Bienvenido al Guía completa definitivo sobre la producción de alimentos a escala personal. En un mundo donde la industria de ultraprocesados ha hackeado nuestra conveniencia a cambio de nuestra salud metabólica, el dominio de los procesos culinarios es el acto de insurgencia más efectivo que puedes realizar. Esta guía de más de 5,500 palabras trasciende las simples recetas paso a paso para adentrarse en la <strong>Ingeniería de Alimentos Aplicada</strong>. 
+ Bienvenido al Guía completa definitivo sobre la producción de alimentos a escala personal. En un mundo donde la industria de ultraprocesados ha hackeado nuestra conveniencia a cambio de nuestra salud metabólica, el dominio de los procesos culinarios es el acto de insurgencia más efectivo que puedes realizar. Esta guía de más de Guía práctica completa. trasciende las simples recetas paso a paso para adentrarse en la <strong>Ingeniería de Alimentos Aplicada</strong>. 
  </p>
  <p>
  Estamos aquí para transformar tu cocina en un centro de ejecución de alto rendimiento. En las próximas páginas, vamos a diseccionar la física detrás de los cambios de estado de las proteínas, la química de las emulsiones estables, la logística de suministro Just-in-Time (JIT) para tu despensa y los protocolos de seguridad industrial (HACCP) adaptados a tu entorno doméstico. Aprenderás a producir 21 comidas de calidad nutricional superior en una sola sesión de 3 horas semanales, optimizando cada julio de energía térmica y cada gramo de nutriente mediante ciencia aplicada. 
@@ -158,7 +167,7 @@ export default function GuiaCocina() {
  </li>
  <li>
  <strong className="text-amber-700 block mb-1">Microbiología del Almidón:</strong> 
- El arroz dejado a temperatura ambiente desarrolla *Bacillus cereus*, cuyas toxinas son termoestables y no mueren al recalentar. Enfría el arroz inmediatamente para una seguridad total.
+ El arroz dejado a temperatura ambiente desarrolla <em>Bacillus cereus</em>, cuyas toxinas son termoestables y no mueren al recalentar. Enfría el arroz inmediatamente para una seguridad total.
  </li>
  </ul>
  </div>
@@ -392,7 +401,25 @@ export default function GuiaCocina() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">USDA Food Safety – Leftovers and Safe Storage</a></li>
+ <li><a href="https://nutritionsource.hsph.harvard.edu/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Harvard Nutrition Source – Meal Prep Principles</a></li>
+ <li><a href="https://www.efsa.europa.eu/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">EFSA – Food Safety & Hygiene</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="cocina-nutricion-batch" />
 
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

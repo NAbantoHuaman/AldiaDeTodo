@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Brain, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Users, Heart, Zap, HelpCircle, ArrowRight, Activity, Smile, Target, History, Scale, Eye, Shield, Sparkles, Footprints, Trophy, Moon, Sun, Wind, Umbrella, ShieldCheck, ShieldAlert, Cpu, HeartPulse, UserPlus, Microscope, ZapIcon, SmileIcon, ActivityIcon, Ghost, Fingerprint, Lock, ShieldIcon, Star, Filter, Layout } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Soberanía Mental Maestro: El Manual de la Resiliencia Radical (2026)",
- description: "La análisis completo sobre salud mental y neurobiología. +5,500 palabras de profundidad técnica sobre PNI, Teoría Polivagal y Soberanía Cognitiva.",
+ description: "El análisis completo sobre salud mental y neurobiología. Guía técnica con enfoque práctico. sobre PNI, Teoría Polivagal y Soberanía Cognitiva.",
  openGraph: {
  title: "Soberanía Mental Maestro: El Manual de la Resiliencia Radical (2026)",
  description: "Domina tu mente, protege tu hardware biológico. La guía definitiva para humanos que buscan la excelencia emocional en 2026.",
@@ -23,7 +25,7 @@ export default function GuiaBienestar() {
  description: 'Guía completa sobre salud mental, neurociencia, teoría polivagal, psico-neuro-inmunología (PNI) y estrategias de bienestar avanzado.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-25', dateModified: '2026-05-25',
+ datePublished: '2026-05-25', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/bienestar-mental',
  };
 
@@ -46,15 +48,22 @@ export default function GuiaBienestar() {
  Soberanía <span className="text-indigo-600 text-glow">Mental</span> Radical
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Activity className="w-4 h-4 text-indigo-500" /> Cognitive Health Architect</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-indigo-500" /> +5,500 Palabras Elocuentes</span>
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-indigo-500" /> Edición 2026 Pro Elite</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Activity className="w-4 h-4 text-indigo-500" /> Cognitive Guía de Salud</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><BookOpen className="w-4 h-4 text-indigo-500" /> Guía Práctica Completa</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-indigo-500" /> Actualizada 2026</span>
  </div>
  </div>
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Guía de Bienestar Mental" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-amber-950">
+ <strong>Aviso informativo de salud:</strong> Esta guía tiene fines estrictamente educativos. No constituye diagnóstico ni prescripción médica. Consulta siempre con un profesional de la salud antes de iniciar suplementación, ayunos prolongados o cambios drásticos en tu dieta o entrenamiento.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/bienestar.png" alt="Guía de Bienestar Mental" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-indigo-500 pl-8 bg-indigo-50 py-8 rounded-r-3xl pr-6">
  &quot;Tu mente no es un motor que requiere reparación constante por expertos externos; es un ecosistema biológico y psicológico de una complejidad asombrosa que exige ser comprendido y cultivado desde adentro. En 2026, la salud mental ha dejado de ser la simple ausencia de diagnóstico clínico para convertirse en el estado de 'Soberanía Cognitiva': la capacidad sagrada de mantener tu eje, tu enfoque y tu propósito inalterables en medio de la tormenta de ruido algorítmico más agresiva de la historia humana. Eres el jardinero de tu propia consciencia.&quot;
  </p>
@@ -65,7 +74,7 @@ export default function GuiaBienestar() {
  Bienvenido al Guía completa definitivo sobre la arquitectura de tu paz interior y tu resiliencia inexpugnable. En un mundo diseñado deliberadamente para monetizar tu ansiedad, fragmentar tu atención en mil pedazos y mantenerte en un estado de alerta simpática constante, retomar el control de tu sistema nervioso es el acto de rebelión más necesario que puedes realizar por tu propia vida. Esta no es una guía de &quot;autoayuda&quot; superficial. Estamos aquí para diseccionar la biología del bienestar: desde la <strong>Teoría Polivagal</strong> y la <strong>Psico-Neuro-Inmunología (PNI)</strong> hasta marcos terapéuticos de tercera generación como el <strong>IFS (Sistemas de Familia Interna)</strong> y el uso de la Inteligencia Artificial como espejo reflexivo de la mente.
  </p>
  <p>
- En las próximas 5,500 palabras, vamos a descodificar los mecanismos exactos de por qué te sientes como te sientes. Vamos a entender cómo el estrés crónico secuestra literalmente tu capacidad de pensar racionalmente, cómo tu microbiota intestinal dicta tu producción diaria de serotonina y cómo puedes utilizar la <strong>Neuroplasticidad Dirigida</strong> para esculpir físicamente un cerebro que sea resiliente por diseño consciente, no por puro azar evolutivo. El objetivo no es solo &quot;estar bien&quot;; es alcanzar la soberanía sobre tu propio hardware biológico para que tu mente sea tu mejor aliada en la construcción de tu propósito vital.
+ En las próximas Guía práctica completa., vamos a descodificar los mecanismos exactos de por qué te sientes como te sientes. Vamos a entender cómo el estrés crónico secuestra literalmente tu capacidad de pensar racionalmente, cómo tu microbiota intestinal dicta tu producción diaria de serotonina y cómo puedes utilizar la <strong>Neuroplasticidad Dirigida</strong> para esculpir físicamente un cerebro que sea resiliente por diseño consciente, no por puro azar evolutivo. El objetivo no es solo &quot;estar bien&quot;; es alcanzar la soberanía sobre tu propio hardware biológico para que tu mente sea tu mejor aliada en la construcción de tu propósito vital.
  </p>
  <p>
  La salud mental en 2026 es, fundamentalmente, una cuestión de ingeniería humana integral. No se trata de esperar a que la alegría &quot;llegue&quot; mágicamente, sino de construir las condiciones biológicas, psicológicas y ambientales exactas donde el florecimiento humano sea la consecuencia inevitable de tu sistema de vida. 
@@ -422,7 +431,25 @@ export default function GuiaBienestar() {
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">WHO – Mental Health: Strengthening Our Response</a></li>
+ <li><a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">NIMH (NIH) – Caring for Your Mental Health</a></li>
+ <li><a href="https://www.apa.org/topics/stress" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">American Psychological Association – Stress Management</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/temporizador-pomodoro" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Temporizador Pomodoro y Bloques de Enfoque
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="bienestar-mental" />
 
  <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

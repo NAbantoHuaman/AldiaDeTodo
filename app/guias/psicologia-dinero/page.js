@@ -1,16 +1,19 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Lightbulb, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Infinity, CircleDollarSign, HelpingHand, ArrowRight, Wallet, Bitcoin, HeartHandshake, Zap, Brain, TrendingUp, HelpCircle, Shield, History, Activity, Compass, Footprints, Wind, Trophy, Heart, ShieldAlert, Scale } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Psicología del Dinero: El Manual de la Libertad Mental (2026)",
- description: "La guía paso a paso sobre la psicología financiera y economía conductual. De los sesgos cognitivos a la construcción de riqueza real. Más de 3,500 palabras de sabiduría.",
+ description: "La guía paso a paso sobre la psicología financiera y economía conductual. De los sesgos cognitivos a la construcción de riqueza real. Guía paso a paso con enfoque práctico.",
  openGraph: {
  title: "Psicología del Dinero: El Manual de la Libertad Mental (2026)",
  description: "Hacerlo bien con el dinero no es una cuestión de inteligencia, sino de comportamiento. Domina tus finanzas mentales con esta guía definitiva.",
  url: "https://aldiadetodo.com/guias/psicologia-dinero",
  type: "article",
- images: [{ url: '/images/guias/dinero.png' }]
+ images: [{ url: '/images/guias/psicologia_dinero.png' }]
  },
  alternates: { canonical: '/guias/psicologia-dinero' },
 };
@@ -22,7 +25,7 @@ export default function GuiaPsicologiaDinero() {
  description: 'Guía completa sobre economía conductual, sesgos cognitivos, interés compuesto y la diferencia entre ser rico y poseer riqueza.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-19', dateModified: '2026-04-05',
+ datePublished: '2026-04-19', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/psicologia-dinero',
  };
 
@@ -42,7 +45,7 @@ export default function GuiaPsicologiaDinero() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Psicología del <span className="text-amber-600 text-glow">Dinero</span>: Elite Pass
+ Psicología del <span className="text-amber-600 text-glow">Dinero</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Brain className="w-4 h-4 text-amber-500" /> Behavioral Master</span>
@@ -53,7 +56,14 @@ export default function GuiaPsicologiaDinero() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Psicología del Dinero" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+ <strong>Aviso informativo financiero:</strong> El contenido siguiente es educativo y no representa asesoramiento financiero, fiscal ni recomendación personalizada de inversión. Toda inversión conlleva riesgos; verifica la regulación vigente en tu país.
+ </div>
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/psicologia_dinero.png" alt="Psicología del Dinero" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-amber-500 pl-8 bg-amber-50 py-8 rounded-r-3xl pr-6">
  &quot;Hacerlo bien con el dinero tiene poco que ver con lo inteligente que seas y mucho con cómo te comportas. En 2026, las finanzas no se ganan con una calculadora de interés compuesto; se ganan en la batalla silenciosa contra tus propios impulsos, tu ego y tu necesidad de aprobación externa. La riqueza real es la libertad de no tener que pensar en el dinero.&quot;
  </p>
@@ -271,7 +281,25 @@ No confíes en tu fuerza de voluntad; confía en tus sistemas. Crea reglas que s
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Mayo 2026" />
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://www.apa.org/topics/money" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">APA – Stress in America: Money & Financial Psychology</a></li>
+ <li><a href="https://www.nobelprize.org/prizes/economic-sciences/2017/summary/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Nobel Prize – Richard Thaler & Behavioral Economics</a></li>
+ <li><a href="https://www.finanzasparatodos.es/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Finanzas Para Todos – Sesgos financieros</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/calculadora-50-30-20" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Calculadora de Presupuesto 50/30/20
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="psicologia-dinero" />
 
  <div className="bg-amber-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>

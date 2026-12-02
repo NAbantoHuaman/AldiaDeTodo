@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Globe, ChevronLeft, BookOpen, CheckCircle, Lightbulb, AlertTriangle, Terminal, Cpu, Search, HelpCircle, ArrowRight, Zap, Layers, Ship, Activity, Code, Target, History, Scale, Footprints, Wind, Trophy, Heart, ShieldAlert, HeartHandshake, Database, BarChart3, Layout } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
  title: "Go (Golang) Maestro: El Manual de los Microservicios de Élite (2026)",
- description: "La recorrido a fondo sobre Go. De Goroutines y Channels a gRPC, Clean Architecture y sistemas distribuidos masivos. +3,500 palabras.",
+ description: "La recorrido a fondo sobre Go. De Goroutines y Channels a gRPC, Clean Architecture y sistemas distribuidos masivos. Guía práctica completa.",
  openGraph: {
  title: "Go (Golang) Maestro: El Manual de los Microservicios de Élite (2026)",
  description: "Domina el lenguaje de la infraestructura moderna. Construye sistemas concurrentes, rápidos y mantenibles a escala global.",
@@ -23,7 +25,7 @@ export default function GuiaGo() {
  description: 'Guía completa sobre el lenguaje Go, diseñado para la eficiencia, la concurrencia masiva, gRPC y arquitecturas cloud-native.',
  author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
  publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-05-25', dateModified: '2026-05-25',
+ datePublished: '2026-05-25', dateModified: '2026-12-01',
  mainEntityOfPage: 'https://aldiadetodo.com/guias/go-microservicios',
  };
 
@@ -43,10 +45,10 @@ export default function GuiaGo() {
  </div>
  </div>
  <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- Go <span className="text-teal-600 text-glow">Maestro</span>: Elite Pass
+ Go <span className="text-teal-600 text-glow">Maestro</span>
  </h1>
  <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-teal-500" /> Infrastructure Architect</span>
+ <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-teal-500" /> Guía de Infraestructura</span>
  
  <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-teal-500" /> Edición 2026</span>
  </div>
@@ -54,7 +56,11 @@ export default function GuiaGo() {
  </div>
 
  <div className="container mx-auto px-4 max-w-4xl py-16">
+ <Breadcrumbs title="Microservicios con Go" />
  <div className="prose prose-lg prose-slate max-w-none">
+ <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+ <Image src="/images/guias/go.png" alt="Microservicios con Go" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+ </div>
  <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-teal-500 pl-8 bg-teal-50 py-8 rounded-r-3xl pr-6">
  &quot;Go no fue creado para ser elegante o académico; fue creado para resolver los problemas reales de la ingeniería a escala masiva: compilaciones lentas, concurrencia difícil y bases de código inmanejables. En 2026, si buscas construir el motor que mueva la infraestructura distribuida del mundo, Go es tu lenguaje.&quot;
  </p>
@@ -117,7 +123,7 @@ export default function GuiaGo() {
  <History className="w-8 h-8 text-teal-600" /> 3. Context: El Control de la Propagación
  </h2>
  <p>
- En un microservicio, una petición no viene sola; trae consigo un límite de tiempo (Timeout), una identidad de usuario y una señal de cancelación. El paquete `context` es el hilo conductor de toda aplicación Go. 
+ En un microservicio, una petición no viene sola; trae consigo un límite de tiempo (Timeout), una identidad de usuario y una señal de cancelación. El paquete <code>context</code> es el hilo conductor de toda aplicación Go. 
  </p>
  <p>
  Si un usuario cancela una petición HTTP en el frontend, el context propaga esa señal a través de todas las llamadas a base de datos y otras APIs, deteniendo el trabajo inmediatamente y liberando recursos. Dominar el context es la diferencia entre un sistema que escala al infinito y uno que se asfixia en procesos zombis.
@@ -157,7 +163,7 @@ Organizar un proyecto Go requiere disciplina. Seguimos el patrón de <strong>Cle
   <li><strong>domain/:</strong> Entidades y reglas de negocio puras.</li>
 </ul>
 <p>
-Al no tener inyección de dependencias mágica, cada objeto se construye de forma explícita en el `main.go`. Esto hace que el grafo de dependencias sea visible y fácil de debugear.
+Al no tener inyección de dependencias mágica, cada objeto se construye de forma explícita en el <code>main.go</code>. Esto hace que el grafo de dependencias sea visible y fácil de debugear.
 </p>
 
  <h2 id="errors" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -167,7 +173,7 @@ Al no tener inyección de dependencias mágica, cada objeto se construye de form
  Muchos odian el exceso de comprobaciones de errores en Go, pero es precisamente lo que lo hace robusto. En Go, un error es un valor, no una interrupción del flujo (como las excepciones). 
  </p>
  <p>
- Esto te obliga a pensar en el fallo en el momento exacto en que puede ocurrir. "No solo manejes errores; añade contexto". El uso de `errors.Is`, `errors.As` y el envoltorio (wrapping) de errores permite crear trazas de fallo que explican exactamente qué pasó y por qué, sin las crípticas stack-traces de otros lenguajes.
+ Esto te obliga a pensar en el fallo en el momento exacto en que puede ocurrir. "No solo manejes errores; añade contexto". El uso de <code>errors.Is</code>, <code>errors.As</code> y el envoltorio (wrapping) de errores permite crear trazas de fallo que explican exactamente qué pasó y por qué, sin las crípticas stack-traces de otros lenguajes.
  </p>
 
  <h2 id="performance" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -177,7 +183,7 @@ Al no tener inyección de dependencias mágica, cada objeto se construye de form
  PostgreSQL tiene el MVCC; Go tiene su <strong>Garbage Collector de baja latencia</strong>. En 2026, el GC de Go está afinado para pausas de menos de un milisegundo (sub-ms pauses). 
  </p>
  <p>
- Como ingeniero pro, aprendes el <strong>Análisis de Escape</strong>: saber cuándo un objeto vive en el Stack (rápido, se limpia solo) o en el Heap (lento, requiere GC). Evitar asignaciones innecesarias y reutilizar memoria mediante `sync.Pool` es lo que separa a un servicio rápido de un servicio que devora la RAM del cluster.
+ Como ingeniero pro, aprendes el <strong>Análisis de Escape</strong>: saber cuándo un objeto vive en el Stack (rápido, se limpia solo) o en el Heap (lento, requiere GC). Evitar asignaciones innecesarias y reutilizar memoria mediante <code>sync.Pool</code> es lo que separa a un servicio rápido de un servicio que devora la RAM del cluster.
  </p>
 
  <h2 id="testing" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -188,7 +194,7 @@ Go tiene el mejor herramental de testing integrado.
 </p>
 <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
   <li><strong>Table-Driven Tests:</strong> Una estructura que barre docenas de casos de prueba en una sola función.</li>
-  <li><strong>Race Detector:</strong> `go test -race` detecta accesos concurrentes peligrosos antes de que lleguen a producción.</li>
+  <li><strong>Race Detector:</strong> <code>go test -race</code> detecta accesos concurrentes peligrosos antes de que lleguen a producción.</li>
   <li><strong>Fuzzing:</strong> El sistema genera miles de entradas aleatorias para intentar romper tu lógica de parsing. En 2026, si no pasas un Fuzz Test, tu código no se considera seguro.</li>
 </ul>
 
@@ -196,7 +202,7 @@ Go tiene el mejor herramental de testing integrado.
  <BarChart3 className="w-8 h-8 text-teal-600" /> 10. Observabilidad y pprof en Tiempo Real
  </h2>
  <p>
- No puedes arreglar lo que no puedes ver. Go viene con `pprof`, un profiler de clase mundial que te permite ver el uso de CPU, memoria y bloqueos de goroutines en un servicio en ejecución sin apenas impacto en el rendimiento. Con <strong>OpenTelemetry</strong>, trazamos cada petición en su viaje por el laberinto de microservicios, convirtiendo la oscuridad de la arquitectura distribuida en un mapa de luz claro y accionable.
+ No puedes arreglar lo que no puedes ver. Go viene con <code>pprof</code>, un profiler de clase mundial que te permite ver el uso de CPU, memoria y bloqueos de goroutines en un servicio en ejecución sin apenas impacto en el rendimiento. Con <strong>OpenTelemetry</strong>, trazamos cada petición en su viaje por el laberinto de microservicios, convirtiendo la oscuridad de la arquitectura distribuida en un mapa de luz claro y accionable.
  </p>
 
  <h2 id="async" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
@@ -273,7 +279,64 @@ Go tiene el mejor herramental de testing integrado.
 
 
  {/* Author E-E-A-T Section */}
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Mayo 2026" />
+
+<section className="my-12">
+  <h2 className="text-3xl font-black text-slate-950 font-outfit mb-4">Ejemplo Práctico: Servidor HTTP con Context Timeout y Graceful Shutdown en Go</h2>
+  <p>En producción, todo microservicio en Go debe respetar cancelaciones mediante <code>context.Context</code> y cerrar conexiones limpiamente al recibir <code>SIGTERM</code>:</p>
+  <pre><code>{`package main
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"os/signal"
+	"syscall"
+	"time"
+)
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("ok"))
+	})
+
+	srv := &http.Server{Addr: ":8080", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
+	go func() {
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatalf("error servidor: %v", err)
+		}
+	}()
+
+	<-ctx.Done()
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	_ = srv.Shutdown(shutdownCtx)
+}`}</code></pre>
+</section>
+
+
+ <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+ <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+ <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+ <li><a href="https://go.dev/doc/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Go Official Documentation</a></li>
+ <li><a href="https://go.dev/doc/effective_go" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Effective Go – Concurrency & Packages</a></li>
+ <li><a href="https://grpc.io/docs/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">gRPC Official Documentation</a></li>
+ </ul>
+ <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
+ <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+ Formateador y Validador JSON Online
+ </Link>
+ </div>
+ </section>
+
+ <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+
+ <RelatedGuides currentSlug="go-microservicios" />
 
  <div className="bg-teal-600 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
@@ -289,7 +352,7 @@ Go tiene el mejor herramental de testing integrado.
  Explorar Catálogo <ArrowRight className="w-5 h-5" />
  </Link>
  <div className="flex items-center gap-8 text-teal-100 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Go Platform Expert</span>
+ <span className="flex items-center gap-2"><Trophy className="w-4 h-4" /> Go Guía Cloud</span>
  <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
  </div>
  </div>
