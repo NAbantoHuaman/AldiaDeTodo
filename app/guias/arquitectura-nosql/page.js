@@ -1,19 +1,25 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  Boxes, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Terminal, Cpu, Zap,
-  HelpCircle, ArrowRight, Shield, Layers, Lock, Activity, Search, Wrench, Database
+  Boxes, ChevronLeft, BookOpen, Code, ShieldCheck, HelpCircle,
+  ArrowRight, Wrench, Rocket, ExternalLink, Zap, Database
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
+import CodeBlock from '@/components/guias/CodeBlock';
+import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
+import MistakeCard from '@/components/guias/MistakeCard';
+import ExerciseBox from '@/components/guias/ExerciseBox';
+import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
+import GlossarySection from '@/components/guias/GlossarySection';
 
 export const metadata = {
-  title: "Arquitectura NoSQL: CAP, PACELC, Modelado Distribuido y Migraciones (2026)",
-  description: "Guía completa en 18 capítulos sobre bases de datos NoSQL y distribuidas: CAP, PACELC, BASE, documentos, clave-valor, Wide-Column, grafos, vectores, sharding, Raft, CRDTs, LSM-Trees, seguridad y migraciones zero-downtime.",
+  title: "Bases de Datos NoSQL desde Cero: MongoDB, Redis y Modelado Práctico (2026)",
+  description: "Aprende bases de datos NoSQL desde cero en 15 capítulos: familias NoSQL, Docker y mongosh, CRUD en MongoDB, filtros, modelado embebido vs referencias, índices, Aggregation Pipeline, Redis, CAP, sharding y 6 proyectos reales.",
   openGraph: {
-    title: "Arquitectura NoSQL: CAP, PACELC, Modelado Distribuido y Migraciones (2026)",
-    description: "Aprende cuándo conviene NoSQL frente a SQL, cómo modelar por patrones de acceso y cómo evitar hot partitions, splits de red y migraciones con caída.",
+    title: "Bases de Datos NoSQL desde Cero: MongoDB, Redis y Modelado Práctico (2026)",
+    description: "Curso progresivo en 4 niveles sobre MongoDB, Redis, diseño por patrones de acceso, rendimiento con índices, caché real y 6 proyectos prácticos.",
     url: "https://aldiadetodo.com/guias/arquitectura-nosql",
     type: "article",
     images: [{ url: '/images/guias/nosql.png' }]
@@ -21,464 +27,1205 @@ export const metadata = {
   alternates: { canonical: '/guias/arquitectura-nosql' },
 };
 
-export default function GuiaNoSQL() {
+const chapters = [
+  { id: "01", label: "¿Qué es NoSQL y cuándo elegirlo frente a SQL?", href: "#que-es-nosql" },
+  { id: "02", label: "Las 4 familias NoSQL: Documentos, Clave-Valor, Columnar y Grafos", href: "#familias-nosql" },
+  { id: "03", label: "Entorno local rápido con Docker, MongoDB y mongosh", href: "#entorno-docker-mongo" },
+  { id: "04", label: "Documentos JSON/BSON y CRUD básico en MongoDB", href: "#crud-mongodb" },
+  { id: "05", label: "Filtros, operadores ($gt, $in, $regex) y proyecciones", href: "#filtros-proyecciones" },
+  { id: "06", label: "Modelado de datos: documentos embebidos vs referencias", href: "#modelado-embebido-ref" },
+  { id: "07", label: "Índices compuestos y diagnóstico real con explain()", href: "#indices-explain" },
+  { id: "08", label: "Aggregation Pipeline: $match, $group, $project y $lookup", href: "#aggregation-pipeline" },
+  { id: "09", label: "Validación $jsonSchema y transacciones multi-documento", href: "#validacion-transacciones" },
+  { id: "10", label: "Redis desde cero: Strings, Hashes, Lists, Sets y TTL", href: "#redis-basico" },
+  { id: "11", label: "Patrones de caché con Redis: Cache-Aside y Rate Limiting", href: "#patrones-redis" },
+  { id: "12", label: "Teorema CAP y consistencia eventual explicados sin mitos", href: "#teorema-cap" },
+  { id: "13", label: "Replicación (Replica Sets) y Sharding horizontal", href: "#replicacion-sharding" },
+  { id: "14", label: "Seguridad, backups y migraciones sin caída", href: "#seguridad-migraciones" },
+  { id: "15", label: "Ecosistema NoSQL: MongoDB Atlas, Redis, DynamoDB y Vector DBs", href: "#ecosistema-nosql" },
+];
+
+const levels = [
+  {
+    levelNumber: 1,
+    title: "Fundamentos NoSQL y MongoDB",
+    subtitle: "Elegir SQL vs NoSQL, familias principales y CRUD con mongosh",
+    chapters: [
+      { id: "ns-01", num: "01", label: "SQL vs NoSQL con criterio", href: "#que-es-nosql" },
+      { id: "ns-02", num: "02", label: "4 familias NoSQL", href: "#familias-nosql" },
+      { id: "ns-03", num: "03", label: "Docker y mongosh", href: "#entorno-docker-mongo" },
+      { id: "ns-04", num: "04", label: "Documentos y CRUD", href: "#crud-mongodb" },
+      { id: "ns-05", num: "05", label: "Filtros y proyecciones", href: "#filtros-proyecciones" },
+    ],
+  },
+  {
+    levelNumber: 2,
+    title: "Modelado, Índices y Redis",
+    subtitle: "Embebido vs referencia, Aggregation Pipeline, esquema y Redis",
+    chapters: [
+      { id: "ns-06", num: "06", label: "Embebido vs referencias", href: "#modelado-embebido-ref" },
+      { id: "ns-07", num: "07", label: "Índices y explain()", href: "#indices-explain" },
+      { id: "ns-08", num: "08", label: "Aggregation Pipeline", href: "#aggregation-pipeline" },
+      { id: "ns-09", num: "09", label: "$jsonSchema y ACID", href: "#validacion-transacciones" },
+      { id: "ns-10", num: "10", label: "Redis y sus estructuras", href: "#redis-basico" },
+    ],
+  },
+  {
+    levelNumber: 3,
+    title: "Escala, Caché y Distribución",
+    subtitle: "Cache-Aside, Rate Limit, CAP, Replica Sets y migraciones seguras",
+    chapters: [
+      { id: "ns-11", num: "11", label: "Caché y Rate Limiting", href: "#patrones-redis" },
+      { id: "ns-12", num: "12", label: "CAP y consistencia eventual", href: "#teorema-cap" },
+      { id: "ns-13", num: "13", label: "Replica Sets y Sharding", href: "#replicacion-sharding" },
+      { id: "ns-14", num: "14", label: "Seguridad y migraciones", href: "#seguridad-migraciones" },
+    ],
+  },
+  {
+    levelNumber: 4,
+    title: "Ecosistema NoSQL en Producción",
+    subtitle: "Cloud administrado, DynamoDB y bases de datos vectoriales para IA",
+    chapters: [
+      { id: "ns-15", num: "15", label: "Ecosistema NoSQL", href: "#ecosistema-nosql" },
+    ],
+  },
+];
+
+const glossaryTerms = [
+  { term: "Documento (MongoDB)", definition: "Registro estructurado con pares clave-valor y objetos o arrays anidados, similar a JSON.", example: "{ nombre: 'Ana', tags: ['pro', 'mx'] }" },
+  { term: "BSON", definition: "Formato binario de MongoDB que añade tipos ricos como ObjectId, Date y Decimal128 encima de JSON.", example: "ObjectId('66f1a2b3...')" },
+  { term: "Colección", definition: "Agrupación lógica de documentos en MongoDB equivalente conceptual a una tabla relacional.", example: "db.pedidos.find({ estado: 'pagado' })" },
+  { term: "Embebido (Embedding)", definition: "Guardar subdocumentos relacionados dentro del mismo documento padre para leer todo en una única consulta.", example: "{ cliente: 'Luis', direccion: { ciudad: 'Lima' } }" },
+  { term: "Referencia (Linking)", definition: "Almacenar solo el ObjectId de otro documento para evitar duplicación masiva o documentos gigantes.", example: "{ autorId: ObjectId('...') }" },
+  { term: "Índice (Index)", definition: "Estructura ordenada B-Tree que acelera búsquedas sin escanear toda la colección documento por documento.", example: "db.usuarios.createIndex({ email: 1 }, { unique: true })" },
+  { term: "COLLSCAN", definition: "Escaneo completo de colección que ocurre cuando una consulta carece de índice adecuado.", example: "winningPlan.stage === 'COLLSCAN'" },
+  { term: "Aggregation Pipeline", definition: "Tubería por etapas ($match, $group, $sort) que transforma y resume millones de documentos en el servidor.", example: "db.ventas.aggregate([{ $group: { _id: '$pais', total: { $sum: '$monto' } } }])" },
+  { term: "$jsonSchema", definition: "Regla nativa de MongoDB para exigir tipos de datos y campos obligatorios al insertar o actualizar.", example: "{ required: ['email', 'total'] }" },
+  { term: "Redis", definition: "Almacén en memoria RAM ultrarrápido orientado a estructuras clave-valor como strings, hashes, listas y sets.", example: "SET sesion:101 'activa' EX 3600" },
+  { term: "TTL (Time To Live)", definition: "Tiempo automático de caducidad tras el cual Redis o MongoDB borran un registro obsoleto.", example: "EXPIRE carrito:99 1800" },
+  { term: "Cache-Aside", definition: "Patrón donde la aplicación consulta Redis primero y, si no está (miss), lee de la BD y guarda copia en Redis.", example: "const cached = await redis.get(key);" },
+  { term: "Sorted Set (ZSET)", definition: "Estructura de Redis que mantiene elementos únicos ordenados por puntuación numérica para rankings y límites.", example: "ZADD ranking 1500 'jugador_ana'" },
+  { term: "Teorema CAP", definition: "Principio que explica que ante una partición de red un sistema distribuido elige entre consistencia estricta (CP) o disponibilidad (AP).", example: "CP: consistencia fuerte; AP: responder con copia local" },
+  { term: "Replica Set", definition: "Grupo de servidores MongoDB donde un primario recibe escrituras y secundarios mantienen copias sincronizadas.", example: "rs.status()" },
+  { term: "Sharding", definition: "Particionado horizontal que divide colecciones gigantes entre múltiples servidores según una Shard Key.", example: "sh.shardCollection('app.eventos', { tenantId: 1 })" },
+  { term: "Hot Partition", definition: "Cuello de botella cuando casi todo el tráfico cae sobre una única clave o shard sobrecargado.", example: "Elegir fecha_hoy como Shard Key concentra todas las escrituras." },
+  { term: "Base Vectorial", definition: "Motor optimizado para guardar embeddings numéricos y buscar similitud semántica (RAG e IA).", example: "$vectorSearch en Atlas o Qdrant" },
+];
+
+const faqs = [
+  {
+    q: "¿NoSQL significa que nunca hay que diseñar esquema?",
+    a: "Falso. NoSQL significa esquema flexible, no ausencia de esquema. Si guardas fechas como string en unos documentos y como Date en otros, tu aplicación se llenará de errores. Usa $jsonSchema en MongoDB o validadores como Zod en tu backend."
+  },
+  {
+    q: "¿Cuándo conviene elegir PostgreSQL en vez de MongoDB?",
+    a: "Cuando tus datos tienen muchas relaciones muchos-a-muchos, necesitas integridad referencial estricta entre decenas de tablas (banca, contabilidad compleja) o haces reportes SQL analíticos variados que cambian cada semana."
+  },
+  {
+    q: "¿Es seguro usar Redis como única base de datos principal sin copias?",
+    a: "Por defecto Redis vive en RAM y busca velocidad extrema, no reemplazar a una base durable si no configuras persistencia AOF/RDB y réplicas. Lo más habitual es usarlo junto a PostgreSQL o MongoDB para caché, sesiones, colas y rate limiting."
+  },
+  {
+    q: "¿Cuál es el límite de tamaño de un documento en MongoDB?",
+    a: "Cada documento individual en BSON tiene un límite duro de 16 MB. Nunca embebas arrays que puedan crecer indefinidamente (como comentarios de un post viral o miles de logs diarios); ahí usa una colección separada con referencia."
+  },
+  {
+    q: "¿Cuántos índices conviene crear en una colección?",
+    a: "Crea los índices que tus consultas frecuentes realmente usen según explain(). Cada índice extra acelera lecturas pero consume RAM y ralentiza ligeramente cada inserción y actualización."
+  },
+  {
+    q: "¿MongoDB soporta transacciones ACID como SQL?",
+    a: "Sí, desde MongoDB 4.0 sobre Replica Sets existen transacciones multi-documento ACID. Sin embargo, si modelas bien embebiendo datos relacionados que cambian juntos, una operación sobre un único documento ya es atómica por naturaleza y mucho más rápida."
+  },
+  {
+    q: "¿Para qué sirven los Sorted Sets (ZSET) de Redis además de videojuegos?",
+    a: "Son ideales para construir contadores de Rate Limiting por ventana móvil, colas con prioridad por fecha programada y rankings en tiempo real."
+  },
+  {
+    q: "¿Necesito configurar Sharding desde el primer día?",
+    a: "Casi nunca. Un buen servidor con índices correctos maneja millones de documentos con un solo Replica Set. El sharding añade complejidad operativa y solo se activa cuando un servidor vertical ya no da abasto con la RAM o escrituras."
+  }
+];
+
+export default function GuiaNoSQLCompleta() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Arquitectura NoSQL: CAP, PACELC, Modelado Distribuido y Migraciones (2026)',
-    description: 'Manual de 18 capítulos sobre fundamentos distribuidos (CAP, PACELC, Raft, CRDTs), familias NoSQL, motores B+ Tree vs LSM-Tree, seguridad y migraciones Expand-and-Contract.',
+    headline: 'Bases de Datos NoSQL desde Cero: MongoDB, Redis y Modelado Práctico (2026)',
+    description: 'Curso práctico de 15 capítulos sobre MongoDB, Redis, diseño documental, índices, Aggregation Pipeline, caché, CAP, sharding y 6 proyectos aplicados.',
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-02',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/arquitectura-nosql',
   };
-
-  const chapters = [
-    { id: "01", label: "Límites de Un Solo Nodo", href: "#crisis" },
-    { id: "02", label: "Teorema CAP en la Práctica", href: "#cap" },
-    { id: "03", label: "PACELC: Latencia vs Consistencia", href: "#pacelc" },
-    { id: "04", label: "BASE y Consistencia Eventual", href: "#base" },
-    { id: "05", label: "Documentos y Clave-Valor", href: "#kv-doc" },
-    { id: "06", label: "Wide-Column y Cassandra/CQL", href: "#column" },
-    { id: "07", label: "Bases de Datos de Grafos", href: "#graphs" },
-    { id: "08", label: "Vector DBs e Índices ANN", href: "#vector" },
-    { id: "09", label: "Sharding y Hot Partitions", href: "#sharding" },
-    { id: "10", label: "Consenso: Raft y Quórums", href: "#raft" },
-    { id: "11", label: "Conflictos: CRDTs y Relojes", href: "#conflicts" },
-    { id: "12", label: "Motores: B+ Trees vs LSM", href: "#engines" },
-    { id: "13", label: "Observabilidad y Latencia P99", href: "#observability" },
-    { id: "14", label: "Persistencia Políglota", href: "#polyglot" },
-    { id: "15", label: "NewSQL e Hibridación", href: "#newsql" },
-    { id: "16", label: "Seguridad en DBs Distribuidas", href: "#security" },
-    { id: "17", label: "Migraciones Zero-Downtime", href: "#migrations" },
-    { id: "18", label: "Criterio del Arquitecto", href: "#manifesto" },
-  ];
-
-  const faqs = [
-    {
-      q: "¿NoSQL significa automáticamente perder transacciones ACID?",
-      a: "No siempre. Motores documentales modernos como MongoDB soportan transacciones ACID multi-documento dentro de replica sets y shards (aunque con coste de latencia mayor al de actualizar un único documento atómico), y motores NewSQL como CockroachDB o Spanner ofrecen transacciones distribuidas completas."
-    },
-    {
-      q: "¿Qué aporta PACELC frente al clásico Teorema CAP?",
-      a: "CAP solo analiza qué pasa cuando ocurre una partición de red (elegir entre Consistencia o Disponibilidad). PACELC recuerda que, incluso cuando la red funciona normalmente sin cortes (Else), todo sistema replicado debe equilibrar Latencia frente a Consistencia antes de responder al cliente."
-    },
-    {
-      q: "¿Cuándo elegir Redis en lugar de usar directamente PostgreSQL?",
-      a: "Redis brilla como caché efímera sub-milisegundo, limitador de peticiones (rate limiting), colas ligeras de sesión y contadores en tiempo real. Para almacenamiento principal duradero de registros financieros o relacionales complejos, PostgreSQL sigue siendo la base más segura."
-    },
-    {
-      q: "¿Qué es un Split-Brain en un clúster distribuido?",
-      a: "Es el fallo crítico en que dos mitades de un clúster pierden comunicación entre sí y ambas se creen el nodo líder primario al mismo tiempo, aceptando escrituras contradictorias que divergen. Los algoritmos de quórum y consenso (Raft, Paxos) impiden que una minoría aislada acepte escrituras."
-    },
-    {
-      q: "¿Cuándo conviene elegir SQL relacional antes que NoSQL?",
-      a: "Casi siempre al comenzar un producto nuevo, cuando hay múltiples relaciones muchos-a-muchos, consultas ad-hoc imprevistas, reportes financieros complejos o cuando el volumen cabe cómodamente en un servidor relacional vertical bien indexado."
-    },
-    {
-      q: "¿Qué es una Hot Partition y por qué puede tumbar un clúster entero?",
-      a: "Ocurre cuando el diseño de la clave de partición concentra la mayoría del tráfico en un único nodo mientras los demás permanecen casi ociosos (por ejemplo particionar eventos por fecha YYYY-MM-DD en vez de añadir un hash o identificador de cliente). Aunque escales a 20 nodos, ese único nodo saturado colapsa las peticiones."
-    },
-    {
-      q: "¿Por qué suele decirse que NoSQL es schemaless si en realidad tiene esquema?",
-      a: "El almacenamiento no exige un esquema rígido DDL previo antes de insertar, pero el esquema sigue existiendo implícitamente en tu código de aplicación (schema-on-read). Si guardas documentos incompatibles sin versionarlos con schemaVersion, la aplicación lanzará excepciones al leer registros antiguos."
-    },
-    {
-      q: "¿Qué es un Bloom Filter y para qué lo usan Cassandra o RocksDB?",
-      a: "Es una estructura probabilística muy compacta en memoria que responde en tiempo O(1) si una clave definitivamente NO existe dentro de un archivo SSTable en disco, o si posiblemente sí está. Evita lecturas innecesarias a disco cuando una consulta pide claves inexistentes."
-    },
-    {
-      q: "¿En qué se diferencia una base Wide-Column (como Cassandra) de una base columnar analítica?",
-      a: "Una Wide-Column orientada a operaciones distribuidas (Cassandra, ScyllaDB, DynamoDB) agrupa filas particionadas por clave para escrituras masivas y lecturas rápidas por clave en tiempo real (OLTP). Una base columnar analítica (ClickHouse, DuckDB, Parquet) almacena cada columna junta en disco para comprimir y sumar millones de filas en reportes OLAP."
-    }
-  ];
 
   return (
     <article className="min-h-screen bg-white font-inter text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-b from-emerald-50 to-white py-24 border-b border-emerald-100">
+      <div className="bg-gradient-to-b from-emerald-50 to-white py-20 md:py-24 border-b border-emerald-100">
         <div className="container mx-auto px-4 max-w-5xl text-center">
-          <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-100">
+          <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-700 hover:text-emerald-950 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-emerald-200">
             <ChevronLeft className="w-4 h-4" /> Todas las Guías
           </Link>
-          <div className="flex justify-center items-center gap-3 mb-10">
+          <div className="flex justify-center items-center gap-3 mb-8">
             <div className="w-20 h-20 bg-emerald-600 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-emerald-200 rotate-3 border-4 border-white">
               <Boxes className="w-10 h-10 text-white" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
-            Arquitectura <span className="text-emerald-600">NoSQL</span> &amp; Sistemas Distribuidos
+          <h1 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tight leading-[1.08] font-outfit mb-6">
+            Bases de Datos NoSQL desde Cero: <span className="text-emerald-600">MongoDB y Redis</span>
           </h1>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
-            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Cpu className="w-4 h-4 text-emerald-500" /> Ingeniería Distribuida (18 capítulos)</span>
-            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-emerald-500" /> Actualizada 2026</span>
+          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8 font-medium">
+            Aprende a modelar datos por patrones de acceso reales: 15 capítulos prácticos desde tu primer contenedor MongoDB y consultas en mongosh hasta Aggregation Pipeline, caché con Redis y 6 proyectos aplicados.
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 text-xs md:text-sm text-slate-700 font-semibold">
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Database className="w-4 h-4 text-emerald-600" /> 15 capítulos prácticos</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Zap className="w-4 h-4 text-emerald-600" /> MongoDB + Redis</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Rocket className="w-4 h-4 text-emerald-600" /> 6 proyectos + Glosario</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><ShieldCheck className="w-4 h-4 text-emerald-600" /> Actualizada 2026</span>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 max-w-4xl py-16">
-        <Breadcrumbs title="Bases de Datos NoSQL" />
+      <div className="container mx-auto px-4 max-w-4xl py-12 md:py-16">
+        <Breadcrumbs title="Bases de Datos NoSQL desde Cero" />
         <div className="prose prose-lg prose-slate max-w-none">
           <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
-            <Image src="/images/guias/nosql.png" alt="Arquitectura NoSQL y Bases Distribuidas" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+            <Image src="/images/guias/nosql.png" alt="Guía completa de bases de datos NoSQL con MongoDB y Redis" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
           </div>
 
-          <p className="text-xl text-slate-600 leading-relaxed mb-10 font-medium italic border-l-4 border-emerald-500 pl-8 bg-emerald-50 py-8 rounded-r-3xl pr-6">
-            Elegir una base de datos NoSQL no significa abandonar el modelado ni la disciplina de datos; al contrario, exige diseñar primero alrededor de los patrones reales de consulta y comprender las leyes físicas de replicación en red.
+          <p className="text-xl text-slate-700 leading-relaxed mb-8 font-medium italic border-l-4 border-emerald-500 pl-6 bg-emerald-50/70 py-6 rounded-r-3xl pr-6">
+            En SQL modelas primero las entidades normalizadas y luego preguntas cómo consultarlas; en NoSQL inviertes el proceso: preguntas qué vistas leerá tu aplicación miles de veces por segundo y diseñas el documento o clave para entregarlo de golpe.
           </p>
 
-          <p className="mb-12 font-medium text-slate-700">
-            El error más costoso con NoSQL es adoptarlo por moda pensando que &quot;no requiere esquema&quot;, para descubrir meses después consultas imposibles sin joins, nodos saturados por claves mal repartidas o documentos inconsistentes tras cambios de producto. Este manual completo de 18 capítulos explica cuándo conviene cada familia NoSQL, la física distribuida detrás de CAP/PACELC y Raft, cómo operan sus motores de almacenamiento en disco y cómo proteger y migrar esquemas sin caídas.
-          </p>
+          <GuideProgressIndex guideSlug="arquitectura-nosql" levels={levels} accentColor="emerald" />
 
-          <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-            <h2 className="text-2xl font-black !text-white mb-8 flex items-center gap-3 mt-0 relative z-10">
-              <BookOpen className="w-6 h-6 text-emerald-400" /> Currículo de Arquitectura NoSQL (18 Capítulos)
-            </h2>
-            <nav className="relative z-10">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {chapters.map((item) => (
-                  <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-emerald-500/30">
-                    <span className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-black">{item.id}</span>
-                    <span className="text-slate-200 font-bold group-hover:text-emerald-400 transition-colors uppercase tracking-tight text-[10px]">{item.label}</span>
-                  </a>
-                ))}
-              </div>
-            </nav>
+          {/* NIVEL 1 */}
+          <div className="not-prose mb-10 flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 1</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Fundamentos NoSQL y MongoDB</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 1 al 5: elegir entre SQL y NoSQL, levantar entorno y CRUD real.</p>
+            </div>
           </div>
 
-          <h2 id="crisis" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Database className="w-8 h-8 text-emerald-600" /> 1. Cuándo un Solo Nodo Relacional Deja de Bastar
+          {/* CAP 1 */}
+          <h2 id="que-es-nosql" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Database className="w-8 h-8 text-emerald-600 shrink-0" /> 1. ¿Qué es NoSQL y cuándo elegirlo frente a SQL?
           </h2>
           <p>
-            Antes de saltar a un clúster distribuido conviene asumir un hecho empírico: un servidor moderno con discos NVMe, suficiente memoria RAM e índices bien diseñados en PostgreSQL atiende miles de transacciones por segundo con total simplicidad. La necesidad real de familias NoSQL o arquitecturas particionadas aparece ante tres presiones concretas: volúmenes masivos de escritura continua (telemetría IoT, chats, logs), latencias obligatorias de microsegundos/un dígito de milisegundo mediante estructuras en memoria, o necesidad de alta disponibilidad repartida entre múltiples regiones geográficas.
+            <strong>Introducción:</strong> "NoSQL" significa <em>Not Only SQL</em>: motores no relacionales nacidos para guardar objetos complejos tal como los usa tu código, escalar horizontalmente entre varios servidores o responder en menos de 1 milisegundo desde memoria RAM.
           </p>
-
-          <h2 id="cap" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Activity className="w-8 h-8 text-emerald-600" /> 2. Teorema CAP en la Práctica Real
-          </h2>
-          <p>
-            En cualquier sistema distribuido conectado por red, los enlaces pueden cortarse o degradarse (<strong>P — Partition Tolerance</strong>) tarde o temprano; por tanto P no es opcional. Cuando ocurre una partición entre nodos que contienen réplicas de los mismos datos, el diseño debe optar entre dos garantías: <strong>CP</strong> (rechazar escrituras en el lado aislado para no devolver lecturas obsoletas ni divergir, priorizando consistencia) o <strong>AP</strong> (seguir aceptando peticiones en ambos lados a riesgo de servir temporalmente una copia desactualizada y reconciliar después).
-          </p>
-          <p>
-            En la práctica, sistemas bancarios o de inventario estricto eligen <strong>CP</strong> (es preferible devolver error temporal antes que autorizar doble gasto de saldo), mientras contadores de visitas, carritos o catálogos públicos suelen preferir <strong>AP</strong> para seguir respondiendo aunque una zona de disponibilidad pierda enlace momentáneamente.
-          </p>
-
-          <h2 id="pacelc" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Zap className="w-8 h-8 text-emerald-600" /> 3. PACELC: El Compromiso Diario entre Latencia y Consistencia
-          </h2>
-          <p>
-            El modelo <strong>PACELC</strong> completa a CAP formulando la pregunta que importa el 99.9% del tiempo cuando la red está sana (<em>Else</em>): si esperas a que todas o la mayoría de réplicas confirmen una escritura antes de responder al cliente (<strong>EC</strong>), garantizas lectura fresca pero sumas latencia de ida y vuelta entre zonas o continentes; si confirmas al instante desde el líder o nodo local y replicas en segundo plano (<strong>EL</strong>), obtienes respuesta inmediata arriesgando perder los últimos milisegundos de escrituras si el nodo primario cae bruscamente.
-          </p>
-          <p>
-            Bajo esta taxonomía resulta más claro ubicar motores reales: DynamoDB y Cassandra suelen configurarse como <strong>PA/EL</strong> (disponibles y rápidos, con opción de subir consistencia por petición mediante lecturas fuertes o quórum), mientras sistemas como MongoDB con <code>writeConcern: &quot;majority&quot;</code> o bases NewSQL se comportan como <strong>PC/EC</strong> priorizando no perder datos confirmados.
-          </p>
-
-          <h2 id="base" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-emerald-600" /> 4. BASE y Consistencia Eventual Explicada sin Mitos
-          </h2>
-          <p>
-            Frente al estricto ACID de una transacción aislada, muchos motores distribuidos operan bajo el principio <strong>BASE</strong> (<em>Basically Available, Soft state, Eventually consistent</em>). Consistencia eventual no significa datos corruptos para siempre: significa que si dejan de llegar nuevas escrituras sobre una clave, todas las réplicas convergen al mismo valor tras propagarse los mensajes (habitualmente en decenas o cientos de milisegundos). Para que el usuario no perciba regresiones tras editar su perfil (<em>read-your-own-writes</em>), conviene leer temporalmente desde el líder o usar tokens de sesión consistentes justo después de escribir.
-          </p>
-          <p>
-            En diseños de interfaz, diferencia claramente qué operaciones sí admiten consistencia eventual (contadores sociales, feeds, métricas agregadas) y cuáles exigen consistencia lineal inmediata (autenticación tras cambiar contraseña, reserva de stock único o débito de saldo).
-          </p>
-
-          <h2 id="kv-doc" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Boxes className="w-8 h-8 text-emerald-600" /> 5. Clave-Valor (Redis/Valkey) y Documentos (MongoDB/DynamoDB)
-          </h2>
-          <p>
-            Las tiendas <strong>Clave-Valor</strong> como Redis o Valkey almacenan estructuras ricas en RAM (strings, hashes, conjuntos ordenados) ideales para caché con patrón <em>cache-aside</em>, sesiones y rate limiting. Las bases de <strong>Documentos</strong> (MongoDB, Firestore, DynamoDB) agrupan agregados completos en JSON/BSON: la decisión arquitectónica clave es saber cuándo embeber subdocumentos dentro del padre (lectura en un viaje cuando el subarreglo es acotado, como las líneas de una factura) frente a referenciar otra colección (cuando crece sin límite, como comentarios de un post viral).
-          </p>
-          <pre><code>{`// Patrón Cache-Aside en servidor con Redis/Valkey y TTL explícito
-async function obtenerPerfilCacheado(redis, db, userId) {
-  const key = \`perfil:\${userId}\`;
-  const cached = await redis.get(key);
-  if (cached) return JSON.parse(cached);
-
-  const perfil = await db.obtenerPerfil(userId);
-  if (perfil) {
-    // Expiración (TTL) obligatoria para evitar caché obsoleta indefinida
-    await redis.set(key, JSON.stringify(perfil), 'EX', 300);
-  }
-  return perfil;
-}`}</code></pre>
-          <pre><code>{`// Modelado documental en MongoDB: embeber agregados pequeños vs referenciar colecciones infinitas
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Criterio</th>
+                  <th className="px-4 py-3 font-bold">SQL (PostgreSQL / MySQL)</th>
+                  <th className="px-4 py-3 font-bold">NoSQL (MongoDB / Redis)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Forma de datos</td>
+                  <td className="px-4 py-3 text-slate-700">Tablas rígidas, filas y JOINs</td>
+                  <td className="px-4 py-3 text-slate-700">Documentos JSON, claves, grafos</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Esquema</td>
+                  <td className="px-4 py-3 text-slate-700">Migración DDL previa obligatoria</td>
+                  <td className="px-4 py-3 text-slate-700">Flexible (opcional con $jsonSchema)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Mejor uso</td>
+                  <td className="px-4 py-3 text-slate-700">Contabilidad, ERPs, reportes cruzados</td>
+                  <td className="px-4 py-3 text-slate-700">Catálogos variables, perfiles, caché, logs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <CodeBlock
+            code={`// Un único documento de catálogo con atributos distintos por producto sin 5 tablas extra
 {
-  "_id": "ord_2026_8841",
-  "schemaVersion": 2,
-  "clienteId": "usr_412",
+  "_id": "prod_88",
+  "nombre": "Monitor 27 Pulgadas",
+  "precio": 299.90,
+  "especificaciones": {
+    "resolucion": "2560x1440",
+    "hz": 144,
+    "puertos": ["HDMI", "DisplayPort"]
+  }
+}`}
+            language="json"
+            title="documento_catalogo.json"
+          />
+          <MistakeCard
+            title="Elegir NoSQL solo porque 'no quiero pensar en tablas'"
+            language="javascript"
+            wrongCode={`// Guardar un sistema bancario complejo con múltiples cruces en documentos sin diseño`}
+            errorText="Acabarás escribiendo JOINs lentos a mano en JavaScript."
+            fixedCode={`// Si tu modelo exige muchas relaciones cruzadas e integridad estricta, usa PostgreSQL; si predomina lectura jerárquica o caché, NoSQL`}
+            explanation="SQL y NoSQL se complementan en sistemas reales (persistencia principal + Redis para caché)."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 1"
+            tasks={[
+              "Clasifica 2 casos de uso: (a) transferencias contables entre cuentas, (b) guardar borradores de formularios dinámicos hechos por usuarios."
+            ]}
+            solutionCode={`// (a) Transferencias -> SQL (ACID estricto y relaciones claras).
+// (b) Formularios variables -> MongoDB (campos cambian en cada formulario).`}
+            language="javascript"
+            solutionExplanation="La forma en que escribes y lees cada dato dicta el motor más cómodo."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-01" accentColor="emerald" objective="Sabes decidir con criterio cuándo usar SQL vs NoSQL." />
+
+          {/* CAP 2 */}
+          <h2 id="familias-nosql" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Boxes className="w-8 h-8 text-emerald-600 shrink-0" /> 2. Las 4 familias NoSQL: Documentos, Clave-Valor, Columnar y Grafos
+          </h2>
+          <p>
+            <strong>Introducción:</strong> No todo NoSQL funciona igual. Bajo ese paraguas existen cuatro modelos distintos pensados para cargas completamente diferentes.
+          </p>
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Familia</th>
+                  <th className="px-4 py-3 font-bold">Motores conocidos</th>
+                  <th className="px-4 py-3 font-bold">Para qué brilla</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Documentos</td>
+                  <td className="px-4 py-3 text-slate-700">MongoDB, Firestore</td>
+                  <td className="px-4 py-3 text-slate-600">APIs web, catálogos, CMS, perfiles de usuario</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Clave-Valor</td>
+                  <td className="px-4 py-3 text-slate-700">Redis, DynamoDB, Valkey</td>
+                  <td className="px-4 py-3 text-slate-600">Caché sub-milisegundo, sesiones, colas, límites API</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Wide-Column</td>
+                  <td className="px-4 py-3 text-slate-700">Cassandra, ScyllaDB</td>
+                  <td className="px-4 py-3 text-slate-600">Ingesta masiva de telemetría IoT y series temporales</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Grafos</td>
+                  <td className="px-4 py-3 text-slate-700">Neo4j</td>
+                  <td className="px-4 py-3 text-slate-600">Detección de fraude, redes sociales y recomendaciones</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <CodeBlock
+            code={`// Comparación mental de consultas según familia:
+// Documentos (MongoDB): db.pedidos.find({ clienteId: 'u_9' })
+// Clave-Valor (Redis):  GET sesion:token_abc123
+// Grafos (Neo4j):       MATCH (a:Persona)-[:SIGUE*1..2]->(b) RETURN b`}
+            language="javascript"
+            title="comparativa_familias.js"
+          />
+          <MistakeCard
+            title="Usar un motor documental para recorrer grafos de 6 saltos de profundidad"
+            language="javascript"
+            wrongCode={`// Hacer 6 llamadas $lookup recursivas para buscar 'amigos de amigos de amigos'`}
+            errorText="La latencia explota exponencialmente con la cantidad de nodos."
+            fixedCode={`// Para relaciones profundas en red usa un motor de grafos dedicado (Neo4j)`}
+            explanation="Cada familia optimiza una estructura en disco y RAM muy distinta."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 2"
+            tasks={[
+              "Asocia cada motor (MongoDB, Redis, Neo4j) con su caso estrella: caché de sesiones, catálogo e-commerce y detección de anillos de fraude."
+            ]}
+            solutionCode={`// Caché de sesiones -> Redis (Clave-Valor con TTL).
+// Catálogo e-commerce -> MongoDB (Documentos flexibles).
+// Anillos de fraude -> Neo4j (Grafos conectados).`}
+            language="javascript"
+            solutionExplanation="Elegir la familia correcta ahorra meses de parches técnicos."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-02" accentColor="emerald" objective="Identificas las 4 familias NoSQL y el caso ideal de cada una." />
+
+          {/* CAP 3 */}
+          <h2 id="entorno-docker-mongo" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 3. Entorno local rápido con Docker, MongoDB y mongosh
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Puedes levantar MongoDB y Redis limpios en segundos usando Docker sin ensuciar tu sistema operativo, o usar Docker Desktop junto a la shell interactiva <code>mongosh</code>.
+          </p>
+          <CodeBlock
+            code={`# Levanta MongoDB y Redis locales en contenedores aislados
+docker run -d --name mongo-local -p 27017:27017 -v mongo_data:/data/db mongo:7
+docker run -d --name redis-local -p 6379:6379 redis:7-alpine
+
+# Abre la terminal interactiva de MongoDB
+docker exec -it mongo-local mongosh`}
+            language="bash"
+            title="levantar_entorno.sh"
+            output={`Current Mongosh Log ID: 674d...
+Using MongoDB: 7.0.x`}
+          />
+          <CodeBlock
+            code={`// Dentro de mongosh: cambiar o crear base de datos y ver colecciones
+use tienda_practica
+db.stats().db
+show collections`}
+            language="javascript"
+            title="comandos_mongosh.js"
+            output="tienda_practica"
+          />
+          <MistakeCard
+            title="Olvidar el volumen (-v) en Docker y perder todos tus datos al reiniciar"
+            language="bash"
+            wrongCode={`docker run -d -p 27017:27017 mongo:7`}
+            errorText="Si borras o recreas el contenedor pierdes la base entera."
+            fixedCode={`docker run -d -p 27017:27017 -v mongo_data:/data/db mongo:7`}
+            explanation="Montar un volumen persistente preserva tus documentos entre reinicios."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 3"
+            tasks={[
+              "Arranca los contenedores o conéctate a MongoDB Compass/mongosh y verifica en qué base activa te encuentras ejecutando db.getName()."
+            ]}
+            solutionCode={`use mi_curso
+db.getName() // 'mi_curso'`}
+            language="javascript"
+            solutionExplanation="En MongoDB tanto las bases como las colecciones nacen automáticamente al insertar tu primer documento."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-03" accentColor="emerald" objective="Tienes MongoDB y Redis listos para practicar localmente." />
+
+          {/* CAP 4 */}
+          <h2 id="crud-mongodb" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-emerald-600 shrink-0" /> 4. Documentos JSON/BSON y CRUD básico en MongoDB
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Las cuatro operaciones fundamentales (<strong>insert</strong>, <strong>find</strong>, <strong>update</strong> y <strong>delete</strong>) permiten crear, leer y modificar documentos completos o campos puntuales usando operadores atómicos como <code>$set</code> e <code>$inc</code>.
+          </p>
+          <CodeBlock
+            code={`// Insertar uno o varios documentos
+db.productos.insertOne({
+  sku: 'TEC-01',
+  nombre: 'Teclado Mecánico',
+  precio: 85,
+  stock: 12,
+  creadoEn: new Date()
+});
+
+db.productos.insertMany([
+  { sku: 'MOU-02', nombre: 'Mouse Óptico', precio: 25, stock: 30 },
+  { sku: 'MON-03', nombre: 'Monitor 24', precio: 180, stock: 8 }
+]);`}
+            language="javascript"
+            title="crud_insert.js"
+            output="{ acknowledged: true, insertedId: ObjectId('...') }"
+          />
+          <CodeBlock
+            code={`// Actualizar solo un campo con $set y restar inventario atómicamente con $inc
+db.productos.updateOne(
+  { sku: 'TEC-01' },
+  { $set: { precio: 79 }, $inc: { stock: -1 } }
+);
+
+// Borrar de forma segura apuntando al filtro exacto
+db.productos.deleteOne({ sku: 'MOU-02' });`}
+            language="javascript"
+            title="crud_update_delete.js"
+            output="{ acknowledged: true, modifiedCount: 1 }"
+          />
+          <MistakeCard
+            title="Pasar un objeto directo sin $set en updateOne o olvidar el filtro en deleteMany"
+            language="javascript"
+            wrongCode={`db.productos.replaceOne({ sku: 'TEC-01' }, { precio: 79 }); // ¡Borra nombre y stock!`}
+            errorText="replaceOne sustituye el documento completo salvo el _id."
+            fixedCode={`db.productos.updateOne({ sku: 'TEC-01' }, { $set: { precio: 79 } });`}
+            explanation="Usa siempre $set o $inc para modificar únicamente los campos deseados."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 4"
+            tasks={[
+              "Inserta un documento en db.clientes con nombre, ciudad y puntos: 100; luego súmale 50 puntos usando $inc."
+            ]}
+            solutionCode={`db.clientes.insertOne({ nombre: 'Sofía', ciudad: 'Bogotá', puntos: 100 });
+db.clientes.updateOne({ nombre: 'Sofía' }, { $inc: { puntos: 50 } });`}
+            language="javascript"
+            solutionExplanation="$inc es atómico y evita condiciones de carrera si dos procesos suman puntos a la vez."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-04" accentColor="emerald" objective="Ejecutas CRUD completo en MongoDB preservando campos con $set y $inc." />
+
+          {/* CAP 5 */}
+          <h2 id="filtros-proyecciones" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-emerald-600 shrink-0" /> 5. Filtros, operadores ($gt, $in, $regex) y proyecciones
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Leer colecciones enteras satura la red. Con operadores de comparación (<code>$gt</code>, <code>$lt</code>, <code>$in</code>) y <strong>proyecciones</strong> pides al servidor únicamente los documentos que cumplen condiciones y solo las columnas necesarias.
+          </p>
+          <CodeBlock
+            code={`// Productos con precio entre 50 y 200 ordenados de más barato a más caro
+db.productos.find(
+  { precio: { $gte: 50, $lte: 200 }, stock: { $gt: 0 } },
+  { nombre: 1, precio: 1, _id: 0 }
+).sort({ precio: 1 }).limit(10);`}
+            language="javascript"
+            title="filtros_y_proyeccion.js"
+            output={`[
+  { nombre: 'Teclado Mecánico', precio: 79 },
+  { nombre: 'Monitor 24', precio: 180 }
+]`}
+          />
+          <CodeBlock
+            code={`// Filtrar coincidencias dentro de listas o arrays con $in
+db.usuarios.find(
+  { rol: { $in: ['editor', 'admin'] } },
+  { email: 1, rol: 1 }
+);`}
+            language="javascript"
+            title="operador_in.js"
+          />
+          <MistakeCard
+            title="Traer todos los campos pesados (incluidos arrays grandes) cuando solo muestras un título"
+            language="javascript"
+            wrongCode={`db.articulos.find({ publicado: true }); // descarga 40KB de texto HTML por cada fila en una lista`}
+            errorText="Desperdicia memoria en Node y ancho de banda."
+            fixedCode={`db.articulos.find({ publicado: true }, { titulo: 1, slug: 1 });`}
+            explanation="Proyectar solo los campos visibles acelera respuestas API de 10 a 50 veces."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 5"
+            tasks={[
+              "Escribe una consulta find que obtenga los 5 productos con stock menor a 10 mostrando únicamente sku y stock."
+            ]}
+            solutionCode={`db.productos.find({ stock: { $lt: 10 } }, { sku: 1, stock: 1, _id: 0 }).limit(5);`}
+            language="javascript"
+            solutionExplanation="Las alertas de inventario bajo se resuelven en una única consulta ligera."
+          />
+
+          <QuickCheckQuiz
+            title="Comprobación Nivel 1 — Fundamentos y CRUD"
+            question="¿Qué operador de MongoDB modifica únicamente un campo puntual incrementando un contador sin sobrescribir todo el documento?"
+            options={[
+              "$inc dentro de updateOne()",
+              "replaceOne() con el número nuevo",
+              "$match en find()",
+              "COLLSCAN"
+            ]}
+            correctIndex={0}
+            explanation="Correcto: $inc dentro de updateOne() realiza una suma atómica segura en el servidor."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-05" accentColor="emerald" objective="Filtras con operadores MongoDB y ahorras red usando proyecciones y límites." />
+
+          {/* NIVEL 2 */}
+          <div className="not-prose mt-16 mb-10 flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 2</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Modelado, Índices y Redis</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 6 al 10: diseño documental, índices reales, pipelines y Redis.</p>
+            </div>
+          </div>
+
+          {/* CAP 6 */}
+          <h2 id="modelado-embebido-ref" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Boxes className="w-8 h-8 text-emerald-600 shrink-0" /> 6. Modelado de datos: documentos embebidos vs referencias
+          </h2>
+          <p>
+            <strong>Introducción:</strong> La regla de oro al modelar en MongoDB es: <strong>los datos que se consultan juntos se guardan juntos (embebidos)</strong>, salvo que crezcan sin límite o pertenezcan a muchas entidades distintas (donde usas <strong>referencias</strong>).
+          </p>
+          <CodeBlock
+            code={`// EMBEBIDO (1 a pocos): las líneas de una factura nacen y se leen con la factura
+{
+  "_id": "FAC-2026-01",
+  "cliente": { "id": "u_44", "nombre": "Carlos Ruiz" },
   "items": [
-    { "sku": "TEC-01", "nombre": "Teclado Mecánico", "cantidad": 1, "precioCentavos": 8900 }
+    { "sku": "TEC-01", "precioUnitarioAlComprar": 79, "qty": 1 }
   ],
-  "totalCentavos": 8900,
-  "estado": "pagada"
-}`}</code></pre>
+  "total": 79
+}`}
+            language="json"
+            title="modelo_embebido.json"
+          />
+          <CodeBlock
+            code={`// REFERENCIA (1 a muchos ilimitado): comentarios en colección propia con postId indexado
+{
+  "_id": "com_901",
+  "postId": "post_12",
+  "autor": "Elena",
+  "texto": "Excelente explicación paso a paso"
+}`}
+            language="json"
+            title="modelo_referencia.json"
+          />
+          <MistakeCard
+            title="Embeber arrays ilimitados dentro de un solo documento padre"
+            language="json"
+            wrongCode={`// Guardar 80,000 logs de actividad dentro del documento del usuario`}
+            errorText="Alcanzará el límite máximo de 16 MB y volverá lentísima cada actualización."
+            fixedCode={`// Crea una colección actividad_logs con { usuarioId, fecha, accion }`}
+            explanation="Usa embedding para relaciones acotadas (direcciones, líneas de pedido) y referencias cuando la lista crece sin techo."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 6"
+            tasks={[
+              "Decide si embeber o referenciar: (1) 2 direcciones de envío de un cliente, (2) 50,000 lecturas por minuto de un sensor IoT."
+            ]}
+            solutionCode={`// (1) Direcciones del cliente -> Embebidas (máximo 2 o 5 elementos).
+// (2) Lecturas de sensor -> Referenciadas en colección separada (crecimiento infinito).`}
+            language="javascript"
+            solutionExplanation="Acotar tamaño protege tus tiempos de lectura y respeta el límite BSON."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-06" accentColor="emerald" objective="Decides cuándo embeber subdocumentos y cuándo separar por referencia." />
 
-          <div className="overflow-x-auto my-8">
-            <table>
-              <thead>
+          {/* CAP 7 */}
+          <h2 id="indices-explain" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Zap className="w-8 h-8 text-emerald-600 shrink-0" /> 7. Índices compuestos y diagnóstico real con explain()
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Sin índice, MongoDB inspecciona todos los documentos de la colección (<code>COLLSCAN</code>). Al crear índices y comprobar con <code>explain("executionStats")</code> que usa <code>IXSCAN</code>, las consultas caen de segundos a unos pocos milisegundos.
+          </p>
+          <CodeBlock
+            code={`// Índice compuesto siguiendo la regla ESR (Equality, Sort, Range)
+db.pedidos.createIndex({ estado: 1, creadoEn: -1 });
+
+// Verificar que MongoDB usó el índice (IXSCAN) y no escaneó toda la tabla (COLLSCAN)
+db.pedidos.find({ estado: 'pagado' }).sort({ creadoEn: -1 }).explain('executionStats').executionStats.totalDocsExamined;`}
+            language="javascript"
+            title="indice_y_explain.js"
+            output={`IXSCAN -> docsExamined: 12 (en lugar de 500,000)`}
+          />
+          <CodeBlock
+            code={`// Índice TTL: borra tokens expirados automáticamente en segundo plano
+db.tokens_reset.createIndex({ expiraEn: 1 }, { expireAfterSeconds: 0 });`}
+            language="javascript"
+            title="indice_ttl_mongo.js"
+          />
+          <MistakeCard
+            title="Paginar con skip(100000) en listas gigantes"
+            language="javascript"
+            wrongCode={`db.eventos.find().sort({ _id: 1 }).skip(100000).limit(20);`}
+            errorText="MongoDB aún recorre y descarta los 100,000 primeros documentos cada vez."
+            fixedCode={`// Paginación por cursor usando el último _id visto:
+db.eventos.find({ _id: { $gt: ultimoIdVisto } }).sort({ _id: 1 }).limit(20);`}
+            explanation="Keyset / cursor pagination mantiene velocidad constante sin importar la página."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 7"
+            tasks={[
+              "Diseña el orden de campos del índice para: db.logs.find({ app: 'web', nivel: 'error' }).sort({ ts: -1 })."
+            ]}
+            solutionCode={`db.logs.createIndex({ app: 1, nivel: 1, ts: -1 });`}
+            language="javascript"
+            solutionExplanation="Regla ESR: primero igualdades (app, nivel) y luego ordenamiento/rango (ts)."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-07" accentColor="emerald" objective="Creas índices óptimos con regla ESR y diagnosticas planes con explain()." />
+
+          {/* CAP 8 */}
+          <h2 id="aggregation-pipeline" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-emerald-600 shrink-0" /> 8. Aggregation Pipeline: $match, $group, $project y $lookup
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Cuando necesitas métricas o reportes agrupados (ventas totales por categoría o los 5 productos más vendidos), el <strong>Aggregation Pipeline</strong> procesa etapas encadenadas dentro del motor sin descargar gigabytes a Node o Python.
+          </p>
+          <CodeBlock
+            code={`// Sumar ventas pagadas del mes agrupadas por categoría
+db.ventas.aggregate([
+  { $match: { estado: 'pagado' } },
+  { $group: { _id: '$categoria', ingresos: { $sum: '$total' }, ordenes: { $sum: 1 } } },
+  { $sort: { ingresos: -1 } },
+  { $limit: 5 }
+]);`}
+            language="javascript"
+            title="aggregation_ventas.js"
+            output={`[
+  { _id: 'Electronica', ingresos: 14500, ordenes: 48 },
+  { _id: 'Hogar', ingresos: 6200, ordenes: 31 }
+]`}
+          />
+          <CodeBlock
+            code={`// $lookup: equivalente controlado a LEFT JOIN cuando realmente hace falta cruzar colecciones
+db.pedidos.aggregate([
+  { $match: { _id: 'ORD-500' } },
+  { $lookup: { from: 'clientes', localField: 'clienteId', foreignField: '_id', as: 'clienteInfo' } }
+]);`}
+            language="javascript"
+            title="aggregation_lookup.js"
+          />
+          <MistakeCard
+            title="Poner $group antes que $match en el pipeline"
+            language="javascript"
+            wrongCode={`db.ventas.aggregate([{ $group: ... }, { $match: { estado: 'pagado' } }]);`}
+            errorText="Agrupa millones de filas inútiles antes de filtrar y pierde índices."
+            fixedCode={`// Coloca siempre $match lo más arriba posible para reducir datos y usar índices`}
+            explanation="$match inicial actúa igual que un WHERE apoyado por índices."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 8"
+            tasks={[
+              "Adapta el pipeline anterior añadiendo una etapa $match para filtrar únicamente ventas con total mayor o igual a 100."
+            ]}
+            solutionCode={`{ $match: { estado: 'pagado', total: { $gte: 100 } } }`}
+            language="javascript"
+            solutionExplanation="Combinar criterios dentro del primer $match minimiza los documentos que pasan a $group."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-08" accentColor="emerald" objective="Construyes reportes eficientes dentro del servidor con Aggregation Pipeline." />
+
+          {/* CAP 9 */}
+          <h2 id="validacion-transacciones" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 9. Validación $jsonSchema y transacciones multi-documento
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Que una base permita flexibilidad no significa aceptar basura. MongoDB incluye validación nativa por colección mediante <code>$jsonSchema</code>, además de transacciones ACID cuando dos colecciones deben actualizarse todo-o-nada.
+          </p>
+          <CodeBlock
+            code={`// Exigir estructura y tipos mínimos directamente en MongoDB
+db.createCollection('cuentas', {
+  validator: {
+    $jsonSchema: {
+      bsonType: 'object',
+      required: ['titular', 'saldo'],
+      properties: {
+        titular: { bsonType: 'string' },
+        saldo: { bsonType: ['int', 'double'], minimum: 0 }
+      }
+    }
+  }
+});`}
+            language="javascript"
+            title="validacion_jsonschema.js"
+          />
+          <CodeBlock
+            code={`// Transacción ACID en Node.js con sesión cuando tocas 2 documentos
+const session = client.startSession();
+await session.withTransaction(async () => {
+  await cuentas.updateOne({ _id: 'A' }, { $inc: { saldo: -50 } }, { session });
+  await cuentas.updateOne({ _id: 'B' }, { $inc: { saldo: 50 } }, { session });
+});`}
+            language="javascript"
+            title="transaccion_acid.js"
+          />
+          <MistakeCard
+            title="Permitir saldos negativos por actualizaciones separadas sin filtro condicional"
+            language="javascript"
+            wrongCode={`await cuentas.updateOne({ _id: 'A' }, { $inc: { saldo: -50 } }); // si tenía 20 queda en -30`}
+            errorText="Race condition clásica de doble gasto."
+            fixedCode={`await cuentas.updateOne({ _id: 'A', saldo: { $gte: 50 } }, { $inc: { saldo: -50 } });`}
+            explanation="Incluir la precondición { saldo: { $gte: 50 } } hace atómica la verificación y el cobro."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 9"
+            tasks={[
+              "Añade al $jsonSchema un campo 'moneda' obligatorio de tipo string cuyo valor solo pueda ser 'USD' o 'EUR' (enum)."
+            ]}
+            solutionCode={`moneda: { enum: ['USD', 'EUR'] }`}
+            language="javascript"
+            solutionExplanation="Con enum garantizas que ningún servicio guarde códigos inválidos."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-09" accentColor="emerald" objective="Proteges la calidad de tus documentos con $jsonSchema y operaciones atómicas." />
+
+          {/* CAP 10 */}
+          <h2 id="redis-basico" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Zap className="w-8 h-8 text-emerald-600 shrink-0" /> 10. Redis desde cero: Strings, Hashes, Lists, Sets y TTL
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Redis guarda datos estructurados directamente en RAM respondiendo en microsegundos. Cada clave tiene nombre legible separado por dos puntos (<code>usuario:42:perfil</code>) y un tiempo de vida (<code>TTL</code>) para limpiar datos temporales automáticamente.
+          </p>
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-white">
                 <tr>
-                  <th>Familia NoSQL</th>
-                  <th>Motores reales</th>
-                  <th>Fortaleza principal</th>
-                  <th>Anti-patrón clásico</th>
+                  <th className="px-4 py-3 font-bold">Estructura Redis</th>
+                  <th className="px-4 py-3 font-bold">Comandos clave</th>
+                  <th className="px-4 py-3 font-bold">Caso real ideal</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td>Clave-Valor</td>
-                  <td>Redis, Valkey, Memcached</td>
-                  <td>Lectura/escritura sub-milisegundo en RAM</td>
-                  <td>Usarlo sin persistencia ni backups como única fuente financiera</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">String</td>
+                  <td className="px-4 py-3 text-slate-700">SET, GET, INCR</td>
+                  <td className="px-4 py-3 text-slate-600">Caché JSON, tokens OTP, contadores</td>
                 </tr>
                 <tr>
-                  <td>Documentos</td>
-                  <td>MongoDB, DynamoDB, Firestore</td>
-                  <td>Agregados completos en 1 consulta por ruta</td>
-                  <td>Documentos que crecen sin límite (&gt;16 MB) o joins masivos</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">Hash</td>
+                  <td className="px-4 py-3 text-slate-700">HSET, HGETALL</td>
+                  <td className="px-4 py-3 text-slate-600">Carritos de compra y sesiones</td>
                 </tr>
                 <tr>
-                  <td>Wide-Column</td>
-                  <td>Apache Cassandra, ScyllaDB</td>
-                  <td>Altísima tasa de escritura y escala lineal</td>
-                  <td>Consultas <code>ALLOW FILTERING</code> sin clave de partición</td>
-                </tr>
-                <tr>
-                  <td>Grafos</td>
-                  <td>Neo4j, Amazon Neptune</td>
-                  <td>Recorridos profundos de saltos múltiples</td>
-                  <td>Almacenar catálogos planos sin relaciones complejas</td>
-                </tr>
-                <tr>
-                  <td>Vectorial</td>
-                  <td>pgvector, Qdrant, Milvus</td>
-                  <td>Similitud semántica ANN para RAG/IA</td>
-                  <td>Desincronizar borrados de permisos frente a SQL principal</td>
+                  <td className="px-4 py-3 font-bold text-slate-900">Sorted Set (ZSET)</td>
+                  <td className="px-4 py-3 text-slate-700">ZADD, ZREVRANGE</td>
+                  <td className="px-4 py-3 text-slate-600">Rankings, colas y rate limiters</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <CodeBlock
+            code={`# Strings con caducidad (EX 60 segundos) y contadores atómicos
+SET codigo:login:ana "849201" EX 300
+INCR visitas:portada
 
-          <h2 id="column" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Terminal className="w-8 h-8 text-emerald-600" /> 6. Wide-Column: Cassandra, ScyllaDB y Modelado por Consulta
-          </h2>
-          <p>
-            A diferencia de SQL donde modelas entidades normalizadas y luego escribes consultas nuevas, en motores Wide-Column como Apache Cassandra o ScyllaDB <strong>diseñas una tabla por cada patrón de consulta</strong>. La clave primaria combina una <strong>Partition Key</strong> (determina en qué nodo del anillo viven los datos) y <strong>Clustering Keys</strong> (determinan el orden físico ordenado en disco dentro de esa partición para rangos ultrarrápidos).
-          </p>
-          <p>
-            Cuida dos límites físicos desde el diseño inicial: evita particiones sin acotar que crezcan años enteros hasta superar decenas o cientos de megabytes (para eso agrupamos por <code>(sensor_id, mes)</code> en lugar de <code>sensor_id</code> solo), y evita usar el motor como cola de trabajo con borrados masivos frecuentes que llenen particiones de tombstones.
-          </p>
-          <pre><code>{`-- CQL (Cassandra / ScyllaDB): particionar por sensor y ordenar eventos recientes primero
-CREATE TABLE telemetria_sensor (
-  sensor_id uuid,
-  mes text,
-  registrado_en timestamp,
-  temperatura decimal,
-  PRIMARY KEY ((sensor_id, mes), registrado_en)
-) WITH CLUSTERING ORDER BY (registrado_en DESC);`}</code></pre>
+# Hashes: ideales para guardar pequeños objetos de sesión o carrito
+HSET carrito:u_42 producto_1 2 producto_9 1
+HGETALL carrito:u_42
+TTL codigo:login:ana`}
+            language="bash"
+            title="comandos_redis.sh"
+            output={`OK
+(integer) 1
+(integer) 2
+1) "producto_1" 2) "2" 3) "producto_9" 4) "1"
+(integer) 298`}
+          />
+          <CodeBlock
+            code={`# Listas (colas FIFO) y Sets (elementos sin duplicados)
+LPUSH cola:emails '{"para":"ana@mail.com","tipo":"bienvenida"}'
+RPOP cola:emails
+SADD etiquetas:post:10 "nosql" "redis" "backend"
+SMEMBERS etiquetas:post:10`}
+            language="bash"
+            title="colas_y_sets_redis.sh"
+            output={`1) "redis" 2) "backend" 3) "nosql"`}
+          />
+          <CodeBlock
+            code={`# Listas como cola de trabajos y Sets para elementos únicos sin duplicados
+LPUSH cola:emails "bienvenida_ana@correo.com"
+RPOP cola:emails
+SADD etiquetas:post_1 "nosql" "redis" "tutorial"`}
+            language="bash"
+            title="redis_lists_y_sets.sh"
+            output="1"
+          />
+          <MistakeCard
+            title="Usar KEYS * en Redis en producción para buscar claves"
+            language="bash"
+            wrongCode={`KEYS usuario:*`}
+            errorText="Bloquea el único hilo principal de Redis mientras recorre millones de claves."
+            fixedCode={`SCAN 0 MATCH usuario:* COUNT 100`}
+            explanation="SCAN itera en lotes pequeños sin congelar la base de datos."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 10"
+            tasks={[
+              "Usa Sorted Set (ZADD / ZREVRANGE) en redis-cli para registrar 3 puntajes y obtener el top 2."
+            ]}
+            solutionCode={`ZADD tabla 120 "Ana" 350 "Luis" 210 "Marta"
+ZREVRANGE tabla 0 1 WITHSCORES`}
+            language="bash"
+            solutionExplanation="Los ZSET mantienen los rankings ordenados automáticamente al insertar."
+          />
 
-          <h2 id="graphs" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-emerald-600" /> 7. Bases de Datos de Grafos: Relaciones en Varios Saltos
-          </h2>
-          <p>
-            Cuando una consulta necesita explorar 4, 5 o 6 niveles de distancia —detección de anillos de fraude compartiendo cuentas y dispositivos, motores de permisos RBAC jerárquicos o redes de dependencias— las tablas de unión en SQL multiplican joins costosos. En motores de grafos nativos como Neo4j (con adyacencia libre de índices), cada nodo guarda punteros directos a sus aristas vecinas, manteniendo la travesía proporcional al subgrafo visitado.
-          </p>
-          <pre><code>{`// Cypher (Neo4j): detectar dispositivos compartidos entre cuentas sospechosas a 2 saltos
-MATCH (u1:Usuario {id: $userId})-[:USO_DISPOSITIVO]->(d:Dispositivo)<-[:USO_DISPOSITIVO]-(u2:Usuario)
-WHERE u1 <> u2
-RETURN u2.id AS usuario_relacionado, COUNT(d) AS dispositivos_en_comun
-ORDER BY dispositivos_en_comun DESC
-LIMIT 10;`}</code></pre>
+          <QuickCheckQuiz
+            title="Comprobación Nivel 2 — Modelado, Índices y Redis"
+            question="¿Qué resultado en explain('executionStats') confirma que tu consulta en MongoDB evitó escanear toda la colección?"
+            options={[
+              "IXSCAN (uso de índice)",
+              "COLLSCAN (escaneo completo)",
+              "ZSET TTL",
+              "$jsonSchema bypass"
+            ]}
+            correctIndex={0}
+            explanation="Exacto: IXSCAN indica que MongoDB navegó directamente el índice B-Tree en vez de leer cada documento en COLLSCAN."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-10" accentColor="emerald" objective="Manejas las estructuras de datos nativas de Redis y su caducidad TTL." />
 
-          <h2 id="vector" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Cpu className="w-8 h-8 text-emerald-600" /> 8. Vector Databases e Índices ANN (HNSW) para IA
-          </h2>
-          <p>
-            Buscar similitud entre millones de vectores de 1,536 o 3,072 dimensiones mediante fuerza bruta es demasiado lento. Los índices de vecinos más cercanos aproximados (<strong>ANN</strong>), especialmente grafos jerárquicos <strong>HNSW</strong>, logran búsquedas en milisegundos intercambiando un mínimo porcentaje de recall exacto por velocidad y consumo de RAM. Antes de contratar una base vectorial separada, evalúa si filtros de negocio estrictos se resuelven mejor con <code>pgvector</code> o motores especializados con pre-filtrado eficiente (como Qdrant).
-          </p>
-          <p>
-            Un fallo clásico ocurre con el <strong>post-filtering</strong>: si pides los 10 vecinos más cercanos globalmente y después aplicas <code>WHERE cliente_id = 42</code>, puede que solo queden 0 o 1 resultado válido. Asegúrate de que el motor soporte índices filtrados o pre-filtrado integrado (iterative scan en <code>pgvector</code> / filtros de payload indexados en Qdrant) y calcula la memoria RAM necesaria antes de subir millones de vectores sin cuantizar.
-          </p>
-
-          <h2 id="sharding" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Activity className="w-8 h-8 text-emerald-600" /> 9. Sharding, Hashing Consistente y Hot Partitions
-          </h2>
-          <p>
-            Cuando un conjunto de datos supera la capacidad de un único servidor, se divide horizontalmente (<strong>Sharding</strong>). Particionar por rangos (A–M en nodo 1, N–Z en nodo 2) facilita consultas de rango pero corre riesgo de desequilibrio de carga; el <strong>Hashing Consistente</strong> reparte las claves uniformemente en un anillo lógico de forma que al añadir o retirar nodos solo migra una pequeña fracción (<code>1/N</code>) de las llaves, evitando rebalanceos globales destructivos.
-          </p>
-          <p>
-            Cuando un único identificador (como una cuenta corporativa gigante en un sistema multi-tenant) concentra miles de escrituras por segundo sobre la misma clave de partición, aplica <strong>write salting</strong> añadiendo un sufijo pseudoaleatorio acotado (por ejemplo <code>empresa_99#0</code> a <code>empresa_99#7</code>) para distribuir escrituras entre ocho nodos distintos, asumiendo que las lecturas combinarán esos ocho cubos al consultar.
-          </p>
-
-          <h2 id="raft" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Shield className="w-8 h-8 text-emerald-600" /> 10. Consenso Distribuido: Quórums y Algoritmo Raft
-          </h2>
-          <p>
-            En arquitecturas basadas en quórum sin líder único (estilo Dynamo/Cassandra), leer y escribir con <code>R + W &gt; N</code> (por ejemplo <code>N=3</code> réplicas, escribir en 2 y leer de 2) garantiza intersección con al menos una réplica actualizada. Sistemas de metadatos críticos (etcd, Consul, CockroachDB, TiKV) emplean consenso fuerte como <strong>Raft</strong>: eligen un líder por periodo (<em>term</em>) y solo confirman una escritura cuando la mayoría (<code>(N/2)+1</code>) la ha grabado en su log persistente, explicando por qué los clústeres de consenso se despliegan en número impar (3 o 5 nodos).
-          </p>
-          <p>
-            Desplegar 4 nodos en consenso Raft no mejora la tolerancia a fallos frente a 3 nodos (en ambos casos toleras únicamente 1 nodo caído para mantener mayoría de 3 sobre 4 frente a 2 sobre 3), por lo que en producción se escalan estos conjuntos siempre en números impares como 3 o 5 miembros.
-          </p>
-
-          <h2 id="conflicts" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-emerald-600" /> 11. Resolución de Conflictos: LWW, Vector Clocks y CRDTs
-          </h2>
-          <p>
-            En escrituras concurrentes multi-región sin bloqueo mutuo, confiar ingenuamente en la hora local del servidor (<em>Last-Write-Wins</em>) puede descartar ediciones válidas por desfase de relojes NTP. Las alternativas seguras son ordenar causalidad lógica con Vector Clocks o emplear <strong>CRDTs</strong> (<em>Conflict-free Replicated Data Types</em>): estructuras matemáticas como contadores crecientes, conjuntos de adición/remoción observada o secuencias colaborativas donde dos réplicas desconectadas convergen al mismo estado al sincronizarse sin perder cambios de ningún usuario.
-          </p>
-          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-            <li><strong>Por qué falla LWW en concurrencia alta:</strong> dos servidores físicos pueden tener varios milisegundos de deriva en sus relojes de pared, provocando que una escritura anterior sobrescriba silenciosamente otra posterior.</li>
-            <li><strong>Ejemplo práctico de CRDT:</strong> en un contador distribuido de vistas o likes (<code>PN-Counter</code>), cada región incrementa su propio registro parcial y el total es la suma global, eliminando conflictos al fusionar.</li>
-          </ul>
-
-          <h2 id="engines" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Database className="w-8 h-8 text-emerald-600" /> 12. Motores Internos: B+ Trees frente a LSM-Trees
-          </h2>
-          <p>
-            El motor de almacenamiento determina el perfil de rendimiento en disco tanto o más que el lenguaje de consulta. En motores <strong>LSM-Tree</strong> la velocidad inicial de escritura secuencial tiene un precio posterior llamado <strong>compactación en segundo plano</strong>: fusionar SSTables periódicamente consume I/O de disco y CPU, generando amplificación de escritura. También presta atención a las operaciones <code>DELETE</code>: borrar filas no libera espacio al instante sino que inserta marcas llamadas <em>tombstones</em>, y acumular millones de tombstones antes de compactar puede volver muy lentas las consultas de rango.
-          </p>
-
-          <div className="overflow-x-auto my-8">
-            <table>
-              <thead>
-                <tr>
-                  <th>Aspecto interno</th>
-                  <th>B+ Trees (PostgreSQL, InnoDB)</th>
-                  <th>LSM-Trees (RocksDB, Cassandra, Pebble)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Modelo de escritura</td>
-                  <td>Actualiza páginas fijas in-place (+ WAL)</td>
-                  <td>Escribe secuencial en MemTable en RAM y vacía a SSTables inmutables</td>
-                </tr>
-                <tr>
-                  <td>Amplificación</td>
-                  <td>Mayor amplificación de escritura aleatoria</td>
-                  <td>Muy rápida escritura secuencial; compactación periódica en fondo</td>
-                </tr>
-                <tr>
-                  <td>Lecturas puntuales y rangos</td>
-                  <td>Muy predecibles y estables</td>
-                  <td>Usa Bloom Filters; rangos pueden consultar múltiples SSTables</td>
-                </tr>
-              </tbody>
-            </table>
+          {/* NIVEL 3 */}
+          <div className="not-prose mt-16 mb-10 flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 3</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Escala, Caché y Distribución</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 11 al 14: Cache-Aside, CAP, replicación, sharding y migraciones.</p>
+            </div>
           </div>
 
-          <h2 id="observability" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Search className="w-8 h-8 text-emerald-600" /> 13. Observabilidad Distribuida y Control de Latencia P99
+          {/* CAP 11 */}
+          <h2 id="patrones-redis" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 11. Patrones de caché con Redis: Cache-Aside y Rate Limiting
           </h2>
           <p>
-            Medir promedios oculta incidentes reales: si 99 peticiones tardan 5 ms y 1 petición hace cola durante 2 segundos mientras ocurre una compactación agresiva en disco o un GC pause, el percentil <strong>P99</strong> se dispara. En sistemas distribuidos con fan-out (una vista que consulta 10 shards), la latencia de la pantalla queda gobernada por el shard más lento de los 10 (<em>tail latency amplification</em>). Vigila colas de compactación, saturación de CPU de red, tamaños de partición máximos y aplica timeouts y circuit breakers estrictos.
+            <strong>Introducción:</strong> El uso estrella de Redis en backend es reducir la carga sobre tu base principal mediante <strong>Cache-Aside</strong> e impedir abusos en rutas de login o APIs usando un <strong>Rate Limiter</strong> por IP/usuario.
           </p>
-          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-            <li><strong>Métricas esenciales en todo clúster:</strong> latencia P50/P95/P99 por tipo de operación, tamaño máximo de partición, retraso de replicación (replication lag) y tasa de errores de quórum/timeout.</li>
-          </ul>
+          <CodeBlock
+            code={`// Cache-Aside en JavaScript/Node
+async function obtenerProducto(id, redis, mongo) {
+  const clave = \`prod:\${id}\`;
+  const enCache = await redis.get(clave);
+  if (enCache) return JSON.parse(enCache);
 
-          <h2 id="polyglot" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-emerald-600" /> 14. Persistencia Políglota sin Complejidad Gratuita
-          </h2>
-          <p>
-            Persistencia políglota no significa usar cuatro bases distintas desde el día uno; implica añadir un motor especializado solo cuando la carga demuestra que tu base principal no es el formato natural. Un stack sobrio muy común en producción combina PostgreSQL como fuente transaccional principal + Redis para caché/colas rápidas + almacenamiento de objetos (S3/R2) para archivos pesados, evitando mantener sincronizaciones complejas entre tres motores documentales o de grafos innecesarios.
-          </p>
-          <p>
-            Cada base de datos adicional suma un impuesto operativo permanente: copias de seguridad separadas, parches de seguridad, monitoreo, permisos de red y sincronización eventual entre dos sistemas (patrón Transactional Outbox / CDC con Debezium) si ambos necesitan reflejar los mismos eventos sin perder consistencia.
-          </p>
-
-          <h2 id="newsql" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Cpu className="w-8 h-8 text-emerald-600" /> 15. NewSQL: SQL Distribuido con Sharding y Consenso Automático
-          </h2>
-          <p>
-            Sistemas como CockroachDB, TiDB, YugabyteDB y Google Spanner nacieron para unir ambos mundos: hablan SQL relacional con transacciones ACID estrictas pero particionan y replican rangos automáticamente mediante Raft o Paxos entre múltiples zonas de disponibilidad. Su contrapartida es física pura: confirmar transacciones entre regiones distantes añade la latencia de red del consenso, por lo que una instancia única bien dimensionada sigue siendo más rápida si no necesitas despliegue activo-activo multirregión.
-          </p>
-          <p>
-            El escenario donde NewSQL sí compensa su coste operativo y de latencia aparece en plataformas financieras globales o sistemas multi-región sujetos a requisitos estrictos de continuidad ante caída completa de una región entera sin perder un solo commit confirmado (RPO = 0).
-          </p>
-
-          <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Lock className="w-8 h-8 text-emerald-600" /> 16. Seguridad en Bases Distribuidas y Defensa ante NoSQL Injection
-          </h2>
-          <p>
-            Gran parte de las brechas históricas en NoSQL ocurrieron por tres fallos evitables: puertos abiertos a internet sin autenticación, tráfico interno entre nodos del clúster sin cifrado <strong>mTLS</strong> y paso directo de objetos JSON recibidos del usuario dentro de operadores de consulta (<code>$ne</code>, <code>$gt</code>, <code>$regex</code> en MongoDB). Aisla los nodos en redes privadas con RBAC estricto y valida siempre los tipos primitivos con Zod o Pydantic antes de construir filtros.
-          </p>
-          <pre><code>{`// ❌ Mal: pasar req.body.email sin verificar permite inyectar { "$ne": null } y saltar autenticación
-// const user = await db.collection('users').findOne({ email: req.body.email, pin: req.body.pin });
-
-// ✅ Bien: forzar tipo string explícito y longitud válida antes de consultar
-function buscarPorEmailSeguro(collection, emailInput) {
-  if (typeof emailInput !== 'string' || emailInput.length > 254) {
-    throw new Error('Formato de correo inválido');
-  }
-  return collection.findOne({ email: emailInput.trim().toLowerCase() });
-}`}</code></pre>
-
-          <h2 id="migrations" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <CheckCircle className="w-8 h-8 text-emerald-600" /> 17. Migraciones Zero-Downtime: Patrón Expand-and-Contract
-          </h2>
-          <p>
-            Aunque NoSQL no requiera <code>ALTER TABLE</code> bloqueante, renombrar un campo o partir un atributo en varios millones de documentos mientras conviven dos versiones de tu servidor en despliegue rolling provoca errores si lo haces de golpe. El patrón estándar <strong>Expand-and-Contract</strong> resuelve el cambio en cuatro pasos sin downtime: <strong>1) Expand</strong> (el código nuevo escribe ambos campos y lee el nuevo con respaldo al antiguo), <strong>2) Backfill</strong> en lotes controlados con tasa acotada para registros históricos con <code>schemaVersion</code> menor, <strong>3) Verificación</strong> de paridad, y <strong>4) Contract</strong> (retirar lecturas y campos obsoletos).
-          </p>
-          <pre><code>{`// Lectura compatible hacia atrás (Expand) durante migración gradual de esquema
-function normalizarOrden(doc) {
-  if ((doc.schemaVersion ?? 1) < 2) {
-    return {
-      ...doc,
-      schemaVersion: 2,
-      totalCentavos: Math.round((doc.totalDecimal ?? 0) * 100),
-    };
-  }
+  const doc = await mongo.collection('productos').findOne({ _id: id });
+  if (doc) await redis.set(clave, JSON.stringify(doc), { EX: 300 });
   return doc;
-}`}</code></pre>
+}`}
+            language="javascript"
+            title="cache_aside.js"
+          />
+          <CodeBlock
+            code={`// Rate Limiter simple de ventana fija (ej. máximo 10 peticiones por minuto)
+async function permitirPeticion(ip, redis) {
+  const key = \`rate:\${ip}\`;
+  const cuenta = await redis.incr(key);
+  if (cuenta === 1) await redis.expire(key, 60);
+  return cuenta <= 10;
+}`}
+            language="javascript"
+            title="rate_limiter_redis.js"
+          />
+          <MistakeCard
+            title="Guardar caché sin fecha de caducidad (TTL) o sin invalidar al editar"
+            language="javascript"
+            wrongCode={`await redis.set(clave, JSON.stringify(doc)); // vive para siempre con precios viejos`}
+            errorText="La memoria RAM se llena y los clientes ven precios desactualizados."
+            fixedCode={`// Pon siempre EX segundos en cache y borra con redis.del(clave) cuando actualices ese producto`}
+            explanation="Combinar TTL conservador con borrado explícito al editar evita datos obsoletos."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 11"
+            tasks={[
+              "¿Qué línea añadirías justo después de actualizar el precio de un producto en MongoDB?"
+            ]}
+            solutionCode={`await redis.del(\`prod:\${id}\`);`}
+            language="javascript"
+            solutionExplanation="Invalidar la clave fuerza a la siguiente lectura a refrescar el nuevo precio desde MongoDB."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-11" accentColor="emerald" objective="Implementas Cache-Aside con invalidación y protección Rate Limit en Redis." />
 
-          <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <AlertTriangle className="w-8 h-8 text-emerald-600" /> 18. Criterio del Arquitecto de Datos
+          {/* CAP 12 */}
+          <h2 id="teorema-cap" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 12. Teorema CAP y consistencia eventual explicados sin mitos
           </h2>
           <p>
-            Un arquitecto maduro no mide el éxito por la cantidad de motores en su diagrama, sino por su simplicidad operativa ante incidentes reales: copias de seguridad probadas mediante restauraciones periódicas, claves de partición analizadas con distribución real, monitoreo de percentiles P99 y documentación clara de qué consistencia garantiza exactamente cada flujo del producto.
+            <strong>Introducción:</strong> Cuando dos servidores pierden comunicación entre sí (<strong>Partición P</strong>), todo sistema distribuido debe elegir qué sacrificar mientras dura el corte: rechazar escrituras inseguras para no dar datos viejos (<strong>CP</strong>) o seguir aceptando tráfico y reconciliar después (<strong>AP</strong>).
           </p>
-          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-            <li><strong>Simulacros reales de fallo:</strong> verifica periódicamente restauraciones de snapshot, pérdida planificada de un nodo secundario y comportamiento de timeouts de tu aplicación bajo latencia simulada antes de descubrirlos en una caída real.</li>
-            <li><strong>Runbooks claros:</strong> documenta pasos exactos de diagnóstico para hot partitions, disco lleno por compactación o caída de réplica.</li>
-          </ul>
+          <CodeBlock
+            code={`// Control explícito por operación en MongoDB:
+// Para cobros críticos -> exigir confirmación de mayoría de nodos (CP)
+await db.pagos.insertOne(
+  { orden: 'O-1', monto: 90 },
+  { writeConcern: { w: 'majority', j: true } }
+);`}
+            language="javascript"
+            title="write_concern_majority.js"
+          />
+          <CodeBlock
+            code={`// Lecturas rápidas en secundarios cuando aceptas consistencia eventual (analíticas)
+await db.metricas.find({ dia: '2026-12-01' }).readPref('secondaryPreferred').toArray();`}
+            language="javascript"
+            title="read_preference_replica.js"
+          />
+          <MistakeCard
+            title="Confundir consistencia eventual con pérdida de datos"
+            language="javascript"
+            wrongCode={`// Creer que AP significa 'los datos se borran al azar'`}
+            errorText="Malinterpreta sistemas como DynamoDB o contadores sociales."
+            fixedCode={`// Consistencia eventual significa que, al cesar los cambios, todas las réplicas convergen al mismo valor en milisegundos`}
+            explanation="Para likes o métricas de vistas basta consistencia eventual; para saldo bancario exige w: 'majority'."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 12"
+            tasks={[
+              "Clasifica según prioridad CP vs AP: (a) carrito de compras que nunca debe caerse en Black Friday, (b) saldo disponible de cuenta bancaria."
+            ]}
+            solutionCode={`// (a) Carrito -> priorizar disponibilidad (AP) y resolver conflictos si ocurren.
+// (b) Saldo -> consistencia estricta (CP / mayoría) para evitar doble gasto.`}
+            language="javascript"
+            solutionExplanation="Incluso dentro de la misma empresa distintas rutas eligen equilibrios distintos."
+          />
 
-          <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
-            <HelpCircle className="w-8 h-8 text-emerald-600" /> Preguntas Frecuentes sobre Arquitectura NoSQL
+          <QuickCheckQuiz
+            title="Comprobación Nivel 3 — Caché y Sistemas Distribuidos"
+            question="¿En qué consiste el patrón Cache-Aside al consultar un dato?"
+            options={[
+              "Consultar Redis primero; si no existe, leer de la BD principal, guardar en Redis con TTL y devolverlo",
+              "Escribir primero en Redis y borrar la base de datos",
+              "Usar KEYS * antes de cada inserción",
+              "Desactivar todos los índices secundarios"
+            ]}
+            correctIndex={0}
+            explanation="Correcto: así solo pones en memoria caliente los datos que realmente están siendo solicitados."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-12" accentColor="emerald" objective="Comprendes CAP y ajustas el nivel de consistencia según cada operación." />
+
+          {/* CAP 13 */}
+          <h2 id="replicacion-sharding" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Boxes className="w-8 h-8 text-emerald-600 shrink-0" /> 13. Replicación (Replica Sets) y Sharding horizontal
           </h2>
-          <div className="space-y-6 mt-8">
+          <p>
+            <strong>Introducción:</strong> La <strong>replicación</strong> mantiene 3 copias idénticas en máquinas distintas para que, si cae el nodo primario, otro secundario tome su lugar en segundos (alta disponibilidad). El <strong>Sharding</strong> divide colecciones masivas entre varios servidores cuando un único disco o memoria ya no bastan.
+          </p>
+          <CodeBlock
+            code={`// Buena Shard Key: alta cardinalidad y distribución uniforme entre clientes
+sh.shardCollection('saas_analytics.eventos', { tenantId: 'hashed' });
+
+// Mala Shard Key (ejemplo a evitar): { fechaCreacion: 1 } -> crea Hot Partition en el último shard`}
+            language="javascript"
+            title="shard_key_distribucion.js"
+          />
+          <CodeBlock
+            code={`// Inicializar un Replica Set de 3 nodos desde mongosh
+rs.initiate({
+  _id: 'rs0',
+  members: [
+    { _id: 0, host: 'mongo1:27017' },
+    { _id: 1, host: 'mongo2:27017' },
+    { _id: 2, host: 'mongo3:27017' }
+  ]
+});`}
+            language="javascript"
+            title="replica_set_init.js"
+          />
+          <MistakeCard
+            title="Correr MongoDB en producción con un solo nodo sin Replica Set"
+            language="bash"
+            wrongCode={`// Un único contenedor sin réplica en el mismo disco que la app`}
+            errorText="Si reinicias por mantenimiento o falla el disco, la aplicación entera cae."
+            fixedCode={`// Usa un Replica Set de al menos 3 nodos (Primario + 2 Secundarios) o un servicio gestionado como Atlas`}
+            explanation="Además de darte failover automático, los Replica Sets desbloquean transacciones ACID y Change Streams."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 13"
+            tasks={[
+              "Explica por qué una Shard Key booleana (ej. { activo: 1 }) fracasa al escalar a 8 shards."
+            ]}
+            solutionCode={`// Solo tiene 2 valores posibles (true/false): máximo ocuparía 2 shards dejando 6 vacíos.`}
+            language="javascript"
+            solutionExplanation="Una Shard Key necesita alta cardinalidad y distribución balanceada."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-13" accentColor="emerald" objective="Diferencias alta disponibilidad por Replica Sets del escalado horizontal por Sharding." />
+
+          {/* CAP 14 */}
+          <h2 id="seguridad-migraciones" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 14. Seguridad, backups y migraciones sin caída
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Exponer el puerto <code>27017</code> o <code>6379</code> a internet sin autenticación y cifrado es el error más común en NoSQL. Además, cambiar campos en millones de documentos sin apagar la app se resuelve con la estrategia <strong>Expand-and-Contract</strong>.
+          </p>
+          <CodeBlock
+            code={`// Migración Expand-and-Contract en 3 pasos sin apagar servidores:
+// 1. Expandir: tu código lee 'nombreCompleto' o el antiguo 'nombre', y escribe ambos.
+// 2. Backfill: script por lotes copia 'nombre' -> 'nombreCompleto' en docs antiguos.
+// 3. Contraer: cuando todos tienen 'nombreCompleto', dejas de usar el campo viejo.
+
+db.usuarios.updateMany(
+  { nombreCompleto: { $exists: false } },
+  [{ $set: { nombreCompleto: '$nombre' } }]
+);`}
+            language="javascript"
+            title="migracion_expand_contract.js"
+          />
+          <MistakeCard
+            title="Construir filtros MongoDB pasando req.body crudo desde el cliente"
+            language="javascript"
+            wrongCode={`db.usuarios.findOne({ email: req.body.email, password: req.body.password }); // { "$ne": null } inicia sesión sin clave`}
+            errorText="Vulnerabilidad crítica conocida como NoSQL Injection."
+            fixedCode={`// Valida siempre tipos primitivos exactos antes de consultar: String(req.body.email)`}
+            explanation="Validar con Zod o forzar strings/ObjectIds impide que un atacante inyecte operadores como $ne o $gt."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 14"
+            tasks={[
+              "Nombra 3 medidas básicas antes de desplegar MongoDB/Redis en producción."
+            ]}
+            solutionCode={`// 1. Autenticación activa + mínimo privilegio por base de datos.
+// 2. Red privada / firewall cerrando 27017 y 6379 al tráfico público.
+// 3. Backups automáticos probados y validación estricta contra NoSQL Injection.`}
+            language="javascript"
+            solutionExplanation="La mayoría de incidentes NoSQL ocurren por puertos abiertos sin red privada ni credenciales."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-14" accentColor="emerald" objective="Previenes NoSQL Injection y evolucionas esquemas sin tiempos de inactividad." />
+
+          {/* NIVEL 4 */}
+          <div className="not-prose mt-16 mb-10 flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 4</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Ecosistema NoSQL en Producción</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulo 15: servicios cloud, DynamoDB y búsqueda vectorial.</p>
+            </div>
+          </div>
+
+          {/* CAP 15 */}
+          <h2 id="ecosistema-nosql" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 15. Ecosistema NoSQL: MongoDB Atlas, Redis, DynamoDB y Vector DBs
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Hoy puedes combinar servicios administrados para centrarte en tu producto: <strong>MongoDB Atlas</strong> o DocumentDB para datos flexibles, <strong>Redis / Upstash</strong> para caché y colas serverless, <strong>DynamoDB</strong> para escala predecible en AWS y <strong>búsquedas vectoriales</strong> para sistemas de IA RAG.
+          </p>
+          <CodeBlock
+            code={`// Pipeline vectorial simplificado para búsqueda semántica (RAG)
+db.documentos.aggregate([
+  {
+    $vectorSearch: {
+      index: 'vector_idx',
+      path: 'embedding',
+      queryVector: [0.021, -0.145, 0.312],
+      numCandidates: 50,
+      limit: 3
+    }
+  }
+]);`}
+            language="javascript"
+            title="busqueda_vectorial.js"
+          />
+          <MistakeCard
+            title="Operar clústeres propios manualmente sin equipo dedicado cuando existe opción gestionada"
+            language="javascript"
+            wrongCode={`// Instalar 3 servidores a mano sin monitorización ni backups automáticos`}
+            errorText="Un fallo de disco nocturno te deja horas caído."
+            fixedCode={`// Aprovecha planes administrados con backups diarios y replica set integrado para tu MVP y crecimiento`}
+            explanation="Delega la administración repetitiva de hardware salvo que tengas requisitos estrictos de infraestructura."
+          />
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 15"
+            tasks={[
+              "Elige uno de los 6 proyectos prácticos siguientes y ejecútalo sobre tus contenedores locales de MongoDB o Redis."
+            ]}
+            solutionCode={`// Empieza por el Proyecto 1 (CRUD de tareas en mongosh) o Proyecto 4 (Rate Limiter Redis).`}
+            language="javascript"
+            solutionExplanation="Ver responder tus propias consultas e índices consolida todo el curso."
+          />
+          <QuickCheckQuiz
+            title="Comprobación Final — Nivel 4"
+            question="¿Qué vulnerabilidad abres si pasas req.body directamente dentro de db.usuarios.findOne(req.body) sin validar que sean strings?"
+            options={[
+              "NoSQL Injection mediante operadores como $ne o $gt",
+              "Cross-Site CSS Leak",
+              "Desbordamiento de heap de Redis",
+              "Bloqueo de Shard Key"
+            ]}
+            correctIndex={0}
+            explanation="Correcto: un atacante podría enviar { email: { $ne: null } } en JSON y burlar filtros si no validas tipos estrictos."
+          />
+          <ChapterCompleteButton guideSlug="arquitectura-nosql" chapterId="ns-15" accentColor="emerald" objective="Conoces el ecosistema NoSQL moderno desde caché Redis hasta búsqueda vectorial." />
+
+          {/* 6 PROYECTOS */}
+          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Proyectos Prácticos con MongoDB y Redis
+          </h2>
+
+          <div className="not-prose mt-10 mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Gestor de inventario con stock atómico</h3>
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
+            </div>
+            <CodeBlock
+              code={`// Descuenta stock solo si hay unidades disponibles (evita inventario negativo)
+db.inventario.updateOne(
+  { sku: 'LAP-15', disponible: { $gte: 1 } },
+  { $inc: { disponible: -1 } }
+);`}
+              language="javascript"
+              title="proyecto_1_inventario_atomico.js"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Catálogo polimórfico con atributos variables</h3>
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
+            </div>
+            <CodeBlock
+              code={`db.catalogo.createIndex({ categoria: 1, precio: 1 });
+db.catalogo.find({ categoria: 'Audio', 'specs.bluetooth': true }, { nombre: 1, precio: 1 });`}
+              language="javascript"
+              title="proyecto_2_catalogo_atributos.js"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Dashboard de ventas mensuales (Aggregation Pipeline)</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`db.ordenes.aggregate([
+  { $match: { pagada: true } },
+  { $group: { _id: { mes: { $month: '$fecha' } }, facturado: { $sum: '$total' } } },
+  { $sort: { '_id.mes': 1 } }
+]);`}
+              language="javascript"
+              title="proyecto_3_dashboard_aggregation.js"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Carrito de compras temporal con Redis Hash y TTL</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`HSET cart:usr_204 "sku_teclado" 1 "sku_mouse" 2
+EXPIRE cart:usr_204 86400
+HGETALL cart:usr_204`}
+              language="bash"
+              title="proyecto_4_carrito_redis.sh"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Ranking en tiempo real con Redis Sorted Set</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`ZINCRBY leaderboard:octubre 50 "jugador_camila"
+ZREVRANGE leaderboard:octubre 0 9 WITHSCORES`}
+              language="bash"
+              title="proyecto_5_leaderboard_zset.sh"
+            />
+          </div>
+
+          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. API Node con Cache-Aside completo e invalidación</h3>
+              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
+            </div>
+            <CodeBlock
+              code={`async function actualizarPerfil(id, cambios, mongo, redis) {
+  await mongo.collection('perfiles').updateOne({ _id: id }, { $set: cambios });
+  await redis.del(\`perfil:\${id}\`); // evita servir caché obsoleto
+  return { ok: true };
+}`}
+              language="javascript"
+              title="proyecto_6_cache_aside_api.js"
+            />
+          </div>
+
+          {/* GLOSARIO */}
+          <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> Glosario Técnico de Bases NoSQL (18 Términos)
+          </h2>
+          <GlossarySection terms={glossaryTerms} />
+
+          {/* FAQ */}
+          <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
+            <HelpCircle className="w-8 h-8 text-emerald-600 shrink-0" /> Preguntas Frecuentes sobre NoSQL
+          </h2>
+          <div className="space-y-5 mt-8">
             {faqs.map((faq, i) => (
-              <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-7 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
+              <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
                   <h4 className="text-lg font-bold text-slate-900 m-0 pr-8">{faq.q}</h4>
-                  <span className="transition-transform group-open:rotate-180 border border-emerald-300 rounded-full p-1 bg-white shadow-sm">
+                  <span className="transition-transform group-open:rotate-180 border border-emerald-300 rounded-full p-1 bg-white shadow-sm shrink-0">
                     <ChevronLeft className="w-4 h-4 -rotate-90" />
                   </span>
                 </summary>
-                <p className="mt-5 text-slate-600 border-t border-slate-200 pt-5 leading-relaxed m-0 font-medium text-sm">
+                <p className="mt-4 text-slate-600 border-t border-slate-200 pt-4 leading-relaxed m-0 font-medium text-sm">
                   {faq.a}
                 </p>
               </details>
             ))}
           </div>
 
-          <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+          {/* RECURSOS */}
+          <section id="recursos" className="not-prose mt-16 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
             <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
-            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
-              <li><a href="https://redis.io/docs/latest/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Redis Official Documentation – Data Structures &amp; Patterns</a></li>
-              <li><a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MongoDB Data Modeling &amp; Schema Design Patterns</a></li>
-              <li><a href="https://cassandra.apache.org/doc/latest/cassandra/data_modeling/index.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Apache Cassandra – Data Modeling Principles</a></li>
-              <li><a href="https://raft.github.io/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">The Raft Consensus Algorithm – Documentación y Visualización</a></li>
+            <ul className="space-y-2.5 text-sm text-slate-700 list-disc pl-5 mb-6">
+              <li><a href="https://www.mongodb.com/docs/manual/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">MongoDB Official Manual — Modelado, Índices y Aggregation <ExternalLink className="w-3.5 h-3.5" /></a></li>
+              <li><a href="https://redis.io/docs/latest/develop/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">Redis Documentation — Estructuras y Patrones de Caché <ExternalLink className="w-3.5 h-3.5" /></a></li>
+              <li><a href="https://university.mongodb.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">MongoDB University — Cursos gratuitos prácticos <ExternalLink className="w-3.5 h-3.5" /></a></li>
             </ul>
-            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs font-bold text-slate-600">Valida y formatea documentos JSON antes de guardarlos en NoSQL:</span>
-              <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
-                Formateador y Validador JSON Online
+            <div className="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-bold text-slate-700">¿Validando documentos JSON y esquemas antes de insertarlos en MongoDB?</span>
+              <Link href="/herramientas/formateador-json" className="inline-flex items-center justify-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition shrink-0">
+                Formateador y Validador JSON
               </Link>
             </div>
           </section>
@@ -486,17 +1233,20 @@ function normalizarOrden(doc) {
           <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
           <RelatedGuides currentSlug="arquitectura-nosql" />
 
-          <div className="bg-emerald-600 rounded-[40px] p-10 md:p-16 mt-20 text-white relative shadow-2xl overflow-hidden">
+          <div className="bg-emerald-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">
             <div className="relative z-10 text-center md:text-left">
-              <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-6 !text-white leading-tight">
-                Compara estrategias con SQL Avanzado y Microservicios
+              <h2 className="text-3xl md:text-4xl font-black font-outfit mt-0 mb-5 !text-white leading-tight">
+                Domina También SQL y Contenedores
               </h2>
-              <p className="text-emerald-50 text-lg leading-relaxed mb-10 font-medium max-w-2xl">
-                Revisa cómo PostgreSQL resuelve JSONB, índices GIN y vectores en nuestra guía de SQL Avanzado o explora Go y Rust para tus servicios de red.
+              <p className="text-emerald-50 text-base md:text-lg leading-relaxed mb-8 font-medium max-w-2xl">
+                Combina bases documentales y caché Redis con consultas relacionales en SQL o despliega tu stack en Docker.
               </p>
-              <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                <Link href="/guias" className="no-underline bg-white text-emerald-700 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-emerald-50 transition-all shadow-xl flex items-center gap-3">
-                  Explorar Catálogo <ArrowRight className="w-5 h-5" />
+              <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                <Link href="/guias/sql-avanzado" className="no-underline bg-white text-emerald-700 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-emerald-50 transition-all shadow-lg flex items-center gap-2">
+                  SQL desde Cero <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/guias/kubernetes-escala" className="no-underline bg-emerald-700 text-white border border-emerald-400/50 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-lg flex items-center gap-2">
+                  Docker y Kubernetes <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

@@ -17,7 +17,15 @@ const KEYWORDS = new Set([
   'TABLE', 'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES', 'NOT', 'NULL', 'AS', 'ON',
   'HAVING', 'LIMIT', 'OFFSET', 'DISTINCT', 'INDEX', 'BEGIN', 'COMMIT', 'ROLLBACK',
   'CASE', 'WHEN', 'THEN', 'END', 'DESC', 'ASC', 'WITH', 'VIEW', 'EXPLAIN',
-  'BETWEEN', 'LIKE', 'AND', 'OR', 'IN', 'IS', 'OVER', 'PARTITION'
+  'BETWEEN', 'LIKE', 'AND', 'OR', 'IN', 'IS', 'OVER', 'PARTITION',
+  'fn', 'mut', 'pub', 'struct', 'impl', 'trait', 'use', 'mod', 'loop', 'where',
+  'ref', 'move', 'package', 'func', 'chan', 'defer', 'go', 'select', 'nil',
+  'map', 'final', 'late', 'required', 'super', 'this', 'static', 'abstract',
+  'WORKDIR', 'COPY', 'RUN', 'EXPOSE', 'CMD', 'ENTRYPOINT', 'ENV', 'ARG', 'USER',
+  'HEALTHCHECK', 'apiVersion', 'kind', 'metadata', 'spec', 'containers', 'replicas',
+  'selector', 'ports', 'services', 'volumes', 'jobs', 'steps', 'uses', 'needs',
+  'permissions', 'strategy', 'matrix', 'POST', 'PUT', 'PATCH', 'HGET', 'HGETALL',
+  'RPOP', 'SADD', 'INCR', 'DEL', 'SETEX'
 ]);
 
 const BUILTINS = new Set([
@@ -27,7 +35,18 @@ const BUILTINS = new Set([
   'useState', 'useEffect', 'useMemo', 'useRef', 'useContext', 'fetch', 'document',
   'window', 'JSON', 'Array', 'Object', 'Promise', 'Map', 'Set', 'Math', 'Date',
   'Number', 'String', 'Boolean', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'COALESCE',
-  'ROW_NUMBER', 'RANK', 'INT', 'VARCHAR', 'DECIMAL', 'DATE', 'BOOLEAN', 'SERIAL'
+  'ROW_NUMBER', 'RANK', 'INT', 'VARCHAR', 'DECIMAL', 'DATE', 'BOOLEAN', 'SERIAL',
+  'println', 'format', 'Vec', 'Option', 'Result', 'Some', 'Ok', 'Err',
+  'fmt', 'Println', 'Printf', 'make', 'append', 'cap', 'error',
+  'Widget', 'BuildContext', 'StatelessWidget', 'StatefulWidget', 'State',
+  'setState', 'Scaffold', 'AppBar', 'Column', 'Row', 'Text', 'ElevatedButton',
+  'ListView', 'Navigator',
+  'docker', 'kubectl', 'helm', 'mongosh', 'redis', 'git', 'curl', 'trivy',
+  'gitleaks', 'semgrep', 'npm', 'pytest', 'find', 'findOne', 'insertOne', 'insertMany',
+  'updateOne', 'deleteOne', 'aggregate', 'createIndex', 'explain', 'GET', 'EXPIRE',
+  'HSET', 'LPUSH', 'ZADD', 'TTL',
+  'np', 'pd', 'DataFrame', 'Pipeline', 'StandardScaler', 'train_test_split',
+  'torch', 'nn', 'AsyncOpenAI', 'OpenAI', 'zod'
 ]);
 
 // Single-pass tokenizer returning React spans (no dangerouslySetInnerHTML)
