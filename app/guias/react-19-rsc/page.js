@@ -1,19 +1,25 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  Atom, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Terminal, Cpu, Search,
-  HelpCircle, ArrowRight, Shield, Zap, Layers, Lock, Activity, Code
+  Atom, ChevronLeft, BookOpen, Code, Layers, Cpu, ShieldCheck, HelpCircle,
+  ArrowRight, Wrench, Rocket, ExternalLink, Zap, RefreshCw
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
+import CodeBlock from '@/components/guias/CodeBlock';
+import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
+import MistakeCard from '@/components/guias/MistakeCard';
+import ExerciseBox from '@/components/guias/ExerciseBox';
+import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
+import GlossarySection from '@/components/guias/GlossarySection';
 
 export const metadata = {
-  title: "React 19 y Server Components (RSC): Arquitectura Moderna con Next.js (2026)",
-  description: "Guía completa en 12 capítulos sobre React 19: React Compiler, Server Components, Server Actions, useOptimistic, Suspense, hook use(), hidratación y seguridad.",
+  title: "React desde Cero: Guía Completa para Crear Aplicaciones Web Modernas (2026)",
+  description: "Aprende React desde cero paso a paso en 15 capítulos: Vite/Next.js, JSX, componentes, props, listas con key, useState, formularios, useEffect, fetch, Custom Hooks, Server Components y 6 proyectos reales.",
   openGraph: {
-    title: "React 19 y Server Components (RSC): Arquitectura Moderna con Next.js (2026)",
-    description: "Domina la frontera servidor-cliente, streaming HTML, mutaciones seguras y eliminación de waterfalls en aplicaciones React 19.",
+    title: "React desde Cero: Guía Completa para Crear Aplicaciones Web Modernas (2026)",
+    description: "Curso progresivo de React en 4 niveles con ejercicios resueltos, errores comunes, glosario técnico y 6 proyectos completos.",
     url: "https://aldiadetodo.com/guias/react-19-rsc",
     type: "article",
     images: [{ url: '/images/guias/react.png' }]
@@ -21,436 +27,1572 @@ export const metadata = {
   alternates: { canonical: '/guias/react-19-rsc' },
 };
 
-export default function GuiaReact() {
+const chapters = [
+  { id: "01", label: "¿Qué es React y cómo piensa en componentes?", href: "#que-es-react" },
+  { id: "02", label: "Crear tu primer proyecto React (Vite y Next.js)", href: "#crear-proyecto-react" },
+  { id: "03", label: "JSX paso a paso: expresiones {}, className y fragmentos", href: "#jsx-reglas" },
+  { id: "04", label: "Componentes reutilizables, props y children", href: "#componentes-props" },
+  { id: "05", label: "Renderizado condicional y listas con .map() y key", href: "#renderizado-listas" },
+  { id: "06", label: "Manejo de eventos de clic, input y submit", href: "#eventos-react" },
+  { id: "07", label: "Estado interactivo con useState e inmutabilidad", href: "#usestate" },
+  { id: "08", label: "Formularios controlados y validación limpia", href: "#formularios-controlados" },
+  { id: "09", label: "useEffect sin bucles infinitos y limpieza", href: "#useeffect" },
+  { id: "10", label: "Levantar el estado y comunicar componentes", href: "#levantar-estado" },
+  { id: "11", label: "Cargar datos de APIs (loading, error, data)", href: "#fetch-datos-react" },
+  { id: "12", label: "Estado compartido con useContext y Zustand", href: "#context-estado" },
+  { id: "13", label: "Custom Hooks reutilizables (useLocalStorage, useDebounce)", href: "#custom-hooks" },
+  { id: "14", label: "Rutas, useRef, useMemo y errores de hidratación", href: "#rutas-rendimiento" },
+  { id: "15", label: "React moderno: Server Components, Server Actions y ecosistema", href: "#ecosistema-react" },
+];
+
+const levels = [
+  {
+    levelNumber: 1,
+    title: "Fundamentos de React",
+    subtitle: "Modelo mental de componentes, entorno, JSX, props y listas",
+    chapters: [
+      { id: "re-01", num: "01", label: "¿Qué es React y componentes?", href: "#que-es-react" },
+      { id: "re-02", num: "02", label: "Crear app con Vite / Next.js", href: "#crear-proyecto-react" },
+      { id: "re-03", num: "03", label: "JSX paso a paso", href: "#jsx-reglas" },
+      { id: "re-04", num: "04", label: "Props y children", href: "#componentes-props" },
+      { id: "re-05", num: "05", label: "Listas .map() y key", href: "#renderizado-listas" },
+    ],
+  },
+  {
+    levelNumber: 2,
+    title: "Interactividad y Estado",
+    subtitle: "Eventos, useState, formularios, useEffect y flujo de datos",
+    chapters: [
+      { id: "re-06", num: "06", label: "Eventos onClick y onChange", href: "#eventos-react" },
+      { id: "re-07", num: "07", label: "useState e inmutabilidad", href: "#usestate" },
+      { id: "re-08", num: "08", label: "Formularios controlados", href: "#formularios-controlados" },
+      { id: "re-09", num: "09", label: "useEffect sin errores", href: "#useeffect" },
+      { id: "re-10", num: "10", label: "Levantar el estado", href: "#levantar-estado" },
+    ],
+  },
+  {
+    levelNumber: 3,
+    title: "Arquitectura Intermedia",
+    subtitle: "Consumo de APIs, Context, Custom Hooks y rendimiento",
+    chapters: [
+      { id: "re-11", num: "11", label: "APIs: loading, error, data", href: "#fetch-datos-react" },
+      { id: "re-12", num: "12", label: "useContext y estado global", href: "#context-estado" },
+      { id: "re-13", num: "13", label: "Custom Hooks propios", href: "#custom-hooks" },
+      { id: "re-14", num: "14", label: "Rutas, useRef e hidratación", href: "#rutas-rendimiento" },
+    ],
+  },
+  {
+    levelNumber: 4,
+    title: "React Moderno y Ecosistema",
+    subtitle: "Server Components, Server Actions, Tailwind y herramientas",
+    chapters: [
+      { id: "re-15", num: "15", label: "Ecosistema React moderno", href: "#ecosistema-react" },
+    ],
+  },
+];
+
+const glossaryTerms = [
+  { term: "Componente", definition: "Función JavaScript cuyo nombre empieza en mayúscula y retorna interfaz JSX reutilizable.", example: "function Boton() { return <button>Enviar</button>; }" },
+  { term: "JSX", definition: "Extensión de sintaxis que permite escribir etiquetas visuales similares a HTML directamente dentro de JavaScript.", example: "<h1>Hola {usuario}</h1>" },
+  { term: "Fragment (<></>)", definition: "Envoltorio invisible para retornar varios elementos hermanos en JSX sin ensuciar el HTML con <div> extra.", example: "<><Header /><Main /></>" },
+  { term: "Props", definition: "Datos de solo lectura enviados de un componente padre hacia un componente hijo como atributos.", example: "<Tarjeta titulo='Curso' precio={20} />" },
+  { term: "children", definition: "Prop especial que representa el contenido anidado entre la etiqueta de apertura y cierre de un componente.", example: "<Caja><p>Contenido</p></Caja>" },
+  { term: "Prop key", definition: "Identificador único y estable (como item.id) obligatorio en listas .map() para que React actualice filas correctamente.", example: "items.map(i => <li key={i.id}>{i.nombre}</li>)" },
+  { term: "Estado (State)", definition: "Memoria privada y dinámica de un componente; cuando cambia mediante su setter, React vuelve a renderizar la interfaz.", example: "const [count, setCount] = useState(0);" },
+  { term: "Re-render", definition: "Proceso automático por el cual React vuelve a calcular el JSX tras actualizar un estado o recibir nuevas props.", example: "setCount(c => c + 1);" },
+  { term: "Inmutabilidad", definition: "Regla clave de React: nunca modifiques arrays u objetos del estado directamente (.push); pasa una copia nueva ([...arr]).", example: "setLista([...lista, nuevo]);" },
+  { term: "Componente Controlado", definition: "Input de formulario cuyo value está atado al estado React y se actualiza con onChange.", example: "<input value={txt} onChange={e => setTxt(e.target.value)} />" },
+  { term: "useEffect", definition: "Hook para sincronizar un componente con sistemas externos (fetch, temporizadores, eventos globales) tras renderizar.", example: "useEffect(() => { ... }, [id]);" },
+  { term: "Array de Dependencias", definition: "Segundo argumento de useEffect ([a, b]) que decide cuándo volver a ejecutarse ([] = solo al montar).", example: "useEffect(() => cargar(), []);" },
+  { term: "useRef", definition: "Referencia mutable persistente entre renders útil para acceder directo a un <input> (.focus()) o guardar un ID.", example: "const inputRef = useRef(null);" },
+  { term: "useContext", definition: "Mecanismo para leer datos compartidos (tema, sesión, idioma) sin pasar props manualmente por cinco niveles.", example: "const { tema } = useContext(TemaContext);" },
+  { term: "Custom Hook", definition: "Función cuyo nombre inicia con 'use' que encapsula hooks de React reutilizables entre distintos componentes.", example: "function useLocalStorage(key, init) { ... }" },
+  { term: "Server Component (RSC)", definition: "Componente moderno (por defecto en Next.js App Router) que se ejecuta solo en el servidor y envía HTML ligero al cliente.", example: "export default async function Page() { ... }" },
+  { term: "'use client'", definition: "Directiva al inicio de un archivo en Next.js cuando ese componente usa hooks interactivos (useState, onClick).", example: '"use client";' },
+  { term: "Hydration Mismatch", definition: "Error de sincronía cuando el HTML inicial renderizado en servidor no coincide con el primer render en navegador (ej. usar Math.random()).", example: "Mover lectura de localStorage a useEffect()" }
+];
+
+const faqs = [
+  {
+    q: "¿Qué necesito saber de JavaScript antes de empezar React?",
+    a: "Con dominar variables const/let, funciones flecha, desestructuración de objetos, operador spread (...), .map(), .filter() y async/await ya puedes aprender React con total fluidez."
+  },
+  {
+    q: "¿Conviene empezar creando proyectos con Vite o con Next.js?",
+    a: "Si estás aprendiendo fundamentos de React (Capítulos 1 al 13), Vite es súper rápido, simple y sin conceptos de servidor que confundan al principio. Cuando ya domines estado, hooks y APIs o quieras SEO y backend integrado, da el salto a Next.js."
+  },
+  {
+    q: "¿Por qué en JSX escribo className en lugar de class y htmlFor en lugar de for?",
+    a: "Porque JSX en el fondo se compila a JavaScript, y en JavaScript 'class' y 'for' son palabras reservadas para clases y bucles. Por eso React usa className y htmlFor."
+  },
+  {
+    q: "¿Por qué nunca debo usar el índice (index) como key en una lista editable?",
+    a: "Si agregas, ordenas o borras elementos en medio de una lista usando el índice (0, 1, 2) como key, React reutiliza el estado o los inputs equivocados en otra fila. Usa siempre un id estable único de cada elemento."
+  },
+  {
+    q: "¿Cuándo necesito una librería externa como Zustand o TanStack Query?",
+    a: "Para formularios locales y un puñado de pantallas, useState + props + useContext bastan perfectamente. Agrega Zustand cuando tengas estado global complejo en muchas rutas, y TanStack Query para caché avanzada de peticiones API."
+  },
+  {
+    q: "¿Por qué mi useEffect se ejecuta en bucle infinito?",
+    a: "Casi siempre ocurre por dos motivos: olvidaste pasar el array de dependencias [] como segundo argumento, o actualizas un estado dentro del useEffect que a su vez forma parte de sus propias dependencias."
+  },
+  {
+    q: "¿Qué cambia realmente con React 19 y Server Components?",
+    a: "Las bases de componentes, props, useState y useEffect siguen siendo el pan de cada día. La novedad en frameworks como Next.js es poder leer bases de datos directo en Server Components sin mandar todo ese JavaScript al navegador, marcando 'use client' únicamente en widgets interactivos."
+  },
+  {
+    q: "¿Puedo usar React con TypeScript desde el principio?",
+    a: "Sí, hoy Vite y Next.js ofrecen plantillas listas con TypeScript. Si ya vienes de JavaScript, en esta guía el código JSX te servirá tanto en .jsx como añadiendo tipos de props en .tsx."
+  }
+];
+
+export default function GuiaReactCompleta() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'React 19 y Server Components (RSC): Arquitectura Moderna con Next.js (2026)',
-    description: 'Manual práctico sobre React 19, React Compiler, Server Components, Server Actions, hook use(), metadatos nativos, hidratación, PPR, estado híbrido y seguridad.',
+    headline: 'React desde Cero: Guía Completa para Crear Aplicaciones Web Modernas (2026)',
+    description: 'Guía práctica de React en 15 capítulos y 4 niveles: JSX, componentes, props, useState, useEffect, fetch, Custom Hooks, RSC y 6 proyectos.',
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
-    datePublished: '2026-03-26',
+    datePublished: '2026-03-27',
     dateModified: '2026-12-01',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/react-19-rsc',
   };
-
-  const chapters = [
-    { id: "01", label: "React Compiler Internals", href: "#compiler" },
-    { id: "02", label: "Server Components (RSC)", href: "#rsc" },
-    { id: "03", label: "Server Actions & Form State", href: "#actions" },
-    { id: "04", label: "useOptimistic & UX Reactiva", href: "#optimistic" },
-    { id: "05", label: "Streaming & Suspense", href: "#streaming" },
-    { id: "06", label: "El Hook use() en Profundidad", href: "#hook-use" },
-    { id: "07", label: "Metadatos Nativos y SEO", href: "#metadata" },
-    { id: "08", label: "Hidratación y Mismatches", href: "#hydration" },
-    { id: "09", label: "Renderizado Híbrido y PPR", href: "#ppr" },
-    { id: "10", label: "Gestión de Estado Híbrido", href: "#state" },
-    { id: "11", label: "Seguridad en Fronteras", href: "#security" },
-    { id: "12", label: "Evitar Waterfalls de Datos", href: "#pipelines" },
-  ];
-
-  const faqs = [
-    {
-      q: "¿Siguen siendo obligatorios useMemo y useCallback en React 19?",
-      a: "Cuando tu proyecto habilita React Compiler y respeta las Reglas de React (componentes puros e inmutabilidad de props y estado), el compilador inserta memoización granular automáticamente durante el build. Sin embargo, entender cuándo ocurre un nuevo render sigue siendo útil al integrar librerías externas o trabajar sin compilador."
-    },
-    {
-      q: "¿Qué es exactamente el RSC Payload?",
-      a: "Es el formato compacto en streaming que genera el servidor para describir el árbol renderizado de Server Components, sus props serializadas y los marcadores donde deben montarse Client Components. En navegaciones internas permite actualizar la pantalla sin recargar la página completa."
-    },
-    {
-      q: "¿Por qué no puedo usar useState o useEffect en un Server Component?",
-      a: "Porque los Server Components se ejecutan en el servidor (o durante el build) una única vez por petición y su código ni siquiera viaja al bundle del navegador. No mantienen ciclo de vida interactivo ni acceso al DOM ni a APIs de ventana."
-    },
-    {
-      q: "¿En qué se diferencia el hook/API use() de useContext?",
-      a: "A diferencia de useContext o useState, use() puede invocarse dentro de condicionales (if) y bucles tras retornos tempranos. Además, acepta Promesas directamente para suspender el componente hasta que se resuelvan mediante el límite Suspense más cercano."
-    },
-    {
-      q: "¿Cómo protejo una Server Action si alguien intenta llamarla directamente?",
-      a: "Toda función marcada con 'use server' se expone como un endpoint HTTP POST público. Nunca confíes en parámetros enviados desde el cliente: autentica la sesión, valida el esquema con Zod y verifica permisos sobre el recurso dentro de cada Server Action."
-    },
-    {
-      q: "¿Qué causa un error de Hydration Mismatch?",
-      a: "Ocurre cuando el HTML pre-renderizado en el servidor difiere de la primera renderización en el cliente. Las causas típicas son leer Date.now(), Math.random(), window.innerWidth o localStorage durante el render inicial en lugar de hacerlo dentro de useEffect."
-    },
-    {
-      q: "¿Es obligatorio usar Next.js para aprovechar React 19?",
-      a: "Las capacidades de formulario, useActionState, useOptimistic, use(), metadatos nativos y React Compiler funcionan en cualquier configuración moderna de React 19 (incluidos Vite o React Router v7). Los Server Components requieren un bundler o framework con soporte RSC integrado."
-    },
-    {
-      q: "¿Puedo pasar funciones o fechas Date desde un Server Component a un Client Component?",
-      a: "No se pueden pasar funciones arbitrarias (salvo Server Actions) ni clases complejas porque todo debe serializarse por red. Las fechas Date sí se serializan en RSC modernos o conviene convertirlas a cadenas ISO explícitas cuando se cruza con JSON clásico."
-    }
-  ];
 
   return (
     <article className="min-h-screen bg-white font-inter text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-b from-indigo-50 to-white py-24 border-b border-indigo-100">
+      <div className="bg-gradient-to-b from-indigo-50 to-white py-20 md:py-24 border-b border-indigo-100">
         <div className="container mx-auto px-4 max-w-5xl text-center">
-          <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-100">
+          <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-700 hover:text-indigo-950 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-indigo-200">
             <ChevronLeft className="w-4 h-4" /> Todas las Guías
           </Link>
-          <div className="flex justify-center items-center gap-3 mb-10">
-            <div className="w-20 h-20 bg-indigo-600 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-indigo-200 rotate-6 border-4 border-white">
+          <div className="flex justify-center items-center gap-3 mb-8">
+            <div className="w-20 h-20 bg-indigo-600 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-indigo-200 rotate-3 border-4 border-white">
               <Atom className="w-10 h-10 text-white" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
-            React 19 <span className="text-indigo-600">&amp; RSC</span>: Arquitectura Híbrida
+          <h1 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tight leading-[1.08] font-outfit mb-6">
+            React desde Cero: <span className="text-indigo-600">Componentes, Estado y Apps Modernas</span>
           </h1>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
-            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Cpu className="w-4 h-4 text-indigo-500" /> Guía Frontend Full-Stack (12 capítulos)</span>
-            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-indigo-500" /> Edición 2026</span>
+          <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8 font-medium">
+            Pasa de HTML/JS estático a construir aplicaciones web interactivas paso a paso: 15 capítulos en 4 niveles desde JSX y useState hasta APIs, Custom Hooks, Server Components y 6 proyectos completos.
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 text-xs md:text-sm text-slate-700 font-semibold">
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Code className="w-4 h-4 text-indigo-600" /> 15 capítulos progresivos</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Layers className="w-4 h-4 text-indigo-600" /> Vite + React + RSC</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Rocket className="w-4 h-4 text-indigo-600" /> 6 proyectos + Glosario</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Zap className="w-4 h-4 text-indigo-600" /> Actualizada 2026</span>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 max-w-4xl py-16">
-        <Breadcrumbs title="React 19 & RSC" />
+      <div className="container mx-auto px-4 max-w-4xl py-12 md:py-16">
+        <Breadcrumbs title="React desde Cero: Componentes y Apps Web" />
         <div className="prose prose-lg prose-slate max-w-none">
           <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
-            <Image src="/images/guias/react.png" alt="React 19 y Server Components" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+            <Image src="/images/guias/react.png" alt="Guía completa de React desde cero" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
           </div>
 
-          <p className="text-xl text-slate-600 leading-relaxed mb-10 font-medium italic border-l-4 border-indigo-500 pl-8 bg-indigo-50 py-8 rounded-r-3xl pr-6">
-            React 19 consolida una arquitectura donde el servidor obtiene datos cerca de la base de datos con cero JavaScript adicional en el cliente, mientras las islas interactivas manejan mutaciones, optimismo y estado local sin perder continuidad visual.
+          <p className="text-xl text-slate-700 leading-relaxed mb-8 font-medium italic border-l-4 border-indigo-500 pl-6 bg-indigo-50/70 py-6 rounded-r-3xl pr-6">
+            En lugar de buscar botones con document.querySelector y actualizar manualmente cinco textos cada vez que algo cambia, en React describes cómo debe verse la interfaz según tus datos, y React actualiza la pantalla por ti.
           </p>
 
-          <p className="mb-12 font-medium text-slate-700">
-            El salto de React 18 a React 19 no consiste solo en nuevos hooks; transforma cómo se reparte el trabajo entre servidor, red y navegador. En lugar de descargar un bundle gigante, esperar a que hidrate y luego lanzar múltiples peticiones <code>fetch</code> encadenadas, un diseño híbrido bien ejecutado envía HTML progresivo mediante <code>Suspense</code>, delega validaciones y escritura en <strong>Server Actions</strong> y evita re-renders superfluos mediante el compilador estático. Esta guía cubre los 12 capítulos esenciales para diseñar aplicaciones mantenibles y seguras.
-          </p>
+          <GuideProgressIndex guideSlug="react-19-rsc" levels={levels} accentColor="indigo" />
 
-          <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-            <h2 className="text-2xl font-black !text-white mb-8 flex items-center gap-3 mt-0 relative z-10">
-              <BookOpen className="w-6 h-6 text-indigo-400" /> Currículo de React 19 &amp; RSC (12 Capítulos)
-            </h2>
-            <nav className="relative z-10">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {chapters.map((item) => (
-                  <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-indigo-500/30">
-                    <span className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black">{item.id}</span>
-                    <span className="text-slate-200 font-bold group-hover:text-indigo-400 transition-colors uppercase tracking-tight text-[10px]">{item.label}</span>
-                  </a>
-                ))}
-              </div>
-            </nav>
+          {/* NIVEL 1 */}
+          <div className="not-prose mb-10 flex items-center gap-3 rounded-2xl bg-indigo-50 border border-indigo-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-black uppercase tracking-wider">Nivel 1</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Fundamentos de React</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 1 al 5: filosofía de componentes, crear proyecto, JSX, props y listas.</p>
+            </div>
           </div>
 
-          <h2 id="compiler" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Cpu className="w-8 h-8 text-indigo-600" /> 1. React Compiler: Memoización Automática y Pureza
+          {/* CAP 1 */}
+          <h2 id="que-es-react" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Atom className="w-8 h-8 text-indigo-600 shrink-0" /> 1. ¿Qué es React y cómo piensa en componentes?
           </h2>
           <p>
-            Durante años, los desarrolladores llenaban sus componentes con <code>useMemo</code>, <code>useCallback</code> y <code>React.memo</code> de forma defensiva para evitar cascadas de renders. Cuando un componente es puro (mismas props y estado producen la misma salida) y no muta objetos recibidos por props, el <strong>React Compiler</strong> analiza las dependencias en tiempo de compilación y memoiza tanto cálculos como nodos JSX automáticamente.
+            <strong>Introducción:</strong> Piensa en piezas de LEGO: una página web moderna no se construye como un bloque monolítico de mil líneas, sino ensamblando piezas independientes (<code>Navbar</code>, <code>TarjetaProducto</code>, <code>BotonPago</code>) llamadas <strong>componentes</strong>.
           </p>
-          <p>
-            El requisito para aprovecharlo es respetar las Reglas de React: no modificar arrays u objetos recibidos como props en su lugar, no leer ni escribir <code>ref.current</code> durante el render y mantener los efectos secundarios aislados en <code>useEffect</code> o manejadores de eventos.
-          </p>
+          <CodeBlock
+            code={`// Un componente es simplemente una función JS que devuelve interfaz JSX:
+function Saludo({ nombre }) {
+  return (
+    <div className="tarjeta">
+      <h2>¡Hola, {nombre}!</h2>
+      <p>Bienvenido a tu primera app en React.</p>
+    </div>
+  );
+}`}
+            language="javascript"
+            title="Saludo.jsx"
+          />
+          <CodeBlock
+            code={`// Composición: reutilizas la misma pieza con distintos datos
+export default function App() {
+  return (
+    <main>
+      <Saludo nombre="Lucía" />
+      <Saludo nombre="Carlos" />
+    </main>
+  );
+}`}
+            language="javascript"
+            title="App.jsx"
+          />
 
-          <h2 id="rsc" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-indigo-600" /> 2. React Server Components (RSC): Modelo Mental
+          <MistakeCard
+            title="Escribir el nombre de un componente con minúscula inicial"
+            language="javascript"
+            wrongCode={`function tarjeta() { return <p>Hola</p>; }
+// React cree que <tarjeta /> es una etiqueta HTML desconocida, no tu función`}
+            errorText="El componente no se renderiza o lanza advertencia de etiqueta HTML desconocida."
+            fixedCode={`function Tarjeta() { return <p>Hola</p>; }
+// PascalCase obligatorio: <Tarjeta />`}
+            explanation="React distingue componentes propios de etiquetas HTML nativas (div, p, span) únicamente mirando si la primera letra es mayúscula."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 1"
+            tasks={[
+              "Observa una tienda online cualquiera y divide su portada en al menos 4 nombres de componentes (ej. Header, Buscador, TarjetaProducto, Footer).",
+              "Escribe la función básica de un componente PiePagina que devuelva un <footer> con tu marca."
+            ]}
+            solutionCode={`function PiePagina() {
+  return <footer>© 2026 Mi Portal Web</footer>;
+}`}
+            language="javascript"
+            solutionExplanation="Identificar componentes visuales antes de picar código vuelve tu proyecto modular desde el inicio."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-01" accentColor="indigo" objective="Entiendes el enfoque declarativo basado en componentes reutilizables en PascalCase." />
+
+          {/* CAP 2 */}
+          <h2 id="crear-proyecto-react" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 2. Crear tu primer proyecto React (Vite y Next.js)
           </h2>
           <p>
-            Un Server Component es un componente asíncrono que corre exclusivamente en servidor. Puede consultar directamente una base de datos con Prisma, leer variables privadas de entorno o usar librerías pesadas de formateo de Markdown sin añadir ni un byte al JavaScript que descarga el navegador.
+            <strong>Introducción:</strong> Con Node.js instalado puedes generar una aplicación React lista para editar en menos de 20 segundos.
           </p>
+          <CodeBlock
+            code={`# Opción 1 (ideal para aprender React puro rápido): Vite
+npm create vite@latest mi-app-react -- --template react
+cd mi-app-react
+npm install
+npm run dev`}
+            language="bash"
+            title="Crear app React con Vite"
+            output="VITE ready in 320 ms -> Local: http://localhost:5173/"
+          />
+          <CodeBlock
+            code={`# Opción 2 (para aplicaciones completas con rutas, SEO y backend): Next.js
+npx create-next-app@latest mi-portal`}
+            language="bash"
+            title="Crear app full-stack con Next.js"
+          />
+
+          <MistakeCard
+            title="Abrir index.html directo con doble clic (file://) en vez de usar npm run dev"
+            language="bash"
+            wrongCode={`// Arrastrar index.html de Vite al navegador muestra pantalla en blanco`}
+            errorText="CORS / Módulos ES bloqueados y JSX sin compilar."
+            fixedCode={`npm run dev  // Abre siempre http://localhost:5173 en el navegador`}
+            explanation="Vite y Next.js transforman tu código JSX al vuelo mediante el servidor de desarrollo local."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 2"
+            tasks={[
+              "Crea un proyecto React con Vite usando npm create vite@latest.",
+              "Inicia el servidor con npm run dev y modifica el archivo src/App.jsx viendo cómo cambia el navegador al guardar."
+            ]}
+            solutionCode={`# En terminal:
+npm create vite@latest practica-react -- --template react
+cd practica-react && npm install && npm run dev`}
+            language="bash"
+            solutionExplanation="Hot Module Replacement (HMR) actualiza tus cambios en milisegundos sin perder el estado en pantalla."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-02" accentColor="indigo" objective="Sabes crear e iniciar un entorno React moderno en Vite o Next.js." />
+
+          {/* CAP 3 */}
+          <h2 id="jsx-reglas" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-indigo-600 shrink-0" /> 3. JSX paso a paso: expresiones &#123;&#125;, className y fragmentos
+          </h2>
           <p>
-            El límite se define colocando <code>&apos;use client&apos;</code> en la parte superior del archivo que necesita interactividad (formularios controlados, escuchadores de teclado, APIs del navegador). Buena práctica clave: empuja la directiva <code>&apos;use client&apos;</code> hacia las hojas del árbol (un botón o un modal), manteniendo layouts, encabezados y contenedores como Server Components.
+            <strong>Introducción:</strong> JSX parece HTML, pero vive dentro de JavaScript y sigue 3 reglas sencillas que debes conocer desde el día uno.
           </p>
 
           <div className="overflow-x-auto my-8">
             <table>
               <thead>
                 <tr>
-                  <th>Aspecto</th>
-                  <th>Server Component (por defecto)</th>
-                  <th>Client Component (<code>&apos;use client&apos;</code>)</th>
+                  <th>En HTML clásico</th>
+                  <th>En JSX (React)</th>
+                  <th>Por qué</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Dónde se ejecuta</td>
-                  <td>Solo en servidor / build</td>
-                  <td>SSR inicial + navegador</td>
+                  <td><code>class=&quot;caja&quot;</code></td>
+                  <td><code>className=&quot;caja&quot;</code></td>
+                  <td><code>class</code> es palabra reservada JS</td>
                 </tr>
                 <tr>
-                  <td>Acceso directo a BD y secretos</td>
-                  <td>Sí, seguro si no se filtra a props</td>
-                  <td>No; debe llamar a API o Server Action</td>
+                  <td><code>for=&quot;email&quot;</code></td>
+                  <td><code>htmlFor=&quot;email&quot;</code></td>
+                  <td><code>for</code> es palabra reservada de bucles</td>
                 </tr>
                 <tr>
-                  <td>Hooks (<code>useState</code>, <code>useEffect</code>)</td>
-                  <td>No soportados</td>
-                  <td>Totalmente soportados</td>
-                </tr>
-                <tr>
-                  <td>Impacto en el bundle JS</td>
-                  <td>Cero JS de librería enviado al cliente</td>
-                  <td>Se empaqueta y descarga en navegador</td>
+                  <td><code>&lt;img src=&quot;...&quot;&gt;</code></td>
+                  <td><code>&lt;img src=&quot;...&quot; /&gt;</code></td>
+                  <td>Toda etiqueta JSX debe cerrarse explícitamente</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="actions" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Zap className="w-8 h-8 text-indigo-600" /> 3. Actions, Server Actions y useActionState
-          </h2>
-          <p>
-            React 19 estandariza las transiciones asíncronas en formularios mediante el atributo <code>action</code> y el hook <code>useActionState</code>. En lugar de mantener manualmente tres estados distintos (<code>isLoading</code>, <code>error</code>, <code>data</code>) y llamar <code>e.preventDefault()</code> en cada formulario, React gestiona automáticamente el estado pendiente y encadena la respuesta del servidor.
-          </p>
-          <pre><code>{`'use client';
-import { useActionState } from 'react';
-import { guardarNota } from './actions';
-
-const estadoInicial = { ok: false, error: null };
-
-export function FormularioNota() {
-  const [state, formAction, isPending] = useActionState(guardarNota, estadoInicial);
+          <CodeBlock
+            code={`function Perfil() {
+  const usuario = "Sofía";
+  const nivel = 4;
 
   return (
-    <form action={formAction} className="space-y-4">
-      <input name="titulo" required placeholder="Título de la nota" className="border p-2 rounded" />
-      <button type="submit" disabled={isPending} className="px-4 py-2 bg-indigo-600 text-white rounded">
-        {isPending ? 'Guardando...' : 'Guardar nota'}
-      </button>
-      {state.error && <p className="text-red-600 text-sm">{state.error}</p>}
-    </form>
+    <>
+      <h1 className="titulo">Perfil de {usuario}</h1>
+      <p>Nivel actual: {nivel * 10} puntos</p>
+      <img src="/avatar.png" alt="Avatar de Sofía" />
+    </>
   );
-}`}</code></pre>
+}`}
+            language="javascript"
+            title="reglas_jsx.jsx"
+          />
+          <CodeBlock
+            code={`// Estilos en línea opcionales: se pasan como objeto JS {{ propiedadCamelCase: valor }}
+<div style={{ backgroundColor: "#eef2ff", padding: "12px", borderRadius: "8px" }}>
+  Caja destacada
+</div>`}
+            language="javascript"
+            title="estilos_jsx.jsx"
+          />
 
-          <h2 id="optimistic" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Activity className="w-8 h-8 text-indigo-600" /> 4. useOptimistic para Respuesta Visual Inmediata
+          <MistakeCard
+            title="Devolver dos etiquetas hermanas sin envolverlas en un Fragment <>...</>"
+            language="javascript"
+            wrongCode={`function Cabecera() {
+  return (
+    <h1>Título</h1>
+    <p>Subtítulo</p>
+  );  // Error: dos elementos raíz sin padre
+}`}
+            errorText="SyntaxError: Adjacent JSX elements must be wrapped in an enclosing tag."
+            fixedCode={`function Cabecera() {
+  return (
+    <>
+      <h1>Título</h1>
+      <p>Subtítulo</p>
+    </>
+  );
+}`}
+            explanation="Una función JS solo puede retornar un único valor raíz; <>...</> agrupa elementos sin añadir un div extra al DOM."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 3"
+            tasks={[
+              "Crea un componente FichaCurso que devuelva un <h2> y un <p> envueltos en <>...</>.",
+              "Inserta entre llaves { } el cálculo de 12 * 10 y asigna className='card' al contenedor."
+            ]}
+            solutionCode={`function FichaCurso() {
+  const lecciones = 12;
+  return (
+    <>
+      <h2 className="card">Curso React</h2>
+      <p>Minutos estimados: {lecciones * 10}</p>
+    </>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="Cualquier expresión JavaScript válida que retorne texto o número funciona dentro de { } en JSX."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-03" accentColor="indigo" objective="Dominas className, cierre de etiquetas, fragmentos <></> y expresiones dinámicas con {} en JSX." />
+
+          {/* CAP 4 */}
+          <h2 id="componentes-props" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Layers className="w-8 h-8 text-indigo-600 shrink-0" /> 4. Componentes reutilizables, props y children
           </h2>
           <p>
-            En interacciones frecuentes como marcar una tarea como completada, dar favorito o publicar un comentario, esperar 250 ms al servidor hace que la interfaz se sienta lenta. El hook <code>useOptimistic</code> proyecta el estado esperado de inmediato mientras corre la petición en segundo plano, y revierte automáticamente al valor real del servidor si la operación falla.
+            <strong>Introducción:</strong> Las <strong>props</strong> funcionan igual que los parámetros de una función: te permiten pasar título, precio, imagen o contenido anidado (<code>children</code>) a un mismo componente reutilizable.
           </p>
-          <pre><code>{`'use client';
-import { useOptimistic, startTransition } from 'react';
+          <CodeBlock
+            code={`function TarjetaProducto({ nombre, precio, oferta = false }) {
+  return (
+    <div className="border p-4 rounded-xl">
+      <h3>{nombre}</h3>
+      <p>Precio: \${precio}</p>
+      {oferta && <span>¡En oferta!</span>}
+    </div>
+  );
+}
 
-export function BotonFavorito({ inicial, onToggle }) {
-  const [estadoOpt, setOpt] = useOptimistic(inicial, (actual, nuevo) => nuevo);
+// Uso desde el padre:
+<TarjetaProducto nombre="Teclado" precio={45} oferta={true} />`}
+            language="javascript"
+            title="props_desestructuradas.jsx"
+          />
+          <CodeBlock
+            code={`// Uso de la prop especial children para componentes contenedores:
+function Alerta({ children }) {
+  return <div className="p-4 border-l-4 border-indigo-500">{children}</div>;
+}
 
-  function manejarClick() {
-    startTransition(async () => {
-      setOpt(!estadoOpt);
-      await onToggle();
-    });
+<Alerta>
+  <strong>Aviso:</strong> Guarda tus cambios antes de salir.
+</Alerta>`}
+            language="javascript"
+            title="prop_children.jsx"
+          />
+
+          <MistakeCard
+            title="Intentar modificar una prop recibida directamente dentro del hijo"
+            language="javascript"
+            wrongCode={`function Contador({ inicio }) {
+  inicio = inicio + 1;  // Las props son de solo lectura (read-only)
+  return <p>{inicio}</p>;
+}`}
+            errorText="Rompe el flujo unidireccional y nunca actualiza la UI al re-renderizar."
+            fixedCode={`function Contador({ inicio }) {
+  const [valor, setValor] = useState(inicio);
+  return <p>{valor}</p>;
+}`}
+            explanation="Las props viajan de arriba hacia abajo sin mutarse. Si el hijo necesita cambiar ese dato, debe crear un useState propio inicializado con ella o pedir al padre que lo cambie."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 4"
+            tasks={[
+              "Crea un componente Insignia que reciba props texto y color='azul' por defecto.",
+              "Crea un contenedor Marco que envuelva cualquier contenido pasado mediante children."
+            ]}
+            solutionCode={`function Insignia({ texto, color = "azul" }) {
+  return <span data-color={color}>{texto}</span>;
+}
+function Marco({ children }) {
+  return <section className="marco">{children}</section>;
+}`}
+            language="javascript"
+            solutionExplanation="Desestructurar props directamente en ({ prop1, prop2 = defecto }) es la convención más clara en React."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-04" accentColor="indigo" objective="Parametrizas componentes con props desestructuradas, valores por defecto y children." />
+
+          {/* CAP 5 */}
+          <h2 id="renderizado-listas" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> 5. Renderizado condicional y listas con .map() y key
+          </h2>
+          <p>
+            <strong>Introducción:</strong> En React casi nunca escribes elementos repetidos uno por uno: transformas arrays de datos en listas JSX usando <code>.map()</code> e identificas cada elemento con una <code>key</code> única.
+          </p>
+          <CodeBlock
+            code={`const cursos = [
+  { id: "py", titulo: "Python desde Cero", gratis: true },
+  { id: "ts", titulo: "TypeScript Pro", gratis: true },
+];
+
+function ListaCursos() {
+  if (cursos.length === 0) return <p>No hay cursos disponibles.</p>;
+
+  return (
+    <ul>
+      {cursos.map((curso) => (
+        <li key={curso.id}>
+          {curso.titulo} — {curso.gratis ? "Gratis" : "Premium"}
+        </li>
+      ))}
+    </ul>
+  );
+}`}
+            language="javascript"
+            title="renderizado_listas.jsx"
+          />
+
+          <QuickCheckQuiz
+            question="¿Qué trampa común ocurre si escribes {cantidad && <Badge />} cuando cantidad vale 0?"
+            options={[
+              "No imprime nada",
+              "Imprime literalmente el número 0 en pantalla",
+              "Lanza error de sintaxis",
+              "Muestra null"
+            ]}
+            correctIndex={1}
+            explanation="En JS, 0 && JSX devuelve 0 y React SÍ dibuja el número 0 en el DOM. Usa {cantidad > 0 && <Badge />} o un ternario con null."
+          />
+
+          <MistakeCard
+            title="Olvidar la prop key o usar el índice (i) cuando la lista permite borrar o reordenar"
+            language="javascript"
+            wrongCode={`{items.map((item, index) => (
+  <li key={index}>{item.nombre}</li>  // Riesgo si eliminas elementos de en medio
+))}`}
+            errorText="Inputs o selecciones saltan de fila al borrar elementos."
+            fixedCode={`{items.map((item) => (
+  <li key={item.id}>{item.nombre}</li>
+))}`}
+            explanation="La key debe ser única y estable ligada al elemento (item.id), nunca a su posición temporal en el array."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 5"
+            tasks={[
+              "Dado usuarios = [{ id: 1, nombre: 'Ana', admin: true }, { id: 2, nombre: 'Luis', admin: false }], renderiza una <ul> con .map() usando id como key.",
+              "Muestra '(Admin)' solo junto a usuarios con admin === true sin imprimir false en pantalla."
+            ]}
+            solutionCode={`function ListaUsuarios({ usuarios }) {
+  return (
+    <ul>
+      {usuarios.map((u) => (
+        <li key={u.id}>
+          {u.nombre} {u.admin ? "(Admin)" : null}
+        </li>
+      ))}
+    </ul>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="Usar ? ... : null siempre es seguro ante cualquier valor booleano o numérico."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-05" accentColor="indigo" objective="Renderizas listas dinámicas con .map() + key única y condiciones sin el bug del 0." />
+
+          {/* NIVEL 2 */}
+          <div className="not-prose my-14 flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 2</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Interactividad y Estado</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 6 al 10: eventos, useState, formularios, useEffect y flujo padre-hijo.</p>
+            </div>
+          </div>
+
+          {/* CAP 6 */}
+          <h2 id="eventos-react" className="text-3xl font-black text-slate-950 font-outfit mt-12 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Zap className="w-8 h-8 text-indigo-600 shrink-0" /> 6. Manejo de eventos de clic, input y submit
+          </h2>
+          <p>
+            <strong>Introducción:</strong> React conecta eventos directamente dentro del JSX en camelCase (<code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>) recibiendo un evento limpio unificado.
+          </p>
+          <CodeBlock
+            code={`function BotonAccion({ onConfirmar }) {
+  function manejarClic(e) {
+    console.log("Botón pulsado:", e.currentTarget.textContent);
+    onConfirmar?.();
   }
 
   return (
-    <button onClick={manejarClick} type="button">
-      {estadoOpt ? 'Guardado en favoritos' : 'Guardar'}
+    <button type="button" onClick={manejarClic}>
+      Guardar cambios
     </button>
   );
-}`}</code></pre>
+}`}
+            language="javascript"
+            title="eventos_jsx.jsx"
+          />
+          <CodeBlock
+            code={`// Pasar argumentos a un manejador usando función flecha:
+{["Rojo", "Verde"].map((color) => (
+  <button key={color} onClick={() => console.log("Elegiste:", color)}>
+    {color}
+  </button>
+))}`}
+            language="javascript"
+            title="evento_con_argumento.jsx"
+          />
 
-          <h2 id="streaming" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-indigo-600" /> 5. Streaming HTML y Límites de Suspense
-          </h2>
-          <p>
-            Sin streaming, la página más lenta del backend bloquea toda la respuesta HTTP (TTFB alto). Dividiendo la vista con límites <code>{'<Suspense fallback={...}>'}</code>, el servidor envía de inmediato la estructura principal y los fragmentos rápidos, mientras resuelve en paralelo las consultas lentas (por ejemplo, métricas analíticas o recomendaciones personalizadas) y las inyecta conforme quedan listas en la misma respuesta HTTP.
-          </p>
-          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
-            <li><strong>Ubicación de límites:</strong> coloca cada <code>Suspense</code> alrededor del componente lento o grupo visual coherente (tarjetas de métricas, comentarios), nunca envolviendo un formulario entero innecesariamente.</li>
-            <li><strong>Cero saltos visuales (CLS):</strong> diseña el componente <code>fallback</code> (skeleton) con la misma altura aproximada que el contenido final para no empujar botones cuando llega el fragmento del servidor.</li>
-            <li><strong>Aislamiento de errores:</strong> acompaña cada límite <code>Suspense</code> crítico con un <code>ErrorBoundary</code> cercano para que un fallo en recomendaciones no tire la ficha completa del producto.</li>
-          </ul>
+          <MistakeCard
+            title="Invocar la función inmediatamente en onClick={miFuncion()}"
+            language="javascript"
+            wrongCode={`<button onClick={alert("Hola")}>Clic</button>  // Salta al instante al dibujar`}
+            errorText="Ejecuta la función en cada render y no responde al clic."
+            fixedCode={`<button onClick={() => alert("Hola")}>Clic</button>`}
+            explanation="Pasa siempre una función (() => ... o manejarClic), jamás el resultado de ejecutarla ya."
+          />
 
-          <h2 id="hook-use" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Code className="w-8 h-8 text-indigo-600" /> 6. El Nuevo API use() para Promesas y Context Condicional
-          </h2>
-          <p>
-            React 19 introduce <code>use(recurso)</code> para leer tanto Promesas como Contextos. Su gran ventaja frente a los hooks clásicos es la flexibilidad: puede llamarse dentro de condicionales <code>if</code> o después de retornos tempranos. Cuando le pasas una Promesa creada en un Server Component y pasada como prop a un Client Component, el cliente suspende automáticamente hasta resolver el dato sin duplicar peticiones.
-          </p>
-          <pre><code>{`'use client';
-import { use, Suspense } from 'react';
-
-function ListaComentarios({ comentariosPromise }) {
-  // No crea la promesa en el cliente: consume la iniciada en el servidor
-  const comentarios = use(comentariosPromise);
-  return <ul>{comentarios.map((c) => <li key={c.id}>{c.texto}</li>)}</ul>;
-}
-
-export function SeccionComentarios({ comentariosPromise }) {
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 6"
+            tasks={[
+              "Crea un botón con onClick que muestre en consola 'Pedido confirmado'.",
+              "Añade un <form onSubmit={...}> que llame a e.preventDefault() para impedir recargar la página."
+            ]}
+            solutionCode={`function FormularioRapido() {
+  const manejarEnvio = (e) => {
+    e.preventDefault();
+    console.log("Formulario procesado sin recarga");
+  };
   return (
-    <Suspense fallback={<p>Cargando comentarios...</p>}>
-      <ListaComentarios comentariosPromise={comentariosPromise} />
-    </Suspense>
+    <form onSubmit={manejarEnvio}>
+      <button type="submit">Enviar</button>
+    </form>
   );
-}`}</code></pre>
+}`}
+            language="javascript"
+            solutionExplanation="Un botón dentro de un <form> dispara onSubmit si es type='submit'; pon type='button' en botones secundarios."
+          />
 
-          <h2 id="metadata" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Search className="w-8 h-8 text-indigo-600" /> 7. Metadatos Nativos de Documento y SEO Técnico
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-06" accentColor="indigo" objective="Conectas onClick, onChange y onSubmit pasando referencias o arrow functions correctamente." />
+
+          {/* CAP 7 */}
+          <h2 id="usestate" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <RefreshCw className="w-8 h-8 text-indigo-600 shrink-0" /> 7. Estado interactivo con useState e inmutabilidad
           </h2>
           <p>
-            Antes de React 19, cambiar el título o etiquetas meta desde componentes profundos requería librerías de terceros como <code>react-helmet</code>, propensas a problemas en SSR concurrente. Ahora React eleva de manera nativa etiquetas <code>{'<title>'}</code>, <code>{'<meta>'}</code> y <code>{'<link>'}</code> renderizadas dentro de cualquier componente hacia el <code>{'<head>'}</code> del documento, evitando duplicados y respetando precedencia en streaming.
-          </p>
-          <p>
-            Si trabajas sobre App Router de Next.js, lo ideal es seguir usando <code>export const metadata</code> o <code>generateMetadata()</code> para rutas dinámicas de base de datos, reservando las etiquetas nativas en JSX para configuraciones independientes de framework o micro-frontends React.
-          </p>
-
-          <h2 id="hydration" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <AlertTriangle className="w-8 h-8 text-indigo-600" /> 8. Hidratación Selectiva y Depuración de Mismatches
-          </h2>
-          <p>
-            Con hidratación selectiva, React puede priorizar hidratar primero el componente donde el usuario hizo clic aunque otro bloque envuelto en <code>Suspense</code> todavía esté descargando código. Sin embargo, para que la hidratación funcione sin destruir el DOM existente, el primer árbol renderizado en navegador debe coincidir exactamente con el HTML generado en servidor.
-          </p>
-          <pre><code>{`// ❌ Mal: window o toLocaleTimeString sin zona fija difieren entre servidor y cliente
-function RelojInestable() {
-  return <span>{new Date().toLocaleTimeString()}</span>;
-}
-
-// ✅ Bien: render inicial determinista y actualización solo tras montar en cliente
-'use client';
-import { useEffect, useState } from 'react';
-
-function RelojEstable() {
-  const [horaLocal, setHoraLocal] = useState(null);
-  useEffect(() => {
-    setHoraLocal(new Date().toLocaleTimeString('es-ES'));
-  }, []);
-  return <span>{horaLocal ?? 'Cargando hora local...'}</span>;
-}`}</code></pre>
-
-          <h2 id="ppr" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Zap className="w-8 h-8 text-indigo-600" /> 9. Renderizado Híbrido y Prerenderizado Parcial (PPR)
-          </h2>
-          <p>
-            Históricamente las rutas web elegían entre todo estático (SSG, rápido pero rígido) o todo dinámico (SSR, personalizado pero dependiente del servidor en cada clic). Los modelos híbridos actuales permiten servir desde la CDN un cascarón estático precomputado (navegación, contenido editorial principal y layout) dejando únicamente los huecos envueltos en <code>Suspense</code> —como carrito de compra o perfil de usuario— para transmisión dinámica bajo demanda.
-          </p>
-          <p>
-            En producción, esta separación exige disciplina con las cachés e invalidación por etiquetas: cuando un administrador actualiza el precio de un artículo o publica una nueva guía, una Server Action invoca <code>revalidateTag(&apos;catalogo&apos;)</code> o <code>revalidatePath()</code> para regenerar selectivamente el fragmento estático afectado sin reconstruir todo el sitio ni mostrar datos obsoletos al visitante.
-          </p>
-
-          <h2 id="state" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-indigo-600" /> 10. Gestión de Estado Híbrido: URL, Servidor y Cliente
-          </h2>
-          <p>
-            Uno de los errores que más complejidad innecesaria introduce es meter en un store global (Redux o Zustand) datos que pertenecen al servidor o a la barra de direcciones. Al clasificar cada dato en el lugar correcto, desaparecen la mitad de los efectos secundarios y errores de desincronización.
+            <strong>Introducción:</strong> Una variable normal <code>let contador = 0</code> se reinicia o no avisa a React para repintar la pantalla. El Hook <code>useState</code> crea una variable recordada por el componente más su función actualizadora.
           </p>
 
           <div className="overflow-x-auto my-8">
             <table>
               <thead>
                 <tr>
-                  <th>Tipo de estado</th>
-                  <th>Ejemplos reales</th>
-                  <th>Dónde debe vivir</th>
+                  <th>Concepto</th>
+                  <th>Props</th>
+                  <th>State (<code>useState</code>)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Estado de navegación y filtros</td>
-                  <td>Búsqueda, pestaña activa, paginación, orden</td>
-                  <td>URL Search Params (<code>?q=...&amp;page=2</code>)</td>
+                  <td>¿Quién lo controla?</td>
+                  <td>El componente padre</td>
+                  <td>El propio componente dueño</td>
                 </tr>
                 <tr>
-                  <td>Estado persistido del servidor</td>
-                  <td>Catálogo, pedidos, perfil de usuario</td>
-                  <td>Server Components + revalidación / TanStack Query</td>
-                </tr>
-                <tr>
-                  <td>Estado efímero de interfaz</td>
-                  <td>Modal abierto, texto en borrador, foco</td>
-                  <td><code>useState</code> / <code>useReducer</code> local</td>
-                </tr>
-                <tr>
-                  <td>Estado compartido de cliente puro</td>
-                  <td>Cola de reproductor, lienzo interactivo</td>
-                  <td>Context acotado o Zustand</td>
+                  <td>¿Se puede cambiar directo?</td>
+                  <td>No (solo lectura)</td>
+                  <td>Sí, llamando a su <code>set...</code></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Lock className="w-8 h-8 text-indigo-600" /> 11. Seguridad en Fronteras: Directivas y Validación
+          <CodeBlock
+            code={`"use client";
+import { useState } from "react";
+
+export function Contador() {
+  const [puntos, setPuntos] = useState(0);
+
+  return (
+    <div>
+      <p>Puntos: {puntos}</p>
+      <button onClick={() => setPuntos((prev) => prev + 1)}>+1 Punto</button>
+      <button onClick={() => setPuntos(0)}>Reiniciar</button>
+    </div>
+  );
+}`}
+            language="javascript"
+            title="contador_usestate.jsx"
+          />
+          <CodeBlock
+            code={`// Actualizar arrays en estado SIEMPRE de forma inmutable (creando copia nueva):
+const [etiquetas, setEtiquetas] = useState(["React", "JS"]);
+
+const agregar = (nueva) => setEtiquetas((prev) => [...prev, nueva]);
+const eliminar = (nombre) => setEtiquetas((prev) => prev.filter((t) => t !== nombre));`}
+            language="javascript"
+            title="estado_inmutable_arrays.jsx"
+          />
+
+          <QuickCheckQuiz
+            question="¿Por qué falla hacer etiquetas.push('TS'); setEtiquetas(etiquetas);?"
+            options={[
+              "Porque push no existe en React",
+              "Porque pasas la misma referencia de array en memoria y React cree que nada cambió, omitiendo el re-render",
+              "Porque duplica los elementos",
+              "Porque setEtiquetas solo acepta números"
+            ]}
+            correctIndex={1}
+            explanation="React compara referencias con Object.is(). Si mutas el mismo array y se lo vuelves a pasar, React ve exactamente el mismo objeto y no actualiza el DOM."
+          />
+
+          <MistakeCard
+            title="Llamar setCount(count + 1) dos veces seguidas esperando sumar 2"
+            language="javascript"
+            wrongCode={`// En un mismo evento, 'count' vale 0 en ambas líneas -> termina en 1
+setCount(count + 1);
+setCount(count + 1);`}
+            errorText="El contador solo avanza de 1 en 1 en vez de sumar 2."
+            fixedCode={`setCount((prev) => prev + 1);
+setCount((prev) => prev + 1);  // Forma funcional usa siempre el valor más reciente`}
+            explanation="Pasar una función actualizadora (prev => ...) garantiza leer siempre el último estado acumulado incluso en actualizaciones encadenadas."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 7"
+            tasks={[
+              "Crea un botón interruptor (toggle) usando const [visible, setVisible] = useState(false) que muestre u oculte un párrafo secreto.",
+              "Añade una lista de nombres en estado y un botón que agregue 'Nuevo invitado' usando [...prev, 'Nuevo invitado']."
+            ]}
+            solutionCode={`function PanelSecreto() {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setVisible((v) => !v)}>
+        {visible ? "Ocultar" : "Mostrar"} mensaje
+      </button>
+      {visible && <p>Contenido visible al hacer clic.</p>}
+    </div>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="v => !v invierte limpiamente cualquier booleano sin depender de cierres antiguos."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-07" accentColor="indigo" objective="Manejas estado reactivo con useState, actualización funcional (prev => ...) e inmutabilidad en arrays y objetos." />
+
+          {/* CAP 8 */}
+          <h2 id="formularios-controlados" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-indigo-600 shrink-0" /> 8. Formularios controlados y validación limpia
           </h2>
           <p>
-            Las Server Actions generan endpoints accesibles por HTTP aunque tu interfaz no muestre el botón. Por tanto, confiar en controles visuales del frontend o pasar el <code>userId</code> como campo oculto del formulario es una vulnerabilidad crítica de escalada de privilegios (IDOR). Además, evita pasar objetos completos de ORM desde un Server Component hacia un Client Component porque cualquier propiedad presente —como <code>passwordHash</code> o <code>internalNotes</code>— quedará serializada en el HTML/RSC Payload del navegador.
+            <strong>Introducción:</strong> Cuando vinculas el <code>value</code> de un <code>&lt;input&gt;</code> a un estado React y lo actualizas en <code>onChange</code>, tienes control total para validar en tiempo real, deshabilitar botones o limpiar campos tras enviar.
           </p>
-          <pre><code>{`'use server';
-import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
+          <CodeBlock
+            code={`import { useState } from "react";
 
-const EsquemaNota = z.object({
-  titulo: z.string().trim().min(3).max(120),
-});
+function SuscripcionForm() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
 
-export async function guardarNota(prevState, formData) {
-  // 1. Verificar sesión en el servidor siempre (nunca leer userId del formData)
-  const sesion = await obtenerSesionActual();
-  if (!sesion) {
-    return { ok: false, error: 'Sesión requerida para realizar esta acción.' };
+  function enviar(e) {
+    e.preventDefault();
+    if (!email.includes("@")) {
+      setError("Escribe un correo electrónico válido.");
+      return;
+    }
+    setError("");
+    console.log("Suscrito:", email);
+    setEmail("");
   }
 
-  // 2. Validar esquema de entrada
-  const parsed = EsquemaNota.safeParse({ titulo: formData.get('titulo') });
-  if (!parsed.success) {
-    return { ok: false, error: 'El título debe tener entre 3 y 120 caracteres.' };
-  }
+  return (
+    <form onSubmit={enviar}>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="tu@correo.com"
+      />
+      {error && <p className="text-red-600">{error}</p>}
+      <button type="submit">Suscribirme</button>
+    </form>
+  );
+}`}
+            language="javascript"
+            title="formulario_controlado.jsx"
+          />
 
-  await db.nota.create({ data: { titulo: parsed.data.titulo, userId: sesion.userId } });
-  revalidatePath('/notas');
-  return { ok: true, error: null };
-}`}</code></pre>
+          <MistakeCard
+            title="Escribir value={nombre} en un <input> sin añadir onChange"
+            language="javascript"
+            wrongCode={`<input value={nombre} />  // El usuario escribe y las teclas no aparecen`}
+            errorText="Campo congelado y advertencia de React sobre componente read-only."
+            fixedCode={`<input value={nombre} onChange={(e) => setNombre(e.target.value)} />`}
+            explanation="Si controlas value con estado React, debes actualizar ese estado en onChange o usar defaultValue para inputs no controlados."
+          />
 
-          <h2 id="pipelines" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Terminal className="w-8 h-8 text-indigo-600" /> 12. Composición y Patrones para Evitar Waterfalls de Datos
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 8"
+            tasks={[
+              "Construye un formulario con campos nombre y mensaje controlados con useState.",
+              "Muestra un contador en vivo debajo del campo mensaje indicando cuántos caracteres quedan de un máximo de 140."
+            ]}
+            solutionCode={`function ComentarioForm() {
+  const [texto, setTexto] = useState("");
+  return (
+    <div>
+      <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={140} />
+      <small>Quedan {140 - texto.length} caracteres</small>
+    </div>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="Los inputs controlados permiten calcular contadores y validaciones al vuelo sin código adicional."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-08" accentColor="indigo" objective="Construyes formularios controlados con validación limpia y retroalimentación instantánea." />
+
+          {/* CAP 9 */}
+          <h2 id="useeffect" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Cpu className="w-8 h-8 text-indigo-600 shrink-0" /> 9. useEffect sin bucles infinitos y limpieza
           </h2>
           <p>
-            Incluso en Server Components es fácil caer en cascadas secuenciales si colocas dos <code>await</code> independientes seguidos o si un componente padre espera sus datos antes de montar a un hijo que hace otra consulta sin relación. La regla práctica consiste en lanzar en paralelo todas las promesas independientes mediante <code>Promise.all</code> o iniciar las promesas lo más arriba posible del árbol para consumirlas abajo con <code>Suspense</code>.
+            <strong>Introducción:</strong> <code>useEffect</code> sirve para conectar tu componente con algo fuera de React (título de pestaña <code>document.title</code>, temporizadores, <code>localStorage</code> o APIs). Su secreto está en el segundo argumento: el <strong>array de dependencias</strong>.
           </p>
-          <pre><code>{`// ❌ Mal: waterfall secuencial (suma la latencia de ambas consultas)
-async function PanelLento({ userId }) {
-  const perfil = await obtenerPerfil(userId);
-  const facturas = await obtenerFacturas(userId);
-  return <Vista perfil={perfil} facturas={facturas} />;
+          <CodeBlock
+            code={`import { useEffect, useState } from "react";
+
+function TituloDinamico({ noLeidos }) {
+  // Se ejecuta solo cuando cambia 'noLeidos'
+  useEffect(() => {
+    document.title = noLeidos > 0 ? \`(\${noLeidos}) Mensajes\` : "Bandeja al día";
+  }, [noLeidos]);
+
+  // Ejemplo con función de limpieza (cleanup) para intervalos:
+  const [segundos, setSegundos] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setSegundos((s) => s + 1), 1000);
+    return () => clearInterval(id);  // Limpia al desmontar evitando fugas de memoria
+  }, []);
+
+  return <p>Tiempo en pantalla: {segundos}s</p>;
+}`}
+            language="javascript"
+            title="useeffect_y_cleanup.jsx"
+          />
+
+          <QuickCheckQuiz
+            question="Si pasas un array vacío [] como segundo parámetro de useEffect(() => { ... }, []), ¿cuándo corre?"
+            options={[
+              "En cada clic dentro del componente",
+              "Únicamente una vez al montarse el componente en pantalla (y su cleanup al desmontar)",
+              "Nunca se ejecuta",
+              "Cada segundo"
+            ]}
+            correctIndex={1}
+            explanation="[] indica que el efecto no depende de ninguna prop ni estado cambiante, ejecutándose solo al aparecer por primera vez."
+          />
+
+          <MistakeCard
+            title="Usar useEffect para calcular valores simples que se derivan en render"
+            language="javascript"
+            wrongCode={`// Innecesario: provoca doble render cada vez que cambia precio o cantidad
+const [total, setTotal] = useState(0);
+useEffect(() => setTotal(precio * cantidad), [precio, cantidad]);`}
+            errorText="Estado redundante y parpadeos innecesarios."
+            fixedCode={`// Calcúlalo directo durante el render en una constante:
+const total = precio * cantidad;`}
+            explanation="Si un valor se obtiene directamente de props o estados actuales (como el total de un carrito o filtrar una lista), no uses useState + useEffect: usa una constante normal."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 9"
+            tasks={[
+              "Usa useEffect para guardar automáticamente en localStorage cada cambio de una nota escrita por el usuario.",
+              "Añade un listener de tecla Escape en window y devuelve la función cleanup con removeEventListener."
+            ]}
+            solutionCode={`useEffect(() => {
+  const alPresionar = (e) => {
+    if (e.key === "Escape") console.log("Cerrado con Escape");
+  };
+  window.addEventListener("keydown", alPresionar);
+  return () => window.removeEventListener("keydown", alPresionar);
+}, []);`}
+            language="javascript"
+            solutionExplanation="Siempre que registres addEventListener o setInterval en useEffect, limpia el recurso en el return."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-09" accentColor="indigo" objective="Controlas cuándo corre useEffect con dependencias exactas y limpias recursos sin memory leaks." />
+
+          {/* CAP 10 */}
+          <h2 id="levantar-estado" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Layers className="w-8 h-8 text-indigo-600 shrink-0" /> 10. Levantar el estado y comunicar componentes
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Cuando dos componentes hermanos necesitan compartir el mismo dato (por ejemplo un buscador arriba y una lista filtrada abajo), mueves el <code>useState</code> al padre común y pasas el valor y la función de cambio como props.
+          </p>
+          <CodeBlock
+            code={`function BarraBusqueda({ valor, alCambiar }) {
+  return <input value={valor} onChange={(e) => alCambiar(e.target.value)} placeholder="Buscar..." />;
 }
 
-// ✅ Bien: ejecución paralela o streaming independiente con Suspense
-async function PanelRapido({ userId }) {
-  const [perfil, facturas] = await Promise.all([
-    obtenerPerfil(userId),
-    obtenerFacturas(userId),
-  ]);
-  return <Vista perfil={perfil} facturas={facturas} />;
-}`}</code></pre>
+function PanelCatalogo() {
+  const [busqueda, setBusqueda] = useState("");
+  const productos = ["Monitor", "Teclado", "Ratón"];
+  const filtrados = productos.filter((p) => p.toLowerCase().includes(busqueda.toLowerCase()));
 
-          <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
-            <HelpCircle className="w-8 h-8 text-indigo-600" /> Preguntas Frecuentes sobre React 19 y RSC
+  return (
+    <div>
+      <BarraBusqueda valor={busqueda} alCambiar={setBusqueda} />
+      <ul>{filtrados.map((p) => <li key={p}>{p}</li>)}</ul>
+    </div>
+  );
+}`}
+            language="javascript"
+            title="levantar_estado.jsx"
+          />
+
+          <MistakeCard
+            title="Duplicar el mismo dato en estados independientes en padre e hijo"
+            language="javascript"
+            wrongCode={`// Si el padre cambia 'busqueda', el estado propio copiado en el hijo queda desfasado`}
+            errorText="La interfaz muestra datos desincronizados."
+            fixedCode={`// Una única fuente de verdad: el padre guarda el estado y el hijo solo lee props`}
+            explanation="Mantener un solo dueño para cada pieza de estado evita tener que sincronizar copias."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 10"
+            tasks={[
+              "Divide un selector de pestañas ('Resumen' / 'Reseñas') en un componente TabButtons y un componente TabContent sincronizados desde un padre."
+            ]}
+            solutionCode={`function TabsContenedor() {
+  const [tab, setTab] = useState("resumen");
+  return (
+    <div>
+      <button onClick={() => setTab("resumen")}>Resumen</button>
+      <button onClick={() => setTab("resenas")}>Reseñas</button>
+      <p>{tab === "resumen" ? "Detalles generales" : "Opiniones de clientes"}</p>
+    </div>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="Los botones modifican el estado del padre y la vista condicional refleja la pestaña activa al instante."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-10" accentColor="indigo" objective="Sincronizas componentes hermanos levantando el estado al ancestro común más cercano." />
+
+          {/* NIVEL 3 */}
+          <div className="not-prose my-14 flex items-center gap-3 rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-black uppercase tracking-wider">Nivel 3</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">Arquitectura Intermedia</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulos 11 al 14: fetching de datos, Context, Custom Hooks propios y rendimiento/SSR.</p>
+            </div>
+          </div>
+
+          {/* CAP 11 */}
+          <h2 id="fetch-datos-react" className="text-3xl font-black text-slate-950 font-outfit mt-12 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-indigo-600 shrink-0" /> 11. Cargar datos de APIs (loading, error y data)
           </h2>
-          <div className="space-y-6 mt-8">
+          <p>
+            <strong>Introducción:</strong> Toda consulta remota pasa por tres momentos visuales obligatorios: cargando, error si falla la red y datos listos. Además, cancelar peticiones viejas con <code>AbortController</code> evita race conditions al navegar rápido.
+          </p>
+          <CodeBlock
+            code={`function UsuarioPerfil({ userId }) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    fetch(\`https://jsonplaceholder.typicode.com/users/\${userId}\`, { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error("Error HTTP");
+        return r.json();
+      })
+      .then((json) => { setData(json); setError(""); })
+      .catch((err) => { if (err.name !== "AbortError") setError(err.message); })
+      .finally(() => setLoading(false));
+
+    return () => controller.abort();
+  }, [userId]);
+
+  if (loading) return <p>Cargando perfil...</p>;
+  if (error) return <p>Error: {error}</p>;
+  return <h3>{data.name}</h3>;
+}`}
+            language="javascript"
+            title="fetch_con_estados.jsx"
+          />
+
+          <MistakeCard
+            title="Convertir el callback directo de useEffect en async: useEffect(async () => ...)"
+            language="javascript"
+            wrongCode={`useEffect(async () => {
+  const res = await fetch(url);  // Un callback async devuelve Promise en vez de cleanup
+}, []);`}
+            errorText="React espera que el retorno de useEffect sea undefined o función de limpieza, no una Promesa."
+            fixedCode={`useEffect(() => {
+  async function cargar() {
+    const res = await fetch(url);
+    setData(await res.json());
+  }
+  cargar();
+}, []);`}
+            explanation="Define la función async dentro del efecto e invócala enseguida."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 11"
+            tasks={[
+              "Añade un botón 'Reintentar' cuando error sea distinto de cadena vacía para volver a lanzar la carga."
+            ]}
+            solutionCode={`// Basta incrementar un contador intento:
+const [intento, setIntento] = useState(0);
+// Incluir intento en dependencias [userId, intento] y botón:
+// <button onClick={() => setIntento(i => i + 1)}>Reintentar</button>`}
+            language="javascript"
+            solutionExplanation="Cambiar intento en el estado re-dispara cleanly el fetch dentro del useEffect."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-11" accentColor="indigo" objective="Muestras estados claros de loading, error y data usando fetch seguro con AbortController." />
+
+          {/* CAP 12 */}
+          <h2 id="context-estado" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 12. Estado compartido con useContext y Zustand
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Cuando un dato global (como tema oscuro o sesión de usuario) debe llegar al header, al sidebar y a una tarjeta profunda sin pasar props por cinco componentes intermedios (<em>prop drilling</em>), usas <code>Context</code>.
+          </p>
+          <CodeBlock
+            code={`import { createContext, useContext, useState } from "react";
+
+const TemaContext = createContext({ tema: "claro", alternar: () => {} });
+
+export function TemaProvider({ children }) {
+  const [tema, setTema] = useState("claro");
+  const alternar = () => setTema((t) => (t === "claro" ? "oscuro" : "claro"));
+  return (
+    <TemaContext.Provider value={{ tema, alternar }}>
+      {children}
+    </TemaContext.Provider>
+  );
+}
+
+export const useTema = () => useContext(TemaContext);`}
+            language="javascript"
+            title="context_tema.jsx"
+          />
+          <CodeBlock
+            code={`// Alternativa ultraligera cuando el estado global crece (npm install zustand):
+import { create } from "zustand";
+
+const useCarritoStore = create((set) => ({
+  totalItems: 0,
+  agregar: () => set((s) => ({ totalItems: s.totalItems + 1 })),
+}));`}
+            language="javascript"
+            title="zustand_store.js"
+          />
+
+          <MistakeCard
+            title="Meter todo el estado de la app en un único Context enorme"
+            language="javascript"
+            wrongCode={`// Si pones búsqueda, notificaciones y datos de usuario juntos en un Context,
+// escribir 1 letra en el buscador re-renderiza todos los componentes suscritos`}
+            errorText="Lentitud al escribir en formularios grandes."
+            fixedCode={`// Separa Contexts por responsabilidad (TemaContext, AuthContext) o usa Zustand con selectores`}
+            explanation="Selectores de Zustand solo re-renderizan los componentes que leen el fragmento exacto que cambió."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 12"
+            tasks={[
+              "Envuelve dos botones en <TemaProvider> y usa useTema() dentro de un componente hijo para mostrar el tema actual y alternarlo."
+            ]}
+            solutionCode={`function BotonTema() {
+  const { tema, alternar } = useTema();
+  return <button onClick={alternar}>Tema actual: {tema}</button>;
+}`}
+            language="javascript"
+            solutionExplanation="Crear un helper useTema() evita tener que importar TemaContext y useContext en cada archivo."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-12" accentColor="indigo" objective="Evitas prop drilling compartiendo estado global limpio mediante useContext o Zustand." />
+
+          {/* CAP 13 */}
+          <h2 id="custom-hooks" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-indigo-600 shrink-0" /> 13. Custom Hooks reutilizables (useLocalStorage y useDebounce)
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Si repites la misma lógica de <code>useState</code> + <code>useEffect</code> en tres pantallas distintas, extráela a una función propia cuyo nombre empiece por <code>use...</code>.
+          </p>
+
+          <div className="overflow-x-auto my-8">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hook nativo</th>
+                  <th>Para qué sirve</th>
+                  <th>Cuándo evitarlo o tener cuidado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>useState</code></td>
+                  <td>Guardar datos interactivos que re-renderizan UI</td>
+                  <td>No guardes valores calculables desde otros estados</td>
+                </tr>
+                <tr>
+                  <td><code>useEffect</code></td>
+                  <td>Sincronizar con APIs, DOM externo o intervalos</td>
+                  <td>Incluye siempre dependencias y limpieza <code>return () =&gt; ...</code></td>
+                </tr>
+                <tr>
+                  <td><code>useRef</code></td>
+                  <td>Enfocar inputs o guardar IDs sin re-renderizar</td>
+                  <td>No leas ni escribas <code>.current</code> directo en JSX para mostrar texto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <CodeBlock
+            code={`import { useState, useEffect } from "react";
+
+export function useDebounce(valor, delayMs = 300) {
+  const [debounced, setDebounced] = useState(valor);
+
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(valor), delayMs);
+    return () => clearTimeout(id);
+  }, [valor, delayMs]);
+
+  return debounced;
+}`}
+            language="javascript"
+            title="useDebounce.js"
+          />
+          <CodeBlock
+            code={`// Uso en cualquier componente buscador para no disparar 20 peticiones al teclear:
+const [query, setQuery] = useState("");
+const queryPausada = useDebounce(query, 400);
+// Luego haces fetch únicamente cuando cambia queryPausada`}
+            language="javascript"
+            title="usar_debounce.jsx"
+          />
+
+          <QuickCheckQuiz
+            question="¿Cuál regla de oro cumplen SIEMPRE los Hooks (useState, useEffect, Custom Hooks) en React?"
+            options={[
+              "Solo pueden llamarse en el nivel superior del componente o de otro Hook, nunca dentro de if o bucles for",
+              "Deben ir al final después del return",
+              "Solo funcionan en Next.js",
+              "Se pueden llamar condicionalmente con if"
+            ]}
+            correctIndex={0}
+            explanation="React recuerda el orden de tus hooks en un array interno entre renders; poner un useState dentro de un if rompería ese orden."
+          />
+
+          <MistakeCard
+            title="Llamar useState o useEffect condicionalmente detrás de un return temprano"
+            language="javascript"
+            wrongCode={`function Ficha({ abierta }) {
+  if (!abierta) return null;
+  const [nota, setNota] = useState("");  // ¡Orden de hooks distinto cuando abierta cambia!
+}`}
+            errorText="Error: Rendered more hooks than during the previous render."
+            fixedCode={`function Ficha({ abierta }) {
+  const [nota, setNota] = useState("");  // Hooks siempre arriba antes de los return
+  if (!abierta) return null;
+}`}
+            explanation="Coloca todos los hooks arriba de la función y deja los return condicionales después."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 13"
+            tasks={[
+              "Escribe un Custom Hook useToggle(inicial = false) que retorne [valor, alternar]."
+            ]}
+            solutionCode={`function useToggle(inicial = false) {
+  const [activo, setActivo] = useState(inicial);
+  const alternar = () => setActivo((v) => !v);
+  return [activo, alternar];
+}`}
+            language="javascript"
+            solutionExplanation="Encapsular patrones cotidianos reduce ruido visual dentro de tus componentes."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-13" accentColor="indigo" objective="Encapsulas lógica compartida en Custom Hooks respetando las reglas de orden de los hooks." />
+
+          {/* CAP 14 */}
+          <h2 id="rutas-rendimiento" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Cpu className="w-8 h-8 text-indigo-600 shrink-0" /> 14. Rutas, useRef, useMemo y errores de hidratación
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Conoce tres herramientas finales clave de apps reales: <code>useRef</code> para enfocar inputs sin causar re-render, <code>useMemo</code> únicamente para cálculos pesados reales, y cómo evitar errores de hidratación SSR en Next.js.
+          </p>
+          <CodeBlock
+            code={`import { useRef, useMemo } from "react";
+
+function BuscadorEnfocado({ lista, filtro }) {
+  const inputRef = useRef(null);
+
+  // Memoriza cálculos costosos reales hasta que cambie lista o filtro
+  const resultados = useMemo(
+    () => lista.filter((item) => item.toLowerCase().includes(filtro.toLowerCase())),
+    [lista, filtro]
+  );
+
+  return (
+    <div>
+      <input ref={inputRef} />
+      <button onClick={() => inputRef.current?.focus()}>Enfocar</button>
+      <p>Encontrados: {resultados.length}</p>
+    </div>
+  );
+}`}
+            language="javascript"
+            title="useref_y_usememo.jsx"
+          />
+          <CodeBlock
+            code={`// Evitar Hydration Mismatch al leer localStorage o window en SSR (Next.js):
+const [mounted, setMounted] = useState(false);
+useEffect(() => setMounted(true), []);
+// Lee window/localStorage solo dentro de useEffect tras montar en el cliente`}
+            language="javascript"
+            title="hidratacion_segura.jsx"
+          />
+
+          <MistakeCard
+            title="Leer localStorage directo en el cuerpo del componente con SSR (Next.js)"
+            language="javascript"
+            wrongCode={`function Saludo() {
+  const nombre = localStorage.getItem("user");  // En el servidor Node no existe localStorage
+  return <p>{nombre}</p>;
+}`}
+            errorText="ReferenceError: localStorage is not defined / Hydration failed"
+            fixedCode={`function Saludo() {
+  const [nombre, setNombre] = useState("Invitado");
+  useEffect(() => {
+    setNombre(localStorage.getItem("user") ?? "Invitado");
+  }, []);
+  return <p>{nombre}</p>;
+}`}
+            explanation="El render inicial en servidor y en navegador deben producir el mismo HTML; mueve lecturas de navegador a useEffect."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 14"
+            tasks={[
+              "Usa useRef para mover el foco al campo de búsqueda cuando el usuario pulse un botón 'Buscar ahora'."
+            ]}
+            solutionCode={`function BuscadorConRef() {
+  const ref = useRef(null);
+  return (
+    <>
+      <input ref={ref} placeholder="Escribe aquí..." />
+      <button onClick={() => ref.current?.focus()}>Buscar ahora</button>
+    </>
+  );
+}`}
+            language="javascript"
+            solutionExplanation="ref.current apunta directamente al nodo real del DOM sin causar renders adicionales."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-14" accentColor="indigo" objective="Aplicas useRef, memorización con criterio y evitas errores de hidratación en SSR." />
+
+          {/* NIVEL 4 */}
+          <div className="not-prose my-14 flex items-center gap-3 rounded-2xl bg-sky-50 border border-sky-200 px-5 py-4">
+            <span className="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-black uppercase tracking-wider">Nivel 4</span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 font-outfit m-0">React Moderno y Ecosistema</h3>
+              <p className="text-xs text-slate-600 m-0">Capítulo 15 + 6 proyectos reales: Server Components, Server Actions, Tailwind y herramientas.</p>
+            </div>
+          </div>
+
+          {/* CAP 15 */}
+          <h2 id="ecosistema-react" className="text-3xl font-black text-slate-950 font-outfit mt-12 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-indigo-600 shrink-0" /> 15. React moderno: Server Components, Server Actions y ecosistema
+          </h2>
+          <p>
+            <strong>Introducción:</strong> Con estas bases ya dominas cómo funciona React en el navegador. En frameworks modernos como <strong>Next.js</strong> o React 19, puedes combinar páginas de lectura rápida en servidor (<em>Server Components</em>) con piezas interactivas que llevan <code>&quot;use client&quot;</code> arriba (como tus formularios, contadores o tabs).
+          </p>
+
+          <div className="not-prose my-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-6">
+              <h3 className="text-lg font-black text-slate-900 font-outfit mb-2">Frameworks React</h3>
+              <p className="text-sm text-slate-700 mb-3">Rutas, SEO, carga rápida desde servidor y Server Actions.</p>
+              <div className="flex flex-wrap gap-1.5">
+                {["Next.js App Router", "React Router", "Vite"].map((t) => (
+                  <span key={t} className="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-indigo-800">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
+              <h3 className="text-lg font-black text-slate-900 font-outfit mb-2">Estilos e Interfaz</h3>
+              <p className="text-sm text-slate-700 mb-3">Diseño rápido, accesible y consistente en móvil y escritorio.</p>
+              <div className="flex flex-wrap gap-1.5">
+                {["Tailwind CSS", "shadcn/ui", "Lucide Icons"].map((t) => (
+                  <span key={t} className="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-emerald-800">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-6">
+              <h3 className="text-lg font-black text-slate-900 font-outfit mb-2">Formularios y Validación</h3>
+              <p className="text-sm text-slate-700 mb-3">Formularios complejos sin dolor con mensajes claros y tipos TS.</p>
+              <div className="flex flex-wrap gap-1.5">
+                {["React Hook Form", "Zod", "Server Actions"].map((t) => (
+                  <span key={t} className="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-xs font-bold text-blue-800">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+              <h3 className="text-lg font-black text-slate-900 font-outfit mb-2">Datos y Caché</h3>
+              <p className="text-sm text-slate-700 mb-3">Sincronizar servidor, recargas optimistas y estado global.</p>
+              <div className="flex flex-wrap gap-1.5">
+                {["TanStack Query", "Zustand", "useOptimistic"].map((t) => (
+                  <span key={t} className="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-bold text-amber-800">{t}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <CodeBlock
+            code={`// Server Component en Next.js: lee base de datos directo en servidor (0 KB de JS enviado)
+export default async function ListaArticulosPage() {
+  const articulos = [{ slug: "guia-react", titulo: "React desde Cero" }];
+  return (
+    <main>
+      <h1>Artículos</h1>
+      {articulos.map((a) => <p key={a.slug}>{a.titulo}</p>)}
+    </main>
+  );
+}`}
+            language="javascript"
+            title="server_component_ejemplo.jsx"
+          />
+
+          <MistakeCard
+            title="Poner 'use client' en la página raíz entera sin necesidad"
+            language="javascript"
+            wrongCode={`"use client"; // Puesto en app/page.js impide leer datos en el servidor y aumenta el JS`}
+            errorText="Bundle cliente grande y pérdida de ventajas SEO/RSC."
+            fixedCode={`// Deja page.js en el servidor y mueve "use client" solo al botón o buscador interactivo`}
+            explanation="Colocar las piezas interactivas en hojas pequeñas del árbol mantiene páginas ligeras y rápidas."
+          />
+
+          <ExerciseBox
+            title="Ejercicios prácticos — Capítulo 15"
+            tasks={[
+              "Clasifica estos dos componentes entre Servidor o 'use client': 1) Un artículo estático de blog; 2) Un formulario de búsqueda con useState y onChange."
+            ]}
+            solutionCode={`// 1) Artículo estático -> Server Component (sin "use client")
+// 2) Buscador con useState + onChange -> Client Component ("use client")`}
+            language="javascript"
+            solutionExplanation="Usa Server Components por defecto para contenido y añade 'use client' solo donde haya eventos o hooks."
+          />
+
+          <ChapterCompleteButton guideSlug="react-19-rsc" chapterId="re-15" accentColor="indigo" objective="Comprendes cuándo combinar Server Components y Client Components dentro del ecosistema React." />
+
+          {/* 6 PROYECTOS */}
+          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-indigo-600 shrink-0" /> 6 Proyectos Prácticos en React
+          </h2>
+
+          <div className="not-prose mt-10 mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Contador con historial de cambios</h3>
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
+            </div>
+            <CodeBlock
+              code={`function ContadorHistorial() {
+  const [valor, setValor] = useState(0);
+  const [historial, setHistorial] = useState([]);
+
+  const cambiar = (delta) => {
+    const siguiente = valor + delta;
+    setValor(siguiente);
+    setHistorial((h) => [siguiente, ...h].slice(0, 5));
+  };
+
+  return (
+    <div>
+      <h3>Valor: {valor}</h3>
+      <button onClick={() => cambiar(1)}>+1</button>
+      <button onClick={() => cambiar(-1)}>-1</button>
+      <p>Últimos: {historial.join(", ")}</p>
+    </div>
+  );
+}`}
+              language="javascript"
+              title="proyecto_1_contador.jsx"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. App de tareas con filtro y completado</h3>
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
+            </div>
+            <CodeBlock
+              code={`function TodoApp() {
+  const [tareas, setTareas] = useState([]);
+  const [texto, setTexto] = useState("");
+
+  const agregar = (e) => {
+    e.preventDefault();
+    if (!texto.trim()) return;
+    setTareas((prev) => [...prev, { id: Date.now(), titulo: texto.trim(), hecha: false }]);
+    setTexto("");
+  };
+
+  const alternar = (id) =>
+    setTareas((prev) => prev.map((t) => (t.id === id ? { ...t, hecha: !t.hecha } : t)));
+
+  return (
+    <form onSubmit={agregar}>
+      <input value={texto} onChange={(e) => setTexto(e.target.value)} />
+      <button type="submit">Agregar</button>
+      <ul>{tareas.map((t) => <li key={t.id} onClick={() => alternar(t.id)}>{t.hecha ? "✓ " : ""}{t.titulo}</li>)}</ul>
+    </form>
+  );
+}`}
+              language="javascript"
+              title="proyecto_2_todo.jsx"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Buscador de usuarios con fetch y AbortController</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`function BuscadorUsuarios() {
+  const [query, setQuery] = useState("");
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("https://jsonplaceholder.typicode.com/users", { signal: ctrl.signal })
+      .then((r) => r.json())
+      .then((lista) => setUsers(lista.filter((u) => u.name.toLowerCase().includes(query.toLowerCase()))))
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [query]);
+
+  return (
+    <div>
+      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrar..." />
+      <ul>{users.map((u) => <li key={u.id}>{u.name}</li>)}</ul>
+    </div>
+  );
+}`}
+              language="javascript"
+              title="proyecto_3_buscador_api.jsx"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Carrito de compras con cálculo derivado</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`function Carrito() {
+  const [items, setItems] = useState([
+    { id: 1, nombre: "Mouse", precio: 20, cant: 1 },
+    { id: 2, nombre: "Pad", precio: 12, cant: 2 },
+  ]);
+  const total = items.reduce((sum, i) => sum + i.precio * i.cant, 0);
+
+  const sumarUno = (id) =>
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, cant: i.cant + 1 } : i)));
+
+  return (
+    <div>
+      {items.map((i) => (
+        <div key={i.id}>
+          {i.nombre} x{i.cant} <button onClick={() => sumarUno(i.id)}>+</button>
+        </div>
+      ))}
+      <strong>Total: \${total}</strong>
+    </div>
+  );
+}`}
+              language="javascript"
+              title="proyecto_4_carrito.jsx"
+            />
+          </div>
+
+          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Formulario de contacto validado paso a paso</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
+            </div>
+            <CodeBlock
+              code={`function ContactoValidado() {
+  const [form, setForm] = useState({ nombre: "", email: "" });
+  const [enviado, setEnviado] = useState(false);
+  const valido = form.nombre.trim().length >= 2 && form.email.includes("@");
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (valido) setEnviado(true);
+  };
+
+  return (
+    <form onSubmit={submit}>
+      <input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} />
+      <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+      <button disabled={!valido}>Enviar</button>
+      {enviado && <p>¡Mensaje enviado correctamente!</p>}
+    </form>
+  );
+}`}
+              language="javascript"
+              title="proyecto_5_contacto.jsx"
+            />
+          </div>
+
+          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Panel de notas con Custom Hook persistente</h3>
+              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
+            </div>
+            <CodeBlock
+              code={`function useNotasGuardadas(clave) {
+  const [notas, setNotas] = useState([]);
+  useEffect(() => {
+    const raw = localStorage.getItem(clave);
+    if (raw) setNotas(JSON.parse(raw));
+  }, [clave]);
+
+  const agregarNota = (texto) => {
+    const siguientes = [...notas, { id: Date.now(), texto }];
+    setNotas(siguientes);
+    localStorage.setItem(clave, JSON.stringify(siguientes));
+  };
+  return { notas, agregarNota };
+}`}
+              language="javascript"
+              title="proyecto_6_panel_notas.jsx"
+            />
+          </div>
+
+          {/* GLOSARIO */}
+          <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> Glosario Técnico de React (18 Términos)
+          </h2>
+          <GlossarySection terms={glossaryTerms} />
+
+          {/* FAQ */}
+          <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
+            <HelpCircle className="w-8 h-8 text-indigo-600 shrink-0" /> Preguntas Frecuentes sobre React
+          </h2>
+          <div className="space-y-5 mt-8">
             {faqs.map((faq, i) => (
-              <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-7 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
+              <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
                   <h4 className="text-lg font-bold text-slate-900 m-0 pr-8">{faq.q}</h4>
-                  <span className="transition-transform group-open:rotate-180 border border-indigo-300 rounded-full p-1 bg-white shadow-sm">
+                  <span className="transition-transform group-open:rotate-180 border border-indigo-300 rounded-full p-1 bg-white shadow-sm shrink-0">
                     <ChevronLeft className="w-4 h-4 -rotate-90" />
                   </span>
                 </summary>
-                <p className="mt-5 text-slate-600 border-t border-slate-200 pt-5 leading-relaxed m-0 font-medium text-sm">
+                <p className="mt-4 text-slate-600 border-t border-slate-200 pt-4 leading-relaxed m-0 font-medium text-sm">
                   {faq.a}
                 </p>
               </details>
             ))}
           </div>
 
-          <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+          {/* RECURSOS */}
+          <section id="recursos" className="not-prose mt-16 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
             <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
-            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
-              <li><a href="https://react.dev/blog/2024/12/05/react-19" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">React v19 Release Notes – Documentación Oficial</a></li>
-              <li><a href="https://react.dev/reference/rsc/server-components" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">React Server Components Reference (react.dev)</a></li>
-              <li><a href="https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Next.js Docs – Server Actions, Seguridad y Mutaciones</a></li>
-              <li><a href="https://react.dev/learn/react-compiler" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">React Compiler – Guía de Adopción y Reglas de Pureza</a></li>
+            <ul className="space-y-2.5 text-sm text-slate-700 list-disc pl-5 mb-6">
+              <li><a href="https://es.react.dev/learn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">Aprende React — Documentación Oficial en Español <ExternalLink className="w-3.5 h-3.5" /></a></li>
+              <li><a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">Next.js App Router Documentation <ExternalLink className="w-3.5 h-3.5" /></a></li>
+              <li><a href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-indigo-600 hover:underline font-medium">Vite — Entorno de desarrollo moderno <ExternalLink className="w-3.5 h-3.5" /></a></li>
             </ul>
-            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs font-bold text-slate-600">Inspecciona respuestas de API y payloads RSC/JSON en segundos:</span>
-              <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
-                Formateador y Validador JSON Online
+            <div className="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-bold text-slate-700">¿Inspeccionando payloads JSON de tus componentes fetch?</span>
+              <Link href="/herramientas/formateador-json" className="inline-flex items-center justify-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition shrink-0">
+                Formateador y Validador JSON
               </Link>
             </div>
           </section>
@@ -458,17 +1600,20 @@ async function PanelRapido({ userId }) {
           <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
           <RelatedGuides currentSlug="react-19-rsc" />
 
-          <div className="bg-indigo-600 rounded-[40px] p-10 md:p-16 mt-20 text-white relative shadow-2xl overflow-hidden">
+          <div className="bg-indigo-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">
             <div className="relative z-10 text-center md:text-left">
-              <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-6 !text-white leading-tight">
-                Lleva este modelo mental a TypeScript y JavaScript moderno
+              <h2 className="text-3xl md:text-4xl font-black font-outfit mt-0 mb-5 !text-white leading-tight">
+                Completa tu Stack Web con JavaScript y TypeScript
               </h2>
-              <p className="text-indigo-50 text-lg leading-relaxed mb-10 font-medium max-w-2xl">
-                Complementa React 19 con tipado contractual estricto, validación con Zod y fundamentos sólidos del navegador.
+              <p className="text-indigo-50 text-base md:text-lg leading-relaxed mb-8 font-medium max-w-2xl">
+                Refuerza las bases del navegador con JavaScript desde cero o añade tipado seguro a tus componentes con TypeScript.
               </p>
-              <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                <Link href="/guias" className="no-underline bg-white text-indigo-600 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-xl flex items-center gap-3">
-                  Explorar Catálogo <ArrowRight className="w-5 h-5" />
+              <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                <Link href="/guias/javascript-es2026" className="no-underline bg-white text-indigo-700 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-50 transition-all shadow-lg flex items-center gap-2">
+                  JavaScript desde Cero <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/guias/typescript-maestro" className="no-underline bg-indigo-700 text-white border border-indigo-400/50 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-800 transition-all shadow-lg flex items-center gap-2">
+                  TypeScript desde Cero <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

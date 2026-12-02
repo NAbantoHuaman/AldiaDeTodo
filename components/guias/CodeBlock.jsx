@@ -9,14 +9,25 @@ const KEYWORDS = new Set([
   'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'match', 'case',
   'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with',
   'yield', 'const', 'let', 'var', 'function', 'export', 'default', 'new',
-  'SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER', 'LEFT', 'GROUP', 'BY', 'ORDER',
-  'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE', 'TABLE'
+  'interface', 'type', 'enum', 'implements', 'extends', 'readonly', 'public',
+  'private', 'protected', 'typeof', 'keyof', 'switch', 'throw', 'catch', 'null',
+  'undefined', 'true', 'false', 'of', 'satisfies', 'unknown', 'never', 'void',
+  'SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'OUTER', 'GROUP',
+  'BY', 'ORDER', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE',
+  'TABLE', 'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES', 'NOT', 'NULL', 'AS', 'ON',
+  'HAVING', 'LIMIT', 'OFFSET', 'DISTINCT', 'INDEX', 'BEGIN', 'COMMIT', 'ROLLBACK',
+  'CASE', 'WHEN', 'THEN', 'END', 'DESC', 'ASC', 'WITH', 'VIEW', 'EXPLAIN',
+  'BETWEEN', 'LIKE', 'AND', 'OR', 'IN', 'IS', 'OVER', 'PARTITION'
 ]);
 
 const BUILTINS = new Set([
   'print', 'len', 'type', 'range', 'input', 'int', 'str', 'float', 'bool',
   'list', 'dict', 'set', 'tuple', 'open', 'enumerate', 'zip', 'sum', 'min',
-  'max', 'round', 'sorted', 'isinstance', 'abs', 'any', 'all', 'console', 'log'
+  'max', 'round', 'sorted', 'isinstance', 'abs', 'any', 'all', 'console', 'log',
+  'useState', 'useEffect', 'useMemo', 'useRef', 'useContext', 'fetch', 'document',
+  'window', 'JSON', 'Array', 'Object', 'Promise', 'Map', 'Set', 'Math', 'Date',
+  'Number', 'String', 'Boolean', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'COALESCE',
+  'ROW_NUMBER', 'RANK', 'INT', 'VARCHAR', 'DECIMAL', 'DATE', 'BOOLEAN', 'SERIAL'
 ]);
 
 // Single-pass tokenizer returning React spans (no dangerouslySetInnerHTML)
@@ -24,7 +35,7 @@ function tokenizeLine(line, language) {
   const isShell = language === 'bash' || language === 'shell' || language === 'terminal';
   const tokenRegex = isShell
     ? /(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b)/g
-    : /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*|\/\/[^\n]*|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+    : /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|--[^\n]*|#[^\n]*|\/\/[^\n]*|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
 
   const nodes = [];
   let lastIndex = 0;
@@ -38,11 +49,12 @@ function tokenizeLine(line, language) {
     const token = match[0];
     let cls = null;
 
-    if (token.startsWith('#') || token.startsWith('//')) {
+    if (token.startsWith('#') || token.startsWith('//') || token.startsWith('--')) {
       cls = 'text-slate-400 italic';
     } else if (
       token.startsWith('"') ||
       token.startsWith("'") ||
+      token.startsWith('`') ||
       token.startsWith('"""') ||
       token.startsWith("'''")
     ) {

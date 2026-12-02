@@ -9,6 +9,10 @@ const ACCENT_MAP = {
     badgeDone: 'bg-emerald-500 text-white border-emerald-500',
     badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
     levelTag: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    labelAccent: 'text-emerald-400',
+    doneCard: 'bg-emerald-950/35 border-emerald-500/40 hover:border-emerald-400',
+    arrowHover: 'group-hover:text-emerald-400',
+    pillHover: 'hover:border-emerald-500/50',
     btnActive: 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600',
     btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
     boxBorder: 'border-emerald-200 bg-emerald-50/70',
@@ -19,6 +23,10 @@ const ACCENT_MAP = {
     badgeDone: 'bg-indigo-500 text-white border-indigo-500',
     badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
     levelTag: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+    labelAccent: 'text-indigo-400',
+    doneCard: 'bg-indigo-950/35 border-indigo-500/40 hover:border-indigo-400',
+    arrowHover: 'group-hover:text-indigo-400',
+    pillHover: 'hover:border-indigo-500/50',
     btnActive: 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600',
     btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
     boxBorder: 'border-indigo-200 bg-indigo-50/70',
@@ -26,13 +34,73 @@ const ACCENT_MAP = {
   },
   amber: {
     bar: 'bg-amber-500',
-    badgeDone: 'bg-amber-500 text-white border-amber-500',
+    badgeDone: 'bg-amber-500 text-slate-950 border-amber-500',
     badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
     levelTag: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    labelAccent: 'text-amber-400',
+    doneCard: 'bg-amber-950/35 border-amber-500/40 hover:border-amber-400',
+    arrowHover: 'group-hover:text-amber-400',
+    pillHover: 'hover:border-amber-500/50',
     btnActive: 'bg-amber-600 hover:bg-amber-700 text-white border-amber-600',
     btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
     boxBorder: 'border-amber-200 bg-amber-50/70',
     boxIcon: 'text-amber-600',
+  },
+  blue: {
+    bar: 'bg-blue-500',
+    badgeDone: 'bg-blue-500 text-white border-blue-500',
+    badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
+    levelTag: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+    labelAccent: 'text-blue-400',
+    doneCard: 'bg-blue-950/35 border-blue-500/40 hover:border-blue-400',
+    arrowHover: 'group-hover:text-blue-400',
+    pillHover: 'hover:border-blue-500/50',
+    btnActive: 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600',
+    btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
+    boxBorder: 'border-blue-200 bg-blue-50/70',
+    boxIcon: 'text-blue-600',
+  },
+  violet: {
+    bar: 'bg-violet-500',
+    badgeDone: 'bg-violet-500 text-white border-violet-500',
+    badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
+    levelTag: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+    labelAccent: 'text-violet-400',
+    doneCard: 'bg-violet-950/35 border-violet-500/40 hover:border-violet-400',
+    arrowHover: 'group-hover:text-violet-400',
+    pillHover: 'hover:border-violet-500/50',
+    btnActive: 'bg-violet-600 hover:bg-violet-700 text-white border-violet-600',
+    btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
+    boxBorder: 'border-violet-200 bg-violet-50/70',
+    boxIcon: 'text-violet-600',
+  },
+  teal: {
+    bar: 'bg-teal-500',
+    badgeDone: 'bg-teal-500 text-white border-teal-500',
+    badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
+    levelTag: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+    labelAccent: 'text-teal-400',
+    doneCard: 'bg-teal-950/35 border-teal-500/40 hover:border-teal-400',
+    arrowHover: 'group-hover:text-teal-400',
+    pillHover: 'hover:border-teal-500/50',
+    btnActive: 'bg-teal-600 hover:bg-teal-700 text-white border-teal-600',
+    btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
+    boxBorder: 'border-teal-200 bg-teal-50/70',
+    boxIcon: 'text-teal-600',
+  },
+  orange: {
+    bar: 'bg-orange-500',
+    badgeDone: 'bg-orange-500 text-white border-orange-500',
+    badgePending: 'bg-slate-800 text-slate-300 border-slate-700',
+    levelTag: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+    labelAccent: 'text-orange-400',
+    doneCard: 'bg-orange-950/35 border-orange-500/40 hover:border-orange-400',
+    arrowHover: 'group-hover:text-orange-400',
+    pillHover: 'hover:border-orange-500/50',
+    btnActive: 'bg-orange-600 hover:bg-orange-700 text-white border-orange-600',
+    btnIdle: 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900',
+    boxBorder: 'border-orange-200 bg-orange-50/70',
+    boxIcon: 'text-orange-600',
   },
 };
 
@@ -113,7 +181,7 @@ export function GuideProgressIndex({
         {/* Header + Progress Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">
+            <span className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2 ${theme.labelAccent}`}>
               <Layers className="w-4 h-4" /> Ruta de Aprendizaje Progresiva
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white font-outfit tracking-tight">
@@ -124,7 +192,7 @@ export function GuideProgressIndex({
           <div className="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 min-w-[230px]">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-300 mb-1.5">
               <span>Progreso: {completedCount} de {totalChapters}</span>
-              <span className="text-emerald-400 font-bold">{pct}%</span>
+              <span className={`font-bold ${theme.labelAccent}`}>{pct}%</span>
             </div>
             <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
               <div
@@ -169,7 +237,7 @@ export function GuideProgressIndex({
                       href={ch.href}
                       className={`group flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${
                         isDone
-                          ? 'bg-emerald-950/35 border-emerald-500/40 hover:border-emerald-400'
+                          ? theme.doneCard
                           : 'bg-slate-900/90 border-slate-800 hover:border-slate-600 hover:bg-slate-900'
                       }`}
                     >
@@ -188,7 +256,7 @@ export function GuideProgressIndex({
                           {ch.label}
                         </span>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className={`w-4 h-4 text-slate-500 ${theme.arrowHover} group-hover:translate-x-0.5 transition-all shrink-0`} />
                     </a>
                   );
                 })}
@@ -200,16 +268,16 @@ export function GuideProgressIndex({
         {/* Extra Quick Anchors */}
         <div className="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center gap-3 text-xs font-semibold">
           <span className="text-slate-400 uppercase tracking-wider">Además incluye:</span>
-          <a href="#proyectos" className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors">
+          <a href="#proyectos" className={`px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 ${theme.pillHover} hover:text-white transition-colors`}>
             6 Proyectos Prácticos
           </a>
-          <a href="#glosario" className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors">
+          <a href="#glosario" className={`px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 ${theme.pillHover} hover:text-white transition-colors`}>
             Glosario Interactivo
           </a>
-          <a href="#faq" className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors">
+          <a href="#faq" className={`px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 ${theme.pillHover} hover:text-white transition-colors`}>
             Preguntas Frecuentes
           </a>
-          <a href="#recursos" className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors">
+          <a href="#recursos" className={`px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 ${theme.pillHover} hover:text-white transition-colors`}>
             Recursos Oficiales
           </a>
         </div>
