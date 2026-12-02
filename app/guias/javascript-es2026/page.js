@@ -1,340 +1,438 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Code, ChevronLeft, BookOpen, CheckCircle, Lightbulb, Zap, Box, Cpu, Globe, Infinity, HelpCircle, ArrowRight, Boxes, Terminal, History, Activity, Compass, Scale, ShieldCheck, Database, Footprints, Wind, Trophy } from 'lucide-react';
+import {
+  Zap, ChevronLeft, BookOpen, CheckCircle, AlertTriangle, Code, Cpu, ShieldCheck,
+  HelpCircle, ArrowRight, Terminal, Layers, Activity, Lock, Globe
+} from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
 
 export const metadata = {
- title: "JavaScript Maestro: El Manual del Runtime Universal (ES2026+)",
- description: "La exploración profunda sobre JavaScript moderno. Del motor V8 a los Signals nativos y WebAssembly 2.0. Más de Guía práctica completa. de ingeniería pura.",
- openGraph: {
- title: "JavaScript Maestro: El Manual del Runtime Universal (ES2026+)",
- description: "No es solo un lenguaje; es el sistema operativo de la web. Domina JavaScript al nivel de los arquitectos de Silicon Valley.",
- url: "https://aldiadetodo.com/guias/javascript-es2026",
- type: "article",
- images: [{ url: '/images/guias/javascript.png' }]
- },
- alternates: { canonical: '/guias/javascript-es2026' },
+  title: "JavaScript Moderno (ES2025/ES2026): V8, Temporal API, Seguridad y Runtimes",
+  description: "Guía práctica en 12 capítulos sobre JavaScript moderno: motor V8 y Event Loop, Temporal API, propuestas TC39 (Signals, Pipeline, Pattern Matching), memoria, Workers, WebAssembly, seguridad y Node.js vs Bun.",
+  openGraph: {
+    title: "JavaScript Moderno (ES2025/ES2026): V8, Temporal API, Seguridad y Runtimes",
+    description: "Comprende cómo funciona JavaScript bajo el capó, qué APIs ya son estándar estable y qué propuestas siguen en evolución en TC39.",
+    url: "https://aldiadetodo.com/guias/javascript-es2026",
+    type: "article",
+    images: [{ url: '/images/guias/javascript.png' }]
+  },
+  alternates: { canonical: '/guias/javascript-es2026' },
 };
 
 export default function GuiaJSModerno() {
- const jsonLd = {
- '@context': 'https://schema.org', '@type': 'Article',
- headline: 'JavaScript Maestro: El Manual del Runtime Universal (ES2026+)',
- description: 'Guía completa sobre JavaScript moderno, motores V8, reactividad nativa, WebAssembly y arquitectura de sistemas de software.',
- author: { '@type': 'Person', name: 'Nestor Abanto Huaman' },
- publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
- datePublished: '2026-04-04', dateModified: '2026-12-01',
- mainEntityOfPage: 'https://aldiadetodo.com/guias/javascript-es2026',
- };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'JavaScript Moderno (ES2025/ES2026): V8, Temporal API, Seguridad y Runtimes',
+    description: 'Manual técnico de JavaScript moderno en 12 capítulos sobre V8, reactividad, Temporal API, estado real de propuestas TC39, gestión de memoria, WebAssembly, Workers, seguridad XSS/CSP y WebGPU.',
+    author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
+    publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
+    datePublished: '2026-03-27',
+    dateModified: '2026-12-01',
+    mainEntityOfPage: 'https://aldiadetodo.com/guias/javascript-es2026',
+  };
 
- return (
- <article className="min-h-screen bg-white font-inter text-slate-900">
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+  const chapters = [
+    { id: "01", label: "Motor V8 y Event Loop", href: "#v8" },
+    { id: "02", label: "Signals y Reactividad", href: "#signals" },
+    { id: "03", label: "Temporal API sin Errores", href: "#temporal" },
+    { id: "04", label: "Composición y Pipeline |>", href: "#pipeline" },
+    { id: "05", label: "Pattern Matching e Inmutabilidad", href: "#logic" },
+    { id: "06", label: "Memoria, GC y WeakRefs", href: "#memory" },
+    { id: "07", label: "WebAssembly y JSPI", href: "#wasm" },
+    { id: "08", label: "Web Workers y SharedArray", href: "#threads" },
+    { id: "09", label: "Runtimes: Node.js, Bun, Deno", href: "#ecosystem" },
+    { id: "10", label: "Seguridad: XSS, CSP & Prototype", href: "#security" },
+    { id: "11", label: "WebGPU y Cómputo Paralelo", href: "#webgpu" },
+    { id: "12", label: "Criterio Full-Stack JS", href: "#manifesto" },
+  ];
 
- {/* Hero Header */}
- <div className="bg-gradient-to-b from-yellow-50 to-white py-24 border-b border-yellow-100">
- <div className="container mx-auto px-4 max-w-5xl text-center">
- <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-yellow-700 hover:text-yellow-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-yellow-100">
- <ChevronLeft className="w-4 h-4" /> Todas las Guías
- </Link>
- <div className="flex justify-center items-center gap-3 mb-10">
- <div className="w-20 h-20 bg-yellow-400 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-yellow-200 -rotate-3 border-4 border-white">
- <Zap className="w-10 h-10 text-slate-900" />
- </div>
- </div>
- <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
- JavaScript <span className="text-yellow-600 text-glow">Maestro</span>: Runtime 2026
- </h1>
- <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Terminal className="w-4 h-4 text-yellow-500" /> V8 Engineering</span>
- 
- <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-yellow-500" /> A Fondo</span>
- </div>
- </div>
- </div>
+  const faqs = [
+    {
+      q: "¿Qué propuestas de esta guía ya funcionan de forma nativa sin Babel ni polyfills?",
+      a: "Iterator Helpers, Set methods nuevos (union, intersection), structuredClone y Web Workers llevan soporte amplio en navegadores y runtimes actuales. Temporal está en despliegue progresivo en motores modernos, mientras que Signals, Pipeline Operator y Pattern Matching siguen en el proceso TC39 y hoy se consumen vía librerías o sintaxis estándar equivalente."
+    },
+    {
+      q: "¿Por qué Temporal resuelve problemas históricos del objeto Date?",
+      a: "Date es mutable, mezcla fecha civil con instante UTC, usa meses indexados desde 0 (enero es 0) y carece de soporte robusto para zonas horarias IANA. Temporal separa explícitamente instantes exactos (Instant), fechas sin hora (PlainDate) y horas ligadas a una zona horaria real (ZonedDateTime)."
+    },
+    {
+      q: "¿Qué causa que la interfaz web se congele aunque el código use async/await?",
+      a: "async/await no mueve trabajo de CPU a otro hilo; solo pausa la función en microtasks. Si ejecutas un parseo enorme de JSON o un bucle pesado en el hilo principal, bloqueas el Event Loop y el navegador no puede pintar frames a 60 FPS."
+    },
+    {
+      q: "¿Cómo elijo entre Node.js, Bun y Deno en un proyecto nuevo?",
+      a: "Node.js (v22/v24 LTS) sigue siendo la apuesta más predecible por compatibilidad con librerías nativas y soporte en la nube. Bun destaca por velocidad de arranque, test runner integrado y ejecución directa de TypeScript; Deno aporta un modelo explícito de permisos y librería estándar curada."
+    },
+    {
+      q: "¿Por qué innerHTML sigue siendo una vulnerabilidad frecuente en JavaScript?",
+      a: "Insertar cadenas recibidas del usuario o de APIs externas en innerHTML permite ejecutar scripts arbitrarios (XSS). Usa textContent para texto plano, o sanitizadores probados junto a una Content Security Policy (CSP) estricta y Trusted Types cuando necesites renderizar HTML enriquecido."
+    }
+  ];
 
- <div className="container mx-auto px-4 max-w-4xl py-16">
- <Breadcrumbs title="JavaScript ES2026+: Ecosistema" />
- <div className="prose prose-lg prose-slate max-w-none">
- <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
- <Image src="/images/guias/javascript.png" alt="JavaScript ES2026+: Ecosistema" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
- </div>
- <p className="text-xl text-slate-600 leading-relaxed mb-12 font-medium italic border-l-4 border-yellow-500 pl-8 bg-yellow-50 py-8 rounded-r-3xl pr-6">
- &quot;JavaScript ha dejado de ser el lenguaje con el que se hacían animaciones sencillas para convertirse en el runtime universal sobre el cual corre la civilización digital moderna. En 2026, dominar JS no es conocer su sintaxis; es entender cómo el motor V8 optimiza tu código en tiempo real, cómo los Signals nativos eliminan la necesidad de comparaciones de estado innecesarias y cómo el lenguaje se fusiona con el metal a través de WebAssembly.&quot;
- </p>
+  return (
+    <article className="min-h-screen bg-white font-inter text-slate-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
- <p className="mb-12 font-medium text-slate-700">
- Estamos aquí para profundizar en la arquitectura, la eficiencia y el futuro del lenguaje. A continuación, vamos a desglosar las especificaciones de ES2026+, desde los internals del motor V8 hasta la gestión de memoria avanzada con WeakRefs, el auge de la programación asincrónica determinista y la integración de IA local mediante WebGPU. Este es el mapa para navegar el océano de JavaScript profesional.
- </p>
+      {/* Hero Header */}
+      <div className="bg-gradient-to-b from-yellow-50 to-white py-24 border-b border-yellow-100">
+        <div className="container mx-auto px-4 max-w-5xl text-center">
+          <Link href="/guias" className="no-underline inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-700 hover:text-amber-900 mb-10 transition-colors bg-white px-5 py-2.5 rounded-full shadow-sm border border-amber-100">
+            <ChevronLeft className="w-4 h-4" /> Todas las Guías
+          </Link>
+          <div className="flex justify-center items-center gap-3 mb-10">
+            <div className="w-20 h-20 bg-amber-500 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-amber-200 rotate-3 border-4 border-white">
+              <Zap className="w-10 h-10 text-white" />
+            </div>
+          </div>
+          <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tight leading-[1.05] font-outfit mb-8">
+            JavaScript <span className="text-amber-600">Moderno</span>: Runtime &amp; Estándar
+          </h1>
+          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-500 font-medium">
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Code className="w-4 h-4 text-amber-500" /> Guía Web &amp; Runtime (12 capítulos)</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-100 px-4 py-2 rounded-xl text-slate-900"><Zap className="w-4 h-4 text-amber-500" /> Actualizada 2026</span>
+          </div>
+        </div>
+      </div>
 
- <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
- <div className="absolute top-0 right-0 w-80 h-80 bg-yellow-400/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
- <h2 className="text-2xl font-black !text-white mb-8 flex items-center gap-3 mt-0 relative z-10">
- <BookOpen className="w-6 h-6 text-yellow-400" /> Currículo de la Excelencia JavaScript
- </h2>
- <nav className="relative z-10">
- <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
- {[
- { id: "01", label: "V8 Internals: JIT & Ignition", href: "#v8" },
- { id: "02", label: "Signals: Reactividad de Élite", href: "#signals" },
- { id: "03", label: "Temporal API: Adiós al Caos", href: "#temporal" },
- { id: "04", label: "Pipeline Operator: Flujo Puro", href: "#pipeline" },
- { id: "05", label: "Pattern Matching & Tuples", href: "#logic" },
- { id: "06", label: "Gestión de Memoria y GC", href: "#memory" },
- { id: "07", label: "WebAssembly 2.0 & JSPI", href: "#wasm" },
- { id: "08", label: "Threads, Workers y Shared Array", href: "#threads" },
- { id: "09", label: "Ecosistema: Bun vs Node 24+", href: "#ecosystem" },
- { id: "10", label: "Seguridad y Sandboxing", href: "#security" },
- { id: "11", label: "WebGPU y Cómputo Paralelo", href: "#webgpu" },
- { id: "12", label: "El Manifiesto del Fullstack", href: "#manifesto" },
- ].map((item) => (
- <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-yellow-500/30">
- <span className="w-8 h-8 rounded-lg bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-xs font-black">{item.id}</span>
- <span className="text-slate-200 font-bold group-hover:text-yellow-400 transition-colors uppercase tracking-tight text-[10px]">{item.label}</span>
- </a>
- ))}
- </div>
- </nav>
- </div>
+      <div className="container mx-auto px-4 max-w-4xl py-16">
+        <Breadcrumbs title="JavaScript ES2026+: Ecosistema" />
+        <div className="prose prose-lg prose-slate max-w-none">
+          <div className="not-prose mb-10 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+            <Image src="/images/guias/javascript.png" alt="JavaScript Moderno" width={1200} height={630} priority className="w-full h-auto object-cover max-h-[440px]" />
+          </div>
 
- <h2 id="v8" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Cpu className="w-8 h-8 text-yellow-600" /> 1. V8 Internals: El Corazón Mecánico
- </h2>
- <p>
- Entender JavaScript a nivel senior requiere entender el motor V8. JavaScript no es solo un lenguaje "interpretado". Cuando ejecutas un script, el intérprete <strong>Ignition</strong> lo convierte en bytecode. Si una función se ejecuta muchas veces, el compilador <strong>TurboFan</strong> toma ese bytecode y lo convierte directamente en lenguaje de máquina altamente optimizado.
- </p>
- <p>
- Este proceso se llama JIT (Just-In-Time) compilation. Para ayudar a V8, debes escribir código "monomórfico". Si pasas objetos con la misma estructura a una función, V8 usará <strong>Hidden Classes</strong> para acceder a las propiedades con la misma velocidad que en C. Si cambias la estructura de los objetos al azar, forzarás a V8 a "optimizar y desoptimizar" constantemente, destruyendo el rendimiento de tu aplicación.
- </p>
+          <p className="text-xl text-slate-600 leading-relaxed mb-10 font-medium italic border-l-4 border-amber-500 pl-8 bg-amber-50 py-8 rounded-r-3xl pr-6">
+            Dominar JavaScript moderno consiste en distinguir qué ocurre en el Event Loop, qué APIs ya están listas en producción y dónde están los riesgos reales de memoria y seguridad del lenguaje más ubicuo de la web.
+          </p>
 
- <h2 id="signals" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Activity className="w-8 h-8 text-yellow-600" /> 2. Signals Nativos: La Revolución Reactiva
- </h2>
- <p>
- En 2026, el estándar TC39 ha integrado los <strong>Signals</strong> directamente en el lenguaje. Los Signals permiten una reactividad de "grano fino" (fine-grained). A diferencia del Virtual DOM de hace una década, que comparaba árboles enteros de componentes para saber qué cambió, los Signals crean un grafo de dependencias interno.
- </p>
- <p>
- Cuando un valor cambia, solo los nodos del DOM que dependen de ese valor específico se actualizan. Es una optimización quirúrgica. 
- </p>
- <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-indigo-300 leading-relaxed">
- <pre>
- {`// Ejemplo de Señal Natural en ES2026
-const count = new Signal.State(0);
-const doubled = new Signal.Computed(() => count.get() * 2);
+          <p className="mb-12 font-medium text-slate-700">
+            Alrededor de JavaScript circula mucha confusión sobre propuestas de TC39 que aún no forman parte del estándar final frente a mejoras que ya podemos usar hoy sin compiladores adicionales. En estos 12 capítulos combinamos arquitectura de ejecución (V8, microtasks, Garbage Collector, Web Workers), estado honesto del estándar, seguridad defensiva del navegador y criterios para elegir runtime en el servidor.
+          </p>
 
-// Los observadores se activan automáticamente
-Signal.sub(() => {
- console.log(\`Contador: \${count.get()}, Doble: \${doubled.get()}\`);
+          <div className="not-prose bg-slate-950 rounded-[40px] p-10 mb-20 border border-slate-800 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
+            <h2 className="text-2xl font-black !text-white mb-8 flex items-center gap-3 mt-0 relative z-10">
+              <BookOpen className="w-6 h-6 text-amber-400" /> Currículo de JavaScript Moderno (12 Capítulos)
+            </h2>
+            <nav className="relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {chapters.map((item) => (
+                  <a key={item.id} href={item.href} className="flex items-center gap-3 p-4 rounded-2xl hover:bg-white/5 transition-all group no-underline border border-transparent hover:border-amber-500/30">
+                    <span className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-black">{item.id}</span>
+                    <span className="text-slate-200 font-bold group-hover:text-amber-400 transition-colors uppercase tracking-tight text-[10px]">{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </div>
+
+          <h2 id="v8" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Cpu className="w-8 h-8 text-amber-600" /> 1. Motor V8, Hidden Classes y Event Loop
+          </h2>
+          <p>
+            Motores modernos como V8 (Chrome, Node.js, Deno) o JavaScriptCore (Safari, Bun) arrancan interpretando bytecode con baja latencia y promueven funciones frecuentes al compilador optimizador (como Maglev/TurboFan). Para optimizar accesos a propiedades en objetos dinámicos, el motor construye formas internas (<strong>Hidden Classes / Shapes</strong>): crear todas las propiedades en el mismo orden desde el constructor hace que los accesos sean monomórficos y mucho más rápidos que mutar la forma del objeto añadiendo claves tarde.
+          </p>
+          <p>
+            Respecto a la asincronía, recuerda la prioridad del Event Loop: al vaciarse la pila síncrona, se drenan primero <strong>todas</strong> las microtasks pendientes (promesas resueltas con <code>.then</code> / <code>await</code>) antes de ceder turno al renderizado de pantalla o al siguiente <code>setTimeout</code>.
+          </p>
+
+          <h2 id="signals" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Activity className="w-8 h-8 text-amber-600" /> 2. Signals y Reactividad Granular
+          </h2>
+          <p>
+            Frameworks como Solid, Preact, Angular, Vue y Svelte popularizaron la reactividad basada en grafo fino de dependencias: cuando cambia un valor observado, solo se recalculan las computaciones y nodos DOM que lo leyeron directamente, sin reevaluar árboles enteros. La propuesta TC39 de <strong>Signals</strong> (Stage 1) busca estandarizar la primitiva base bajo frameworks para mejorar interoperabilidad sin forzar un único modelo de UI.
+          </p>
+          <p>
+            Su ventaja arquitectónica frente a suscripciones manuales o listas de dependencias como <code>[a, b]</code> en efectos es el <strong>seguimiento automático en tiempo de lectura</strong>: si una condición deja de leer cierta propiedad, el sistema de Signals deja de notificar ese cálculo derivado sin que el programador mantenga arrays manuales ni sufra referencias obsoletas.
+          </p>
+
+          <h2 id="temporal" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Zap className="w-8 h-8 text-amber-600" /> 3. Temporal API: Fechas y Zonas Horarias sin Sorpresas
+          </h2>
+          <p>
+            <code>Date</code> acumuló errores históricos desde 1995: mutabilidad silenciosa, parsing inconsistente entre navegadores y falta de aritmética segura entre cambios de horario de verano (DST). La API <code>Temporal</code> (Stage 3 en despliegue progresivo en navegadores y usable vía polyfill oficial <code>@js-temporal/polyfill</code> donde falte) introduce objetos inmutables específicos para cada necesidad.
+          </p>
+          <pre><code>{`// ❌ Mal: mutar Date directamente altera la referencia y complica zonas horarias
+const hoy = new Date('2026-03-01');
+hoy.setMonth(hoy.getMonth() + 1); // Mutación in-place
+
+// ✅ Bien: Temporal inmutable con zona horaria IANA explícita
+const citaLima = Temporal.ZonedDateTime.from({
+  year: 2026,
+  month: 12,
+  day: 1,
+  hour: 10,
+  timeZone: 'America/Lima',
 });
+const recordatorio = citaLima.subtract({ hours: 2 });
+console.log(recordatorio.toString());`}</code></pre>
 
-count.set(10); // Dispara solo la computación necesaria`}
- </pre>
- </div>
+          <div className="overflow-x-auto my-8">
+            <table>
+              <thead>
+                <tr>
+                  <th>Propuesta / API</th>
+                  <th>Estado TC39 real</th>
+                  <th>Cómo aplicarlo hoy en producción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Temporal</code> API</td>
+                  <td>Stage 3 (implementación progresiva en motores)</td>
+                  <td>Detección de soporte nativo o <code>@js-temporal/polyfill</code></td>
+                </tr>
+                <tr>
+                  <td><code>Signals</code></td>
+                  <td>Stage 1 (propuesta en diseño)</td>
+                  <td>Reactividad nativa de tu framework (Angular, Solid, Preact Signals)</td>
+                </tr>
+                <tr>
+                  <td>Pipeline Operator (<code>|&gt;</code>)</td>
+                  <td>Stage 2</td>
+                  <td>Funciones compuestas legibles o utilidades <code>pipe()</code> tipadas</td>
+                </tr>
+                <tr>
+                  <td>Pattern Matching</td>
+                  <td>Stage 1</td>
+                  <td><code>switch</code> sobre uniones discriminadas en TypeScript o <code>ts-pattern</code></td>
+                </tr>
+                <tr>
+                  <td>Records &amp; Tuples</td>
+                  <td>Retirada (reemplazada por exploración de Composites)</td>
+                  <td>Inmutabilidad con <code>Object.freeze</code> o librerías dedicadas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
- <h2 id="temporal" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <History className="w-8 h-8 text-yellow-600" /> 3. Temporal API: Adiós al Caos de Date
- </h2>
- <p>
- El objeto <code>Date</code> original de JavaScript fue uno de los errores de diseño más grandes del lenguaje (copiado apresuradamente de Java). Era mutable y confuso. La <strong>Temporal API</strong> es la solución inmutable y robusta de 2026. 
- </p>
- <p>
- Permite manejar zonas horarias, calendarios no gregorianos y aritmética de fechas sin la necesidad de librerías externas como Moment.js. <code>Temporal</code> separa claramente entre instantes absolutos (<code>ZonedDateTime</code>) y tiempos locales de pared (<code>PlainDate</code>), evitando los clásicos errores de "un día de diferencia" al cruzar meridianos.
- </p>
+          <h2 id="pipeline" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Layers className="w-8 h-8 text-amber-600" /> 4. Composición Funcional y Pipeline Operator
+          </h2>
+          <p>
+            Anidar llamadas de funciones de dentro hacia afuera (<code>formatear(validar(limpiar(x)))</code>) dificulta la lectura de flujos de transformación. Aunque el operador <code>|&gt;</code> continúa en Stage 2 del comité TC39, puedes aplicar exactamente la misma claridad hoy mediante una función auxiliar pequeña de tubería o encadenamiento limpio sobre iteradores estándar.
+          </p>
+          <p>
+            Cuando el flujo involucra pasos asíncronos (<code>async</code>), una tubería secuencial simple con <code>for (const paso of pasos)</code> permite manejar errores con un único <code>try/catch</code> y propagar una señal <code>AbortSignal</code> para cancelar toda la cadena si el usuario navega fuera de la vista.
+          </p>
+          <pre><code>{`// Helper simple sin sintaxis experimental para encadenar transformaciones puras
+const pipe = (valorInicial, ...pasos) => pasos.reduce((acc, fn) => fn(acc), valorInicial);
 
- <h2 id="pipeline" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Infinity className="w-8 h-8 text-yellow-600" /> 4. Pipeline Operator: El Flujo de Datos Puro
- </h2>
- <p>
- El operador Pipeline (<code>|&gt;</code>) ha cambiado la forma en que escribimos transformaciones de datos. Nos permite pasar de un anidamiento confuso de funciones a una estructura lineal y legible. 
- </p>
- <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-yellow-500 leading-relaxed">
- <pre>
- {`// Antes: f(g(h(data))) - Confuso
-// Ahora: Código legible de izquierda a derecha
-const result = rawData
- |> cleanData
- |> translateKeys
- |> validateSchema
- |> encryptSensitiveFields;`}
- </pre>
- </div>
- <p>
- Esta sintaxis fomenta la creación de pequeñas funciones puras y reutilizables, alineándose perfectamente con los principios de la programación funcional moderna y facilitando enormemente el testing unitario de cada paso de la transformación.
- </p>
+const normalizarSlug = (texto) =>
+  pipe(
+    texto,
+    (s) => s.trim().toLowerCase(),
+    (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+    (s) => s.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  );`}</code></pre>
 
- <h2 id="logic" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Scale className="w-8 h-8 text-yellow-600" /> 5. Pattern Matching: Más allá del Switch
- </h2>
- <p>
- El <strong>Pattern Matching</strong> es la joya de la corona de las actualizaciones lógicas. Nos permite desestructurar y comparar formas de datos complejas de un solo vistazo. Ya no necesitamos largas cadenas de <code>if-else</code> o <code>switch</code> mediocres.
- </p>
- <div className="not-prose bg-slate-900 rounded-3xl p-6 my-8 overflow-x-auto border border-slate-800 shadow-xl text-sm font-mono text-emerald-400 leading-relaxed">
- <pre>
- {`// Pattern Matching en ES2026
-match (response) {
- when { status: 200, body: { data } } -> render(data),
- when { status: 404 } -> showError("No encontrado"),
- when { status: 500, error: { message } } -> logAndRetry(message),
- else -> handleUnknown()
-}`}
- </pre>
- </div>
+          <h2 id="logic" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Code className="w-8 h-8 text-amber-600" /> 5. Pattern Matching y Comparación Estructural Segura
+          </h2>
+          <p>
+            En lógica compleja de respuestas HTTP o máquinas de estados, los encadenamientos largos de <code>if/else</code> olvidan ramas con facilidad. Mientras la propuesta de Pattern Matching en JS madura, combinar un objeto de despacho por clave o un <code>switch</code> estructurado sobre propiedades discriminantes mantiene la lógica plana y auditable, junto a <code>structuredClone()</code> para copias profundas seguras sin perder fechas ni mapas.
+          </p>
+          <pre><code>{`const HANDLERS_ESTADO = {
+  200: (res) => res.json(),
+  404: () => null,
+  429: () => { throw new Error('Límite de tasa alcanzado'); },
+};
 
- <h2 id="memory" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Boxes className="w-8 h-8 text-yellow-600" /> 6. Gestión de Memoria: El Silencio del Garbage Collector
- </h2>
- <p>
- En aplicaciones que manejan millones de objetos (como navegadores de mapas o editores de video), la gestión de memoria es el cuello de botella. Las <strong>WeakRefs</strong> y el <strong>FinalizationRegistry</strong> permiten crear cachés persistentes que no impiden que el recolector de basura (GC) limpie los objetos si son la última referencia. 
- </p>
- <p>
- Esto permite construir aplicaciones que consumen mucha menos memoria, ya que los objetos "pesados" se liberan automáticamente cuando el sistema siente presión de memoria, sin que el desarrollador tenga que gestionar manualmente cada byte.
- </p>
+async function leerRespuestaHttp(res) {
+  const fn = HANDLERS_ESTADO[res.status];
+  if (!fn) throw new Error(\`Estado inesperado: \${res.status}\`);
+  return fn(res);
+}`}</code></pre>
 
- <h2 id="wasm" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Terminal className="w-8 h-8 text-yellow-600" /> 7. WebAssembly 2.0 y JSPI
- </h2>
- <p>
- WebAssembly ya no es solo para comprimir video. Con <strong>JSPI (JavaScript Promise Integration)</strong>, podemos llamar a funciones asíncronas de JavaScript desde lenguajes síncronos como C++ o Rust sin romper la pila de ejecución ni bloquear el hilo principal. 
- </p>
- <p>
- Esto permite que motores de juegos enteros o bases de datos de grafos pesadas funcionen dentro del navegador con una latencia casi nula, permitiendo a JavaScript encargarse de la interfaz de usuario mientras la "fuerza bruta" del cómputo ocurre en el binario de Wasm.
- </p>
+          <h2 id="memory" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Cpu className="w-8 h-8 text-amber-600" /> 6. Gestión de Memoria, Garbage Collector y Fugas Reales
+          </h2>
+          <p>
+            Tener recolector de basura no significa estar libre de fugas de memoria. En aplicaciones SPA y servidores Node.js de larga duración, las fugas provienen casi siempre de <strong>referencias retenidas involuntariamente</strong>: event listeners que nunca se remueven, temporizadores activos tras desmontar vistas, cachés globales en <code>Map</code> sin política LRU y closures que capturan buffers grandes. Cuando necesites asociar metadatos a objetos sin impedir que el GC los recolecte, utiliza <code>WeakMap</code> y <code>WeakSet</code>.
+          </p>
+          <pre><code>{`// ✅ Bien: WeakMap permite asociar metadatos a nodos DOM sin retenerlos si el nodo se elimina
+const metadatosNodo = new WeakMap();
 
- <h2 id="threads" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Zap className="w-8 h-8 text-yellow-600" /> 8. Hilos y Web Workers: El Fin de la Unidireccionalidad
- </h2>
- <p>
- JavaScript siempre ha sido monohilo, pero en 2026, el uso de <strong>SharedArrayBuffer</strong> y <strong>Atomics</strong> es estándar para la comunicación entre hilos. Ya no nos limitamos a enviar mensajes de un lado a otro; podemos compartir memoria real entre el hilo principal y múltiples workers de forma segura. Esto es fundamental para aplicaciones de IA locaes que procesan modelos de lenguaje en paralelo con la renderización de la UI.
- </p>
+function registrarInteraccion(elementoHtml, timestamp) {
+  metadatosNodo.set(elementoHtml, { ultimaVista: timestamp });
+}
 
- <h2 id="ecosystem" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Globe className="w-8 h-8 text-yellow-600" /> 9. Ecosistema: Bun vs Node.js 24+
- </h2>
- <p>
- La competencia ha sido el mejor aliado del desarrollador. Mientras que <strong>Bun</strong> ofrece un runtime extremadamente rápido con servidor HTTP, bundle y test runner nativo, <strong>Node.js</strong> ha evolucionado integrando nativamente TypeScript y reduciendo su footprint de memoria. Elegir hoy un runtime depende de la escala: Bun para startups que necesitan velocidad de despliegue y Node.js para arquitecturas enterprise masivas que valoran la estabilidad a 10 años.
- </p>
+// Al desmontarse elementoHtml del DOM y perder otras referencias, el GC libera la entrada solo`}</code></pre>
 
- <h2 id="webgpu" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Cpu className="w-8 h-8 text-yellow-600" /> 11. WebGPU: Cómputo Paralelo Masivo
- </h2>
- <p>
- <strong>WebGPU</strong> no es WebGL. Es una API mucho más cercana al metal (Vulkan, Metal, DX12) que permite usar la tarjeta gráfica para algo más que dibujar píxeles. En 2026, usamos WebGPU para ejecutar modelos de Inteligencia Artificial locales (inferencia en el cliente), procesamiento de señales de audio en tiempo real y simulaciones físicas que antes hubieran requerido un centro de datos. Todo desde una simple pestaña de navegador.
- </p>
+          <h2 id="wasm" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Layers className="w-8 h-8 text-amber-600" /> 7. WebAssembly (Wasm) y JSPI en el Navegador
+          </h2>
+          <p>
+            WebAssembly complementa a JavaScript ejecutando código compilado desde Rust, C++ o Go dentro del mismo sandbox con tiempos de análisis predecibles. Funciones como <code>WebAssembly.instantiateStreaming</code> permiten compilar el binario conforme llega por red, y avances como <strong>JSPI</strong> (JavaScript Promise Integration) facilitan que código síncrono compilado a Wasm suspenda su pila limpiamente cuando invoca una API web asíncrona.
+          </p>
+          <p>
+            En rendimiento práctico ten presente el costo del puente JS↔Wasm: cruzar la frontera miles de veces dentro de un bucle pasando strings cortos suele ser más lento que escribir un lote en un buffer binario compartido de memoria lineal (<code>Uint8Array</code> sobre <code>WebAssembly.Memory</code>) y procesarlo de una sola llamada.
+          </p>
+          <pre><code>{`async function cargarModuloWasm(url, imports = {}) {
+  const { instance } = await WebAssembly.instantiateStreaming(fetch(url), imports);
+  return instance.exports;
+}`}</code></pre>
 
- <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-24 mb-8 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
- <Trophy className="w-8 h-8 text-yellow-600" /> 12. El Manifiesto del Desarrollador Universal
- </h2>
- <p>
- Has terminado este viaje por las tripas del lenguaje. Ahora tienes la visión completa. JavaScript en 2026 es el equilibrio perfecto entre la abstracción humana y la eficiencia de la máquina. No te conformes con ser un "maquetador" o un "codificador de scripts". Aspira a ser un <strong>Ingeniero del Runtime</strong>. 
- </p>
- <p>
- El futuro pertenece a quienes entienden la asincronía, respetan el recolector de basura y diseñan sistemas reactivos deterministas. Tienes el mapa, tienes el motor y tienes el poder de construir cualquier cosa. Ve y escribe el próximo gran sistema que cambie el mundo. El terminal está esperando tu primer comando.
- </p>
+          <h2 id="threads" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Activity className="w-8 h-8 text-amber-600" /> 8. Hilos con Web Workers y SharedArrayBuffer
+          </h2>
+          <p>
+            Para cálculos intensivos en el navegador (compresión, indexado de búsqueda local, procesamiento de imágenes o ASTs), mueve el trabajo a un <strong>Web Worker</strong> para mantener la interfaz fluida a 60–120 Hz. Si intercambias grandes arrays binarios entre el hilo principal y el worker, pásalos como objetos transferibles (<code>postMessage(buffer, [buffer])</code>) para ceder la propiedad en tiempo O(1) sin clonar megabytes en memoria, o usa <code>SharedArrayBuffer</code> + <code>Atomics</code> cuando el entorno tenga habilitados los headers COOP/COEP.
+          </p>
+          <pre><code>{`// worker.js — Mantiene libre el hilo de UI durante cómputo intenso
+self.onmessage = (event) => {
+  const { items } = event.data;
+  const total = items.reduce((acc, n) => acc + n * 2, 0);
+  self.postMessage({ total });
+};`}</code></pre>
 
- <h2 id="casos-maestria" className="mt-24 pt-16 border-t border-slate-200">
- <Footprints className="w-8 h-8 text-yellow-600" /> Escenarios de Ingeniería Real
- </h2>
- <div className="space-y-8 mt-8">
- <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
- <h4 className="text-xl font-black text-yellow-950 mb-4">Caso 1: El Editor de Video en el Navegador</h4>
- <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Una plataforma de edición de video migró sus filtros de renderizado de JS puro a <strong>WebAssembly con WebGPU</strong>. El resultado fue una mejora de 40 veces en la velocidad de exportación. Al usar <strong>Signals</strong> para la línea de tiempo, lograron que la UI se mantuviera a 60 FPS incluso durante el procesamiento pesado de 4K, algo impensable hace apenas unos años.&quot;
- </p>
- </div>
- <div className="bg-slate-50 p-8 rounded-[40px] border border-slate-200 shadow-sm hover:bg-slate-100 transition-all">
- <h4 className="text-xl font-black text-yellow-950 mb-4">Caso 2: La App Financiera de Baja Latencia</h4>
- <p className="text-slate-700 m-0 leading-relaxed italic">
- &quot;Un banco digital integró la <strong>Temporal API</strong> y <strong>Pattern Matching</strong> para su motor de transacciones internacionales. Redujeron el código en un 30% al eliminar librerías de fechas externas y disminuyeron los errores de redondeo y zona horaria a cero. El código resultante no solo es más rápido, sino que es infinitamente más fácil de auditar y mantener.&quot;
- </p>
- </div>
- </div>
+          <h2 id="ecosystem" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Globe className="w-8 h-8 text-amber-600" /> 9. Runtimes en Servidor: Node.js, Bun y Deno
+          </h2>
+          <p>
+            Gracias al grupo WinterCG (WinterTC), las APIs estándar web como <code>fetch</code>, <code>WebCrypto</code>, <code>URLPattern</code> y <code>ReadableStream</code> convergen entre navegador, Node.js, Bun, Deno y runtimes edge, reduciendo código acoplado a un solo entorno.
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+            <li><strong>Módulos estándar ESM primero:</strong> evita mezclar <code>require()</code> heredado con <code>import</code> dinámico sin necesidad, y prefija los módulos internos del runtime como <code>import fs from &apos;node:fs/promises&apos;</code> para portabilidad explícita entre Node.js, Bun y Deno.</li>
+            <li><strong>Tests integrados sin configuración pesada:</strong> tanto Node.js (<code>node --test</code>) como Bun (<code>bun test</code>) y Deno incluyen corredores nativos de pruebas capaces de validar la lógica pura sin arrastrar cientos de megabytes de plugins.</li>
+          </ul>
 
- <h2 id="faq" className="mt-24 pt-16 border-t border-slate-200">
- <HelpCircle className="w-8 h-8 text-yellow-600" /> FAQ: Consultoría de Arquitectura JavaScript PRO
- </h2>
- <div className="space-y-6 mt-8">
- {[
- { 
- q: "¿Qué es el 'Top-level Await' y cuándo usarlo?", 
- a: "Permite usar 'await' fuera de funciones 'async' en módulos ESM. Es ideal para inicializar conexiones a bases de datos o cargar módulos Wasm al inicio de tu aplicación, asegurando que nada se ejecute hasta que las dependencias críticas estén listas." 
- },
- { 
- q: "¿Signals reemplaza a los estados de React (useState)?", 
- a: "En muchos casos, sí. Los Signals ofrecen una forma más eficiente de gestionar el estado global y local sin provocar re-renders innecesarios. Sin embargo, frameworks como React están integrando Signals para que ambos coexistan suavemente." 
- },
- { 
- q: "¿Es JavaScript realmente seguro con WebAssembly?", 
- a: "Sí. WebAssembly corre en un sandbox aislado dentro del proceso de JavaScript. No tiene acceso directo al DOM ni al sistema de archivos a menos que tú le des permisos explícitos a través de funciones puente (imports/exports)." 
- },
- { 
- q: "¿Qué significan los 'Records & Tuples' para la comparación de datos?", 
- a: "Permitirán comparar objetos y arrays por su VALOR y no por su referencia de memoria. ({a:1} === {a:1}) devolverá 'true' si son Records. Esto simplifica enormemente la lógica de validación de formularios y estados de Redux." 
- },
- { 
- q: "¿Cómo evitar el bloqueo del Event Loop?", 
- a: "Nunca realices cálculos pesados en el hilo principal. Usa Web Workers para el procesamiento de datos y recurre a la técnica de 'Time Slicing' (trocear el tiempo) usando 'requestIdleCallback' o microtareas para procesos largos que deban ocurrir en la UI." 
- },
- ].map((faq, i) => (
- <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-8 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
- <summary className="flex items-center justify-between cursor-pointer list-none">
- <h4 className="text-lg font-bold text-slate-900 m-0 pr-8">{faq.q}</h4>
- <span className="transition-transform group-open:rotate-180 border border-yellow-300 rounded-full p-1 bg-white shadow-sm">
- <ChevronLeft className="w-4 h-4 -rotate-90" />
- </span>
- </summary>
- <p className="mt-6 text-slate-600 border-t border-slate-200 pt-6 leading-relaxed m-0 font-medium text-sm">
- {faq.a}
- </p>
- </details>
- ))}
- </div>
+          <div className="overflow-x-auto my-8">
+            <table>
+              <thead>
+                <tr>
+                  <th>Runtime</th>
+                  <th>Motor JS</th>
+                  <th>Fortaleza principal</th>
+                  <th>Consideración de adopción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Node.js (22/24 LTS)</td>
+                  <td>V8</td>
+                  <td>Máxima compatibilidad npm y soporte cloud</td>
+                  <td>Requiere flags o tooling para TS avanzado con decoradores</td>
+                </tr>
+                <tr>
+                  <td>Bun</td>
+                  <td>JavaScriptCore</td>
+                  <td>Arranque veloz, bundler, test runner e instalador integrados</td>
+                  <td>Validar módulos nativos C++ heredados poco comunes</td>
+                </tr>
+                <tr>
+                  <td>Deno 2</td>
+                  <td>V8</td>
+                  <td>Permisos explícitos por defecto y tooling integrado</td>
+                  <td>Menor cuota en ecosistemas empresariales legados</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
+          <h2 id="security" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Lock className="w-8 h-8 text-amber-600" /> 10. Seguridad y Sandboxing: XSS, CSP y Prototype Pollution
+          </h2>
+          <p>
+            Dos vectores clásicos siguen afectando aplicaciones JavaScript reales: la inyección XSS en el DOM y la contaminación de prototipos (<strong>Prototype Pollution</strong>) al fusionar objetos JSON recibidos del cliente mediante llaves especiales como <code>__proto__</code>, <code>constructor</code> o <code>prototype</code>.
+          </p>
+          <p>
+            En el navegador, prioriza <code>textContent</code>, aplica cabeceras <strong>Content Security Policy (CSP)</strong> sin <code>&apos;unsafe-inline&apos;</code> y cookies de sesión con atributos <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>. En lógica de mezcla de objetos en servidor, filtra explícitamente claves peligrosas o trabaja con <code>Map</code> y <code>Object.create(null)</code>.
+          </p>
+          <pre><code>{`const CLAVES_PROHIBIDAS = new Set(['__proto__', 'constructor', 'prototype']);
 
- {/* Author E-E-A-T Section */}
+// ❌ Mal: copiar claves recursivamente sin filtrar contamina Object.prototype
+// target[key] = source[key];
 
- <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
- <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
- <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
- <li><a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN Web Docs – Guía de JavaScript</a></li>
- <li><a href="https://tc39.es/proposals/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">TC39 – ECMAScript Proposals</a></li>
- <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN – Temporal API Documentation</a></li>
- </ul>
- <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
- <span className="text-xs font-bold text-slate-600">Pon en práctica esta guía con nuestra herramienta gratuita:</span>
- <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
- Formateador y Validador JSON Online
- </Link>
- </div>
- </section>
+// ✅ Bien: validar propiedad propia y rechazar llaves de prototipo
+function mezclarSeguro(destino, entrada) {
+  for (const clave of Object.keys(entrada)) {
+    if (CLAVES_PROHIBIDAS.has(clave)) continue;
+    destino[clave] = entrada[clave];
+  }
+  return destino;
+}`}</code></pre>
 
- <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <h2 id="webgpu" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <Cpu className="w-8 h-8 text-amber-600" /> 11. WebGPU y Cómputo Paralelo en Navegador
+          </h2>
+          <p>
+            WebGPU sucede a WebGL ofreciendo acceso moderno de baja sobrecarga a la GPU y, sobre todo, soporte de primera clase para <strong>Compute Shaders</strong> (cómputo general en GPU). Esto habilita inferencia de modelos pequeños de IA directamente en cliente (WebLLM/ONNX Web), simulaciones físicas y filtros multimedia sin enviar datos sensibles del usuario a servidores externos. Siempre implementa detección de soporte (<code>&apos;gpu&apos; in navigator</code>) con respaldo graceful cuando el dispositivo no la habilite.
+          </p>
+          <p>
+            Antes de inicializar shaders complejos, verifica <code>await navigator.gpu.requestAdapter()</code>; en entornos sin aceleración gráfica disponible (ciertos móviles antiguos o máquinas virtuales corporativas) el adaptador devuelve <code>null</code>, por lo que conviene degradar limpiamente hacia WebGL2, CPU en Web Worker o API del servidor.
+          </p>
 
- <RelatedGuides currentSlug="javascript-es2026" />
+          <h2 id="manifesto" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-amber-600" /> 12. Criterio Full-Stack: Menos Complejidad, Más Estándar Web
+          </h2>
+          <p>
+            Muchas dependencias populares nacieron para cubrir huecos que la plataforma web ya resolvió de forma nativa. Antes de instalar cinco utilidades para clonar objetos, validar URLs o gestionar formularios, revisa <code>structuredClone</code>, <code>URLSearchParams</code>, <code>FormData</code>, <code>Intl</code> y <code>AbortController</code> para cancelar peticiones obsoletas de red de forma limpia.
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+            <li><strong>Cancelación nativa:</strong> pasa <code>signal: AbortSignal.timeout(5000)</code> a <code>fetch</code> para evitar peticiones colgadas infinitamente.</li>
+            <li><strong>Formateo regional cero-dependencias:</strong> usa <code>Intl.NumberFormat</code> y <code>Intl.DateTimeFormat</code> en vez de arrastrar librerías pesadas de formato.</li>
+            <li><strong>Criptografía web estándar:</strong> usa <code>crypto.randomUUID()</code> y WebCrypto (<code>crypto.subtle</code>) en navegador y servidor.</li>
+          </ul>
 
- <div className="not-prose bg-slate-950 rounded-[40px] p-10 md:p-16 mt-24 text-white relative shadow-2xl overflow-hidden group">
- <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
- <div className="relative z-10 text-center md:text-left">
- <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-8 !text-white leading-tight">
- El Futuro de la Web <br className="hidden md:block" /> está en tus Manos
- </h2>
- <p className="text-slate-400 text-xl leading-relaxed mb-12 font-medium max-w-2xl opacity-90">
- Has dominado el presente. Ahora JavaScript no es solo código; es el lenguaje de la creatividad humana escalada a nivel global. Ve y construye el mañana.
- </p>
- <div className="flex flex-wrap gap-4 justify-center md:justify-start">
- <Link href="/guias" className="no-underline bg-yellow-400 text-slate-950 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-yellow-300 transition-all shadow-2xl flex items-center gap-3">
- Explorar Catálogo <ArrowRight className="w-5 h-5" />
- </Link>
- <div className="flex items-center gap-8 text-slate-500 text-[10px] font-black uppercase tracking-widest pl-4">
- <span className="flex items-center gap-2"><Globe className="w-4 h-4" /> Universal JS Authority</span>
- <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> 2026 Certified</span>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </article>
- );
+          <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
+            <HelpCircle className="w-8 h-8 text-amber-600" /> Preguntas Frecuentes sobre JavaScript Moderno
+          </h2>
+          <div className="space-y-6 mt-8">
+            {faqs.map((faq, i) => (
+              <details key={i} className="group bg-slate-50 rounded-2xl border border-slate-200 p-7 [&_summary::-webkit-details-marker]:hidden transition-all hover:bg-slate-100">
+                <summary className="flex items-center justify-between cursor-pointer list-none">
+                  <h4 className="text-lg font-bold text-slate-900 m-0 pr-8">{faq.q}</h4>
+                  <span className="transition-transform group-open:rotate-180 border border-amber-300 rounded-full p-1 bg-white shadow-sm">
+                    <ChevronLeft className="w-4 h-4 -rotate-90" />
+                  </span>
+                </summary>
+                <p className="mt-5 text-slate-600 border-t border-slate-200 pt-5 leading-relaxed m-0 font-medium text-sm">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <section className="not-prose mt-14 rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-8">
+            <h2 className="text-xl font-black text-slate-900 font-outfit mb-3 mt-0">Fuentes y lecturas recomendadas</h2>
+            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5 mb-5">
+              <li><a href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN Web Docs – Documentación de JavaScript</a></li>
+              <li><a href="https://github.com/tc39/proposals" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">TC39 Finished &amp; Active Proposals (GitHub Oficial)</a></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">MDN – Temporal API Reference</a></li>
+              <li><a href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Node.js Official API Documentation</a></li>
+            </ul>
+            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs font-bold text-slate-600">Prueba y formatea estructuras JSON al instante en tu navegador:</span>
+              <Link href="/herramientas/formateador-json" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 rounded-xl no-underline transition">
+                Formateador y Validador JSON Online
+              </Link>
+            </div>
+          </section>
+
+          <AuthorBox category="tecnologia" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <RelatedGuides currentSlug="javascript-es2026" />
+
+          <div className="bg-amber-500 rounded-[40px] p-10 md:p-16 mt-20 text-slate-950 relative shadow-2xl overflow-hidden">
+            <div className="relative z-10 text-center md:text-left">
+              <h2 className="text-3xl md:text-5xl font-black font-outfit mt-0 mb-6 !text-slate-950 leading-tight">
+                Da el salto a TypeScript avanzado y React 19
+              </h2>
+              <p className="text-amber-950 text-lg leading-relaxed mb-10 font-medium max-w-2xl">
+                Complementa el dominio del runtime con contratos estáticos en TypeScript o Server Components en React 19.
+              </p>
+              <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                <Link href="/guias" className="no-underline bg-slate-950 text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl flex items-center gap-3">
+                  Explorar Catálogo <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
 }

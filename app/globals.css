@@ -90,7 +90,6 @@ div.prose h2:not(.text-white):not([class*="!text-white"]) {
 
 div.prose h2.text-white,
 div.prose h2[class*="!text-white"],
-div.prose .not-prose h2,
 div.prose [class*="bg-slate-9"] h2,
 div.prose [class*="bg-slate-8"] h2 {
   color: #ffffff !important;
