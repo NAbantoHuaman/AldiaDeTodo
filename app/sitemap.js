@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://aldiadetodo.com';
 
-const REFRESH_DATE = new Date('2026-12-01');
+const REFRESH_DATE = new Date('2026-12-07');
 const SITE_LAUNCH_DATE = new Date('2026-03-01');
 
 export default async function sitemap() {
