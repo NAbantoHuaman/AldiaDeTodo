@@ -7,9 +7,14 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import RoutineTimerCard from '@/components/guias/RoutineTimerCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -186,7 +191,7 @@ export default function GestionTiempoAvanzadaGuidePage() {
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-3">
               <div className="text-slate-400">Práctica</div>
-              <div className="font-black text-white text-base">6 Scripts + Semana</div>
+              <div className="font-black text-white text-base">6 Plantillas + Semana</div>
             </div>
           </div>
         </div>
@@ -224,7 +229,7 @@ export default function GestionTiempoAvanzadaGuidePage() {
             ))}
           </div>
           <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-bold">
-            <a href="#proyectos" className="text-violet-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Plantillas y Calculadoras</a>
+            <a href="#proyectos" className="text-violet-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Plantillas Copiables</a>
             <span className="text-slate-300">•</span>
             <a href="#glosario" className="text-violet-700 hover:underline flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Glosario (18 términos)</a>
             <span className="text-slate-300">•</span>
@@ -239,41 +244,60 @@ export default function GestionTiempoAvanzadaGuidePage() {
             <Compass className="w-8 h-8 text-violet-600 shrink-0" /> 1. Tiempo de reloj (Cronos) frente a tiempo de valor (Kairós)
           </h2>
           <p>
-            <strong>Introducción:</strong> Nadie fabrica la hora 25 del día. Medir productividad por cuántas horas pasas delante de una pantalla confunde presencia física con impacto real. Los griegos distinguían <em>Cronos</em> (minutos lineales iguales) de <em>Kairós</em> (el momento oportuno de máxima atención y valor).
+            Nadie puede fabricar la hora veinticinco del día, pero casi todas las agendas modernas siguen midiendo la productividad como si cada minuto sentado frente al teclado valiera exactamente lo mismo. Los antiguos griegos usaban dos palabras distintas para nombrar esta diferencia: <em>Cronos</em> designa el paso lineal y cuantitativo del reloj, mientras <em>Kairós</em> señala el momento oportuno en que tu mente está lúcida y concentrada en una tarea que mueve de verdad tus proyectos. Confundir presencia física con impacto real lleva a jornadas largas llenas de actividad visible pero con resultados pobres.
           </p>
-          <CodeBlock
-            code={`// Comparativa de rendimiento real por calidad atencional
-const impactoJornada = {
-  ochoHorasFragmentadas: "45 mensajes + 4 reuniones pasivas + 1h dispersa = avance real minimo",
-  dosHorasKairos: "120 min sin interrupciones en entrega estrategica = semana encaminada"
-};
-console.log(impactoJornada.dosHorasKairos);`}
-            language="javascript"
-            title="cronos_vs_kairos.js"
+          <p>
+            La relación práctica que explica el trabajo intelectual es sencilla: el resultado real equivale al tiempo dedicado multiplicado por la intensidad de atención limpia que sostienes durante ese bloque. Dos horas continuas sin alertas sobre un documento estratégico producen un avance superior al de ocho horas partidas entre cuarenta mensajes de chat, cuatro reuniones sin objetivo definido y cambios constantes de pestaña. Cuando empiezas a medir tu jornada por entregas concretas terminadas en lugar de horas en línea, recuperas margen para trabajar mejor y cerrar el día a tu hora.
+          </p>
+          <ScenarioCompareCard
+            title="8 horas fragmentadas (Cronos) vs. 2 horas protegidas (Kairós)"
+            subtitle="Cómo cambia la producción real de una misma persona según la calidad de su bloque atencional."
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Jornada fragmentada",
+                badge: "Alto desgaste",
+                tone: "rose",
+                metrics: [
+                  { label: "Mensajes atendidos al vuelo", value: "45+ avisos" },
+                  { label: "Reuniones pasivas", value: "4 llamadas" },
+                  { label: "Foco continuo máximo", value: "≤ 18 min" },
+                  { label: "Entregas estratégicas", value: "0 cerradas" }
+                ],
+                summary: "Terminas agotado a las 19:30 con la sensación de no haber parado, pero el proyecto principal sigue pendiente."
+              },
+              {
+                label: "Bloque Kairós matinal",
+                badge: "Alto impacto",
+                tone: "violet",
+                metrics: [
+                  { label: "Interrupciones en bloque", value: "0 avisos" },
+                  { label: "Duración continua limpia", value: "120 min" },
+                  { label: "Reuniones agrupadas", value: "Tarde acotada" },
+                  { label: "Entregas estratégicas", value: "1–2 terminadas" }
+                ],
+                summary: "A las 11:00 ya completaste la pieza difícil del día; el resto de la jornada fluye sin culpa ni prisas."
+              }
+            ]}
+            takeaway="No necesitas alargar tu jornada laboral para producir mejor obra: necesitas proteger dos horas limpias cada mañana antes de abrir la bandeja de entrada."
           />
-          <CodeBlock
-            code={`// Principio de valor creado por hora de foco
-const formulaImpacto = "Resultado real = Tiempo de foco x Intensidad de concentracion limpia";
-console.log(formulaImpacto);`}
-            language="javascript"
-            title="formula_cal_newport.js"
-          />
-          <MistakeCard
-            title="Presumir de jornadas de 11 horas cuando 6 se van en correos, chats y reuniones vacías"
-            language="bash"
-            wrongCode={`# "Trabajo sin parar desde las 8 hasta las 8 de la noche"`}
-            errorText="La fatiga crónica desploma calidad cognitiva y multiplica errores tontos que luego toca corregir."
-            fixedCode={`# Medir cada dia por 1-2 entregas concretas terminadas dentro de un horario acotado`}
-            explanation="Trabajar con foco claro permite terminar antes y vivir tranquilo."
+          <MythVsEvidenceCard
+            title="Horas de silla vs. entregas cerradas"
+            myth="Presumir de trabajar sin parar desde las 08:00 hasta las 20:00 demuestra compromiso y garantiza mayor rendimiento semanal."
+            consequence="La fatiga acumulada desploma la calidad cognitiva a partir de la sexta hora y multiplica errores pequeños que al día siguiente consumen horas de corrección."
+            evidence="Medir cada jornada por una o dos entregas concretas cerradas dentro de un horario acotado, protegiendo al menos un bloque limpio de 90 a 120 minutos."
+            explanation="El cerebro ejecutivo funciona por ciclos de alta lucidez seguidos de recuperación. Acotar la jornada obliga a priorizar lo valioso y descarta tareas de relleno."
+            source="Cal Newport, Deep Work; estudios de productividad por horas de la Universidad de Stanford (Pencavel)."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Mira tu calendario de ayer y estima cuántos minutos pasaste realmente sin cambiar de ventana ni mirar alertas."
+              "Revisa tu calendario e historial de ayer y estima cuántos minutos seguidos trabajaste en una sola tarea sin cambiar de ventana ni mirar alertas.",
+              "Escribe cuál será tu única entrega Kairós de mañana: un resultado concreto que puedas verificar al cerrar el bloque."
             ]}
-            solutionCode={`// Pasar de 30 min limpios diarios a 90 min ya cambia completamente el nivel de tus entregables.`}
-            language="javascript"
-            solutionExplanation="Primero mide tu línea base honesta sin juzgarte."
+            solutionText={"Línea base honesta: la mayoría de trabajadores del conocimiento descubren que rara vez superan los 25–35 minutos continuos sin interrupción.\n\nObjetivo inmediato: pasar de 30 minutos limpios diarios a un primer bloque intacto de 90 minutos transforma por completo la calidad de tus entregables en menos de diez días."}
+            solutionExplanation="Medir primero sin juzgarte revela exactamente cuánto tiempo de valor real estás logrando hoy."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-01" accentColor="violet" objective="Valorar tiempo por calidad de atención aplicada más allá de horas de silla." />
 
@@ -282,44 +306,68 @@ console.log(formulaImpacto);`}
             <Brain className="w-8 h-8 text-violet-600 shrink-0" /> 2. Trabajo profundo (Deep Work) y modalidades realistas según tu empleo
           </h2>
           <p>
-            <strong>Introducción:</strong> No hace falta irte a una cabaña en el bosque para hacer trabajo profundo. Cal Newport describe cuatro ritmos posibles: desde retiros largos hasta la modalidad <strong>rítmica diaria</strong> (encajar 90 minutos fijos todas las mañanas antes del ruido de oficina), la más realista para casi cualquier empleo actual.
+            Muchos abandonan la idea del trabajo profundo porque imaginan que exige encerrarse durante meses en una cabaña sin internet. En la práctica profesional, Cal Newport identificó cuatro formas concretas de integrarlo según las obligaciones de cada puesto: la modalidad monástica (aislamiento prolongado, viable solo para perfiles académicos o de escritura pura), la bimodal (días enteros dedicados al foco alternados con días de equipo), la rítmica (un bloque fijo a la misma hora todos los días laborales) y la periodística (aprovechar huecos imprevistos de 45 minutos entrando rápido en concentración).
           </p>
-          <CodeBlock
-            code={`// Cuatro modalidades de Deep Work segun tu realidad laboral
-const modalidades = {
-  monastica: "Aislamiento total meses (escritores o investigadores puros)",
-  bimodal: "Dias enteros aislados + dias normales de equipo",
-  ritmica: "Mismo bloque fijo cada dia laboral (ej. 08:30-10:00) — LA MAS PRACTICA",
-  periodistica: "Aprovechar huecos imprevistos de 45 min cambiando rapido a modo foco"
-};
-console.log(modalidades.ritmica);`}
-            language="javascript"
-            title="cuatro_modalidades_foco.js"
+          <p>
+            Para la inmensa mayoría de empleos de oficina, perfiles técnicos y autónomos, la modalidad rítmica es la más sostenible porque elimina la negociación diaria contigo mismo: si tu calendario muestra de 08:30 a 10:00 como bloque cerrado todos los días, el hábito se automatiza y tus compañeros aprenden rápido cuándo estás disponible. Conviene además respetar el techo fisiológico del cerebro humano: quien empieza suele sostener cerca de 1,5 horas diarias de concentración exigente, y incluso profesionales muy entrenados rara vez superan las 3 a 4 horas de trabajo verdaderamente profundo al día.
+          </p>
+          <ScenarioCompareCard
+            title="Qué modalidad de Deep Work encaja con tu empleo"
+            subtitle="Elige el ritmo que puedas sostener doce meses sin bloquear a tu equipo."
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Modalidad rítmica",
+                badge: "Recomendada (90 %)",
+                tone: "violet",
+                metrics: [
+                  { label: "Cadencia", value: "Diaria fija" },
+                  { label: "Bloque típico", value: "08:30–10:00" },
+                  { label: "Fricción con equipo", value: "Muy baja" }
+                ],
+                summary: "Ideal para empleos con reuniones, clientes o equipo. Genera previsibilidad y constancia semanal."
+              },
+              {
+                label: "Modalidad bimodal",
+                badge: "Por proyectos",
+                tone: "indigo",
+                metrics: [
+                  { label: "Cadencia", value: "1–2 días/sem" },
+                  { label: "Bloque típico", value: "Día sin citas" },
+                  { label: "Fricción con equipo", value: "Media" }
+                ],
+                summary: "Funciona bien si puedes declarar martes y jueves sin reuniones y concentrar llamadas en los otros días."
+              },
+              {
+                label: "Modalidad periodística",
+                badge: "Agenda variable",
+                tone: "slate",
+                metrics: [
+                  { label: "Cadencia", value: "Huecos libres" },
+                  { label: "Bloque típico", value: "45–60 min" },
+                  { label: "Exigencia mental", value: "Alta" }
+                ],
+                summary: "Útil en puestos con viajes o soporte cambiante, siempre que tengas la tarea lista para arrancar en 2 minutos."
+              }
+            ]}
+            takeaway="Empieza con un techo realista de 60 a 90 minutos diarios en modalidad rítmica antes de intentar sumar un segundo bloque por la tarde."
           />
-          <CodeBlock
-            code={`// Limite fisiologico diario de concentracion maxima
-const techoCognitivoDiario = { principianteHoras: 1.5, entrenadoHorasMax: 4 };
-console.log("Meta inicial recomendada (horas/dia):", techoCognitivoDiario.principianteHoras);`}
-            language="javascript"
-            title="limite_diario_foco.js"
-            output="Meta inicial recomendada (horas/dia): 1.5"
-          />
-          <MistakeCard
-            title="Intentar implementar modalidad monástica teniendo un trabajo de equipo con entregas semanales"
-            language="bash"
-            wrongCode={`# Desaparecer tres dias sin responder al equipo causando bloqueos a cinco compañeros`}
-            errorText="Genera desconfianza y termina provocando que te prohíban bloquear agenda."
-            fixedCode={`# Acordar horario sagrado rítmico temprano (ej. 08:30-10:00) visible como 'Ocupado' y estar disponible despues`}
-            explanation="La previsibilidad tranquila gana apoyo inmediato del equipo."
+          <MythVsEvidenceCard
+            title="Aislamiento extremo vs. previsibilidad acordada"
+            myth="Desaparecer tres días seguidos sin contestar mensajes para imitar la modalidad monástica mientras tu equipo espera decisiones tuyas."
+            consequence="Genera desconfianza, bloquea el trabajo de otros compañeros y suele provocar que te exijan estar conectado todo el día."
+            evidence="Acordar una franja rítmica visible en el calendario compartido (por ejemplo, 08:30–10:00 como 'Bloque de producción') y garantizar respuesta ágil a partir de las 10:00."
+            explanation="Los equipos no necesitan disponibilidad instantánea cada minuto, sino saber con certeza a qué hora recibirán respuesta."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Elige cuál de las cuatro modalidades encaja con tu empleo actual y fija tu franja diaria mínima de prueba de 60 minutos."
+              "Elige cuál de las cuatro modalidades se adapta a tu realidad laboral actual sin romper acuerdos con clientes ni compañeros.",
+              "Crea ahora un evento recurrente de lunes a viernes de 60 minutos en tu calendario con el título 'Bloque de enfoque — no agendar'."
             ]}
-            solutionCode={`// Para 90 % de oficinas y autonomos, la modalidad ritmica de 08:30-10:00 es imbatible.`}
-            language="javascript"
-            solutionExplanation="Cuando es a la misma hora todos los días, desaparece la negociación mental diaria."
+            solutionText={"Para la gran mayoría de profesionales en oficina, remoto o freelance, fijar un bloque rítmico temprano (08:30–09:30 o 09:00–10:30) ofrece el mayor retorno con la menor fricción social.\n\nAl quedar repetido a la misma hora cada mañana, desaparece el desgaste de decidir cada día cuándo concentrarte."}
+            solutionExplanation="Un bloque que no está reservado en el calendario termina ocupado por la primera urgencia ajena que aparece."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-02" accentColor="violet" objective="Elegir una modalidad realista de trabajo profundo compatible con tu equipo." />
 
@@ -328,7 +376,10 @@ console.log("Meta inicial recomendada (horas/dia):", techoCognitivoDiario.princi
             <Activity className="w-8 h-8 text-violet-600 shrink-0" /> 3. Neurobiología de la atención y el costo invisible del residuo atencional
           </h2>
           <p>
-            <strong>Introducción:</strong> Sophie Leroy demostró que cada vez que miras "solo un segundo" un mensaje nuevo en mitad de una tarea compleja, parte de tu memoria operativa se queda pensando en ese mensaje nuevo durante minutos. Si miras chats cada 10 minutos, trabajas permanentemente con media capacidad mental.
+            Cuando interrumpes un informe complejo para mirar un mensaje durante diez segundos, el coste real no son esos diez segundos. La investigadora Sophie Leroy demostró que al saltar bruscamente de una tarea A a un estímulo B queda un <strong>residuo de atención</strong>: parte de tu memoria operativa permanece enganchada al correo o chat que acabas de ver durante varios minutos. Si haces seis miradas rápidas dentro de un bloque de dos horas y cada cambio exige unos diez minutos para volver al nivel anterior de profundidad, acabas de perder la mitad completa del bloque sin darte cuenta.
+          </p>
+          <p>
+            El desgaste ocurre incluso cuando decides no responder. Estudios de Adrian Ward y su equipo mostraron que simplemente tener el teléfono sobre el escritorio, aunque esté en silencio y bocabajo, consume recursos cognitivos porque una parte de tu mente trabaja activamente en ignorarlo. Guardarlo en un cajón, en la mochila o en otra habitación durante tus bloques profundos devuelve inmediatamente capacidad disponible a tu corteza prefrontal sin requerir fuerza de voluntad adicional.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -346,40 +397,36 @@ console.log("Meta inicial recomendada (horas/dia):", techoCognitivoDiario.princi
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Calculo sencillo de perdida por micro-interrupciones
-function perdidaRealPorAvisos(avisosEnBloqueDe2Horas) {
-  const minutosRecuperacionPorAviso = 10;
-  return Math.min(120, avisosEnBloqueDe2Horas * minutosRecuperacionPorAviso);
-}
-console.log("Minutos perdidos con 6 miradas al chat:", perdidaRealPorAvisos(6));`}
-            language="javascript"
-            title="residuo_atencional_calculo.js"
-            output="Minutos perdidos con 6 miradas al chat: 60"
+          <InteractiveChecklistCard
+            storageKey="gestion-tiempo-blindaje-foco"
+            title="Checklist de blindaje antes de un bloque Deep Work"
+            subtitle="Marca cada ajuste en menos de 90 segundos antes de empezar tu tarea exigente."
+            accentColor="violet"
+            items={[
+              { id: "movil-fuera", label: "Sacar el móvil de la mesa", detail: "Guárdalo en mochila, cajón o habitación contigua (no bocabajo junto al teclado).", tag: "Entorno" },
+              { id: "cerrar-mensajeria", label: "Cerrar por completo correo y chat laboral", detail: "Cierra las pestañas y aplicaciones de Slack, Teams, WhatsApp o correo para evitar avisos visuales.", tag: "Sin residuo" },
+              { id: "ventana-unica", label: "Dejar abiertas solo las 1–2 ventanas del entregable", detail: "Evita barras con veinte pestañas que recuerdan pendientes ajenos al bloque actual.", tag: "Foco" },
+              { id: "objetivo-visible", label: "Escribir en papel la meta exacta de estos 60–90 min", detail: "Ejemplo: 'Terminar borrador de secciones 1 a 3 del presupuesto Q2'.", tag: "Claridad" },
+              { id: "agua-lista", label: "Tener vaso de agua lleno y estado visible en calendario", detail: "Elimina excusas para levantarte a los diez minutos y evita interrupciones del equipo.", tag: "Ritmo" }
+            ]}
           />
-          <CodeBlock
-            code={`// Regla fisica contra el telefono sobre la mesa
-const estudioWard = "Tener el telefono bocabajo junto al teclado ya reduce capacidad cognitiva disponible; guardarlo en cajon o mochila la libera.";
-console.log(estudioWard);`}
-            language="javascript"
-            title="telefono_fuera_vista.js"
-          />
-          <MistakeCard
-            title="Dejar el teléfono en silencio pero encima del escritorio con pantalla hacia arriba"
-            language="bash"
-            wrongCode={`# Ver iluminarse la pantalla de reojo cada 4 minutos`}
-            errorText="Incluso sin leer el mensaje, tu atención desvía recursos hacia la pantalla iluminada."
-            fixedCode={`# Guardar telefono en bolso o mesa auxiliar durante bloques profundos`}
-            explanation="Lo que sale de tu campo visual deja de competir por tu foco."
+          <MythVsEvidenceCard
+            title="Silenciar el móvil sobre la mesa vs. sacarlo del campo visual"
+            myth="Dejar el teléfono en silencio pero encima del escritorio con la pantalla hacia arriba basta para no distraerse."
+            consequence="Ver iluminarse la pantalla de reojo cada cuatro minutos fragmenta tu memoria de trabajo incluso si nunca llegas a desbloquear el dispositivo."
+            evidence="Colocar el móvil fuera de tu vista (en mochila, cajón o mesa auxiliar) y usar lista blanca solo para llamadas de emergencia real de dos o tres contactos clave."
+            explanation="Cuando el estímulo desaparece del campo visual, tu cerebro deja de gastar energía ejecutiva en reprimir el impulso de mirarlo."
+            source="Ward et al., Journal of the Association for Consumer Research ('Brain Drain'); Leroy, Organizational Behavior and Human Decision Processes."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Durante tus próximos dos bloques de 45 minutos, cierra todas las pestañas de correo/mensajería y deja el móvil fuera de la mesa."
+              "Ejecuta hoy dos bloques seguidos de 45 minutos aplicando los cinco puntos del checklist de blindaje anterior.",
+              "Anota al terminar cuántas veces sentiste el impulso automático de buscar el teléfono y en qué minuto desapareció."
             ]}
-            solutionCode={`// Notaras en menos de 15 minutos una sensacion fisica de calma y avance fluido muy distinta.`}
-            language="javascript"
-            solutionExplanation="Eliminar residuos desbloquea inmediatamente claridad mental."
+            solutionText={"Durante los primeros 10–12 minutos es normal notar inquietud leve por comprobar si entró algún mensaje; es la inercia del hábito anterior.\n\nA partir del minuto 15 llega una sensación física muy clara de calma y fluidez mental porque la memoria operativa por fin trabaja al 100 % en un solo hilo."}
+            solutionExplanation="Eliminar residuos atencionales desbloquea claridad sin necesidad de tomar más café ni esforzarte el doble."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-03" accentColor="violet" objective="Proteger memoria operativa eliminando cambios rápidos de contexto." />
 
@@ -388,50 +435,51 @@ console.log(estudioWard);`}
             <BookOpen className="w-8 h-8 text-violet-600 shrink-0" /> 4. Captura externa fuera de la cabeza (GTD ligero sin complejidad)
           </h2>
           <p>
-            <strong>Introducción:</strong> Como resumió David Allen, "tu cabeza sirve para tener ideas, no para guardarlas". Cada pendiente suelto flotando en memoria consume energía de fondo (Efecto Zeigarnik). Un sistema GTD mínimo usa captura única rápida + aclarar la siguiente acción física concreta.
+            Como resumió David Allen en su metodología GTD, tu mente sirve para generar ideas y resolver problemas, no para actuar como almacén de recados. Cada compromiso sin apuntar que flota en tu cabeza activa el <strong>Efecto Zeigarnik</strong>: un recordatorio persistente en segundo plano que te interrumpe en mitad de una reunión o cuando intentas dormir. No necesitas una aplicación barroca con treinta etiquetas para solucionarlo; basta una versión ligera de cuatro pasos basada en una bandeja de captura fiable.
           </p>
-          <CodeBlock
-            code={`// Cuatro pasos ligeros del flujo GTD sin complicarlo
-const gtdLigero = [
-  "1. CAPTURAR: anotar toda idea/recado en UN unico sitio confiable (nota rapida o libreta)",
-  "2. ACLARAR: traducir vaguedades en 'proxima accion fisica' (<2 min? hazlo ya)",
-  "3. ORGANIZAR: fecha en calendario si tiene dia/hora; lista 'Proximas' si es flexible",
-  "4. REVISAR: vaciar la bandeja de captura una vez por semana"
-];
-console.log(gtdLigero.length);`}
-            language="javascript"
-            title="gtd_cuatro_pasos_ligero.js"
-            output="4"
+          <p>
+            El segundo salto práctico consiste en traducir títulos vagos en su <strong>próxima acción física</strong>. Cuando escribes "Impuestos" o "Coche" en una lista, tu cerebro percibe un bloque difuso y lo pospone una y otra vez porque no sabe cuál es el primer gesto concreto. En cuanto conviertes esa vaguedad en un verbo físico y un objeto específico ("Descargar extractos bancarios de noviembre en la carpeta Fiscal"), la resistencia desaparece y puedes ejecutarlo en un bloque real o en menos de dos minutos si es breve.
+          </p>
+          <ProtocolCard
+            title="Flujo GTD ligero en 4 pasos"
+            subtitle="Sistema minimalista para vaciar la memoria sin convertir la organización en un segundo trabajo."
+            duration="10 min/día + 15 min viernes"
+            intensity="Sencillo"
+            accentColor="violet"
+            steps={[
+              { label: "1. Capturar en un único sitio", detail: "Anota al vuelo cualquier idea, llamada o pendiente en una sola libreta o nota rápida del móvil.", cue: "Máximo 2 bandejas (1 física + 1 digital)." },
+              { label: "2. Aclarar la próxima acción física", detail: "Pregunta qué gesto visible inicia la tarea. Si lleva ≤ 2 minutos, ejecútala en ese instante y táchela.", cue: "Verbo concreto + objeto exacto." },
+              { label: "3. Organizar en fecha o lista flexible", detail: "Si tiene día y hora fijos, va al calendario. Si no, pasa a tu lista única de 'Próximas acciones'.", cue: "El calendario es terreno sagrado, no lista de deseos." },
+              { label: "4. Revisar cada viernes", detail: "Vacía por completo tus bandejas de captura y actualiza pendientes antes de cerrar la semana.", cue: "Sin revisión semanal el sistema pierde tu confianza." }
+            ]}
+            note="La clave no es la app que uses, sino confiar al 100 % en que todo lo anotado volverá a pasar por tus ojos."
           />
-          <CodeBlock
-            code={`// Traducir tareas vagas paralizantes a acciones fisicas
-function aterrizarTarea(tareaVaga) {
-  const ejemplos = {
-    "Impuestos": "Descargar facturas del banco de noviembre en carpeta Fiscal",
-    "Coche": "Llamar al taller Lopez hoy para pedir cita de revision"
-  };
-  return ejemplos[tareaVaga] || "Definir verbo fisico + objeto exacto";
-}
-console.log(aterrizarTarea("Impuestos"));`}
-            language="javascript"
-            title="proxima_accion_fisica.js"
+          <DialogueCompareCard
+            title="De tareas vagas que paralizan a próximas acciones físicas"
+            context="Comparativa de cómo redactar tu lista de pendientes para que tu cerebro pueda arrancar sin fricción."
+            beforeLabel="Lista vaga (genera parálisis)"
+            beforeText={"• Impuestos\n• Coche\n• Web nueva\n• Reunión con Laura"}
+            afterLabel="Próxima acción física (lista para ejecutar)"
+            afterText={"• Descargar facturas del banco de noviembre en carpeta Fiscal\n• Llamar al taller López hoy a las 11:30 para pedir cita de revisión\n• Escribir en borrador los 3 titulares de portada en documento compartido\n• Enviar a Laura 2 preguntas por correo antes del jueves a las 16:00"}
+            whyItWorks="Un verbo físico con objeto concreto elimina la micro-decisión previa y permite medir en cinco segundos si cabe en un hueco de 15 minutos o necesita un bloque profundo."
+            accentColor="violet"
           />
-          <MistakeCard
-            title="Anotar recados en siete sitios distintos (post-its, WhatsApp contigo mismo, cuadernos y avisos)"
-            language="bash"
-            wrongCode={`# Buscar un telefono que anotaste hace tres dias entre cuatro chats y dos libretas`}
-            errorText="Si no confías en encontrar tus notas, tu cerebro deja de soltar el recuerdo."
-            fixedCode={`# Un maximo de 2 bandejas de entrada (1 fisica + 1 app movil) vaciadas el viernes`}
-            explanation="Menos puntos de captura significa confianza mental absoluta."
+          <MythVsEvidenceCard
+            title="Siete sitios dispersos vs. bandeja única confiable"
+            myth="Anotar recados en notas adhesivas, chats contigo mismo, márgenes de cuadernos y capturas de pantalla porque 'así lo apunto rápido'."
+            consequence="Cuando buscas un dato importante tres días después no recuerdas dónde quedó; tu cerebro deja de fiarse del sistema y vuelve a rumiar pendientes."
+            evidence="Limitar la captura a un máximo de dos bandejas (una libreta de escritorio y una sola nota rápida en el móvil) vaciadas por completo cada viernes."
+            explanation="La calma mental aparece únicamente cuando tu cerebro sabe con certeza que nada se pierde entre carpetas sueltas."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Haz un barrido mental de 5 minutos hoy: anota cada pendiente que flota en tu cabeza y asigna a cada uno su próxima acción física de arranque."
+              "Haz hoy un barrido mental de 5 minutos en papel: escribe cada asunto laboral o doméstico que ronde tu cabeza sin ordenarlo todavía.",
+              "Elige cinco elementos de esa hoja y reescríbelos como próxima acción física con verbo concreto y objeto claro."
             ]}
-            solutionCode={`// Vaciar la cabeza en papel baja de golpe la sensacion de agobio difuso.`}
-            language="javascript"
-            solutionExplanation="El alivio llega al saber exactamente qué harás y cuándo."
+            solutionText={"Ejemplo de transformación rápida:\n- 'Dentista' → 'Buscar teléfono de la clínica y llamar hoy a las 12:00 para limpieza'.\n- 'Informe trimestral' → 'Abrir hoja de ventas Q3 y resumir los 3 desvíos principales en viñetas'.\n\nVaciar la cabeza en papel reduce de inmediato la sensación de agobio difuso porque convierte preocupaciones abstractas en pasos manejables."}
+            solutionExplanation="El alivio no llega por terminar todo hoy, sino por saber exactamente qué harás y cuándo."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-04" accentColor="violet" objective="Vaciar memoria operativa capturando pendientes y aterrizando acciones físicas." />
 
@@ -440,43 +488,34 @@ console.log(aterrizarTarea("Impuestos"));`}
             <Layers className="w-8 h-8 text-violet-600 shrink-0" /> 5. Método PARA para organizar proyectos y archivos en cuatro carpetas
           </h2>
           <p>
-            <strong>Introducción:</strong> Organizar carpetas por temas teóricos ("Finanzas", "Lecturas", "Varios") obliga a buscar cada archivo en cinco sitios al trabajar. El sistema <strong>PARA</strong> de Tiago Forte ordena toda tu vida digital por <em>acción inmediata</em> en exactamente cuatro carpetas idénticas en Drive, ordenador y notas.
+            La mayoría de personas ordenan sus documentos digitales por temas académicos o categorías amplias ("Finanzas", "Lecturas", "Varios", "Documentos"). El problema surge al sentarte a trabajar: los archivos de un mismo proyecto acaban repartidos en cinco carpetas distintas y pierdes minutos cada mañana buscando la última versión. El sistema <strong>PARA</strong> creado por Tiago Forte resuelve este caos ordenando tu información según <em>cuándo la vas a usar</em>, usando exactamente las mismas cuatro carpetas principales en tu ordenador, tu nube y tu app de notas.
           </p>
-          <CodeBlock
-            code={`// Exactamente 4 carpetas universales (PARA)
-const estructuraPARA = {
-  "1_Proyectos": "Metas activas con fecha final y entrega clara (ej. Web Cliente X, Mudanza)",
-  "2_Areas": "Responsabilidades continuas sin fecha fin (ej. Salud, Contabilidad, Hogar)",
-  "3_Recursos": "Temas de interes e inspiracion futura (ej. Recetas, SQL, Diseño)",
-  "4_Archivo": "Todo lo terminado o pausado de las 3 anteriores (fuera de vista, buscable)"
-};
-console.log(Object.keys(estructuraPARA));`}
-            language="javascript"
-            title="estructura_carpetas_para.js"
+          <p>
+            Las cuatro categorías siguen un orden descendente de inmediatez: <strong>Proyectos</strong> (metas activas con resultado y fecha fin clara), <strong>Áreas</strong> (responsabilidades continuas que mantienes en el tiempo, como Salud o Contabilidad), <strong>Recursos</strong> (temas de consulta o inspiración futura) y <strong>Archivo</strong> (todo lo terminado o pausado). La regla de oro que mantiene el sistema ligero es mover la carpeta completa de un proyecto hacia Archivo el mismo día en que lo entregas: nada se borra por miedo, pero tu vista diaria queda despejada solo con lo que importa esta semana.
+          </p>
+          <EditorialTemplateCard
+            title="Mapa base de las 4 carpetas PARA"
+            category="Estructura de archivos"
+            accentColor="violet"
+            template={"1_Proyectos (metas activas con fecha fin y entregable)\n  ├── 2026-12_Web_Cliente_X\n  ├── 2026-12_Presupuesto_Q1\n  └── 2027-01_Mudanza_Piso\n\n2_Areas (responsabilidades continuas sin fecha fin)\n  ├── Finanzas_Personales\n  ├── Salud_Y_Revisiones\n  └── Operaciones_Equipo\n\n3_Recursos (referencia reutilizable e interés futuro)\n  ├── Plantillas_Informes\n  ├── Notas_Libros\n  └── Diseno_Y_Guias\n\n4_Archivo (proyectos cerrados, pausados y años anteriores)\n  ├── 2026-10_Campana_Otono_Cerrada\n  └── 2025_Escritorio_Antiguo\n\nRegla de nombres: AAAA-MM-DD_nombre_claro (sin 'Final_v2_definitivo')"}
+            usageTip="Replica exactamente estos cuatro nombres en tu ordenador, Google Drive o iCloud y app de notas para no dudar nunca dónde guardar ni dónde buscar."
           />
-          <CodeBlock
-            code={`// Regla de oro al terminar un proyecto
-const archivarRapido = "En cuanto entregas un proyecto, mueve su carpeta entera a 4_Archivo para despejar 1_Proyectos.";
-console.log(archivarRapido);`}
-            language="javascript"
-            title="mantener_proyectos_limpio.js"
-          />
-          <MistakeCard
-            title="Dejar el Escritorio lleno de 60 archivos llamados 'Final_v2_corregido.pdf'"
-            language="bash"
-            wrongCode={`# Perder 10 minutos diarios abriendo archivos sin saber cual es la ultima version`}
-            errorText="Suma fricción visual cada vez que enciendes el equipo."
-            fixedCode={`# Nombrar AAAA-MM-DD_nombre_proyecto dentro de 1_Proyectos y moverlo a 4_Archivo al cerrar`}
-            explanation="Ordenar por fecha y proyecto activo elimina la búsqueda desesperada."
+          <MythVsEvidenceCard
+            title="Escritorio saturado vs. orden por fecha y proyecto activo"
+            myth="Guardar todo en el escritorio con nombres como 'Presupuesto_final_v2_revisado_OK.pdf' porque 'así lo tengo a la vista'."
+            consequence="Cada mañana pierdes minutos abriendo versiones duplicadas y recibes una carga visual de sesenta asuntos inconclusos al encender el equipo."
+            evidence="Usar nomenclatura cronológica (AAAA-MM-DD_nombre_proyecto) dentro de 1_Proyectos y enviar todo lo antiguo en bloque a 4_Archivo en cinco minutos."
+            explanation="El buscador del sistema encuentra cualquier documento en Archivo en dos segundos; mantener limpio 1_Proyectos protege tu atención diaria."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Crea hoy mismo las 4 carpetas principales `1_Proyectos`, `2_Areas`, `3_Recursos`, `4_Archivo` en tu nube o app de notas y mueve los archivos sueltos del escritorio."
+              "Crea hoy las cuatro carpetas principales (1_Proyectos, 2_Areas, 3_Recursos, 4_Archivo) en tu nube o carpeta de documentos.",
+              "Mete todos los archivos antiguos sueltos de tu escritorio dentro de una subcarpeta con fecha de hoy en 4_Archivo sin borrar nada."
             ]}
-            solutionCode={`// Todo lo antiguo que no tocas hoy va directo a 4_Archivo sin borrar nada por miedo.`}
-            language="javascript"
-            solutionExplanation="Limpiar el escritorio toma 5 minutos enviando lo viejo a Archivo."
+            solutionText={"Limpiar el escritorio moviendo lo acumulado a '4_Archivo/2026-12_Limpieza_Inicial' tarda menos de cinco minutos y elimina el miedo a perder archivos.\n\nA partir de hoy, solo deja en 1_Proyectos las tres a seis carpetas sobre las que realmente trabajarás este mes."}
+            solutionExplanation="Un sistema fácil de mantener sobrevive a semanas intensas; uno perfeccionista se abandona al tercer día."
           />
 
           <QuickCheckQuiz
@@ -498,47 +537,65 @@ console.log(archivarRapido);`}
             <Target className="w-8 h-8 text-violet-600 shrink-0" /> 6. Priorización práctica: principio de Pareto y matriz de decisiones reales
           </h2>
           <p>
-            <strong>Introducción:</strong> Si tienes 14 prioridades en el día, en realidad no tienes ninguna. Priorizar exige elegir con honestidad qué dos o tres tareas mueven el 80 % de tus objetivos (Pareto) y decidir conscientemente qué vas a dejar sin hacer o delegar hoy.
+            Cuando una lista diaria contiene catorce "prioridades", en realidad no tiene ninguna. Priorizar no consiste en ordenar veinticinco tareas para ver si milagrosamente caben en ocho horas, sino en aceptar con honestidad qué dos o tres entregables generan cerca del 80 % del valor de tu semana (Principio de Pareto) y decidir explícitamente qué tareas secundarias vas a recortar, posponer o delegar hoy. La matriz de importancia frente a urgencia sirve precisamente para evitar que el ruido inmediato sepulte lo que construye resultados a medio plazo.
           </p>
-          <CodeBlock
-            code={`// Filtro practico en 4 cuadrantes claros
-function clasificarTarea(esImportanteLargoPlazo, esUrgenteHoy) {
-  if (esImportanteLargoPlazo && esUrgenteHoy) return "HACER HOY PRIMERO (crisis o cierre clave)";
-  if (esImportanteLargoPlazo && !esUrgenteHoy) return "BLOQUEAR EN AGENDA (estrategia, salud, prevencion)";
-  if (!esImportanteLargoPlazo && esUrgenteHoy) return "DELEGAR O ACOTAR A 15 MIN";
-  return "ELIMINAR O POSPONER SIN CULPA";
-}
-console.log(clasificarTarea(true, false));`}
-            language="javascript"
-            title="matriz_decision_practica.js"
-            output="BLOQUEAR EN AGENDA (estrategia, salud, prevencion)"
+          <p>
+            A ese filtro conviene sumarle una vacuna contra la <strong>falacia de la planificación</strong>: el sesgo cognitivo por el cual calculamos siempre en el escenario perfecto donde nadie interrumpe, no aparecen fallos técnicos y el correo no trae sorpresas. Si estimas de forma intuitiva que un entregable complejo te llevará cuatro horas, multiplicar esa cifra por un factor realista de <strong>1,5×</strong> (reservar seis horas repartidas en bloques) evita retrasos encadenados y te permite entregar con calma antes del cierre.
+          </p>
+          <ScenarioCompareCard
+            title="Matriz de decisión práctica y factor realista 1,5×"
+            subtitle="Cómo clasificar cualquier tarea entrante en menos de diez segundos antes de darle hueco en tu agenda."
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Importante + Urgente",
+                badge: "Bloque 1 hoy",
+                tone: "rose",
+                metrics: [
+                  { label: "Acción", value: "Hacer primero" },
+                  { label: "Margen aplicado", value: "Estimación ×1,5" }
+                ],
+                summary: "Cierres críticos con impacto directo en metas o incidencias reales que afectan a clientes."
+              },
+              {
+                label: "Importante + No urgente",
+                badge: "Cuadrante clave",
+                tone: "violet",
+                metrics: [
+                  { label: "Acción", value: "Bloquear agenda" },
+                  { label: "Frecuencia", value: "Fijo semanal" }
+                ],
+                summary: "Estrategia, documentación, formación y prevención. Protegerlo reduce los incendios del mes siguiente."
+              },
+              {
+                label: "Urgente sin impacto / Ruido",
+                badge: "Acotar o soltar",
+                tone: "slate",
+                metrics: [
+                  { label: "Urgente menor", value: "Delegar / ≤ 15 min" },
+                  { label: "Ni urgente ni clave", value: "Eliminar sin culpa" }
+                ],
+                summary: "Peticiones ajenas de bajo valor o recados cosméticos que nunca deben ocupar tus mañanas."
+              }
+            ]}
+            takeaway="Si una tarea parece llevar 4 horas en el escenario ideal, reserva 6 horas (×1,5): es mucho mejor terminar con margen que encadenar retrasos."
           />
-          <CodeBlock
-            code={`// Factor 1.5x contra la falacia de planificacion
-function estimarRealista(horasOptimistas) {
-  return Number((horasOptimistas * 1.5).toFixed(1));
-}
-console.log("Si calculas 4h optimistas, reserva:", estimarRealista(4), "h");`}
-            language="javascript"
-            title="factor_realista_1_5x.js"
-            output="Si calculas 4h optimistas, reserva: 6 h"
-          />
-          <MistakeCard
-            title="Confundir urgencia ruidosa ajena con importancia real para tu trabajo"
-            language="bash"
-            wrongCode={`# Atender primero lo que grita mas fuerte en el chat aunque aporte poco valor`}
-            errorText="Vives apagando fuegos menores mientras se atrasan tus proyectos estratégicos."
-            fixedCode={`# Proteger el cuadrante 'Importante no urgente' reservandolo cada semana en calendario`}
-            explanation="La prevención semanal reduce los incendios del mes siguiente."
+          <MythVsEvidenceCard
+            title="Urgencia ruidosa vs. importancia estratégica"
+            myth="Atender siempre primero el último mensaje que entra en el chat o el correo más insistente porque parece lo más urgente."
+            consequence="Vives reaccionando a prioridades ajenas de poco valor mientras se acumulan atrasos en los proyectos por los que de verdad evalúan tu trabajo."
+            evidence="Reservar cada semana bloques fijos para el cuadrante 'Importante y no urgente' antes de abrir el resto de la agenda a solicitudes operativas."
+            explanation="La prevención semanal ordenada reduce drásticamente las emergencias del mes siguiente."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Revisa tus tareas de esta semana, rodea las 2 que aportan ~80 % del resultado real y mueve tres recados triviales fuera de tus mañanas."
+              "Revisa tus pendientes de esta semana y rodea únicamente las 2 entregas que aportan cerca del 80 % del resultado real.",
+              "Aplica el factor 1,5× al tiempo que calculabas inicialmente para esas dos tareas y desplaza tres recados menores fuera de tus mañanas."
             ]}
-            solutionCode={`// Recortar tareas secundarias da aire fisico inmediato a tu semana.`}
-            language="javascript"
-            solutionExplanation="Hacer menos cosas con mayor calidad supera a tachar mucho trivial."
+            solutionText={"Ejemplo práctico: si un informe parecía requerir 3 horas optimistas, asigna 4,5 horas divididas en tres bloques de 90 minutos.\n\nRecortar tres tareas cosméticas de las mañanas devuelve oxígeno inmediato a tu calendario y eleva la calidad de lo que sí entregas."}
+            solutionExplanation="Hacer menos tareas con rigor supera siempre a tachar una lista larga de asuntos triviales."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-06" accentColor="violet" objective="Elegir las tareas clave de alto impacto aplicando factor realista de tiempo." />
 
@@ -547,7 +604,10 @@ console.log("Si calculas 4h optimistas, reserva:", estimarRealista(4), "h");`}
             <Clock className="w-8 h-8 text-violet-600 shrink-0" /> 7. Time-Blocking iterativo: bloques con colchones para imprevistos
           </h2>
           <p>
-            <strong>Introducción:</strong> El Time-Blocking fracasa únicamente cuando la gente encadena bloques de 08:00 a 19:00 sin aire en medio: al primer retraso de 15 minutos se cae todo como fichas de dominó. La versión iterativa deja colchones reales (buffers) y se reajusta sin drama al mediodía.
+            El Time-Blocking suele fallar por un único error de diseño: encadenar bloques desde las 08:00 hasta las 19:00 sin un solo respiro en medio. En un horario sin aire, basta un retraso de quince minutos o una llamada imprevista para que todo se derrumbe como fichas de dominó y abandones el plan con frustración. La versión que sí resiste la realidad laboral es el <strong>Time-Blocking iterativo</strong>, que planifica como máximo el 75 % de la jornada (6 horas en un día de 8) y reserva explícitamente el 25 % restante (2 horas) como colchones para transiciones e incidencias.
+          </p>
+          <p>
+            El otro secreto del método es tratar el calendario como una pizarra editable y no como un contrato rígido. Si a las 10:30 surge una incidencia real que te obliga a mover tu bloque de diseño, no abandonas el día: en diez segundos arrastras ese bloque al hueco del buffer vespertino o al día siguiente y sigues trabajando con claridad. Cuando el margen sobra porque no hubo contratiempos, ganas tiempo limpio para adelantar lecturas o cerrar antes sin estrés.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -566,40 +626,29 @@ console.log("Si calculas 4h optimistas, reserva:", estimarRealista(4), "h");`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Regla del 75 % de ocupacion maxima planificada
-function calcularMargenDiario(horasJornada) {
-  const horasPlanificables = Number((horasJornada * 0.75).toFixed(1));
-  const horasBuffer = Number((horasJornada * 0.25).toFixed(1));
-  return { horasPlanificables, horasBuffer };
-}
-console.log(calcularMargenDiario(8));`}
-            language="javascript"
-            title="regla_margen_75_25.js"
+          <EditorialTemplateCard
+            title="Bloque diario 75 / 25 con reajuste al mediodía"
+            category="Agenda Time-Blocking"
+            accentColor="violet"
+            template={"JORNADA ESTÁNDAR DE 8 HORAS → 6 h planificadas + 2 h de margen\n\n[09:00 – 10:30] BLOQUE PROFUNDO #1: [Entrega principal del día]\n[10:30 – 11:00] Descanso + Colchón de transición\n[11:00 – 11:45] Lote de correo, chat y coordinaciones\n[11:45 – 13:15] BLOQUE PROFUNDO #2 o reuniones clave agrupadas\n[13:15 – 13:20] Mini-reajuste del mediodía (mover bloques si hubo imprevistos)\n[14:30 – 16:00] Tareas operativas, revisiones y llamadas cortas\n[16:00 – 17:00] BUFFER DE IMPREVISTOS / cierre de atrasos\n[17:00 – 17:25] Último lote de correo + Ritual de cierre (5 min)"}
+            usageTip="Si tu puesto tiene alta carga reactiva (soporte o atención al cliente), invierte la proporción a 40 % bloques protegidos temprano y 60 % franja abierta oficial."
           />
-          <CodeBlock
-            code={`// Reajuste rapido al mediodia si hubo imprevisto
-const reajuste = "Muevo el bloque desplazado al hueco de mañana en 10 segundos y sigo el plan nuevo sin culpa.";
-console.log(reajuste);`}
-            language="javascript"
-            title="time_blocking_iterativo.js"
-          />
-          <MistakeCard
-            title="Llenar el 100 % del calendario asumiendo cero incidencias, cero retrasos y energía infinita"
-            language="bash"
-            wrongCode={`# 8 horas seguidas sin un solo hueco de 15 minutos entre citas y bloques`}
-            errorText="Un solo tráfico lento o llamada extra arruina toda tu sensación de control."
-            fixedCode={`# Reservar al menos 90 min diarios repartidos en buffers de imprevistos y transiciones`}
-            explanation="El aire en el calendario es lo que mantiene el plan vivo todo el mes."
+          <MythVsEvidenceCard
+            title="Calendario lleno al 100 % vs. agenda con buffers explícitos"
+            myth="Rellenar cada hueco de la jornada de principio a fin demuestra disciplina y aprovecha mejor el día."
+            consequence="Cualquier imprevisto mínimo genera efecto dominó, te hace sentir atrasado desde las 11:00 y empuja el trabajo hacia horas nocturnas."
+            evidence="Planificar como máximo el 75 % del tiempo disponible y dejar al menos 90 a 120 minutos repartidos en colchones visibles de transición e imprevistos."
+            explanation="El espacio libre planificado es el amortiguador que mantiene vivo el sistema durante meses en lugar de romperse el primer martes."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Bloquea tu agenda de mañana ocupando máximo 6 de las 8 horas laborales y marcando 2 bloques claros de 'Buffer / Imprevistos'."
+              "Diseña hoy tu agenda de mañana ocupando como máximo 6 horas planificadas dentro de una jornada de 8 horas.",
+              "Etiqueta de forma explícita dos bloques de 'Buffer / Imprevistos' (uno breve a media mañana y otro de 45–60 min por la tarde)."
             ]}
-            solutionCode={`// Si no surge ningun imprevisto en el buffer, lo usas felizmente para adelantar lectura o cerrar antes.`}
-            language="javascript"
-            solutionExplanation="Es muchísimo mejor sobrar margen que ir corriendo hasta las 20:00."
+            solutionText={"Si llega la tarde y no surgió ningún incendio, usa ese colchón con tranquilidad para adelantar un bloque del día siguiente, leer documentación pendiente o cerrar antes.\n\nLo que destruye la productividad no es tener un colchón libre, sino ir persiguiendo retrasos hasta las 20:00."}
+            solutionExplanation="Un buen plan absorbe golpes reales sin romperse."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-07" accentColor="violet" objective="Planificar bloques diarios dejando al menos 25 % de colchón para imprevistos." />
 
@@ -608,45 +657,79 @@ console.log(reajuste);`}
             <Activity className="w-8 h-8 text-violet-600 shrink-0" /> 8. Cronotipos y gestión de energía más allá de madrugar sin sentido
           </h2>
           <p>
-            <strong>Introducción:</strong> Tu cuerpo sigue ritmos ultradianos (~90 minutos de alerta seguidos de necesidad de pausa breve) y ritmos circadianos propios. Respetar tus horas de lucidez para tareas exigentes y tus horas bajas para administración multiplica el resultado sin cambiar cuántas horas trabajas.
+            Administrar bien tus horas sirve de poco si intentas redactar una propuesta estratégica en mitad de tu valle biológico de somnolencia. Nuestro sistema nervioso opera en <strong>ciclos ultradianos</strong> de unos 90 minutos de alerta alta seguidos de una caída natural donde necesitas 10 a 15 minutos de pausa lejos de pantallas. Cuando ignoras señales claras como releer la misma frase tres veces, bostezar o sentir un impulso repentino de abrir redes sociales, fuerzas la máquina y obtienes la mitad de calidad en el doble de tiempo.
           </p>
-          <CodeBlock
-            code={`// Ciclos ultradianos de trabajo + pausa fisiologica real
-const cicloUltradian = {
-  bloqueFocoMaxMin: 90,
-  pausaObligatoriaMin: 15, // estirar, sol, agua, lejos de pantalla
-  senalesBajada: ["bostezos", "releer la misma frase 3 veces", "ganas repentinas de abrir redes"]
-};
-console.log(cicloUltradian.senalesBajada);`}
-            language="javascript"
-            title="ciclos_ultradianos_90_15.js"
+          <p>
+            Además de los ciclos de 90 minutos, cada persona tiene un <strong>cronotipo</strong> circadiano distinto (matutino, intermedio o vespertino). Recortar horas de sueño para intentar levantarte a las cinco de la madrugada siguiendo consejos genéricos destruye justo la atención ejecutiva y la memoria que pretendías ganar. Lo inteligente es proteger entre siete y ocho horas de descanso nocturno, localizar tus dos o tres horas de máxima lucidez natural y reservar esa franja para tu trabajo más exigente, dejando tareas administrativas para tus horas bajas.
+          </p>
+          <RoutineTimerCard
+            title="Ritual de arranque Deep Work (5 minutos)"
+            subtitle="Secuencia breve para entrar en tu bloque ultradiano de 90 minutos sin perder media hora dudando por dónde empezar."
+            accentColor="violet"
+            items={[
+              { name: "Despejar mesa y guardar móvil", durationSeconds: 60, cue: "Saca el teléfono del campo visual, llena tu vaso de agua y cierra correo y chats." },
+              { name: "Definir una única entrega del bloque", durationSeconds: 60, cue: "Anota en papel el resultado verificable que existirá al terminar los 90 minutos." },
+              { name: "Respiración de transición y postura", durationSeconds: 60, cue: "Seis respiraciones lentas exhalando largo, hombros sueltos y mirada al archivo único." },
+              { name: "Arranque en borrador sin editar", durationSeconds: 120, cue: "Escribe las primeras cinco líneas o esquema bruto para vencer la fricción inicial." }
+            ]}
           />
-          <CodeBlock
-            code={`// Ajuste a cronotipo matutino vs vespertino
-function ubicarBloqueDificil(cronotipo) {
-  if (cronotipo === "vespertino") return "16:30–19:00 o media mañana (evitar forzar 05:30)";
-  return "08:30–11:00 antes de reuniones";
-}
-console.log(ubicarBloqueDificil("vespertino"));`}
-            language="javascript"
-            title="respetar_cronotipo.js"
+          <ScenarioCompareCard
+            title="Alinear tareas exigentes según tu cronotipo"
+            subtitle="Coloca el trabajo analítico en tu pico biológico y la administración en tu valle."
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Perfil matutino",
+                badge: "Pico temprano",
+                tone: "violet",
+                metrics: [
+                  { label: "Bloque profundo", value: "08:00–11:00" },
+                  { label: "Valle natural", value: "14:00–16:00" },
+                  { label: "Uso del valle", value: "Correo y trámites" }
+                ],
+                summary: "Protege las primeras horas antes de llamadas y deja reuniones operativas para después de comer."
+              },
+              {
+                label: "Perfil intermedio",
+                badge: "Más frecuente",
+                tone: "indigo",
+                metrics: [
+                  { label: "Bloque profundo", value: "09:30–12:30" },
+                  { label: "Valle natural", value: "14:30–16:00" },
+                  { label: "Segundo repunte", value: "16:30–18:00" }
+                ],
+                summary: "Bloque fuerte a media mañana, pausa real tras comer y un bloque creativo corto a media tarde."
+              },
+              {
+                label: "Perfil vespertino",
+                badge: "Pico tardío",
+                tone: "slate",
+                metrics: [
+                  { label: "Arranque suave", value: "09:30–11:00" },
+                  { label: "Bloque profundo", value: "11:00–13:00 / 16:30–19:00" },
+                  { label: "Evitar", value: "Forzar alarmas 05:30" }
+                ],
+                summary: "Usa la primera hora para organización ligera y aprovecha tu lucidez real de final de mañana o tarde."
+              }
+            ]}
+            takeaway="Dormir 7–8 horas completas multiplica mucho más tu rendimiento cognitivo que robar sueño para madrugar contra tu reloj biológico."
           />
-          <MistakeCard
-            title="Quitarte horas de sueño para intentar levantarte a las 05:00 siguiendo modas de internet"
-            language="bash"
-            wrongCode={`# Acostarte a medianoche y sonar alarma a las 05:00 durmiendo 5 horas`}
-            errorText="La deuda crónica de sueño destruye exactamente la atención ejecutiva que querías aprovechar."
-            fixedCode={`# Proteger 7-8 horas de descanso nocturno y ubicar trabajo profundo en tu pico natural`}
-            explanation="El sueño completo es el multiplicador número uno del rendimiento."
+          <MythVsEvidenceCard
+            title="Madrugar durmiendo poco vs. proteger sueño y pico biológico"
+            myth="Acostarte a medianoche y poner la alarma a las 05:00 para ganar horas de ventaja antes de que despierte el resto."
+            consequence="Dormir cinco horas acumuladas deteriora la atención ejecutiva, la regulación emocional y la memoria de trabajo a niveles similares a la fatiga severa."
+            evidence="Respetar entre 7 y 8 horas de sueño estable y situar tus bloques de trabajo profundo dentro de tu pico circadiano natural, haciendo pausas de 10–15 min cada 90 min."
+            explanation="El rendimiento intelectual sostenido depende de energía recuperada, no de acumular horas de agotamiento."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Cuando notes las primeras señales de valle de energía tras 80–90 minutos seguidos, párate 10 minutos sin mirar el teléfono."
+              "Durante los próximos tres días, anota en una línea a qué hora te sientes más despejado y a qué hora aparece tu mayor bajón mental.",
+              "En tu próximo bloque de 80–90 minutos, detente 10 minutos al notar la primera señal de fatiga y descansa sin mirar ninguna pantalla."
             ]}
-            solutionCode={`// Caminar 5 minutos o mirar luz natural recupera la atencion mucho mas rapido que seguir forzado.`}
-            language="javascript"
-            solutionExplanation="Descansar antes de fundirte mantiene el ritmo parejo toda la tarde."
+            solutionText={"Caminar cinco minutos, beber agua y mirar luz natural por una ventana recargan los circuitos de atención mucho más rápido que seguir empujando sobre la misma pantalla.\n\nAl mapear tres días seguidos descubrirás tu ventana dorada real y podrás mover ahí tu tarea más importante."}
+            solutionExplanation="Descansar justo antes de fundirte mantiene un ritmo parejo durante toda la tarde."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-08" accentColor="violet" objective="Alinear trabajo difícil con ciclos ultradianos y cronotipo real." />
 
@@ -655,44 +738,50 @@ console.log(ubicarBloqueDificil("vespertino"));`}
             <Layers className="w-8 h-8 text-violet-600 shrink-0" /> 9. Procesar correo y mensajería por lotes en ventanas acotadas
           </h2>
           <p>
-            <strong>Introducción:</strong> Responder cada email conforme entra convierte tu jornada en un ping-pong reactivo. Abrir mensajería en tres ventanas fijas de 20–30 minutos mantiene excelente nivel de respuesta sin destrozar tus bloques creativos.
+            Mantener el cliente de correo y el chat laboral abiertos toda la jornada convierte un trabajo creativo en un partido interminable de ping-pong reactivo. Cada alerta entrante te hace creer que responder en dos minutos demuestra profesionalidad, cuando en realidad te obliga a pagar diez minutos de recuperación atencional por cada aviso. Agrupar todas las comunicaciones en dos o tres <strong>ventanas acotadas por lotes</strong> (por ejemplo, a las 11:30 y a las 16:30 durante 25 minutos) mantiene tiempos de respuesta excelentes sin despedazar tus mañanas.
           </p>
-          <CodeBlock
-            code={`// Regla de 4 decisiones por correo dentro de la ventana de lote
-const procesarEmail = {
-  1_responderMenos2Min: "Contestar ahora mismo y archivar",
-  2_requiereAccionLarga: "Pasar a lista de tareas con fecha y archivar correo",
-  3_delegadoEnEspera: "Etiqueta 'Esperando' y revisar viernes",
-  4_soloReferenciaOBasura: "Archivar en PARA o dar de baja newsletter"
-};
-console.log(Object.keys(procesarEmail).length);`}
-            language="javascript"
-            title="procesar_bandeja_4_salidas.js"
-            output="4"
+          <p>
+            Dentro de cada ventana de lote, evita leer el mismo mensaje cinco veces a lo largo de la semana. Aplica una regla de cuatro salidas limpias para cada correo que abres: responder al instante si toma menos de dos minutos y archivar; pasar a tu lista o calendario si requiere trabajo real y archivar el hilo; etiquetar como "Esperando" si delegaste la pelota en otra persona; o archivar y cancelar suscripción si es ruido promocional. Así la bandeja de entrada vuelve a ser un buzón de paso y no una mesa llena de papeles mezclados.
+          </p>
+          <ProtocolCard
+            title="Procesamiento por lotes en 4 salidas exactas"
+            subtitle="Toma una decisión definitiva sobre cada correo la primera vez que lo abres."
+            duration="20–25 min por ventana"
+            intensity="Rápido"
+            accentColor="violet"
+            steps={[
+              { label: "Salida 1 — Responde en ≤ 2 minutos", detail: "Si puedes resolverlo con una respuesta breve y clara, contesta ahora mismo y archiva el correo.", cue: "No dejes hilos respondidos acumulándose en entrada." },
+              { label: "Salida 2 — Convierte en tarea agendada", detail: "Si exige análisis o redacción larga, anota la próxima acción con fecha en tu calendario o lista y archiva el mensaje.", cue: "El correo no es un gestor de tareas." },
+              { label: "Salida 3 — Etiqueta 'Esperando'", detail: "Si depende de la respuesta de un tercero o un proveedor, márcalo en espera para revisarlo en bloque el viernes.", cue: "Evita perseguir temas de memoria." },
+              { label: "Salida 4 — Archiva o date de baja", detail: "Guarda recibos o referencias en su carpeta y pulsa 'Cancelar suscripción' en cualquier boletín que borres sin leer.", cue: "Reducir entradas ahorra tiempo todas las semanas." }
+            ]}
           />
-          <CodeBlock
-            code={`// Expectativa transparente con equipo o clientes
-const notaFirma = "Reviso correos a las 11:30 y 16:30 para cuidar entregas; ante urgencia real, llamada directa.";
-console.log(notaFirma);`}
-            language="javascript"
-            title="comunicar_ventanas_correo.js"
+          <DialogueCompareCard
+            title="Disponibilidad ansiosa vs. expectativas claras de respuesta"
+            context="Cómo comunicar a tu equipo o clientes que procesas correos por lotes sin parecer inaccesible."
+            beforeLabel="Sin acuerdo (disponibilidad fragmentada)"
+            beforeText={"Mantener el correo abierto todo el día contestando 'Recibido, luego lo miro' cada 6 minutos mientras el entregable real se retrasa dos días."}
+            afterLabel="Acuerdo transparente en firma o bienvenida"
+            afterText={"«Para cuidar la calidad de los proyectos, reviso y respondo correos en dos ventanas fijas diarias (11:30 y 16:30). Si surge una urgencia real que no puede esperar unas horas, llámame directamente al teléfono.»"}
+            whyItWorks="Fija una expectativa predecible y ofrece un canal claro para emergencias reales. La inmensa mayoría de clientes y jefes valoran mucho más entregas puntuales y bien hechas que respuestas inmediatas vacías."
+            accentColor="violet"
           />
-          <MistakeCard
-            title="Dejar 300 correos 'marcados como no leídos' en la bandeja de entrada como recordatorio"
-            language="bash"
-            wrongCode={`# Usar el correo de entrada mezclando publicidad, recibos y entregas urgentes`}
-            errorText="Cada vez que abres la bandeja re-lees diez veces los mismos asuntos viejos."
-            fixedCode={`# Vaciar bandeja cada lote moviendo tareas reales a tu calendario o lista GTD`}
-            explanation="Una bandeja de entrada es buzón de recepción, no mesa de trabajo."
+          <MythVsEvidenceCard
+            title="Bandeja con 300 correos 'no leídos' vs. bandeja cero funcional"
+            myth="Marcar correos antiguos como 'no leídos' para recordar que todavía tienes que contestarlos o hacer algo con ellos."
+            consequence="Cada vez que abres el buzón vuelves a leer los mismos veinte asuntos viejos mezclados con recibos y boletines, generando fatiga decisoria."
+            evidence="Vaciar la bandeja en cada lote enviando acciones largas a tu lista real o calendario y archivando todo lo ya procesado."
+            explanation="Una bandeja de entrada es un buzón de recepción, nunca una mesa de trabajo ni una lista de prioridades."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Date de baja hoy mismo de 5 boletines promocionales que borras sin abrir cada semana y fija tus 3 horas diarias de lote."
+              "Elige hoy tus dos o tres horas fijas diarias para procesar correo y chat, y cierra esas pestañas fuera de esas ventanas.",
+              "Date de baja ahora mismo de cinco boletines promocionales o alertas automáticas que llevas semanas borrando sin abrir."
             ]}
-            solutionCode={`// Reducir ruido de entrada es la mejora permanente mas rapida en correo electronico.`}
-            language="javascript"
-            solutionExplanation="Menos correo entrante equivale a más calma semanal."
+            solutionText={"Cortar el flujo de ruido entrante es la mejora con mayor efecto compuesto sobre el correo electrónico: cinco bajas hoy equivalen a más de doscientos correos menos que revisar al año.\n\nCon dos ventanas de 25 minutos suele sobrar para mantener una comunicación impecable."}
+            solutionExplanation="Menos correo entrante y horarios definidos reducen la ansiedad de estar siempre pendiente."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-09" accentColor="violet" objective="Agrupar mensajería en lotes acotados vaciando bandeja hacia acciones reales." />
 
@@ -701,41 +790,37 @@ console.log(notaFirma);`}
             <ShieldCheck className="w-8 h-8 text-violet-600 shrink-0" /> 10. Auditoría de reuniones: cancelar citas sin agenda ni decisión clara
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchas semanas se destruyen con cinco llamadas recurrentes de "puesta en común" de 60 minutos donde solo hablan dos personas y cinco miran en silencio. Poner reglas amables antes de aceptar citas devuelve tardes enteras al equipo.
+            Pocas dinámicas destruyen tanto una semana laboral como las reuniones recurrentes de sesenta minutos de "puesta en común" donde dos personas actualizan datos en voz alta y otras cinco escuchan en silencio con el micrófono apagado. El daño es doble: pierdes la hora de la llamada y pierdes también el bloque previo y posterior porque nadie arranca una tarea compleja sabiendo que falta media hora para conectarse. Aplicar un filtro amable de tres preguntas antes de convocar o aceptar devuelve tardes enteras a todo el equipo.
           </p>
-          <CodeBlock
-            code={`// Politica practica de 3 preguntas antes de aceptar o convocar
-function aprobarReunion(tieneDecisionOProblema, tieneAgendaPrevia, requiereTuRolActivo) {
-  return tieneDecisionOProblema && tieneAgendaPrevia && requiereTuRolActivo;
-}
-console.log("Asistir en vivo:", aprobarReunion(false, true, true));`}
-            language="javascript"
-            title="filtro_asistencia_reuniones.js"
-            output="Asistir en vivo: false"
+          <p>
+            Antes de sumar una cita al calendario comprueba tres condiciones: que exista una decisión concreta o bloqueo por resolver, que haya una agenda escrita compartida previamente y que tu papel activo sea imprescindible en directo. Cuando falta alguna de esas tres piezas, casi siempre resulta más rápido y respetuoso enviar un resumen escrito de cinco líneas o proponer reducir la llamada a veinticinco minutos con objetivo cerrado. Por la Ley de Parkinson, una reunión agendada de una hora siempre se estirará hasta llenar los sesenta minutos.
+          </p>
+          <DialogueCompareCard
+            title="Aceptar por inercia vs. declinar aportando valor por escrito"
+            context="Cómo proteger un bloque de producción sin generar fricción con compañeros o responsables."
+            beforeLabel="Asistencia pasiva por compromiso"
+            beforeText={"«Vale, ahí estaré a las 10:00» (aceptar una cita de 60 min sin agenda previa en mitad de tu pico de foco, sin tener que decidir nada en vivo)."}
+            afterLabel="Aporte asíncrono o reducción a 25 minutos"
+            afterText={"«Para llegar a tiempo con la entrega de hoy, dejé mis cifras y dos comentarios ya escritos en el documento compartido. Si hace falta decidir mi punto en vivo, me conecto los primeros 15 minutos o leo el acta al cierre.»"}
+            whyItWorks="No rechazas colaborar: resuelves tu parte antes de la reunión y ayudas a que el encuentro sea más corto y concreto para todos."
+            accentColor="violet"
           />
-          <CodeBlock
-            code={`// Alternativa elegante para declinar llamada sin roces
-const declinarCortes = "Para no atrasar la entrega de hoy, te dejo mis notas escritas en el documento y leo el acta al cierre.";
-console.log(declinarCortes);`}
-            language="javascript"
-            title="declinar_reunion_con_aporte.js"
-          />
-          <MistakeCard
-            title="Aceptar automáticamente reuniones de 60 minutos solo porque el calendario marca media o una hora por defecto"
-            language="bash"
-            wrongCode={`# "Poner un bloque de 1 hora para revisar 2 dudas rapidas"`}
-            errorText="Por la Ley de Parkinson, cualquier reunión dura todo el hueco reservado."
-            fixedCode={`# Ajustar predeterminado a 25 o 45 minutos dejando 5-15 min de respiro antes del bloque siguiente`}
-            explanation="Reuniones de 25 minutos obligan a ir con los deberes hechos y decidir pronto."
+          <MythVsEvidenceCard
+            title="Reuniones de 60 minutos por defecto vs. bloques de 25 o 45 minutos"
+            myth="Aceptar bloques de una hora para resolver dos dudas rápidas simplemente porque el calendario crea eventos de 60 minutos de manera predeterminada."
+            consequence="La conversación se alarga con rodeos hasta llenar toda la hora y deja cero minutos de transición para anotar acuerdos antes de la siguiente tarea."
+            evidence="Configurar la duración predeterminada del calendario en 25 o 45 minutos y exigir una frase clara de objetivo o decisión esperada en la invitación."
+            explanation="Acotar el tiempo obliga a llegar con los datos leídos y regala 5 a 15 minutos de respiro entre bloques."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Revisa tus reuniones recurrentes de esta semana y propón convertir al menos una en actualización escrita semanal."
+              "Audita todas tus reuniones recurrentes de esta semana y marca con una cruz aquellas que solo transmiten información que podría leerse en tres minutos.",
+              "Propón convertir al menos una de ellas en actualización escrita semanal o acortar su duración de 60 a 25 minutos."
             ]}
-            solutionCode={`// Recuperar 1 hora de equipo a la semana equivale a mas de 45 horas anuales liberadas por persona.`}
-            language="javascript"
-            solutionExplanation="Cuidar el calendario colectivo multiplica capacidad de entrega."
+            solutionText={"Liberar una sola reunión innecesaria de 60 minutos en un equipo de cinco personas devuelve cinco horas colectivas cada semana: más de 220 horas productivas al año.\n\nCambiar el ajuste predeterminado de tu calendario a 'reuniones rápidas' de 25/50 minutos automatiza el hábito desde hoy."}
+            solutionExplanation="Cuidar tu calendario protege también el tiempo de concentración del resto del equipo."
           />
 
           <QuickCheckQuiz
@@ -757,35 +842,40 @@ console.log(declinarCortes);`}
             <Target className="w-8 h-8 text-violet-600 shrink-0" /> 11. Desatascar procrastinación y perfeccionismo con bloques acotados
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando pospones una tarea durante días, casi siempre ocurre por exceso de ambición inicial ("tengo que terminarlo perfecto hoy") o ambigüedad del arranque. Acotar un bloque de 15 minutos con el objetivo explícito de hacer solo un borrador feo rompe el muro psicológico.
+            Cuando llevas cinco días posponiendo un informe, una llamada delicada o un trámite, rara vez se debe a pereza. Casi siempre es una respuesta emocional frente a dos trampas muy concretas: un listón perfeccionista desmedido ("tiene que quedar impecable hoy") o una tarea demasiado grande y borrosa que abruma al sistema nervioso. Al percibir incomodidad, tu cerebro busca alivio inmediato limpiando la bandeja de entrada, ordenando carpetas secundarias o mirando noticias para sentir que sigue ocupado.
           </p>
-          <CodeBlock
-            code={`// Metodo del temporizador inverso: solo compromiso de 15 minutos
-const desbloqueo15Min = [
-  "1. Elegir solo un sub-archivo o seccion minima",
-  "2. Poner reloj 15 min y trabajar sin corregir estilo",
-  "3. Al sonar, elegir libremente seguir otros 15 o parar con avance hecho"
-];
-console.log(desbloqueo15Min[0]);`}
-            language="javascript"
-            title="desbloqueo_15_minutos.js"
+          <p>
+            La salida más rápida no consiste en esperar motivación, sino en encoger el compromiso de entrada hasta que resulte casi ridículo rechazarlo. Fija un temporizador de exactamente <strong>15 minutos</strong> con una sola regla explícita: producir un borrador deliberadamente feo de una sola subsección sin corregir estilo ni buscar la palabra perfecta. Al sonar el reloj eres libre de parar con orgullo o encadenar otros quince minutos; en la mayoría de ocasiones, una vez atravesado el muro de los primeros cinco minutos, la inercia trabaja a tu favor.
+          </p>
+          <ProtocolCard
+            title="Protocolo de desbloqueo en 15 minutos"
+            subtitle="Úsalo con cualquier tarea que lleves más de 48 horas evitando."
+            duration="15 min"
+            intensity="Muy bajo"
+            accentColor="violet"
+            steps={[
+              { label: "1. Recorta a una pieza diminuta", detail: "No pongas 'hacer presentación'; elige 'escribir los títulos de las 5 diapositivas en texto plano'.", cue: "Si asusta, sigue siendo demasiado grande." },
+              { label: "2. Autoriza un borrador imperfecto", detail: "Prohíbete corregir ortografía, formato o diseño durante estos 15 minutos: solo saca material bruto.", cue: "No se puede editar una página en blanco." },
+              { label: "3. Activa cuenta atrás de 15 minutos", detail: "Trabaja en una sola ventana sabiendo que el esfuerzo tiene un final cercano y garantizado.", cue: "Acotar el final desactiva la resistencia emocional." },
+              { label: "4. Decide libremente al sonar", detail: "Si ya entraste en ritmo, suma otros 15 minutos; si no, cierra con el esqueleto creado para mañana.", cue: "Retomar un borrador empezado cuesta tres veces menos." }
+            ]}
           />
-          <MistakeCard
-            title="Esperar a 'sentirse inspirado' o tener cuatro horas libres seguidas para empezar un proyecto grande"
-            language="bash"
-            wrongCode={`# Posponer un ensayo o reforma toda la semana esperando el sabado vacio perfecto`}
-            errorText="La inspiración suele llegar a los diez minutos de haber empezado, rara vez antes."
-            fixedCode={`# Atacar con micro-bloques de 20-30 minutos entre semana para tener el esqueleto avanzado`}
-            explanation="Arrancar mal en 15 minutos vale infinitamente más que planificar perfecto en la cabeza."
+          <MythVsEvidenceCard
+            title="Esperar inspiración o tardes vacías vs. micro-bloques de arranque"
+            myth="Posponer un proyecto importante toda la semana esperando sentirte inspirado o tener cuatro horas libres seguidas el sábado."
+            consequence="El bloque perfecto rara vez llega y acabas ejecutando el proyecto bajo estrés extremo la noche anterior a la entrega."
+            evidence="Atacar el proyecto con micro-bloques de 15 a 30 minutos entre semana enfocados únicamente en sacar un primer esqueleto funcional."
+            explanation="La motivación suele aparecer diez minutos después de empezar a moverte, casi nunca antes de sentarte."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Toma tu pendiente más antiguo de la lista, fija 15 minutos hoy en reloj y saca únicamente el primer esquema imperfecto."
+              "Elige ahora mismo la tarea más antigua o incómoda de tu lista actual.",
+              "Pon un temporizador de 15 minutos hoy y redacta únicamente el índice bruto o los cinco primeros pasos sin pulir estilo."
             ]}
-            solutionCode={`// Una vez creado el esquema base, retomarlo mañana es tres veces mas ligero.`}
-            language="javascript"
-            solutionExplanation="La fricción vive casi toda en el primer 10 % del trabajo."
+            solutionText={"Cuando pasas de 0 % a 15 % de avance bruto, la tarea deja de parecer un monstruo abstracto y se convierte en un archivo concreto fácil de continuar mañana.\n\nLa mayor parte de la fricción psicológica vive exclusivamente en los primeros diez minutos."}
+            solutionExplanation="Un borrador imperfecto terminado hoy vale infinitamente más que un plan brillante que nunca sale de tu cabeza."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-11" accentColor="violet" objective="Romper parálisis de perfeccionismo arrancando borradores acotados en tiempo." />
 
@@ -794,7 +884,10 @@ console.log(desbloqueo15Min[0]);`}
             <Wrench className="w-8 h-8 text-violet-600 shrink-0" /> 12. Delegación clara y automatización sensata de tareas repetitivas
           </h2>
           <p>
-            <strong>Introducción:</strong> No todo lo que sabes hacer deberías hacerlo tú personalmente cada semana. Antes de optimizar un minuto en una tarea mecánica, pregúntate: ¿podría eliminarse, automatizarse con una plantilla o delegarse claramente?
+            Uno de los errores más caros en gestión del tiempo es optimizar con entusiasmo una tarea repetitiva que en realidad deberías eliminar, convertir en plantilla o delegar. Si cada semana dedicas cuarenta y cinco minutos a armar el mismo informe o responder las mismas dudas básicas de clientes porque "tardo menos haciéndolo yo que explicándolo", estás cambiando treinta minutos de hoy por más de cien horas perdidas en los próximos tres años. Antes de acelerar una rutina mecánica, pregúntate si realmente exige tu criterio único.
+          </p>
+          <p>
+            Delegar bien no consiste en soltar un encargo ambiguo y desaparecer ni en vigilar cada clic encima del hombro. Existen tres niveles progresivos según la experiencia de quien asume la tarea: ejecutar siguiendo un checklist exacto, investigar para traer dos opciones con recomendación, o asumir propiedad completa sobre un resultado con restricciones claras y un hito breve de revisión intermedia. Grabar un vídeo de pantalla de cinco minutos mientras ejecutas el proceso una sola vez crea un manual reutilizable que elimina idas y vueltas futuras.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -812,34 +905,32 @@ console.log(desbloqueo15Min[0]);`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Ficha de 4 datos para delegar sin idas y vueltas
-const fichaDelegacion = {
-  porQueImporta: "Contexto breve del cliente o meta",
-  definicionDeHecho: "Archivo X revisado con cifras cuadradas",
-  restricciones: "Presupuesto maximo / no publicar sin OK legal",
-  revisionIntermedia: "Check rapido de 5 min el miercoles a las 12:00"
-};
-console.log(fichaDelegacion.revisionIntermedia);`}
-            language="javascript"
-            title="ficha_delegacion_clara.js"
+          <DialogueCompareCard
+            title="Encargo ambiguo que rebota vs. delegación por resultado"
+            context="Cómo pasar una tarea sin acabar rehaciéndola a última hora el viernes."
+            beforeLabel="Encargo ambiguo (vuelve mal o incompleto)"
+            beforeText={"«Elena, mírate unos proveedores nuevos para el servicio de envíos y me cuentas cuando puedas.»"}
+            afterLabel="Delegación clara con 4 datos"
+            afterText={"«Elena, necesitamos renovar el contrato de envíos antes de enero (contexto). Necesito una tabla comparando 3 proveedores con tarifa, plazo y permanencia (definición de hecho), con tope de 300 €/mes y sin compromiso anual (restricciones). Hacemos un chequeo de 5 min el miércoles a las 12:00 para cerrar el viernes a las 14:00.»"}
+            whyItWorks="Define qué significa 'terminado', qué límites existen y cuándo hay un control temprano para corregir rumbo sin micromanagement."
+            accentColor="violet"
           />
-          <MistakeCard
-            title="Creer que 'tardo menos haciéndolo yo' cada semana durante tres años seguidos"
-            language="bash"
-            wrongCode={`# Seguir haciendo a mano un reporte semanal de 45 min por no enseñar una sola vez`}
-            errorText="Ahorraste 30 minutos hoy a costa de perder 110 horas en los próximos tres años."
-            fixedCode={`# Grabar video corto de 5 min explicando el proceso mientras lo haces una vez y pasarlo`}
-            explanation="Grabar un tutorial rápido convierte una explicación única en documento reutilizable."
+          <MythVsEvidenceCard
+            title="'Tardo menos haciéndolo yo' vs. documentar una sola vez"
+            myth="Seguir ejecutando a mano durante años un reporte semanal de 45 minutos para evitar invertir media hora en enseñarlo."
+            consequence="Te conviertes en el cuello de botella permanente del equipo y pierdes más de 110 horas en tres años haciendo trabajo mecánico."
+            evidence="Grabar un vídeo corto de 5 minutos o redactar un checklist de 6 pasos la próxima vez que hagas la tarea, entregándolo junto a una revisión intermedia breve."
+            explanation="Estandarizar primero reduce errores incluso cuando sigues haciendo la tarea tú, y permite delegarla o automatizarla sin fricción."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Identifica una tarea repetitiva semanal tuya de más de 20 minutos y documenta los 5 pasos en una plantilla o checklist reutilizable."
+              "Identifica una tarea repetitiva que haces todas las semanas y te consume más de 20 minutos.",
+              "Documenta sus cinco a siete pasos en una plantilla reutilizable (o graba un vídeo de pantalla de 4 minutos) para ahorrar memoria o delegarla la próxima semana."
             ]}
-            solutionCode={`// Tener plantillas prehechas ahorra memoria incluso cuando sigues ejecutando tu la tarea.`}
-            language="javascript"
-            solutionExplanation="Estandarizar primero facilita después delegar o automatizar."
+            solutionText={"Incluso si trabajas en solitario, convertir una tarea repetitiva en checklist o plantilla de correo reduce la carga mental a cero y te permite resolverla en la mitad de tiempo.\n\nCuando llega el momento de colaborar con alguien, el manual ya existe."}
+            solutionExplanation="Documentar mientras ejecutas no añade trabajo extra y multiplica tu capacidad futura."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-12" accentColor="violet" objective="Liberar horas mediante plantillas repetibles y delegación por contexto claro." />
 
@@ -848,37 +939,38 @@ console.log(fichaDelegacion.revisionIntermedia);`}
             <ShieldCheck className="w-8 h-8 text-violet-600 shrink-0" /> 13. Ritual de cierre de jornada para apagar la mente al terminar
           </h2>
           <p>
-            <strong>Introducción:</strong> El mayor robo de tiempo moderno ocurre fuera de horario, cuando sigues cenando con la mente repasando pendientes por miedo a olvidar algo el lunes (Efecto Zeigarnik). Un ritual de cierre de 5 minutos le demuestra a tu cerebro que todo quedó anotado a salvo hasta mañana.
+            Una gran parte del agotamiento moderno no ocurre durante las ocho horas de oficina, sino entre las ocho de la tarde y la medianoche, cuando cenas o ves una película mientras tu cerebro sigue repasando correos pendientes por miedo a olvidar algo el lunes. Este fenómeno vuelve a ser el <strong>Efecto Zeigarnik</strong> en acción: si dejas la jornada abierta de forma abrupta, tu sistema nervioso interpreta que el turno todavía no ha terminado y mantiene una vigilancia de baja intensidad que empobrece tu descanso.
           </p>
-          <CodeBlock
-            code={`// Secuencia de cierre diario en 5 minutos exactos
-const ritualCierre = [
-  "1. Ultimo vistazo al correo por si hubiera urgencia real critica",
-  "2. Pasar pendientes sueltos a lista de mañana con su primer paso fisico",
-  "3. Elegir ya la prioridad 1 de mañana a las 09:00",
-  "4. Cerrar pestañas laborales y decir en voz alta o mentalmente: 'Cierre completado'"
-];
-console.log("Pasos cierre:", ritualCierre.length);`}
-            language="javascript"
-            title="ritual_cierre_5_min.js"
-            output="Pasos cierre: 4"
+          <p>
+            La solución más eficaz lleva exactamente <strong>cinco minutos</strong> al final de cada tarde: un ritual fijo de cierre (<em>Shutdown Ritual</em>). En esos cinco minutos das un último vistazo rápido al correo por si hubiera una emergencia real, vuelcas todos los pendientes sueltos a tu lista de mañana con su primer paso físico, dejas elegida la prioridad número uno de las 09:00 y cierras las pestañas laborales diciendo en voz alta o por escrito "cierre completado". Ese gesto cierra el bucle cognitivo hoy y elimina la inercia indecisa de mañana por la mañana.
+          </p>
+          <RoutineTimerCard
+            title="Ritual de cierre de jornada (5 minutos)"
+            subtitle="Ejecútalo 10 minutos antes de tu hora límite para apagar el ruido laboral y empezar mañana sin fricción."
+            accentColor="violet"
+            items={[
+              { name: "Último barrido rápido de correo", durationSeconds: 60, cue: "Comprueba solo si existe una incidencia crítica real que no pueda esperar a mañana." },
+              { name: "Vaciar notas sueltas del escritorio", durationSeconds: 90, cue: "Pasa papeles, post-its y pendientes del día a tu bandeja o lista única de mañana." },
+              { name: "Fijar el Bloque Profundo #1 de mañana", durationSeconds: 90, cue: "Escribe exactamente qué archivo abrirás a primera hora y despeja tu mesa." },
+              { name: "Cerrar pestañas y señal verbal de cierre", durationSeconds: 60, cue: "Cierra correo y chat laboral, silencia avisos y di o escribe: 'Cierre completado'." }
+            ]}
           />
-          <MistakeCard
-            title="Dejar el correo abierto en segundo plano mientras cenas o miras una película"
-            language="bash"
-            wrongCode={`# "Solo echo un ojo rapido antes de dormir a ver si contesto algo alguien"`}
-            errorText="Un solo correo tenso a las 22:30 arruina la calidad de tus primeras horas de sueño sin resolver nada hasta mañana."
-            fixedCode={`# Cierre firme a hora pactada; si no eres servicio de guardias, esperar a las 08:30`}
-            explanation="Descansar de verdad por la noche te devuelve foco nítido por la mañana."
+          <MythVsEvidenceCard
+            title="Echar un ojo nocturno al correo vs. cierre firme a hora pactada"
+            myth="Mirar el correo del trabajo en el móvil a las 22:30 'solo un segundo para ver si alguien contestó' te da tranquilidad."
+            consequence="Un solo mensaje tenso antes de dormir dispara alerta emocional, fragmenta las primeras horas de sueño profundo y además rara vez puedes resolverlo hasta mañana."
+            evidence="Ejecutar el ritual de cierre de 5 minutos al final de la jornada y desconectar el correo laboral hasta la hora de inicio del día siguiente salvo guardias reales."
+            explanation="Descansar con la mente apagada te devuelve al día siguiente un criterio mucho más claro para resolver cualquier problema en la mitad de tiempo."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Ejecuta hoy el ritual de cierre de 4 pasos 10 minutos antes de tu hora límite y observa cómo baja el repaso mental nocturno."
+              "Pon una alarma suave hoy 10 minutos antes de tu hora de salida y recorre los cuatro pasos del temporizador de cierre.",
+              "Observa durante la noche cuántas veces aparece un pendiente laboral en tu mente y recuerda que ya quedó anotado para mañana."
             ]}
-            solutionCode={`// Dejar ya definida la prioridad numero 1 de mañana elimina la inercia matinal de las 09:00.`}
-            language="javascript"
-            solutionExplanation="Cierras hoy en paz y arrancas mañana sin dudas."
+            solutionText={"Dejar decidida la prioridad número uno de mañana antes de apagar el equipo elimina los 25 minutos habituales de dudas al sentarte por la mañana.\n\nCierras hoy en paz y arrancas mañana directamente en modo ejecución."}
+            solutionExplanation="Un cierre limpio protege tu noche y prepara automáticamente la calidad de tu siguiente mañana."
           />
           <ChapterCompleteButton guideSlug="gestion-tiempo-avanzada" chapterId="tie-13" accentColor="violet" objective="Cortar el arrastre mental laboral mediante un ritual breve de cierre." />
 
@@ -887,34 +979,57 @@ console.log("Pasos cierre:", ritualCierre.length);`}
             <Brain className="w-8 h-8 text-violet-600 shrink-0" /> 14. Ocio activo y descanso restaurador como base del rendimiento
           </h2>
           <p>
-            <strong>Introducción:</strong> Tratar el tiempo libre únicamente como sobras agotadas para mirar pantallas pasivamente deja la mente embotada. El <strong>ocio activo</strong> (mover el cuerpo, cocinar algo rico, tocar un instrumento, charlar en persona, leer ficción) recarga profundamente los circuitos de atención.
+            Muchos profesionales planifican con detalle milimétrico sus reuniones de trabajo, pero dejan su tiempo libre abandonado a la improvisación del cansancio. Cuando terminas la jornada sin ningún plan sencillo y apetecible, la opción de menor resistencia es caer en el sofá deslizando redes sociales o vídeos cortos durante dos horas. Ese consumo pasivo sigue bombardeando tus circuitos visuales y emocionales sin ofrecer verdadera recuperación: te levantas del sofá igual de embotado y con sensación de haber perdido la tarde.
           </p>
-          <CodeBlock
-            code={`// Planificar ocio de calidad con la misma intencion que el trabajo
-const menuOcioActivo = {
-  entreSemana_30min: ["caminar sin auriculares", "leer novela en papel", "preparar cena tranquila"],
-  finDeSemana: ["salida a naturaleza", "deporte social", "proyecto manual sin metricas ni jefe"]
-};
-console.log(menuOcioActivo.entreSemana_30min);`}
-            language="javascript"
-            title="ocio_activo_restaurador.js"
+          <p>
+            El verdadero combustible del trabajo profundo es el <strong>ocio activo</strong>: actividades elegidas que involucran el cuerpo, las manos o la conversación presencial sin métricas ni obligación de rendimiento. Caminar veinte minutos sin auriculares, cocinar una cena tranquila, leer ficción en papel, practicar deporte social o dedicar tiempo a un instrumento o taller manual restauran la atención dirigida y mejoran la calidad del sueño. Proteger al menos una actividad hecha puramente por disfrute evita el desgaste acumulado de sentirte evaluado las veinticuatro horas.
+          </p>
+          <ScenarioCompareCard
+            title="Descanso pasivo en pantalla vs. ocio activo restaurador"
+            subtitle="Por qué planificar un poco tu tiempo libre cambia tu nivel de energía toda la semana."
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Ocio pasivo por inercia",
+                badge: "Baja recuperación",
+                tone: "rose",
+                metrics: [
+                  { label: "Actividad típica", value: "2 h de scroll / clips" },
+                  { label: "Carga visual", value: "Muy alta" },
+                  { label: "Sensación al acabar", value: "Embotamiento" }
+                ],
+                summary: "Consume atención sin crear recuerdos ni descanso real, y suele empujar la hora de dormir hacia la madrugada."
+              },
+              {
+                label: "Ocio activo elegido",
+                badge: "Alta recarga",
+                tone: "emerald",
+                metrics: [
+                  { label: "Entre semana", value: "Paseo / lectura / cocina" },
+                  { label: "Fin de semana", value: "Naturaleza / taller / amigos" },
+                  { label: "Sensación al acabar", value: "Claridad y calma" }
+                ],
+                summary: "Desconecta los circuitos laborales, relaja el sistema nervioso y marca una frontera feliz que te ayuda a cerrar puntual."
+              }
+            ]}
+            takeaway="Tener un plan personal concreto a las 19:00 protege tu hora de salida laboral mucho mejor que la simple fuerza de voluntad."
           />
-          <MistakeCard
-            title="Convertir todos tus hobbies en negocios paralelos monetizados con métricas y estrés"
-            language="bash"
-            wrongCode={`# Obligarte a subir tres videos semanales de tu aficion para monetizarla`}
-            errorText="Deja cero zonas libres de evaluación y acaba quemando también tu descanso."
-            fixedCode={`# Conservar al menos una actividad hecha puramente por disfrute sin buscar rendimiento ni dinero`}
-            explanation="El descanso genuino sin productividad es gasolina pura para tu claridad laboral."
+          <MythVsEvidenceCard
+            title="Monetizar todos tus hobbies vs. conservar disfrute sin métricas"
+            myth="Convertir cada afición personal en un proyecto paralelo con seguidores, métricas semanales o ingresos extra para 'aprovechar el tiempo'."
+            consequence="Eliminas cualquier espacio libre de evaluación o presión, convirtiendo tu descanso en una segunda jornada laboral que acelera el agotamiento."
+            evidence="Conservar al menos una actividad semanal hecha puramente por gusto personal, sin objetivos de audiencia, dinero ni rendimiento."
+            explanation="El descanso genuino sin productividad es lo que mantiene intacta tu creatividad y estabilidad emocional a lo largo del año."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Reserva dos franjas concretas esta semana en tu calendario personal para una actividad analógica que disfrutes sin pantallas."
+              "Escribe tres actividades analógicas de 30 minutos que disfrutes entre semana y dos planes de fin de semana sin pantallas.",
+              "Agenda hoy dos de esas franjas en tu calendario personal con la misma seriedad con que agendas una cita laboral."
             ]}
-            solutionCode={`// Cuando ya hay plan concreto para las 19:00, cierras el trabajo puntual mucho mas facil.`}
-            language="javascript"
-            solutionExplanation="Un compromiso personal concreto protege la hora de salida mejor que la buena intención."
+            solutionText={"Ejemplos realistas: martes 19:15 paseo de 25 minutos sin móvil; jueves 19:30 clase o deporte con amigos; sábado mañana cocina lenta o salida al parque.\n\nCuando te espera algo concreto fuera de la pantalla, dejas de alargar la jornada laboral por inercia."}
+            solutionExplanation="Descansar mejor no compite con rendir bien: es la base física que hace posible concentrarse mañana."
           />
 
           <QuickCheckQuiz
@@ -936,35 +1051,48 @@ console.log(menuOcioActivo.entreSemana_30min);`}
             <ArrowRight className="w-8 h-8 text-violet-600 shrink-0" /> 15. Semana modelo sostenible con revisión rápida de viernes en 15 minutos
           </h2>
           <p>
-            <strong>Introducción:</strong> Tu semana ideal no es una agenda militar imposible, sino una plantilla flexible: bloques profundos protegidos en tus horas pico, reuniones agrupadas por bloques, buffers reales y revisión de 15 minutos cada viernes para limpiar e iniciar el lunes en calma.
+            Todas las piezas de esta guía cobran sentido cuando se ensamblan en una <strong>semana modelo sostenible</strong>. No se trata de un horario rígido imposible de cumplir, sino de una plantilla base flexible que reduce decisiones diarias: mañanas con al menos un bloque profundo protegido en tu pico energético, comunicaciones agrupadas en dos lotes, reuniones concentradas en franjas concretas, colchones reales para imprevistos y tardes cerradas con espacio para tu vida personal. Cuando una semana atípica de viajes o entregas rompe la plantilla, la semana modelo te sirve de brújula para volver al equilibrio el lunes siguiente.
           </p>
-          <CodeBlock
-            code={`// Estructura semanal equilibrada realista
-const semanaModelo = {
-  mananas: "Bloque profundo 90 min antes de llamadas + lote correo 11:30",
-  tardes: "Reuniones agrupadas + buffer imprevistos + tareas operativas",
-  viernes_15min: "Vaciar captura, archivar PARA, celebrar 2 logros, fijar Top 3 del lunes"
-};
-console.log(semanaModelo.viernes_15min);`}
-            language="javascript"
-            title="semana_modelo_equilibrada.js"
+          <p>
+            El engranaje que evita que el sistema se oxide es la <strong>revisión semanal de viernes en 15 minutos</strong>. Antes de apagar el equipo al final de la semana, vacías tus bandejas de captura, archivas los proyectos cerrados en PARA, revisas tu lista de temas delegados en espera, reconoces dos avances reales conseguidos y eliges las tres prioridades del lunes. Esos quince minutos evitan cargar preocupaciones todo el fin de semana y convierten el lunes por la mañana en un arranque sereno.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="gestion-tiempo-revision-viernes"
+            title="Revisión semanal de viernes en 15 minutos"
+            subtitle="Recorre estos seis pasos cada viernes antes de cerrar para desconectar todo el fin de semana."
+            accentColor="violet"
+            items={[
+              { id: "vaciar-captura", label: "Vaciar bandeja de captura y notas sueltas", detail: "Pasa cualquier papel, nota del móvil o archivo del escritorio a su tarea o carpeta PARA.", tag: "3 min" },
+              { id: "archivar-para", label: "Mover proyectos cerrados a 4_Archivo", detail: "Deja en 1_Proyectos únicamente las metas activas de la próxima semana.", tag: "2 min" },
+              { id: "revisar-esperando", label: "Revisar etiqueta 'Esperando' y delegaciones", detail: "Envía un recordatorio breve si alguien tiene un hito vencido que bloquea tu lunes.", tag: "3 min" },
+              { id: "auditar-calendario", label: "Mirar calendario de los próximos 7 días", detail: "Protege tus bloques profundos antes de que se llenen y cuestiona reuniones sin agenda.", tag: "3 min" },
+              { id: "elegir-top3", label: "Fijar el Top 3 de prioridades semanales y bloque del lunes", detail: "Deja ya definido con qué entrega concreta abrirás el lunes a primera hora.", tag: "2 min" },
+              { id: "celebrar-logros", label: "Anotar 2 logros reales de esta semana y cerrar sesión", detail: "Reconocer avances evita la sensación crónica de que nunca es suficiente.", tag: "2 min" }
+            ]}
           />
-          <MistakeCard
-            title="Abandonar todo el sistema cuando una semana atípica rompe tu plantilla"
-            language="bash"
-            wrongCode={`# "Esta semana con tantos viajes no pude hacer bloques, la gestion del tiempo no sirve para mi"`}
-            errorText="Una plantilla modelo es brújula para volver cuando pasa la tormenta, no uniforme obligatorio."
-            fixedCode={`# En semanas caoticas proteger solo 1 bloque de 45 min y retomar normal el lunes siguiente`}
-            explanation="La consistencia a lo largo del año gana siempre."
+          <EditorialTemplateCard
+            title="Plantilla de Semana Modelo Sostenible"
+            category="Sistema semanal"
+            accentColor="violet"
+            template={"LUNES A JUEVES — ESTRUCTURA BASE\n• Mañana temprana (pico energético): 1 bloque Deep Work de 90 min (sin correo ni chat)\n• Media mañana: descanso 15 min + Lote de comunicación #1 (30 min)\n• Tramo central: bloque técnico / colaborativo o reuniones clave agrupadas\n• Tarde: tareas operativas + Buffer imprevistos (45–60 min) + Lote #2 + Cierre 5 min\n\nVIERNES — CIERRE Y RECALIDAD\n• Mañana: rematar entregas de la semana sin abrir proyectos nuevos complejos\n• Últimos 15 min: Revisión semanal (vaciar captura, archivar PARA, Top 3 del lunes)\n\nSEMANAS ATÍPICAS (VIAJES O CRISIS)\n• Regla mínima de continuidad: proteger al menos 1 bloque de 45 min al día y retomar plantilla completa el lunes siguiente."}
+            usageTip="Prueba esta estructura dos semanas completas antes de hacer cambios; ajusta únicamente las franjas según tu cronotipo y horario de equipo."
+          />
+          <MythVsEvidenceCard
+            title="Abandonar todo ante una semana caótica vs. modo mínimo de continuidad"
+            myth="Pensar que la gestión del tiempo 'no sirve para mi trabajo' en cuanto un viaje, una enfermedad o una entrega urgente rompe la agenda de una semana."
+            consequence="Vuelves al modo completamente reactivo durante meses hasta el próximo episodio de saturación."
+            evidence="Activar en semanas atípicas una versión mínima (proteger un único bloque de 45 minutos y hacer el cierre rápido de viernes) para retomar la plantilla normal el lunes siguiente."
+            explanation="Ninguna semana es idéntica a otra; la consistencia flexible a lo largo del año gana siempre al perfeccionismo de tres días."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Dibuja hoy tu plantilla de semana modelo en tu calendario definiendo franja profunda habitual, ventanas de correo y revisión de viernes."
+              "Bloquea hoy en tu calendario un evento recurrente todos los viernes de 15 minutos titulado 'Revisión semanal + Top 3 del lunes'.",
+              "Dibuja los bloques principales de tu próxima semana dejando libres al menos dos horas diarias entre descansos y buffers."
             ]}
-            solutionCode={`// Probar dos semanas seguidas y ajustar segun tu realidad real consolida el sistema.`}
-            language="javascript"
-            solutionExplanation="Un sistema adaptado a tu vida real se mantiene casi sin esfuerzo."
+            solutionText={"Probar tu semana modelo durante dos semanas seguidas y ajustarla con datos reales consolida el sistema casi sin esfuerzo.\n\nAl final del primer mes notarás que avanzas más en tus objetivos clave trabajando menos horas extra."}
+            solutionExplanation="Un sistema adaptado a tu realidad cotidiana se sostiene solo porque te devuelve paz mental cada tarde."
           />
 
           <QuickCheckQuiz
@@ -983,128 +1111,65 @@ console.log(semanaModelo.viernes_15min);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-violet-600 shrink-0" /> 6 Plantillas y Scripts de Gestión de Tiempo
+            <Wrench className="w-8 h-8 text-violet-600 shrink-0" /> 6 Plantillas y Hojas de Trabajo de Gestión de Tiempo
           </h2>
           <p className="text-slate-600 mb-8">
-            Herramientas prácticas en JavaScript y JSON para calcular presupuestos realistas de tiempo, estructurar carpetas PARA, filtrar reuniones y cerrar la semana laboral.
+            Seis modelos editoriales listos para copiar en tu cuaderno, calendario o gestor de notas: presupuesto realista con margen, estructura PARA, matriz de decisiones, ritual de cierre, auditoría semanal y ficha de delegación.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Calculadora de tiempo realista con factor 1,5× y buffer</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function planificarDia(horasJornada, horasEstimadasOptimistas) {
-  const horasRealesNecesarias = Number((horasEstimadasOptimistas * 1.5).toFixed(1));
-  const capacidadPlanificable = Number((horasJornada * 0.75).toFixed(1));
-  return {
-    horasRealesNecesarias,
-    cabeEnJornadaConBuffer: horasRealesNecesarias <= capacidadPlanificable
-  };
-}
-console.log(planificarDia(8, 3.5));`}
-              language="javascript"
-              title="proyecto_1_calculadora_buffer.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Hoja de presupuesto realista de jornada (factor 1,5× y margen 75/25)"
+            category="Nivel: Principiante"
+            accentColor="violet"
+            template={"PRESUPUESTO DE JORNADA — FECHA: [DD/MM/AAAA]\n\n1. Horas totales de jornada laboral: [ej. 8 h]\n2. Capacidad planificable máxima (75 %): [ej. 6 h]\n3. Colchón protegido para imprevistos (25 %): [ej. 2 h]\n\nESTIMACIÓN CON FACTOR 1,5× (ANTI-FALACIA DE PLANIFICACIÓN)\n• Prioridad #1: [Nombre] → Est. optimista: [2 h] × 1,5 = [3 h reales]\n• Prioridad #2: [Nombre] → Est. optimista: [1 h] × 1,5 = [1,5 h reales]\n• Lotes de correo y gestión operativa: [1,5 h]\n\nCOMPROBACIÓN:\n¿Total real (6 h) ≤ Capacidad planificable (6 h)? → [SÍ / SI NO, RECORTAR ANTES DE EMPEZAR]"}
+            usageTip="Si la suma realista supera tu 75 % planificable, mueve hoy mismo la tarea menos importante al día siguiente en lugar de sacrificar tus buffers."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Mapa JSON de estructura de carpetas PARA</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "1_Proyectos": ["2026-12_Web_Corporativa", "2026-12_Presupuesto_Q1"],
-  "2_Areas": ["Finanzas_Personales", "Salud_Y_Deporte", "Operaciones_Equipo"],
-  "3_Recursos": ["Plantillas_Informes", "Notas_Lecturas"],
-  "4_Archivo": ["2026-10_Campaña_Otono_Cerrada"]
-}`}
-              language="json"
-              title="proyecto_2_mapa_para.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Mapa universal de carpetas PARA listo para replicar"
+            category="Nivel: Principiante"
+            accentColor="violet"
+            template={"ESTRUCTURA BASE (REPLICAR EN PC, NUBE Y APP DE NOTAS)\n\n[1_Proyectos] — Solo metas activas con fecha fin clara (máximo 5–7)\n- 2026-12_Web_Corporativa\n- 2026-12_Presupuesto_Q1\n\n[2_Areas] — Responsabilidades continuas sin fecha fin\n- Finanzas_Personales\n- Salud_Y_Deporte\n- Operaciones_Equipo\n\n[3_Recursos] — Guías, plantillas e inspiración futura\n- Plantillas_Informes\n- Notas_Lecturas\n\n[4_Archivo] — Todo lo finalizado o pausado (buscable, fuera de vista)\n- 2026-10_Campana_Otono_Cerrada"}
+            usageTip="El día que entregas un proyecto, arrastra la carpeta entera a 4_Archivo sin dedicar tiempo a reordenar subcarpetas internas."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Clasificador de tareas en Matriz de Decisión Práctica</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function decidirCuadrante(impactaEnMeta80_20, venceHoy) {
-  if (impactaEnMeta80_20 && venceHoy) return "BLOQUE 1 HOY";
-  if (impactaEnMeta80_20) return "AGENDAR EN PICO ENERGETICO";
-  if (venceHoy) return "LOTE RAPIDO O DELEGAR";
-  return "ELIMINAR / ARCHIVAR";
-}
-console.log(decidirCuadrante(true, false));`}
-              language="javascript"
-              title="proyecto_3_matriz_pareto.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Hoja de filtro Pareto 80/20 y cuadrantes de decisión"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={"FILTRO DE PRIORIDADES SEMANALES (PAREJA 80/20 + EISENHOWER)\n\nCUADRANTE A — Importante + Vence hoy → BLOQUE PROFUNDO #1\n1. [Entregable crítico con impacto directo]\n\nCUADRANTE B — Importante + No vence hoy → AGENDAR EN PICO ENERGÉTICO\n1. [Avance estratégico que evita incendios el próximo mes]\n2. [Mejora de proceso, formación o salud]\n\nCUADRANTE C — Urgente pero bajo impacto → LOTE RÁPIDO (≤ 15 min) O DELEGAR\n1. [Trámite o respuesta acotada]\n\nCUADRANTE D — Ni importante ni urgente → ELIMINAR O ARCHIVAR SIN CULPA\n1. [Tareas cosméticas que hoy no aportan resultado]"}
+            usageTip="Rellénala cada lunes en tres minutos: si tu Cuadrante B lleva dos semanas vacío, las urgencias están dirigiendo tu carrera."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Plantilla JSON de Ritual de Cierre Diario (5 min)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "horaLimiteCierre": "18:30",
-  "vaciarCaptura": "Pasar notas del escritorio al gestor unico",
-  "prioridadNumero1Manana": "Bloque 09:00-10:30: Redactar propuesta fase B",
-  "desconexion": "Silenciar avisos laborales y salir a caminar 20 min"
-}`}
-              language="json"
-              title="proyecto_4_ritual_cierre.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="4. Guion de Ritual de Cierre Diario (5 minutos)"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={"RITUAL DE CIERRE — HORA LÍMITE: [ej. 18:00]\n\n[ ] 1. Revisión rápida del buzón (60 s): confirmar que no hay ninguna urgencia real crítica.\n[ ] 2. Captura limpia (90 s): pasar notas del escritorio al gestor único.\n[ ] 3. Prioridad #1 de mañana ya fijada (90 s):\n       Bloque [09:00–10:30] → [Escribir exactamente el entregable y primer paso físico]\n[ ] 4. Desconexión consciente (60 s): cerrar pestañas de trabajo, silenciar avisos laborales y decir 'Cierre completado'.\n[ ] 5. Transición física: paseo de 15–20 min, ducha o cambio de espacio."}
+            usageTip="Guárdalo como nota fijada o tarjeta en tu escritorio durante dos semanas hasta que la secuencia salga automática."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Auditor semanal del equilibrio Deep Work vs Superficial</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function auditarSemana(horasFocoProfundo, horasReunionesYCorreo, horasTotales = 40) {
-  const pctProfundo = Math.round((horasFocoProfundo / horasTotales) * 100);
-  const alertaReuniones = horasReunionesYCorreo > horasTotales * 0.45;
-  return { porcentajeProfundo: pctProfundo + "%", excesoReuniones: alertaReuniones };
-}
-console.log(auditarSemana(12, 16, 40));`}
-              language="javascript"
-              title="proyecto_5_auditor_foco_semanal.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="5. Auditoría semanal de equilibrio Deep Work vs. trabajo superficial"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={"AUDITORÍA SEMANAL DE ATENCIÓN (SEMANA DEL [DD/MM])\n\n• Horas totales trabajadas: [ej. 40 h]\n• Horas de Trabajo Profundo limpio (bloques ≥ 45 min sin alertas): [ej. 12 h → 30 %]\n• Horas en reuniones, correo y mensajería: [ej. 14 h → 35 %]\n• Horas en tareas operativas y buffers: [ej. 14 h → 35 %]\n\nUMBRALES DE REFERENCIA:\n- Objetivo saludable Deep Work: ≥ 25–35 % de la semana (10–14 h reales)\n- Señal de alerta en reuniones + correo: si supera el 45 %, toca auditar citas recurrentes\n\nUN AJUSTE PARA LA PRÓXIMA SEMANA:\n→ [Ej. Cancelar reunión del miércoles y mover lote de correo a las 11:30]"}
+            usageTip="Haz este recuento aproximado cada dos viernes mirando los colores de tu calendario; no hace falta registrar minutos al segundo."
+          />
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Generador de encargo claro para delegación sin fricción</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function crearFichaDelegacion(responsable, entregableExacto, contexto, limite, fechaCheck, fechaFinal) {
-  return {
-    responsable,
-    definicionDeHecho: entregableExacto,
-    proposito: contexto,
-    limites: limite,
-    hitoRevision: fechaCheck,
-    entregaFinal: fechaFinal
-  };
-}
-console.log(crearFichaDelegacion("Elena", "Tabla comparativa 3 proveedores", "Renovar contrato anual", "Maximo 300€/mes", "Miercoles 12:00", "Viernes 14:00"));`}
-              language="javascript"
-              title="proyecto_6_ficha_delegacion.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="6. Ficha estándar de delegación por resultado sin fricción"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="violet"
+            template={"FICHA DE DELEGACIÓN CLARA\n\n• Responsable: [Nombre]\n• Contexto (por qué importa): [Objetivo de cliente o proyecto al que sirve]\n• Definición de hecho (entregable exacto): [Formato, extensión y criterios de calidad]\n• Límites y restricciones: [Presupuesto máximo, herramientas o aprobaciones necesarias]\n• Nivel de autonomía: [1: Guion exacto | 2: Traer 2 opciones | 3: Propiedad total]\n• Hito breve de revisión intermedia: [Día y hora, máx. 5–10 min]\n• Fecha de entrega final: [Día y hora exactos]"}
+            usageTip="Enviar esta ficha por escrito evita malentendidos, elimina micro-gestión y ahorra correcciones de última hora."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-violet-600 shrink-0" /> Glosario de Gestión del Tiempo y Foco (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="violet" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">

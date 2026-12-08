@@ -7,9 +7,12 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
+import RoutineTimerCard from '@/components/guias/RoutineTimerCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +159,7 @@ export default function GuiaBienestarMental() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-06',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/bienestar-mental',
   };
 
@@ -221,42 +224,82 @@ export default function GuiaBienestarMental() {
             <Activity className="w-8 h-8 text-rose-600 shrink-0" /> 1. Estrés agudo útil frente a estrés crónico agotador: entender la respuesta
           </h2>
           <p>
-            <strong>Introducción:</strong> El estrés nació para salvarnos de peligros puntuales liberando energía y foco temporal. El problema moderno aparece cuando presiones abstractas continuas (bandeja llena, deudas, incertidumbre) activan ese mismo interruptor cada día sin dejar espacio para la fase de recuperación.
+            El estrés suele cargarse con una mala reputación indiscriminada, cuando en realidad evolucionó como una herramienta de supervivencia muy afinada. Ante un reto acotado —preparar una presentación importante, frenar a tiempo en la carretera o resolver un imprevisto familiar—, el eje hipotálamo-hipófisis-suprarrenal libera adrenalina y cortisol durante un tramo breve, afinando la atención y movilizando glucosa hacia músculos y cerebro. Ese <strong>estrés agudo</strong> es adaptativo siempre que, una vez cerrado el episodio, el organismo regrese a su línea base de reposo.
           </p>
-          <CodeBlock
-            code={`// Ecuacion simple del desgaste cotidiano:
-// Carga Diaria Alta + Fases Reales de Recuperacion = Resiliencia y Adaptacion
-// Carga Diaria Alta + Cero Desconexion Nocturna   = Agotamiento Cronico
-const carga = 8, recuperacionHoras = 2;
-console.log("Balance diario suficiente?:", recuperacionHoras >= 2 && carga <= 8);`}
-            language="javascript"
-            title="ecuacion_estres_recuperacion.js"
-            output="Balance diario suficiente?: true"
+          <p>
+            El desgaste aparece cuando los factores estresantes modernos dejan de ser episodios con principio y final claros. Correos nocturnos, presión económica sostenida, conflictos no resueltos e incertidumbre prolongada mantienen encendido el interruptor de alerta durante semanas sin conceder una fase real de recuperación. En psicología fisiológica ese desgaste acumulado se describe como <strong>carga alostática</strong>: no es el pico aislado lo que agota a una persona, sino la ausencia de descarga entre un pico y el siguiente.
+          </p>
+          <p>
+            Antes de llegar a una crisis visible, el cuerpo avisa con señales discretas que conviene aprender a leer temprano: mandíbula apretada sin darte cuenta, hombros elevados hacia las orejas, irritabilidad desproporcionada ante contratiempos menores, digestiones pesadas y dificultad para leer una página completa sin saltar de pensamiento. Reconocer estas señales tempranas te permite introducir pausas reales hoy en lugar de esperar a un parón forzoso meses después.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-4 font-bold">Dimensión</th>
+                  <th className="p-4 font-bold">Estrés agudo adaptativo</th>
+                  <th className="p-4 font-bold">Estrés crónico agotador</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Duración</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Minutos a horas con cierre claro</td>
+                  <td className="p-4 text-rose-700 font-semibold">Semanas o meses sin fase real de pausa</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Efecto en la mente</td>
+                  <td className="p-4 text-slate-700">Enfoque temporal y movilización práctica</td>
+                  <td className="p-4 text-slate-700">Niebla mental, dispersión y rumiación constante</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Señal física típica</td>
+                  <td className="p-4 text-slate-700">Pulso vivo que cede pronto al terminar</td>
+                  <td className="p-4 text-slate-700">Tensión mandibular, fatiga al despertar y mal sueño</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <FormulaCard
+            title="Ecuación cotidiana de resiliencia frente a desgaste"
+            formula="Estado semanal = Carga diaria sostenida − Bloques reales de recuperación"
+            accentColor="rose"
+            variables={[
+              { symbol: "Carga diaria", label: "Exigencia laboral, tareas domésticas, presión financiera e interrupciones constantes" },
+              { symbol: "Recuperación real", label: "Sueño reparador (7–8 h) + desconexión sin pantallas + pausa física o social" },
+              { symbol: "Equilibrio sano", label: "Carga alta acompañada de pausas diarias reales → adaptación y resiliencia" },
+              { symbol: "Déficit crónico", label: "Carga sostenida con desconexión nula → irritabilidad, agotamiento y niebla cognitiva" }
+            ]}
+            example={{
+              title: "Dos profesionales con la misma intensidad laboral de 8 horas",
+              inputs: ["Carga = 8/10", "Persona A: 0 pausas + correos hasta las 22:30", "Persona B: cierre 18:30 + 25 min paseo + sueño 7.5 h"],
+              calculation: "Mismo volumen objetivo de problemas en la oficina, pero Persona B cierra el ciclo fisiológico cada tarde permitiendo que el cortisol baje antes de dormir.",
+              result: "La diferencia decisiva rara vez es cero estrés, sino proteger ventanas diarias de recuperación."
+            }}
+            takeaway="Esperar a que desaparezcan todos los problemas de la vida para empezar a descansar garantiza pasar años en modo alerta."
           />
-          <CodeBlock
-            code={`// Tres senales fisicas tempranas de estres acumulado (antes de explotar):
-// 1. Mandibula apretada / hombros elevados sin darte cuenta
-// 2. Despertar cansado o irritabilidad desproporcionada ante detalles menores
-// 3. Dificultad para leer 1 pagina seguida sin saltar de pensamiento`}
-            language="javascript"
-            title="senales_tempranas_estres.js"
+
+          <MythVsEvidenceCard
+            title="Posponer el descanso hasta que llegue una temporada sin problemas"
+            mythLabel="Error habitual"
+            myth="Repetirse durante meses «cuando termine este trimestre tan intenso ya descansaré y retomaré mis hábitos»."
+            consequence="Al terminar un proyecto aparece otro y la recuperación se aplaza indefinidamente hasta que el cuerpo impone una pausa en forma de insomnio, ansiedad intensa o agotamiento."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Integrar micro-recuperaciones diarias no negociables dentro de las semanas exigentes: pausas breves sin pantalla, cierre horario claro y sueño protegido."
+            explanation="El sistema nervioso se regula por ciclos cortos de esfuerzo y reposo todos los días, exactamente igual que un músculo que entrena y recupera."
+            source="Concepto de carga alostática (McEwen, New England Journal of Medicine) y recursos divulgativos de la American Psychological Association (APA)."
           />
-          <MistakeCard
-            title="Intentar eliminar toda fuente de estrés como única solución en lugar de proteger bloques de recuperación"
-            language="javascript"
-            wrongCode={`// "Cuando termine este trimestre de trabajo ya descansare" (llevas 3 anos diciendo eso)`}
-            errorText="La vida moderna rara vez queda en calma absoluta; posponer el descanso consolida el desgaste."
-            fixedCode={`// Introducir micro-pausas diarias reales (15 min sin pantalla + cierre horario claro)`}
-            explanation="La recuperación pequeña todos los días evita tener que parar por colapso meses después."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Puntúa del 1 al 10 tu nivel promedio de tensión física esta semana e identifica cuál de las tres señales tempranas aparece más en ti."
+              "Puntúa del 1 al 10 tu nivel promedio de tensión física esta semana e identifica cuál es tu primera alarma corporal (mandíbula apretada, hombros tensos, nudo en el estómago o impaciencia repentina)."
             ]}
-            solutionCode={`// Observa tus hombros y mandíbula tres veces al día (ej. al sentarte a comer): suéltalos conscientemente 5 segundos.`}
-            language="javascript"
-            solutionExplanation="Detectar tensión corporal temprana es la alarma más rápida del organismo."
+            solutionText={`Vincula un chequeo corporal de 5 segundos a tres rutinas fijas del día (por ejemplo: al encender el ordenador, antes de almorzar y al cerrar la jornada): suelta la lengua del paladar, afloja la mandíbula y deja caer los hombros dos centímetros.`}
+            solutionExplanation="Captar la tensión en el cuerpo cuando aún está en nivel 4 de 10 resulta mucho más sencillo que intentar frenar una explosión en nivel 9."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-01" accentColor="rose" objective="Distingues carga útil puntual de desgaste sostenido sin recuperación." />
 
@@ -265,38 +308,63 @@ console.log("Balance diario suficiente?:", recuperacionHoras >= 2 && carga <= 8)
             <Brain className="w-8 h-8 text-rose-600 shrink-0" /> 2. Cómo responde el sistema nervioso: activación simpática y freno parasimpático
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando aparece una amenaza o correo tenso, tu sistema nervioso simpático acelera pulso, estrecha la visión y prepara el cuerpo para actuar; en paralelo, la corteza prefrontal lógica reduce eficiencia. Entender que "no estás roto, es fisiología normal" evita añadir pánico al pánico.
+            Cuando recibes un mensaje conflictivo, una factura inesperada o una crítica delante de otros, tu cuerpo reacciona milisegundos antes de que hayas terminado de formular una frase lógica. La rama <strong>simpática</strong> del sistema nervioso autónomo acelera el latido cardíaco, vuelve la respiración más corta y torácica, tensa la musculatura y estrecha el foco mental hacia una visión de túnel orientada a la urgencia. Al mismo tiempo, la corteza prefrontal —encargada de la empatía, el matiz y la planificación serena— pierde eficiencia temporal.
           </p>
-          <CodeBlock
-            code={`// Cambio fisiologico durante un pico de alerta (amigdala vs corteza prefrontal):
-const estadoAlerta = { pulso: "Elevado", respiracion: "Corta y toracica", pensamiento: "Tunel urgente" };
-const estadoRegulado = { pulso: "Sereno", respiracion: "Diafragmatica lenta", pensamiento: "Flexible y claro" };
-console.log("Via rapida para pasar de Alerta a Regulado: alargar la exhalacion + mover el cuerpo");`}
-            language="javascript"
-            title="simpatico_vs_parasimpatico.js"
+          <p>
+            Esta asimetría neurobiológica explica una frustración universal: intentar discutir racionalmente contigo mismo en pleno pico de activación («no deberías estar así, cálmate ya») casi nunca funciona a la primera. Estás intentando enviar un memorando lógico a un cerebro que en ese instante prioriza la alarma corporal. La secuencia eficaz es siempre <strong>primero cuerpo, después mente</strong>: usar señales físicas rápidas para activar el <strong>freno parasimpático</strong> a través del nervio vago y, una vez bajado el pulso, evaluar decisiones con perspectiva.
+          </p>
+          <p>
+            Conocer esta fisiología aporta un segundo beneficio inmediato: desactiva el miedo al propio miedo. Notar palpitaciones breves, calor en el rostro, sudoración en las manos o presión en el estómago no significa que estés perdiendo el control ni que vaya a ocurrir una catástrofe; es simplemente adrenalina cumpliendo su ciclo normal. Etiquetar la sensación con serenidad evita echar gasolina cognitiva a una ola fisiológica que suele ceder en pocos minutos.
+          </p>
+
+          <ProtocolCard
+            title="Secuencia «primero cuerpo, después mente» ante un pico de alerta"
+            subtitle="Qué hacer en los 90 segundos siguientes a un correo tenso, discusión o susto"
+            duration="90 segundos"
+            intensity="Aplicación inmediata"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Pausa física obligatoria antes de responder",
+                detail: "Aparta las manos del teclado o del teléfono; evita enviar mensajes, tomar decisiones o discutir en caliente mientras el pulso está acelerado."
+              },
+              {
+                label: "Etiquetado sereno sin dramatizar",
+                detail: "Nombra internamente lo que ocurre como un hecho biológico: «Esto es activación simpática pasajera; mi cuerpo está acelerado, pero no estoy en peligro real».",
+                cue: "Nombrar la emoción reduce la reactividad de la amígdala en estudios de neuroimagen."
+              },
+              {
+                label: "Señal parasimpática rápida (respiración o agua fresca)",
+                detail: "Realiza 3–4 exhalaciones lentas prolongadas, bebe un sorbo de agua fresca o camina dos minutos cambiando de habitación."
+              },
+              {
+                label: "Vuelta a la corteza prefrontal",
+                detail: "Solo cuando notes los hombros más bajos y la respiración menos agitada, redacta la respuesta o decide el siguiente paso práctico."
+              }
+            ]}
+            note="Muchos conflictos laborales y personales graves se evitan simplemente interponiendo noventa segundos de regulación fisiológica entre el estímulo y la respuesta."
           />
-          <CodeBlock
-            code={`// Por que discutir racionalmente contigo en pleno pico de estres casi nunca funciona primero:
-// Primero calmas el cuerpo (60-120s de respiracion/agua fresca/caminar), LUEGO piensas soluciones con claridad.`}
-            language="javascript"
-            title="orden_cuerpo_luego_mente.js"
+
+          <MythVsEvidenceCard
+            title="Asustarte ante síntomas físicos normales de activación"
+            mythLabel="Bucle amplificador"
+            myth="Notar el corazón acelerado o un nudo en el estómago y pensar de inmediato «algo grave me está pasando, voy a perder el control»."
+            consequence="La interpretación catastrófica dispara una segunda descarga de adrenalina en cuestión de segundos, intensificando exactamente las sensaciones físicas que te asustaban."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Reconocer las sensaciones como una respuesta autónoma transitoria, mantener la postura abierta y prolongar suavemente la exhalación para activar el freno parasimpático."
+            explanation="Cuando dejas de luchar contra la descarga inicial de adrenalina y le das salida respiratoria, la fisiología desciende por sí misma en pocos minutos."
+            source="Psicoeducación de la respuesta autónoma en protocolos clínicos de ansiedad (NIMH; Barlow, Clinical Handbook of Psychological Disorders)."
           />
-          <MistakeCard
-            title="Asustarte ante síntomas físicos normales de activación (taquicardia breve, calor, nudo en estómago)"
-            language="bash"
-            wrongCode={`# "Me late rapido el corazon -> me va a dar algo grave -> mas miedo -> late aun mas rapido"`}
-            errorText="La interpretación catastrófica retroalimenta la descarga de adrenalina en segundos."
-            fixedCode={`# Etiquetar con calma: "Es activacion simpatica pasajera; en 3 minutos bajara si exhalo despacio"`}
-            explanation="Comprender el mecanismo físico corta la segunda ola de miedo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "La próxima vez que sientas un pico de tensión física en el día, nómbralo en voz baja ('activación física temporal') y retrasa responder dos minutos."
+              "La próxima vez que percibas un pico súbito de tensión física durante tu jornada (un correo molesto, un retraso o un imprevisto), nómbralo en voz baja («activación física temporal») y retrasa tu respuesta dos minutos completos."
             ]}
-            solutionCode={`// Regla: primero regula fisiología 90 segundos, después redacta el correo o responde.`}
-            language="javascript"
-            solutionExplanation="Ese pequeño margen de noventa segundos evita arrepentimientos laborales y personales."
+            solutionText={`Mientras pasan esos dos minutos, levántate de la silla, afloja hombros y haz cuatro ciclos de exhalación lenta antes de tocar el teclado. Después evalúa si lo que ibas a responder en caliente sigue siendo útil.`}
+            solutionExplanation="Practicar esta pausa en situaciones cotidianas de baja intensidad entrena el reflejo para cuando llegue un desafío mayor."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-02" accentColor="rose" objective="Reconoces la respuesta autónoma y regulas primero el cuerpo antes de decidir." />
 
@@ -305,42 +373,86 @@ console.log("Via rapida para pasar de Alerta a Regulado: alargar la exhalacion +
             <Wind className="w-8 h-8 text-rose-600 shrink-0" /> 3. Respiración fisiológica y regulación somática en menos de dos minutos
           </h2>
           <p>
-            <strong>Introducción:</strong> Aunque no puedes ordenar directamente al corazón que lata más lento con un pensamiento, sí controlas el diafragma. Al exhalar más tiempo del que inhalas envías una señal física directa a través del nervio vago reduciendo la frecuencia cardíaca de inmediato.
+            Aunque no puedes ordenar de manera voluntaria a tus glándulas suprarrenales que frenen ni pedirle directamente al corazón que reduzca sus latidos, el sistema respiratorio ofrece una puerta bidireccional extraordinaria: funciona en automático, pero puedes tomar su control en cualquier segundo. Al inhalar el ritmo cardíaco se acelera ligeramente, mientras que al <strong>exhalar más largo y despacio de lo que inhalas</strong> el nervio vago envía una señal directa al nodo sinusal reduciendo la frecuencia cardíaca casi de inmediato.
           </p>
-          <CodeBlock
-            code={`// Protocolo 1: Suspiro Fisiologico ( Stanford / Huberman ) — 3 a 5 ciclos (~45 segundos):
-const suspiroFisiologico = [
-  "1. Inhala profundo por la nariz llenando los pulmones (~80%).",
-  "2. Sin soltar aire, haz una SEGUNDA inhalacion corta nasal arriba del todo para abrir alveolos.",
-  "3. Exhala muy despacio y largo por la boca durante 6-8 segundos hasta vaciar tranquilo."
-];
-console.log("Ciclos necesarios ante pico agudo: 3 a 5");`}
-            language="javascript"
-            title="suspiro_fisiologico.js"
-            output="Ciclos necesarios ante pico agudo: 3 a 5"
+          <p>
+            Una de las herramientas más estudiadas por su rapidez en situaciones agudas es el <strong>suspiro fisiológico</strong> (descrito en neurobiología respiratoria y evaluado en ensayos controlados de la Universidad de Stanford): consiste en una inhalación nasal profunda, seguida sin soltar el aire por una segunda inhalación breve nasal para reabrir pequeños alvéolos pulmonares colapsados, y finalmente una exhalación muy lenta y prolongada por la boca. Entre tres y cinco ciclos seguidos (menos de un minuto) bastan para notar una bajada tangible de activación.
+          </p>
+          <p>
+            Cuando la mente se siente desbordada por demasiados pensamientos simultáneos —o si cerrar los ojos te genera más inquietud que calma—, conviene combinar la respiración con <strong>anclaje sensorial externo (grounding 5-4-3-2-1)</strong> manteniendo los ojos abiertos. Dirigir deliberadamente la atención hacia texturas, colores y sonidos reales de la habitación saca al cerebro del bucle interno de anticipación y lo devuelve al entorno presente, donde normalmente estás seguro.
+          </p>
+
+          <RoutineTimerCard
+            title="Temporizador de respiración reguladora (3 minutos)"
+            subtitle="Secuencia guiada de suspiro fisiológico, exhalación prolongada y descarga corporal"
+            accentColor="rose"
+            items={[
+              {
+                name: "Suspiro fisiológico (4–5 ciclos)",
+                durationSeconds: 60,
+                cue: "Inhala profundo por la nariz, añade un segundo sorbo breve nasal arriba del todo y exhala largo y despacio por la boca (6–8 s)."
+              },
+              {
+                name: "Respiración nasal 4–6 continua",
+                durationSeconds: 90,
+                cue: "Inhala suave en 4 segundos y exhala silencioso en 6 segundos sin forzar el pecho ni hiperventilar."
+              },
+              {
+                name: "Anclaje corporal con ojos abiertos",
+                durationSeconds: 30,
+                cue: "Siente el contacto firme de las plantas de los pies en el suelo, suelta la mandíbula y nombra tres objetos reales frente a ti."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Protocolo 2: Anclaje sensorial 5-4-3-2-1 con ojos abiertos (util en sobrecarga):
-// Nombra 5 cosas que ves -> 4 que tocas fisicamente -> 3 sonidos reales -> 2 olores -> 1 respiracion lenta.`}
-            language="javascript"
-            title="anclaje_54321.js"
+
+          <ProtocolCard
+            title="Protocolo de anclaje sensorial 5-4-3-2-1 (ojos abiertos)"
+            subtitle="Útil en picos de sobrecarga mental, lugares concurridos o cuando sentarse en silencio agobia"
+            duration="2 minutos"
+            intensity="Suave y discreto"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "5 cosas que ves a tu alrededor",
+                detail: "Nombra mentalmente cinco objetos reales fijándote en su color o forma (una lámpara, el marco de una ventana, el color de tu taza)."
+              },
+              {
+                label: "4 sensaciones físicas que tocas",
+                detail: "Registra el respaldo de la silla, la tela de tu camisa, la temperatura de la mesa o tus pies apoyados contra el suelo.",
+                cue: "Presionar suavemente las yemas de los dedos entre sí ayuda a fijar la atención somática."
+              },
+              {
+                label: "3 sonidos reales del entorno",
+                detail: "Identifica sonidos presentes cercanos o lejanos sin juzgarlos (tráfico, un ventilador, pasos o el silencio del cuarto)."
+              },
+              {
+                label: "2 olores y 1 exhalación lenta de cierre",
+                detail: "Percibe dos aromas del ambiente (café, jabón, aire fresco) y cierra con una exhalación suave de seis segundos."
+              }
+            ]}
+            note="Entrena estas herramientas dos veces por semana en momentos tranquilos: cuando el cuerpo ya conoce el gesto, resulta mucho más accesible en días tensos."
           />
-          <MistakeCard
-            title="Respirar demasiado rápido y profundo por la boca ('hiperventilar') intentando calmarte"
-            language="bash"
-            wrongCode={`# Tomar bocanadas rapidas y cortas seguidas pensando que "entra mas oxigeno"`}
-            errorText="Bajar bruscamente el CO2 produce mareo y hormigueo, aumentando la sensación de pánico."
-            fixedCode={`# Priorizar exhalaciones nasales o bucales LENTAS y suaves (ej. 4 seg inhalo / 6-8 seg exhalo)`}
-            explanation="La clave relajante está siempre en suavizar y prolongar la exhalación, no en forzar inhalaciones."
+
+          <MythVsEvidenceCard
+            title="Respirar rápido y a bocanadas profundas intentando calmarte"
+            mythLabel="Error frecuente"
+            myth="Tomar inhalaciones rápidas, forzadas y superficiales por la boca pensando que «necesito meter más oxígeno rápido»."
+            consequence="Hiperventilar reduce bruscamente el dióxido de carbono en sangre, lo que provoca mareo, hormigueo en manos y sensación de falta de aire, alimentando el pánico."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Priorizar siempre inhalaciones nasales moderadas seguidas de exhalaciones lentas, suaves y más largas que la inhalación (ej. 4 s inhalo → 6–8 s exhalo)."
+            explanation="El mecanismo relajante no está en llenar los pulmones a la fuerza, sino en ralentizar el ritmo y alargar la fase espiratoria para estimular el tono vagal."
+            source="Balban et al. (Cell Reports Medicine, 2023), ensayo controlado sobre suspiro cíclico frente a otras prácticas respiratorias para la reducción del estrés."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Practica ahora mismo tres ciclos completos del Suspiro Fisiológico para aprender la técnica en un momento tranquilo."
+              "Practica ahora mismo tres ciclos completos del Suspiro Fisiológico con el temporizador de arriba mientras estás tranquilo, observando cómo se siente el pecho al finalizar la tercera exhalación."
             ]}
-            solutionCode={`// Dos inhalaciones nasales seguidas (larga + corta) -> una exhalación bucal lenta de 6 segundos.`}
-            language="javascript"
-            solutionExplanation="Entrenar la técnica en calma hace que salga sola cuando la necesitas de verdad."
+            solutionText={`Secuencia exacta por ciclo:\n1. Inhalación nasal profunda (~80 % de capacidad).\n2. Pequeño refuerzo nasal extra sin soltar aire.\n3. Exhalación lenta y continua por la boca durante 6–8 segundos.\nRepite 3 a 5 veces sin apresurarte.`}
+            solutionExplanation="Aprender el gesto motor en un momento sereno permite recuperarlo en diez segundos cuando aparezca una situación estresante real."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-03" accentColor="rose" objective="Aplicas suspiro fisiológico y anclaje sensorial para bajar picos agudos." />
 
@@ -349,7 +461,13 @@ console.log("Ciclos necesarios ante pico agudo: 3 a 5");`}
             <Layers className="w-8 h-8 text-rose-600 shrink-0" /> 4. Pensamientos automáticos, catastrofismo y reencuadre cognitivo (TCC)
           </h2>
           <p>
-            <strong>Introducción:</strong> Nuestros pensamientos automáticos bajo estrés suelen usar filtros extremos ("todo saldrá mal", "seguro piensan que soy incapaz"). La Terapia Cognitivo-Conductual (TCC) enseña a tratarlos como hipótesis comprobables mediante evidencia objetiva, no como hechos consumados.
+            Bajo presión o cansancio, la mente humana tiende a generar atajos interpretativos muy veloces llamados <strong>pensamientos automáticos</strong>. Aunque resultan útiles para anticipar riesgos, con frecuencia aplican sesgos exagerados: convierten un tropiezo concreto en una condena global («siempre arruino todo»), suponen hostilidad ajena ante un silencio breve («no respondió al instante, está enfadado conmigo») o proyectan el peor escenario imaginable como si ya estuviera ocurriendo.
+          </p>
+          <p>
+            La <strong>Terapia Cognitivo-Conductual (TCC)</strong>, uno de los enfoques psicoterapéuticos con mayor respaldo empírico, propone una actitud científica frente a esos pensamientos: tratarlos como <em>hipótesis verificables</em> en lugar de sentencias definitivas. El objetivo no es sustituir una exageración negativa por un optimismo artificial («todo saldrá perfecto siempre»), que el propio cerebro rechaza por falso, sino construir una lectura <strong>realista, matizada y útil</strong> basada en hechos comprobables.
+          </p>
+          <p>
+            Poner esa revisión por escrito en cuatro columnas sencillas —situación concreta, pensamiento automático, evidencia a favor y en contra, y respuesta alternativa realista— rompe el bucle de rumiación. Cuando una preocupación deja de dar vueltas dentro de la memoria de trabajo y se observa sobre el papel, pierde gran parte de su carga dramática y deja espacio para acciones concretas.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -364,59 +482,63 @@ console.log("Ciclos necesarios ante pico agudo: 3 a 5");`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Pensamiento todo o nada</td>
-                  <td className="p-4 text-slate-700">"Si fallo hoy, soy un fracaso total"</td>
-                  <td className="p-4 text-slate-700">¿Qué matices reales hay entre 0 y 100?</td>
+                  <td className="p-4 text-slate-700">&quot;Si fallo hoy, soy un fracaso total&quot;</td>
+                  <td className="p-4 text-slate-700">¿Qué matices reales existen entre 0 y 100?</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Lectura de mente</td>
-                  <td className="p-4 text-slate-700">"No me contestó rápido, está enfadado"</td>
-                  <td className="p-4 text-slate-700">¿Qué 3 explicaciones neutrales existen (ocupado, sin señal)?</td>
+                  <td className="p-4 text-slate-700">&quot;No me contestó rápido, está enfadado&quot;</td>
+                  <td className="p-4 text-slate-700">¿Qué 3 explicaciones neutrales existen (reunión, cansancio, sin señal)?</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Catastrofismo</td>
-                  <td className="p-4 text-slate-700">"Esto acabará destruyendo todo mi año"</td>
+                  <td className="p-4 text-slate-700">&quot;Esto acabará destruyendo todo mi año&quot;</td>
                   <td className="p-4 text-slate-700">¿Cuál es el escenario más probable realmente y cómo se maneja?</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Registro breve de 4 columnas (principio TCC para bajar rumiacion):
-const registroPensamiento = {
-  situacion: "Error en un informe enviado por correo",
-  pensamientoAutomatico: "Me van a despedir por inutil",
-  evidenciaObjetiva: "En 2 anos entregue 40 informes bien; esto se aclara con una fe de erratas",
-  pensamientoAlternativoRealista: "Es incomodo equivocarme, envio correccion clara hoy y sigo adelante"
-};
-console.log(registroPensamiento.pensamientoAlternativoRealista);`}
-            language="javascript"
-            title="registro_tcc_4_columnas.js"
+          <EditorialTemplateCard
+            title="Registro breve de reencuadre cognitivo (4 columnas TCC)"
+            category="Herramienta cognitiva"
+            accentColor="rose"
+            template={`REGISTRO TCC EN 4 PASOS
+--------------------------------------------------
+1. SITUACIÓN OBJETIVA (qué pasó, como lo grabaría una cámara):
+   Ej.: Envié un informe con una cifra errónea en la tabla 2.
+
+2. PENSAMIENTO AUTOMÁTICO (qué me dijo mi mente al instante):
+   Ej.: «Van a pensar que soy incompetente y perderé su confianza».
+
+3. PRUEBAS REALES A FAVOR Y EN CONTRA:
+   • A favor: Hubo un error real que requiere corrección rápida.
+   • En contra: En los últimos meses entregué decenas de informes correctos; los errores puntuales se corrigen con una fe de erratas clara.
+
+4. RESPUESTA ALTERNATIVA REALISTA + SIGUIENTE PASO:
+   Ej.: «Es incómodo equivocarme, pero es un error acotado. Envío la corrección clara hoy en 10 minutos y añado una revisión rápida antes de futuros envíos».`}
+            usageTip="Tres preguntas de apoyo rápido si tienes poco tiempo: ¿qué pruebas reales tengo?, ¿qué le diría a un buen amigo en este caso? y ¿qué peso tendrá esto dentro de seis meses?"
           />
-          <CodeBlock
-            code={`// Lista corta de preguntas utiles para cuestionar un pensamiento catastrofico:
-// 1. ¿Que evidencia real lo confirma y cual lo contradice?
-// 2. ¿Que le diria a un amigo en esta exacta situacion?
-// 3. ¿Importara esto tanto dentro de seis meses?`}
-            language="javascript"
-            title="tres_preguntas_tcc.js"
+
+          <MythVsEvidenceCard
+            title="Tomar la intensidad de una emoción como prueba de un hecho futuro"
+            mythLabel="Distorsión frecuente (Razonamiento emocional)"
+            myth="Sentir una oleada fuerte de miedo o inseguridad y concluir automáticamente «si lo siento con tanta fuerza es porque algo terrible va a suceder seguro»."
+            consequence="Confunde un estado emocional real con la probabilidad objetiva de un acontecimiento, disparando evitación y desgaste mental innecesario."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Validar la emoción sin discutirla («ahora mismo siento mucha tensión») mientras examinas por separado los hechos verificables y tus recursos reales para responder."
+            explanation="Una emoción intensa merece atención y cuidado, pero no es un pronóstico fiable del futuro."
+            source="Fundamentos de Terapia Cognitivo-Conductual (Beck Institute; APA Clinical Practice Guidelines)."
           />
-          <MistakeCard
-            title="Creer literalmente cada pensamiento negativo que cruza la mente solo porque suena convincente"
-            language="javascript"
-            wrongCode={`// Sentir miedo -> concluir "si siento tanto miedo es porque algo terrible es 100% real"`}
-            errorText="El razonamiento emocional confunde intensidad de emoción con probabilidad de un hecho."
-            fixedCode={`// Separar sentimiento real ("me siento tenso") de prediccion verificable ("¿que pruebas concretas tengo?")`}
-            explanation="Una emoción intensa merece respeto y calma, pero no es prueba de futuro."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Toma una preocupación repetitiva de esta semana y completa las 4 columnas: Situación, Pensamiento automático, Pruebas reales a favor/en contra y Respuesta realista."
+              "Elige una preocupación repetitiva de esta semana y completa en papel las cuatro columnas del registro TCC anterior: situación, pensamiento automático, evidencia objetiva y respuesta realista."
             ]}
-            solutionCode={`// Escribirlo fuera de la cabeza en papel reduce inmediatamente el peso repetitivo del bucle.`}
-            language="javascript"
-            solutionExplanation="Ver la distorsión escrita sobre papel le quita gran parte de su dramatismo."
+            solutionText={`Revisa que tu cuarta columna no sea una frase vacía de ánimo («todo saldrá genial»), sino una afirmación creíble que reconozca la dificultad real junto con el pequeño paso concreto que sí depende de ti.`}
+            solutionExplanation="Ver la distorsión escrita fuera de la cabeza debilita el bucle repetitivo y devuelve claridad práctica."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-04" accentColor="rose" objective="Cuestionas distorsiones automáticas mediante evidencia objetiva realista." />
 
@@ -425,39 +547,59 @@ console.log(registroPensamiento.pensamientoAlternativoRealista);`}
             <ShieldCheck className="w-8 h-8 text-rose-600 shrink-0" /> 5. Aceptación, defusión y acción guiada por valores ante la ansiedad (ACT)
           </h2>
           <p>
-            <strong>Introducción:</strong> A veces luchar desesperadamente contra una emoción incómoda ("¡no debo estar nervioso!") genera más nerviosismo aún. El marco <strong>ACT (Aceptación y Compromiso)</strong> propone dejar de pelear por apagar el pensamiento molesto y redirigir tus manos hacia una acción pequeña alineada con lo que valoras.
+            Hay momentos en los que debatir un pensamiento ansioso no basta o termina convirtiéndose en otra forma agotadora de rumiación. Cuanto más te ordenas a ti mismo «no puedo estar nervioso hoy, tengo que sacar esta idea de mi cabeza», más fuerza cobra exactamente esa idea. La <strong>Terapia de Aceptación y Compromiso (ACT)</strong> aborda este dilema desde un ángulo complementario y liberador: en lugar de esperar a que desaparezca toda incomodidad para vivir, entrenas la <strong>flexibilidad psicológica</strong> para actuar según tus valores incluso con algo de ruido interno de fondo.
           </p>
-          <CodeBlock
-            code={`// Tecnica de Defusion Cognitiva de ACT (en 10 segundos):
-// Nivel 0 (fusionado):   "No sirvo para esto."
-// Nivel 1 (distancia):   "Estoy teniendo el pensamiento de que no sirvo para esto."
-// Nivel 2 (observador):  "Noto que mi mente vuelve a reproducir la historia de inseguridad de siempre."
-console.log("Mismo pensamiento, cero obediencia ciega.");`}
-            language="javascript"
-            title="defusion_cognitiva_act.js"
+          <p>
+            Una habilidad central de ACT es la <strong>defusión cognitiva</strong>, que consiste en dar un paso atrás y observar un pensamiento como un evento mental pasajero en vez de fusionarte con él como si fuera una orden literal. Hay una diferencia enorme entre pensar «no sirvo para esto» (fusión total) y notar «estoy teniendo el pensamiento de que no sirvo para esto» o «mi mente está reproduciendo de nuevo la historia de la duda». Ese milímetro de distancia devuelve margen de elección.
+          </p>
+          <p>
+            El segundo pilar es la <strong>acción comprometida guiada por valores</strong>. Los objetivos se tachan y terminan, pero los valores son direcciones constantes (cuidado, honestidad, curiosidad, presencia familiar, rigor profesional). Cuando la ansiedad intenta estrechar tu vida hacia la evitación, preguntarte qué gesto pequeño de cinco minutos honra hoy un valor importante para ti transforma la parálisis en movimiento sereno.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo ACT: defusión y brújula de valores en 3 pasos"
+            subtitle="Cómo avanzar cuando la mente genera duda o incomodidad persistente"
+            duration="2 minutos"
+            intensity="Práctica mental cotidiana"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Paso 1: Inserta la frase puente de defusión",
+                detail: "Cambia «va a salir fatal» por «estoy teniendo el pensamiento de que va a salir fatal» o «noto que mi mente está en modo alarma otra vez».",
+                cue: "No intentas borrar el pensamiento; simplemente dejas de obedecerlo en piloto automático."
+              },
+              {
+                label: "Paso 2: Haz espacio a la incomodidad física normal",
+                detail: "Aceptar que sentir nervios antes de algo importante forma parte de estar vivo elimina la lucha secundaria que multiplica el agotamiento."
+              },
+              {
+                label: "Paso 3: Elige una acción mínima guiada por valores",
+                detail: "Pregúntate: «¿Qué paso concreto de 5–10 minutos cuida ahora mismo lo que de verdad me importa (aprendizaje, afecto, responsabilidad)?» y ejecútalo llevando los nervios de acompañante."
+              }
+            ]}
+            note="La confianza estable suele aparecer como consecuencia de actuar gradualmente pese a la incomodidad tolerable, casi nunca como requisito previo."
           />
-          <CodeBlock
-            code={`// Brujula ACT en dias grises:
-// ¿Que valor quiero cuidar en los proximos 30 minutos aunque sienta incomodidad? (Cuidado, honestidad, aprendizaje, afecto).`}
-            language="javascript"
-            title="accion_por_valores.js"
+
+          <MythVsEvidenceCard
+            title="Esperar a no sentir miedo ni duda para dar un paso importante"
+            mythLabel="Trampa de la evitación"
+            myth="Posponer entrevistas, conversaciones honestas, citas médicas o proyectos personales durante meses diciendo «empezaré en cuanto desaparezca por completo mi ansiedad»."
+            consequence="Cada vez que evitas un escenario seguro pero incómodo, tu cerebro registra alivio inmediato y concluye que el peligro era real, agrandando la ansiedad futura."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Llevar la incomodidad como pasajero en el asiento de al lado mientras tú mantienes las manos en el volante dando pasos graduales hacia tus valores."
+            explanation="La exposición progresiva y la acción valiosa enseñan al sistema nervioso por experiencia directa que puede tolerar la incertidumbre y salir adelante."
+            source="Hayes, Strosahl & Wilson, Acceptance and Commitment Therapy (ACT) y evidencia clínica de la Association for Contextual Behavioral Science (ACBS)."
           />
-          <MistakeCard
-            title="Esperar a no sentir ni una gota de miedo o duda antes de dar un paso importante en tu vida"
-            language="bash"
-            wrongCode={`# Posponer entrevistas, citas o proyectos meses diciendo "cuando desaparezca la ansiedad empiezo"`}
-            errorText="La evitación total confirma al cerebro que el escenario era peligroso, agrandando la ansiedad futura."
-            fixedCode={`# Llevar la incomodidad de pasajero en el asiento de al lado mientras tú conduces hacia tus valores`}
-            explanation="La confianza nace después de actuar gradualmente con incomodidad aceptable, rara vez antes."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Aplica la frase puente 'Estoy teniendo el pensamiento de que...' la próxima vez que aparezca autocrítica repetitiva."
+              "Aplica hoy la frase puente «Estoy teniendo el pensamiento de que...» ante una autocrítica repetitiva y añade un gesto mínimo de 5 minutos hacia algo que valoras sin esperar a sentirte cien por cien seguro."
             ]}
-            solutionCode={`// Añade un paso mínimo de 5 minutos hacia algo importante para ti sin esperar a sentirte perfecto.`}
-            language="javascript"
-            solutionExplanation="Despegar identidad de ruido mental devuelve libertad de movimiento."
+            solutionText={`Ejemplo completo:\n• Ruido mental: «No voy a ser capaz de terminar este proyecto».\n• Defusión: «Noto que mi mente repite la historia de que no llegaré».\n• Acción de 5 minutos: Abrir el documento y redactar únicamente los tres encabezados del primer apartado.`}
+            solutionExplanation="Despegar tu identidad del ruido mental reduce la parálisis y recupera la sensación de agencia personal."
           />
 
           <QuickCheckQuiz
@@ -488,41 +630,34 @@ console.log("Mismo pensamiento, cero obediencia ciega.");`}
             <Moon className="w-8 h-8 text-rose-600 shrink-0" /> 6. El triángulo invisible del ánimo: sueño, movimiento físico y luz natural
           </h2>
           <p>
-            <strong>Introducción:</strong> El cerebro no flota separado del cuerpo. Intentar tener estabilidad emocional durmiendo cinco horas, sin salir a la luz del día y sentado doce horas seguidas es nadar a contracorriente. Treinta minutos diarios de caminata rápida con luz natural son una de las intervenciones conductuales más sólidas para el ánimo.
+            El cerebro no flota desconectado del resto del organismo: es un órgano metabólicamente muy exigente que depende cada hora de tu descanso nocturno, tu circulación sanguínea y tus ritmos circadianos. Intentar sostener estabilidad emocional durmiendo cinco horas diarias, encerrado bajo iluminación artificial y sentado doce horas seguidas equivale a conducir con el freno de mano puesto. Antes de buscar soluciones psicológicas sofisticadas, revisar estos tres fundamentos físicos suele despejar una parte sustancial del malestar cotidiano.
           </p>
-          <CodeBlock
-            code={`// Checklist fisico minimo diario que protege el estado de animo:
-const pilaresFisicos = {
-  luzMatinalExteriorMinutos: 15,   // Regula cortisol matinal y melatonina nocturna
-  movimientoDiarioMinutos: 30,     // Caminata, bici o fuerza moderada
-  ventanaSuenoRegularHoras: "7-8h" // Horario constante de despertar
-};
-console.log(pilaresFisicos);`}
-            language="javascript"
-            title="pilares_fisicos_animo.js"
+          <p>
+            El <strong>sueño insuficiente</strong> reduce directamente la comunicación reguladora entre la corteza prefrontal y la amígdala, aumentando la reactividad emocional ante cualquier contratiempo menor. Por su parte, la <strong>luz natural exterior</strong> durante la primera hora tras despertar sincroniza el pico sano de cortisol matinal y prepara el descanso nocturno. Y el <strong>movimiento físico regular</strong> —desde caminatas rápidas diarias de 25–30 minutos hasta entrenamiento de fuerza moderado— cuenta con metaanálisis sólidos que respaldan su efecto protector sobre síntomas leves y moderados de ansiedad y bajo ánimo.
+          </p>
+          <p>
+            En los días grises en que falta energía para una sesión larga de gimnasio, resulta clave aplicar la <strong>activación conductual</strong>: bajar la barrera de entrada hasta hacerla casi imposible de rechazar. Salir a caminar solo diez minutos al aire libre con permiso explícito para regresar si al minuto diez sigues sin ganas rompe la inercia del sofá; la gran mayoría de las veces, el propio movimiento genera el impulso que no existía antes de abrir la puerta.
+          </p>
+
+          <MythVsEvidenceCard
+            title="Subestimar cuánto agrava la ansiedad dormir mal y abusar de cafeína tardía"
+            mythLabel="Bucle invisible"
+            myth="Compensar noches de cinco horas con cafés fuertes a las cinco de la tarde y pensar que la irritabilidad constante es solo un rasgo de personalidad."
+            consequence="La cafeína tardía recorta el sueño profundo, eleva el pulso basal y reproduce exactamente sensaciones corporales de ansiedad (palpitaciones, inquietud y tensión), perpetuando el ciclo."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Proteger una ventana regular de 7–8 horas de sueño, cortar cafeína 8–9 horas antes de acostarte, recibir 15 minutos de luz exterior matinal y caminar 25–30 minutos diarios."
+            explanation="Estabilizar los pilares biológicos amplía tu ventana de tolerancia emocional para que las mismas exigencias laborales pesen mucho menos."
+            source="Metaanálisis sobre actividad física y salud mental (BMJ, 2024; Singh et al., British Journal of Sports Medicine, 2023) y guías del NIMH."
           />
-          <CodeBlock
-            code={`// Principio de Activacion Conductual:
-// En dias grises, empieza con 10 minutos de caminata al aire libre; si tras 10 min quieres volver, vuelves.`}
-            language="javascript"
-            title="regla_10_min_movimiento.js"
-          />
-          <MistakeCard
-            title="Subestimar cuánto agrava la ansiedad diaria tomar cafeína tarde o dormir menos de seis horas"
-            language="bash"
-            wrongCode={`# Tomar cafe a las 17:00 para compensar mala noche y repetir el bucle toda la semana`}
-            errorText="La cafeína restante fragmenta el sueño profundo manteniendo irritabilidad emocional al día siguiente."
-            fixedCode={`# Fijar limite estricto de cafeina minimo 8-9 horas antes de acostarse`}
-            explanation="Cuidar los fundamentos biológicos resuelve la mitad del ruido emocional diario."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Sal mañana 15 minutos al exterior durante la primera hora tras despertar sin gafas de sol oscuras (sin mirar al sol directo) mientras caminas suave."
+              "Sal mañana durante 15 minutos al aire libre dentro de la primera hora tras despertar (caminando a paso cómodo, sin mirar al sol directo y dejando el teléfono guardado en el bolsillo)."
             ]}
-            solutionCode={`// Combina ese paseo matinal con dejar el móvil en el bolsillo disfrutando el aire libre.`}
-            language="javascript"
-            solutionExplanation="La luz diurna temprana ancla el reloj biológico mejorando ánimo de día y sueño de noche."
+            solutionText={`Checklist físico mínimo diario que protege el ánimo:\n• 15 minutos de luz exterior temprana.\n• 20–30 minutos de movimiento (o regla mínima de 10 minutos en días pesados).\n• Hora de despertar constante y corte de cafeína temprano.`}
+            solutionExplanation="Combinar luz natural y movimiento suave sin pantallas mejora al mismo tiempo la alerta de la mañana y la facilidad para dormir esa noche."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-06" accentColor="rose" objective="Proteges sueño regular, luz natural y movimiento diario como base anímica." />
 
@@ -531,42 +666,63 @@ console.log(pilaresFisicos);`}
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> 7. Higiene de atención y reducción de sobrecarga informativa o digital
           </h2>
           <p>
-            <strong>Introducción:</strong> Los algoritmos premian la indignación, la urgencia y la comparación social irreal porque retienen tu mirada. Consumir dos horas diarias de noticias alarmistas de problemas globales sobre los que no tienes control directo dispara estrés gratuito sin aumentar tu preparación.
+            La atención humana es un recurso finito, pero la mayoría de las plataformas digitales están optimizadas para retener la mirada todo el tiempo posible. Los algoritmos de redes sociales y portales de noticias amplifican de forma sistemática el contenido que genera indignación, urgencia, miedo o comparación social poco realista, porque esas emociones sostienen el desplazamiento infinito (<em>doomscrolling</em>) mejor que la serenidad.
           </p>
-          <CodeBlock
-            code={`// Dieta informativa saludable (recupera horas y paz mental):
-const reglasAtencion = [
-  "Desactivar TODAS las notificaciones de noticias y redes (dejar solo llamadas/personas clave)",
-  "Escala de grises en movil tras las 21:30 para quitar estimulo visual adictivo",
-  "Ventana unica de noticias de 15 min al mediodia (nunca al despertar ni en la cama)"
-];
-console.log("Reglas atencion activas:", reglasAtencion.length);`}
-            language="javascript"
-            title="dieta_informativa.js"
-            output="Reglas atencion activas: 3"
+          <p>
+            Consumir dos horas diarias de tragedias lejanas, debates agresivos y vidas editadas ajenas sobrecarga el sistema de amenaza del cerebro sin otorgarte ninguna herramienta práctica de control. Esa fatiga atencional se traduce en una sensación difusa de inquietud, menor paciencia con las personas que tienes físicamente delante y dificultad creciente para disfrutar tareas pausadas como leer, conversar o cocinar sin mirar la pantalla.
+          </p>
+          <p>
+            Cuidar tu salud digital no exige desaparecer de internet ni volver al siglo pasado; basta diseñar fricciones inteligentes en el entorno para que seas tú quien decide cuándo informarte. Filtrar notificaciones, concentrar las noticias en una única franja diurna breve y aplicar el filtro del <strong>círculo de control</strong> («¿puedo actuar hoy sobre esto o solo estoy acumulando angustia pasiva?») recupera horas de calma cada semana.
+          </p>
+
+          <ProtocolCard
+            title="Dieta informativa e higiene de atención en 4 reglas"
+            subtitle="Reduce el ruido digital sin perder información útil ni desconectarte del mundo"
+            duration="15 min de ajuste único"
+            intensity="Alto retorno mental"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Audita y silencia notificaciones no humanas",
+                detail: "Desactiva avisos de noticias de última hora, redes sociales, tiendas y promociones; conserva únicamente llamadas, calendario y mensajes directos de personas clave."
+              },
+              {
+                label: "Crea una ventana única de noticias (15–20 min al mediodía)",
+                detail: "Evita informarte en los primeros 30 minutos tras despertar y en la última hora antes de dormir; elige dos fuentes reposadas en lugar de titulares continuos."
+              },
+              {
+                label: "Activa escala de grises o modo descanso tras las 21:30",
+                detail: "Quitar color y brillo al teléfono por la noche reduce el atractivo visual compulsivo y facilita dejarlo fuera del dormitorio.",
+                cue: "Colocar un despertador económico en la mesilla elimina la excusa de llevar el móvil a la cama."
+              },
+              {
+                label: "Aplica el filtro del Círculo de Control",
+                detail: "Antes de enredarte en una discusión online o una cadena alarmista, pregúntate si aporta una acción útil hoy; si la respuesta es no, cierra la pestaña."
+              }
+            ]}
+            note="La calma mental mejora mucho más eliminando estímulos innecesarios que intentando compensarlos después con técnicas de relajación."
           />
-          <CodeBlock
-            code={`// Filtro del Circulo de Control (antes de engancharte a una noticia o debate online):
-// ¿Puedo hacer algo practico hoy por esto? Si es NO -> limita exposicion a informacion resumida una vez al dia.`}
-            language="javascript"
-            title="circulo_de_control.js"
+
+          <MythVsEvidenceCard
+            title="Empezar y cerrar cada día haciendo doomscrolling en la cama"
+            mythLabel="Hábito drenante"
+            myth="Abrir el teléfono nada más abrir los ojos para leer 35 minutos de noticias graves y redes sociales antes de levantarte."
+            consequence="Entregas el tono emocional de toda tu mañana a titulares alarmistas en los primeros diez minutos del día y fragmentas tu atención antes de haber empezado."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Cargar el móvil fuera del dormitorio, empezar la mañana con agua, luz natural y desayuno tranquilo, y consultar noticias o redes en horarios elegidos por ti."
+            explanation="Proteger la primera media hora y la última hora del día amortigua drásticamente la sensación crónica de prisa y amenaza."
+            source="Investigación de la APA sobre consumo mediático, estrés informacional y bienestar psicológico cotidiano."
           />
-          <MistakeCard
-            title="Empezar y terminar el día haciendo doomscrolling en la cama comparando vidas ajenas"
-            language="bash"
-            wrongCode={`# Despertar -> 35 min de redes y tragedias mundiales antes de levantarte de la cama`}
-            errorText="Entregas el tono emocional de toda tu jornada a titulares alarmistas en los primeros diez minutos."
-            fixedCode={`# Cargar el movil fuera del dormitorio y usar despertador tradicional barato de $10`}
-            explanation="Sacar el teléfono de la mesilla de noche mejora tanto el sueño como la primera hora del día."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Desactiva hoy las notificaciones de dos aplicaciones no esenciales de tu teléfono y fija un límite horario vespertino para noticias."
+              "Desactiva ahora mismo las notificaciones de al menos dos aplicaciones no esenciales de tu teléfono y fija una hora concreta de la tarde a partir de la cual no consultarás noticias ni redes."
             ]}
-            solutionCode={`// Conserva únicamente avisos de mensajes directos de personas reales y citas de calendario.`}
-            language="javascript"
-            solutionExplanation="Menos interrupciones reducen la sensación crónica de urgencia."
+            solutionText={`Deja en tu pantalla de inicio únicamente herramientas útiles (teléfono, mapas, calendario, notas) y mueve las redes sociales a una segunda pantalla dentro de una carpeta para añadir dos segundos de pausa consciente antes de abrirlas.`}
+            solutionExplanation="Pequeñas fricciones de diseño en el teléfono reducen el uso automático mucho mejor que depender de la fuerza de voluntad."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-07" accentColor="rose" objective="Proteges tu atención frente a sobrecarga informativa y comparación digital." />
 
@@ -575,38 +731,63 @@ console.log("Reglas atencion activas:", reglasAtencion.length);`}
             <ShieldCheck className="w-8 h-8 text-rose-600 shrink-0" /> 8. Establecer límites saludables en trabajo y relaciones sin sentir culpa
           </h2>
           <p>
-            <strong>Introducción:</strong> Decir "sí" a todo por miedo al conflicto termina generando resentimiento silencioso hacia las personas que más quieres o hacia tu trabajo. Un límite claro no es egoísmo: es explicar amablemente qué puedes asumir de forma realista para cumplir bien sin destruir tu salud.
+            Decir «sí» de forma automática a cada petición adicional por miedo a decepcionar o generar incomodidad suele parecer amable a corto plazo, pero es una de las fuentes más frecuentes de agotamiento y resentimiento silencioso. Cuando asumes compromisos que superan tu capacidad real, terminas entregando trabajo de peor calidad, recortando tu descanso nocturno y acumulando enfado hacia personas que muchas veces ni siquiera sabían que estabas saturado.
           </p>
-          <CodeBlock
-            code={`// Formula asertiva en 3 pasos para decir NO con respeto:
-// 1. Validar / agradecer: "Agradezco mucho que cuentes conmigo para esto..."
-// 2. Limite claro sin sobre-justificar: "Esta semana tengo la capacidad cerrada con los plazos actuales y no puedo tomarlo bien."
-// 3. Alternativa o fecha realista: "Si puede esperar al jueves proximo lo vemos, o puedes consultarlo con [X]."`}
-            language="javascript"
-            title="formula_limites_asertivos.js"
+          <p>
+            Un <strong>límite asertivo</strong> no es un muro agresivo ni un gesto egoísta: es información honesta y respetuosa sobre tu tiempo, tu energía y tus prioridades reales para poder cumplir bien con lo que sí aceptas. Además, la forma en que comunicas un límite importa tanto como el límite mismo. El error clásico consiste en inventar cinco excusas largas y enrevesadas; cuantas más justificaciones añades, más invitas a la otra persona a rebatir cada excusa una por una.
+          </p>
+          <p>
+            En el ámbito laboral híbrido o remoto, proteger la frontera entre jornada y descanso personal requiere reglas visibles y consistentes. Contestar mensajes de trabajo desde el sofá a las diez de la noche como supuesto gesto de compromiso educa rápidamente al entorno a esperar disponibilidad continua. Usar envíos programados a la mañana siguiente y cerrar canales de mensajería al terminar la jornada protege tu descanso mental y mejora el respeto mutuo dentro del equipo.
+          </p>
+
+          <ProtocolCard
+            title="Higiene de límites laborales y fórmula asertiva en 3 pasos"
+            subtitle="Cómo decir no o renegociar plazos con serenidad, respeto y sin sobrejustificarte"
+            duration="30 segundos por mensaje"
+            intensity="Comunicación clara"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Paso 1: Reconoce o agradece con naturalidad",
+                detail: "Abre con tono sereno y colaborativo: «Gracias por contar conmigo para esto» o «Entiendo que este asunto es importante para el equipo»."
+              },
+              {
+                label: "Paso 2: Expresa el límite breve y sin excusas largas",
+                detail: "Sé directo y amable: «Esta semana tengo la capacidad cerrada con las entregas actuales y no puedo asumirlo con la calidad que requiere».",
+                cue: "Evita pedir disculpas excesivas o inventar explicaciones detalladas que abran negociación."
+              },
+              {
+                label: "Paso 3: Ofrece alternativa realista o repriorización",
+                detail: "Cierra con claridad operativa: «Puedo revisarlo el próximo jueves, o si es prioritario hoy, dime cuál de mis otras dos tareas movemos»."
+              },
+              {
+                label: "Regla de higiene horaria nocturna",
+                detail: "Define tu hora de cierre laboral, silencia notificaciones de trabajo fuera de horario y utiliza envío programado a las 08:30–09:00 si anotas una idea tarde."
+              }
+            ]}
+            note="Sentir una ligera incomodidad inicial al empezar a poner límites es completamente normal; desaparece conforme compruebas que las relaciones sanas respetan la claridad."
           />
-          <CodeBlock
-            code={`// Error clasico al poner limites: dar cinco excusas largas inventadas ("es que mi tia...", "tengo dolor...")
-// Cuantas mas excusas das, mas invitas a que intenten negociarte cada excusa. Breve y amable funciona mejor.`}
-            language="javascript"
-            title="no_sobrejustificar.js"
+
+          <MythVsEvidenceCard
+            title="Responder mensajes laborales a las 22:30 para demostrar compromiso"
+            mythLabel="Hábito contraproducente"
+            myth="Contestar correos «rápidamente» desde el sofá por la noche o en domingo para que nadie piense que estás desconectado."
+            consequence="Educas tácitamente a clientes y colegas a esperar inmediatez 24/7, mantienes la mente en modo vigilancia laboral y conviertes una excepción puntual en expectativa permanente."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Acordar canales claros para verdaderas emergencias, cerrar notificaciones fuera de jornada y programar cualquier envío nocturno para primera hora del día laboral siguiente."
+            explanation="Los equipos sostenibles valoran entregas fiables y comunicación predecible mucho más que respuestas agotadas a medianoche."
+            source="Guías de salud ocupacional de la OMS sobre desconexión digital y prevención de riesgos psicosociales."
           />
-          <MistakeCard
-            title="Responder mensajes de trabajo a las 22:30 acostumbrando al equipo a disponibilidad 24/7"
-            language="bash"
-            wrongCode={`# Contestar "rapido" desde el sofa a medianoche para parecer mas comprometido`}
-            errorText="Educas al entorno a esperar inmediatez nocturna convirtiendo la excepción en norma tácita."
-            fixedCode={`# Usar envío programado a las 08:30 del día siguiente si trabajaste una idea tarde`}
-            explanation="Respetar horarios propios educa a clientes y colegas a respetar tus descansos."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Identifica una situación actual donde sientas resentimiento por sobrecarga y redacta una respuesta asertiva breve usando los tres pasos."
+              "Piensa en una situación laboral o personal actual en la que sientas saturación o resentimiento silencioso y redacta una respuesta asertiva de dos o tres frases usando la fórmula de tres pasos."
             ]}
-            solutionCode={`// "Aprecio el proyecto, pero priorizando entregar bien lo ya comprometido no podré sumarme antes del día 15."`}
-            language="javascript"
-            solutionExplanation="Los límites claros fortalecen relaciones honestas a largo plazo."
+            solutionText={`Modelo de referencia:\n«Agradezco mucho la propuesta y me gustaría ayudar, pero para cumplir bien con lo que ya tengo comprometido esta semana no podré sumarme ahora. Si te sirve, lo retomamos a partir del lunes 15».`}
+            solutionExplanation="Escribir el guion en calma antes de tener la conversación evita ceder por impulso o responder a la defensiva."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-08" accentColor="rose" objective="Comunicas límites claros de disponibilidad con respeto y serenidad." />
 
@@ -615,7 +796,13 @@ console.log("Reglas atencion activas:", reglasAtencion.length);`}
             <Activity className="w-8 h-8 text-rose-600 shrink-0" /> 9. Detectar a tiempo el agotamiento laboral (burnout) frente al cansancio normal
           </h2>
           <p>
-            <strong>Introducción:</strong> El burnout rara vez se cura solo tomando un viernes libre; aparece tras desajustes prolongados entre alta exigencia, bajo control sobre tu trabajo, falta de reconocimiento o carga emocional continua. Reconocer sus tres dimensiones permite actuar antes de llegar a baja médica prolongada.
+            Es fácil confundir una semana exigente con el <strong>síndrome de desgaste ocupacional (burnout)</strong>, pero diferenciarlos a tiempo cambia por completo el pronóstico. El cansancio normal responde bien al descanso: tras dos noches de sueño profundo y un fin de semana despejado, recuperas energía, humor y perspectiva. En el burnout —reconocido por la Organización Mundial de la Salud en la CIE-11 como fenómeno ocupacional resultante de estrés laboral crónico no gestionado con éxito—, el lunes despiertas tan exhausto como terminaste el viernes.
+          </p>
+          <p>
+            El burnout no es simplemente «trabajar mucho»; suele brotar de la combinación prolongada de sobrecarga crónica, escaso control sobre cómo haces tu trabajo, ambigüedad de expectativas, falta de reconocimiento o conflicto entre valores personales y entorno laboral. Por eso rara vez se resuelve únicamente tomando un día libre o haciendo respiraciones en la oficina si las condiciones de carga permanecen exactamente iguales al regresar.
+          </p>
+          <p>
+            Reconocer sus tres dimensiones clásicas —agotamiento profundo que no cede, cinismo o distanciamiento emocional hacia tareas y personas que antes te importaban, y sensación persistente de ineficacia o niebla cognitiva— permite intervenir meses antes de llegar a un colapso funcional. Cuanto antes se abre una conversación de repriorización real y se busca valoración médica o psicológica si persiste, más corta resulta la recuperación.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -630,54 +817,42 @@ console.log("Reglas atencion activas:", reglasAtencion.length);`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">1. Agotamiento persistente</td>
-                  <td className="p-4 text-slate-700">Fatiga profunda que no cede el fin de semana</td>
-                  <td className="p-4 text-slate-700">Recorte real de carga, sueño y valoración médica</td>
+                  <td className="p-4 text-slate-700">Fatiga profunda que no cede tras dormir o descansar el fin de semana</td>
+                  <td className="p-4 text-slate-700">Recorte real de carga, sueño protegido y valoración médica</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">2. Cinismo / Desapego</td>
-                  <td className="p-4 text-slate-700">Irritabilidad, frialdad o rechazo hacia tareas/clientes</td>
-                  <td className="p-4 text-slate-700">Renegociar prioridades y reconectar con límites claros</td>
+                  <td className="p-4 text-slate-700">Irritabilidad, frialdad o rechazo hacia tareas, colegas o clientes</td>
+                  <td className="p-4 text-slate-700">Renegociar prioridades y restaurar límites horarios claros</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">3. Ineficacia percibida</td>
-                  <td className="p-4 text-slate-700">Sensación de no avanzar pese a trabajar más horas</td>
-                  <td className="p-4 text-slate-700">Reducir multitarea y buscar apoyo organizativo o clínico</td>
+                  <td className="p-4 text-slate-700">Niebla mental y sensación de no avanzar pese a echar más horas</td>
+                  <td className="p-4 text-slate-700">Eliminar multitarea y buscar apoyo organizativo o clínico</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Test rapido preventivo (si marcas >= 2 de 3 durante > 4 semanas -> actuar YA):
-// [ ] Despierto ya agotado incluso tras 2 dias libres seguidos
-// [ ] Siento indiferencia o cinismo creciente hacia un trabajo que antes me importaba
-// [ ] Tareas simples me exigen el triple de esfuerzo mental por niebla cognitiva`}
-            language="javascript"
-            title="chequeo_burnout_oms.js"
+          <MythVsEvidenceCard
+            title="Intentar curar el burnout trabajando aún más horas para ponerse al día"
+            mythLabel="Trampa destructiva"
+            myth="Quedarse hasta las nueve de la noche dos semanas seguidas intentando vaciar la bandeja de entrada para poder descansar tranquilo después."
+            consequence="El trabajo pendiente nunca se acaba del todo, la eficacia por hora cae en picado por fatiga cognitiva y profundizas el desgaste hasta el bloqueo."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Hacer visible el cuello de botella proponiendo prioridades claras («puedo entregar bien A y B esta semana; si entra C, ¿cuál movemos?»), recortar horas extra y consultar con tu médico si los síntomas superan cuatro semanas."
+            explanation="Cuando un recipiente desborda, la salida es cerrar el grifo y renegociar el alcance, no correr más rápido con los ojos cerrados."
+            source="Clasificación CIE-11 de la OMS sobre síndrome de desgaste ocupacional (Burn-out) e investigación de Christina Maslach sobre factores organizativos."
           />
-          <CodeBlock
-            code={`// Diferencia operativa clave para actuar antes del colapso:
-// Cansancio normal: mejora tras 48h de descanso real y sueño.
-// Burnout: persiste pese al descanso, acompañado de cinismo y niebla mental.`}
-            language="javascript"
-            title="cansancio_vs_burnout.js"
-          />
-          <MistakeCard
-            title="Intentar curar el burnout trabajando todavía más horas para 'ponerse al día y descansar luego'"
-            language="javascript"
-            wrongCode={`// Quedarse hasta las 21:00 dos semanas mas intentando vaciar una lista infinita`}
-            errorText="La lista de trabajo nunca termina y terminas profundizando el agotamiento."
-            fixedCode={`// Hablar con responsable para repriorizar ("¿Cual de estas 3 tareas queda fuera esta semana?") + pedir ayuda medica si persiste`}
-            explanation="Cuando el cubo desborda, la solución es cerrar el grifo o renegociar alcance, no correr más rápido."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Revisa tus tareas actuales y marca qué compromisos puedes posponer, simplificar o renegociar si notas sobrecarga acumulada."
+              "Haz hoy una revisión honesta de tus tres señales de alerta (agotamiento que no cede el fin de semana, cinismo creciente y niebla mental) y elige una sola carga actual que puedas simplificar, delegar o renegociar esta semana."
             ]}
-            solutionCode={`// Lleva a tu responsable 3 prioridades ordenadas preguntando qué queda fuera de esta semana si entra algo urgente.`}
-            language="javascript"
-            solutionExplanation="Negociar prioridades en positivo protege tu salud y la calidad del trabajo."
+            solutionText={`Si detectas al menos dos de las tres señales mantenidas durante más de cuatro semanas, prepara una reunión breve con tu responsable llevando tus 3 prioridades ordenadas y agenda también una consulta preventiva con medicina de familia o psicología sanitaria.`}
+            solutionExplanation="Actuar en las fases tempranas del desgaste protege tu salud a largo plazo y evita recuperaciones prolongadas."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-09" accentColor="rose" objective="Identificas dimensiones tempranas de burnout y renegocias carga a tiempo." />
 
@@ -686,42 +861,63 @@ console.log("Reglas atencion activas:", reglasAtencion.length);`}
             <Users className="w-8 h-8 text-rose-600 shrink-0" /> 10. Calidad de vínculos sociales y antídotos cotidianos frente al aislamiento
           </h2>
           <p>
-            <strong>Introducción:</strong> El estudio de desarrollo adulto de Harvard durante más de ocho décadas concluyó un hallazgo contundente: la calidad de las relaciones cercanas es el predictor más fuerte de bienestar y longevidad saludable. En la era de trabajo remoto, mantener vínculos reales exige iniciativa intencional.
+            Pocas conclusiones en ciencia de la salud resultan tan consistentes como la del Estudio de Desarrollo Adulto de Harvard, que ha seguido a participantes durante más de ocho décadas: la <strong>calidad de los vínculos cercanos</strong> predice bienestar emocional, salud cerebral y longevidad con más fuerza que el estatus económico o el número de contactos superficiales. Los seres humanos somos animales sociales cuya regulación autónoma responde literalmente a la presencia de voces familiares, miradas confiables y apoyo recíproco.
           </p>
-          <CodeBlock
-            code={`// Micro-habitos de conexion semanal sin esperar eventos gigantes:
-const conexionSemanal = [
-  "1 llamada o cafe presencial de 30 min con amigo o familiar cercano",
-  "1 actividad presencial fija (deporte en grupo, club lectura, voluntariado, clases)",
-  "Pedir o aceptar ayuda practica cuando te sientes desbordado en vez de aislarte"
-];
-console.log("Anclas sociales:", conexionSemanal.length);`}
-            language="javascript"
-            title="anclas_sociales_semanales.js"
-            output="Anclas sociales: 3"
+          <p>
+            Sin embargo, el teletrabajo, las mudanzas, las jornadas largas y el agotamiento vespertino hacen que la soledad no deseada crezca silenciosamente incluso rodeados de pantallas. Existe una diferencia fisiológica abismal entre la interacción pasiva —dar «me gusta», ver historias o intercambiar mensajes rápidos de texto— y la <strong>conexión real</strong>, que implica escuchar la voz de otra persona, compartir un paseo, comer juntos o poder hablar con honestidad sin máscaras.
+          </p>
+          <p>
+            Mantener una red de apoyo viva en la edad adulta no requiere fiestas multitudinarias ni grandes eventos difíciles de coordinar. Funciona mucho mejor instaurar micro-hábitos recurrentes de baja fricción: un café fijo de treinta minutos cada semana, una caminata con un amigo, una actividad presencial grupal (deporte, lectura, música o voluntariado) y el permiso consciente de pedir compañía tranquila cuando atraviesas una racha dura.
+          </p>
+
+          <ProtocolCard
+            title="Anclas semanales de conexión humana real"
+            subtitle="Pequeños rituales presenciales o de voz para prevenir el aislamiento progresivo"
+            duration="1–2 h repartidas en la semana"
+            intensity="Cuidado relacional"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Un encuentro cercano o llamada de voz semanal (20–30 min)",
+                detail: "Prioriza conversación real con un amigo o familiar donde puedas preguntar cómo está de verdad y compartir cómo estás tú."
+              },
+              {
+                label: "Una actividad presencial recurrente en comunidad",
+                detail: "Apúntate a un espacio con calendario fijo (clases, grupo de deporte suave, club de lectura o voluntariado) para que la conexión no dependa de improvisar cada semana.",
+                cue: "La regularidad construye familiaridad y confianza sin presión."
+              },
+              {
+                label: "Practicar el «paseo sin exigencia» en semanas cansadas",
+                detail: "Si no tienes energía para una cena larga, propón veinte minutos de paseo tranquilo o un café breve en vez de desaparecer semanas enteras."
+              },
+              {
+                label: "Aceptar y ofrecer apoyo práctico concreto",
+                detail: "Pedir un favor sencillo o ayudar a alguien cercano fortalece el sentido de pertenencia y amortigua la percepción de sobrecarga."
+              }
+            ]}
+            note="La calidad y seguridad emocional de dos o tres vínculos de confianza vale mucho más que decenas de interacciones superficiales en redes."
           />
-          <CodeBlock
-            code={`// Diferencia clave entre interaccion pasiva (dar 'like' o ver historias) y conexion real:
-// Escuchar la voz o compartir espacio fisico reduce marcadores de estres mucho mejor que chatear en redes.`}
-            language="javascript"
-            title="conexion_real_vs_pasiva.js"
+
+          <MythVsEvidenceCard
+            title="Aislarte durante semanas en una mala racha por no querer molestar"
+            mythLabel="Reflejo contraproducente"
+            myth="Cancelar todos tus planes y dejar de responder mensajes durante una etapa baja pensando «ya volveré a quedar cuando esté al cien por cien y no sea una carga»."
+            consequence="El aislamiento amplifica la rumiación interna, quita perspectiva emocional y refuerza la sensación falsa de estar completamente solo frente al problema."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Enviar un mensaje honesto y breve proponiendo un plan de baja energía: «Ando algo saturado esta semana, ¿te apetece dar un paseo tranquilo de 20 minutos sin más?»."
+            explanation="Las personas que te aprecian valoran poder acompañarte tal como estás; la conexión humana moderada actúa como amortiguador directo del estrés."
+            source="Harvard Study of Adult Development (Waldinger & Schulz) y revisiones epidemiológicas sobre apoyo social y salud mental (Holt-Lunstad et al.)."
           />
-          <MistakeCard
-            title="Aislarte de amigos y familia cuando estás atravesando una mala racha por 'no molestar'"
-            language="bash"
-            wrongCode={`# Cancelar todo contacto humano semanas seguidas quedandote solo con tus pensamientos`}
-            errorText="El aislamiento amplifica la rumiación negativa y quita perspectiva emocional."
-            fixedCode={`# Enviar mensaje honesto corto: "Ando algo cansado esta semana, ¿damos un paseo de 20 min sin mas?"`}
-            explanation="Las personas que te quieren agradecen poder acompañarte aunque no tengas energía para fiestas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Escribe hoy mismo un audio breve o mensaje a un buen amigo o familiar para quedar a caminar o tomar un café esta semana."
+              "Envía hoy mismo un mensaje o audio breve a un amigo o familiar cercano proponiendo dos huecos concretos esta semana para caminar, tomar un café o hablar por teléfono."
             ]}
-            solutionCode={`// No lo dejes en 'a ver cuándo nos vemos'; propón dos huecos concretos ("¿jueves tarde o sábado mañana?").`}
-            language="javascript"
-            solutionExplanation="Poner fecha concreta transforma buenas intenciones en apoyo real."
+            solutionText={`Cambia el vago «a ver cuándo nos vemos» por una propuesta concreta y fácil de aceptar: «¿Te viene bien un café rápido el jueves a las 18:30 o un paseo el sábado por la mañana?».`}
+            solutionExplanation="Concretar día y hora transforma las buenas intenciones en apoyo emocional real dentro de tu calendario."
           />
 
           <QuickCheckQuiz
@@ -752,31 +948,34 @@ console.log("Anclas sociales:", conexionSemanal.length);`}
             <Heart className="w-8 h-8 text-rose-600 shrink-0" /> 11. Autocompasión realista frente a autocrítica feroz paralizante
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchos temen que tratarse con amabilidad tras un fallo los vuelva perezosos. La investigación psicológica muestra exactamente lo contrario: la autocrítica feroz aumenta miedo al fracaso y procrastinación, mientras que la autocompasión realista permite asumir el error sin hundirse y volver a intentarlo antes.
+            Muchas personas sostienen en secreto la creencia de que, si dejan de juzgarse con dureza tras cometer un error, se volverán conformistas o perderán disciplina. La investigación psicológica sobre motivación y regulación emocional —impulsada entre otros por la psicóloga Kristin Neff— demuestra exactamente lo contrario: la <strong>autocrítica feroz</strong> dispara vergüenza y cortisol, incrementa el miedo al fracaso y empuja con frecuencia a la procrastinación o al abandono total del proyecto.
           </p>
-          <CodeBlock
-            code={`// Test del Mejor Amigo ante un tropiezo propio:
-// Preguntate: "Si un gran amigo hubiera cometido exactamente este error hoy, ¿le gritarias insultos
-//  o le dirias: 'Es duro equivocarse, aprendamos que ajustar y sigamos'? ".`}
-            language="javascript"
-            title="test_mejor_amigo.js"
+          <p>
+            La <strong>autocompasión realista</strong> no tiene nada que ver con la autocomplacencia vacía ni con eludir responsabilidades. Se apoya en tres componentes claros: reconocer con honestidad que un momento duele o resultó difícil (atención plena sin exagerar ni negar), recordar que cometer errores forma parte de la experiencia humana compartida (humanidad común en lugar de aislamiento) y dirigirte a ti mismo un tono firme, respetuoso y orientado a aprender, igual que harías con un gran amigo.
+          </p>
+          <p>
+            Esta diferencia de tono interno resulta práctica y medible. Cuando un fallo se analiza desde la responsabilidad tranquila («esta parte no salió bien, veamos qué ajustar para el próximo intento») en vez del ataque a tu identidad («soy un desastre»), el sistema nervioso permanece lo bastante seguro como para asumir el error con rapidez, reparar daños si existen y volver a intentarlo antes.
+          </p>
+
+          <MythVsEvidenceCard
+            title="Confundir dureza destructiva contigo mismo con disciplina sana"
+            mythLabel="Mito perfeccionista"
+            myth="Insultarte mentalmente durante horas tras un tropiezo laboral o personal creyendo que ese castigo garantiza que no volverás a fallar."
+            consequence="Al asociar cada error con humillación interna, el cerebro empieza a evitar retos nuevos, procrastina por miedo a no hacerlo perfecto y agota tu autoestima."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Aplicar el Test del Mejor Amigo: reconocer el error sin dramatizar tu valía personal, asumir responsabilidad concreta y definir un único ajuste para la próxima vez."
+            explanation="La amabilidad firme corrige conductas específicas sin destruir la motivación ni la salud emocional."
+            source="Neff, K. (Annual Review of Psychology, 2023), revisión sobre autocompasión, resiliencia y motivación."
           />
-          <MistakeCard
-            title="Confundir exigencia destructiva contigo mismo con disciplina sana"
-            language="javascript"
-            wrongCode={`// Insultarte mentalmente horas tras un fallo pensando que asi mejoraras mas rapido`}
-            errorText="Eleva cortisol y vergüenza, empujando muchas veces a abandonar el hábito o proyecto entero."
-            fixedCode={`// Responsabilidad tranquila: reconocer fallo sin dramatizar identidad + definir 1 correccion concreta`}
-            explanation="La amabilidad firme corrige hechos concretos sin atacar tu valía personal."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "La próxima vez que cometas un error cotidiano, practica hablarte durante 30 segundos exactamente con el tono tranquilo que usarías con un amigo cercano."
+              "La próxima vez que cometas un error cotidiano o no cumplas un objetivo del día, detente treinta segundos y háblate exactamente con el tono sereno y constructivo que emplearías con un amigo cercano."
             ]}
-            solutionCode={`// Estructura: 1) Es humano fallar en algo difícil | 2) ¿Qué pequeño aprendizaje saco para la próxima vez?`}
-            language="javascript"
-            solutionExplanation="Separar error puntual de valía personal acelera la recuperación emocional."
+            solutionText={`Estructura práctica en dos frases:\n1. Humanidad común: «Es molesto equivocarse en algo que me importa, pero fallar forma parte de aprender».\n2. Responsabilidad concreta: «¿Qué pequeño paso corrige esto hoy y qué ajuste hago para la próxima vez?».`}
+            solutionExplanation="Separar un fallo puntual de tu valía como persona acelera tanto la recuperación anímica como el aprendizaje real."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-11" accentColor="rose" objective="Sustituyes autocrítica paralizante por responsabilidad compasiva realista." />
 
@@ -785,35 +984,57 @@ console.log("Anclas sociales:", conexionSemanal.length);`}
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> 12. Diario estructurado y descarga cognitiva de preocupaciones nocturnas
           </h2>
           <p>
-            <strong>Introducción:</strong> El cerebro repite pendientes y temores de noche porque teme olvidarlos antes de mañana. Volcar todo en una libreta física durante cinco minutos dos horas antes de dormir cierra el bucle mental ("ya está guardado en un sitio seguro hasta mañana a las 09:00").
+            Si alguna vez te ha sorprendido la claridad repentina con la que aparecen tus tareas pendientes justo al apoyar la cabeza en la almohada, has experimentado el llamado <strong>efecto Zeigarnik</strong>: el cerebro mantiene activos en primer plano los asuntos inacabados por miedo a que se pierdan antes del día siguiente. Mientras esos pendientes y preocupaciones sigan únicamente en tu cabeza, la memoria de trabajo funciona como un navegador con treinta pestañas abiertas consumiendo recursos sin descanso.
           </p>
-          <CodeBlock
-            code={`// Plantilla de descarga vespertina en 5 minutos (papel antes de cerrar la jornada):
-const descargaNoche = {
-  pendientesManana: ["Llamar al gestor", "Enviar borrador modulo 2"], // max 3
-  preocupacionAbierta: "Duda sobre presupuesto cliente X -> revisar datos manana a las 10:00",
-  unLogroDelDia: "Sali a caminar 25 min pese al cansancio"
-};
-console.log(descargaNoche);`}
-            language="javascript"
-            title="descarga_cognitiva_5min.js"
+          <p>
+            La <strong>descarga cognitiva estructurada</strong> (<em>brain dump</em>) resuelve este fenómeno en cinco minutos de escritura a mano en papel, preferiblemente al cerrar la jornada o dos horas antes de dormir. Estudios conductuales publicados en el <em>Journal of Experimental Psychology</em> mostraron que dedicar apenas cinco minutos a redactar una lista específica de tareas para los días siguientes acorta significativamente el tiempo necesario para quedarse dormido frente a simplemente repasar lo ya hecho.
+          </p>
+          <p>
+            Para que la escritura calme de verdad y no se convierta en otra forma de dar vueltas al mismo enfado, conviene estructurarla con un cierre claro: volcar el máximo de tres prioridades concretas para mañana, aparcar cualquier preocupación abierta con hora de revisión diurna («revisar presupuesto mañana a las 10:00») y anotar un pequeño logro o momento valioso del día. Cerrar físicamente la libreta marca un punto final tangible para el sistema nervioso.
+          </p>
+
+          <RoutineTimerCard
+            title="Pausa guiada de descarga mental vespertina (5 minutos)"
+            subtitle="Úsala al terminar tu jornada o antes de cenar para vaciar pendientes y proteger tu noche"
+            accentColor="rose"
+            items={[
+              {
+                name: "Volcado rápido de pendientes (máx. 3)",
+                durationSeconds: 120,
+                cue: "Anota en papel las tres únicas tareas concretas que sí merecen tu atención mañana; saca todo lo demás de la cabeza."
+              },
+              {
+                name: "Aparcamiento de una preocupación abierta",
+                durationSeconds: 90,
+                cue: "Escribe el asunto que ronda tu mente y asígnale una hora diurna concreta de revisión (ej. «mañana 10:00»)."
+              },
+              {
+                name: "Un cierre positivo y respiración tranquila",
+                durationSeconds: 90,
+                cue: "Anota un gesto útil que hiciste hoy, cierra la libreta físicamente y realiza cuatro exhalaciones largas."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Usar un diario únicamente como pozo repetitivo para dar vueltas al mismo enfado sin cerrar acciones"
-            language="bash"
-            wrongCode={`# Escribir 4 paginas repitiendo exactamente la misma queja sin perspectiva ni descanso`}
-            errorText="A veces amplifica la rumiación si no incluye distancia ni paso siguiente."
-            fixedCode={`# Combinar expresion libre breve (5-10 min) con 1 pregunta practica: "¿Que pequeña parte si depende de mi?"`}
-            explanation="Poner un punto final escrito y cerrar la libreta marca el cierre simbólico del día."
+
+          <MythVsEvidenceCard
+            title="Usar un diario como pozo repetitivo de quejas sin cierre"
+            mythLabel="Uso poco útil"
+            myth="Escribir páginas interminables repitiendo exactamente el mismo enfado o miedo sin distancia, sin preguntas prácticas y justo antes de apagar la luz."
+            consequence="En lugar de descargar tensión, la escritura puramente circular puede amplificar la rumiación y activar aún más el pulso antes de dormir."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Limitar la descarga a 5–10 minutos estructurados en papel, separando qué parte depende de ti mañana y cerrando físicamente la libreta al menos 90 minutos antes de acostarte."
+            explanation="Externalizar los pendientes en un soporte fiable libera al cerebro de la obligación de vigilarte toda la noche para que no los olvides."
+            source="Scullin et al. (Journal of Experimental Psychology: General, 2018), efectos de escribir listas de tareas antes de dormir sobre la latencia del sueño."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Deja una libreta y bolígrafo fuera de la pantalla esta noche y haz una descarga cognitiva de 5 minutos anotando las 3 únicas prioridades de mañana."
+              "Deja hoy una libreta pequeña y un bolígrafo lejos de tus pantallas y realiza la descarga cognitiva de cinco minutos con el temporizador anterior anotando únicamente tres prioridades para mañana."
             ]}
-            solutionCode={`// Al terminar, cierra la libreta físicamente; si la mente vuelve a recordar algo, recuérdale: "ya está anotado para mañana".`}
-            language="javascript"
-            solutionExplanation="Externalizar la lista libera memoria mental para conciliar el sueño."
+            solutionText={`Si más tarde en la cama vuelve a aparecer uno de esos pensamientos, respóndete con calma una sola frase: «Ya está escrito en la libreta y lo reviso mañana a las 09:00».`}
+            solutionExplanation="Entrenar el aparcamiento mental en papel despeja la almohada y reduce drásticamente los despertares con mente acelerada."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-12" accentColor="rose" objective="Descargas preocupaciones nocturnas en papel para proteger tu descanso." />
 
@@ -822,35 +1043,34 @@ console.log(descargaNoche);`}
             <Layers className="w-8 h-8 text-rose-600 shrink-0" /> 13. Propósito cotidiano y micrometas alcanzables en etapas difíciles
           </h2>
           <p>
-            <strong>Introducción:</strong> En momentos de saturación o tristeza, marcarse metas gigantescas ("cambiar toda mi carrera este mes") paraliza todavía más. Reducir el horizonte a micrometas concretas del tamaño de diez minutos reconstruye sensación de agencia y avance real sin abrumar.
+            En etapas de cansancio profundo, duelo, mudanza, enfermedad familiar o tristeza sostenida, los objetivos ambiciosos que en otro momento te inspiraban pueden convertirse en una fuente diaria de parálisis. Cuando la energía disponible está al 50 %, exigirte planes grandiosos («rehacer toda mi rutina, entrenar una hora diaria y reorganizar toda la casa esta semana») garantiza incumplimiento y refuerza la sensación de impotencia.
           </p>
-          <CodeBlock
-            code={`// Escalar hacia abajo cuando el animo esta bajo ("Version Minima Viable del Dia"):
-const versionMinima = {
-  ejercicio: "Estirar 5 min o caminar 10 min en lugar de 1 hora en gimnasio",
-  orden: "Recoger solo la mesa de trabajo (no toda la casa)",
-  social: "Responder 1 mensaje pendiente de un amigo"
-};
-console.log(versionMinima);`}
-            language="javascript"
-            title="version_minima_viable.js"
+          <p>
+            Aquí resulta extraordinariamente eficaz reducir deliberadamente la escala hacia <strong>micrometas alcanzables</strong> y activar lo que podemos llamar tu <strong>Modo Mantenimiento</strong>. En lugar de abandonar por completo tus cuidados bajo la lógica de todo o nada, bajas el listón a una versión mínima viable que cabe en diez minutos: caminar alrededor de la manzana en vez de correr diez kilómetros, ordenar únicamente tu escritorio en lugar de toda la vivienda o responder un solo mensaje pendiente de alguien querido.
+          </p>
+          <p>
+            Cumplir tres micrometas concretas en un día pesado reconstruye el sentido de agencia personal y mantiene vivo el propósito cotidiano. El propósito rara vez consiste en una gran epifanía abstracta; suele construirse a través de pequeños actos coherentes con lo que te importa —cuidar tu salud básica, acompañar bien a alguien, avanzar un párrafo en algo valioso— repetidos con flexibilidad según la estación vital que atraviesas.
+          </p>
+
+          <MythVsEvidenceCard
+            title="Exigirte rendimiento máximo durante crisis vitales o semanas de duelo"
+            mythLabel="Expectativa rígida"
+            myth="Sentirte culpable por rendir al 60 % durante una etapa familiar compleja, una enfermedad o un cambio vital intenso y forzarte a sostener exactamente el mismo ritmo."
+            consequence="Ignorar la carga emocional extra acumula agotamiento profundo, eleva la autocrítica y alarga mucho más el tiempo de recuperación."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Activar temporalmente tu «Modo Mantenimiento» basado en tres pilares mínimos diarios (sueño protegido, comida sencilla real y una micro-acción significativa) hasta recuperar margen."
+            explanation="Adaptar tu nivel de exigencia a tus recursos reales actuales es una muestra madura de inteligencia emocional práctica, no de debilidad."
+            source="Principios de activación conductual graduada y psicología de la adaptación (APA / NIMH)."
           />
-          <MistakeCard
-            title="Exigirte el mismo rendimiento pico en semanas de duelo, enfermedad o mudanza que en semanas ideales"
-            language="javascript"
-            wrongCode={`// Sentirse culpable por rendir al 60 % durante una crisis familiar`}
-            errorText="Ignorar la carga emocional extra lleva a frustración y agotamiento más largo."
-            fixedCode={`// Activar "Modo Mantenimiento": solo pilares basicos (dormir, comer sencillo, cumplir lo esencial)`}
-            explanation="Adaptar la exigencia a la estación vital es inteligencia emocional práctica."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Define hoy tu 'Lista de Modo Mantenimiento': las 3 acciones mínimas diarias que protegen tu estabilidad en semanas complicadas."
+              "Define hoy por escrito tu «Lista de Modo Mantenimiento»: las tres micrometas diarias de 5 a 15 minutos que sostienen tu estabilidad emocional cuando atraviesas semanas exigentes."
             ]}
-            solutionCode={`// Ejemplo: 1) Ducha y comida real, 2) 15 min al aire libre, 3) Acostarme a hora fija.`}
-            language="javascript"
-            solutionExplanation="Cumplir una base mínima en días duros evita la espiral de abandono total."
+            solutionText={`Ejemplo realista de Modo Mantenimiento:\n1. Ducha templada y dos comidas sencillas reales con agua.\n2. Salir 10–15 minutos a caminar con luz natural.\n3. Respetar la hora de acostarme dejando el teléfono fuera de la cama.`}
+            solutionExplanation="Tener definida de antemano tu versión mínima evita la espiral de abandono total y culpa en los días más cuesta arriba."
           />
           <ChapterCompleteButton guideSlug="bienestar-mental" chapterId="bie-13" accentColor="rose" objective="Regulas metas a escala manejable protegiendo continuidad en épocas exigentes." />
 
@@ -859,7 +1079,13 @@ console.log(versionMinima);`}
             <ShieldCheck className="w-8 h-8 text-rose-600 shrink-0" /> 14. Cuándo pedir ayuda clínica: psicoterapia basada en evidencia y salud profesional
           </h2>
           <p>
-            <strong>Introducción:</strong> Igual que vas al médico ante una fractura o fiebre persistente sin esperar a "aguantar solo por orgullo", pedir apoyo a psicólogos sanitarios o psiquiatras acreditados es una decisión responsable y preventiva. Las guías de autoayuda acompañan hábitos diarios, pero no reemplazan intervención clínica cuando hace falta.
+            Las herramientas educativas de esta guía —respiración, sueño, límites, reencuadre y vínculos— son muy valiosas para el cuidado cotidiano y la prevención, pero existe una frontera clara que conviene nombrar con total honestidad: <strong>la divulgación no sustituye la atención clínica profesional</strong>. Igual que nadie intenta curar una fractura ósea o una fiebre persistente leyendo artículos por orgullo, acudir a un psicólogo sanitario colegiado o a un psiquiatra cuando el malestar persiste es una decisión responsable y protectora.
+          </p>
+          <p>
+            ¿Cuándo conviene dar el paso sin esperar más? Cuando la tristeza, la ansiedad intensa, el insomnio o la sensación de bloqueo se mantienen durante más de dos a cuatro semanas interfiriendo con tu trabajo, estudios o relaciones; cuando aparecen ataques de pánico recurrentes o conductas de evitación que encogen tu vida; cuando recurres al alcohol u otras sustancias para sobrellevar el día; o ante cualquier episodio de trauma, duelo complicado o desgaste severo. Y si surgen desesperanza aguda o pensamientos de autolesión, la indicación es acudir de inmediato a servicios de urgencias o líneas telefónicas gratuitas de ayuda 24 horas.
+          </p>
+          <p>
+            Elegir bien a un profesional sanitario ofrece tranquilidad y eficacia. Merece la pena comprobar su colegiación o habilitación oficial vigente en tu país, preguntar qué enfoque terapéutico basado en evidencia utiliza (como TCC, ACT, terapia interpersonal o EMDR según el caso) y evaluar la alianza terapéutica: debes sentirte escuchado con respeto, confidencialidad y objetivos comprensibles, sin promesas milagrosas ni recetas rápidas sin fundamento clínico.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -874,47 +1100,71 @@ console.log(versionMinima);`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Duración e interferencia</td>
-                  <td className="p-4 text-slate-700">Tristeza, ansiedad o insomnio &gt; 2–4 semanas afectando trabajo/vida</td>
-                  <td className="p-4 text-slate-700">Consultar médico de cabecera o psicólogo colegiado</td>
+                  <td className="p-4 text-slate-700">Tristeza, ansiedad o insomnio &gt; 2–4 semanas afectando trabajo o vida diaria</td>
+                  <td className="p-4 text-slate-700">Consultar médico de cabecera o psicólogo sanitario colegiado</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Ataques de pánico / evitación</td>
-                  <td className="p-4 text-slate-700">Miedo intenso repetido que te hace evitar lugares o tareas</td>
+                  <td className="p-4 text-slate-700">Miedo intenso repetido que te lleva a evitar lugares, transporte o tareas</td>
                   <td className="p-4 text-slate-700">Psicoterapia basada en evidencia (TCC / exposición gradual)</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Urgencia o riesgo vital</td>
                   <td className="p-4 text-slate-700">Desesperanza severa o pensamientos de autolesión</td>
-                  <td className="p-4 text-rose-700 font-semibold">Emergencias locales o líneas de atención inmediata 24h</td>
+                  <td className="p-4 text-rose-700 font-semibold">Emergencias locales o líneas gratuitas de atención inmediata 24 h</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Que verificar al elegir psicologo o psiquiatra:
-// 1. Colegiacion / habilitacion sanitaria oficial vigente en tu pais.
-// 2. Formacion en terapias respaldadas por evidencia (TCC, ACT, Terapia Interpersonal, etc.).
-// 3. Alianza terapeutica honesta: sentirte escuchado con respeto y objetivos claros sin promesas magicas.`}
-            language="javascript"
-            title="elegir_profesional_salud_mental.js"
+          <ProtocolCard
+            title="Criterios prácticos para elegir profesional de salud mental"
+            subtitle="Qué verificar antes de iniciar un proceso terapéutico seguro y eficaz"
+            duration="Revisión previa"
+            intensity="Seguridad clínica"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Habilitación sanitaria oficial y número de colegiación",
+                detail: "Comprueba siempre que se trata de un psicólogo clínico/sanitario o médico psiquiatra acreditado en el registro oficial de tu país."
+              },
+              {
+                label: "Enfoque respaldado por evidencia para tu motivo de consulta",
+                detail: "Pregunta con naturalidad cómo trabaja (TCC, ACT, terapia interpersonal, evaluación médica) y cómo se plantean los objetivos y el seguimiento."
+              },
+              {
+                label: "Alianza terapéutica respetuosa y transparente",
+                detail: "Tras las primeras sesiones evalúa si te sientes escuchado sin juicio, con confidencialidad y claridad sobre el plan de trabajo.",
+                cue: "Cambiar de terapeuta si no encajas es un derecho habitual y sano, no un fracaso."
+              },
+              {
+                label: "Desconfiar de promesas mágicas o soluciones instantáneas",
+                detail: "Huye de cursos o pseudo-terapias no reguladas que prometen curar depresión clínica, ansiedad severa o trauma en un fin de semana."
+              }
+            ]}
+            note="Pedir apoyo temprano acorta enormemente el sufrimiento y suele requerir intervenciones más breves que esperar años hasta el agotamiento extremo."
           />
-          <MistakeCard
-            title="Esperar a tocar fondo durante años o acudir a pseudo-terapias sin acreditación sanitaria"
-            language="bash"
-            wrongCode={`# Buscar soluciones milagrosas en coachings no regulados para depresion clinica o trauma`}
-            errorText="Retrasa la atención adecuada y puede empeorar cuadros clínicos tratables."
-            fixedCode={`# Consultar profesionales sanitarios titulados en salud mental cuando los sintomas persistan`}
-            explanation="Pedir ayuda temprana acorta enormemente el sufrimiento y devuelve herramientas duraderas."
+
+          <MythVsEvidenceCard
+            title="Esperar a tocar fondo o acudir a pseudo-terapias sin acreditación sanitaria"
+            mythLabel="Error de riesgo"
+            myth="Aguantar meses de sufrimiento creyendo que pedir terapia es debilidad, o buscar soluciones milagrosas en coachings no regulados para cuadros de depresión o trauma."
+            consequence="Retrasa el diagnóstico adecuado, prolonga el deterioro laboral y familiar y puede empeorar trastornos perfectamente tratables."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Consultar con tu médico de atención primaria o con un profesional sanitario titulado en salud mental cuando los síntomas persistan o limiten tu día a día."
+            explanation="La psicoterapia basada en evidencia y, cuando está indicada médicamente, la valoración psiquiátrica cuentan con décadas de ensayos clínicos que respaldan su eficacia y seguridad."
+            source="Organización Mundial de la Salud (OMS) y National Institute of Mental Health (NIMH), guías sobre psicoterapias basadas en evidencia."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Ten anotados siempre en un lugar accesible los recursos sanitarios públicos y teléfonos de ayuda emocional gratuita disponibles en tu país."
+              "Guarda hoy mismo en un lugar accesible de tu libreta o agenda los teléfonos oficiales de atención emocional gratuita y urgencias sanitarias disponibles en tu país."
             ]}
-            solutionCode={`// Ejemplo: España 024 / 112 | EE. UU. 988 | México 800 911 2000 (Línea de la Vida) | Tu centro de salud local.`}
-            language="javascript"
-            solutionExplanation="Tener los contactos verificados a mano ahorra tiempo vital si tú o un ser querido los necesita."
+            solutionText={`Referencias habituales de ayuda gratuita (verifica siempre el número local vigente):\n• España: 024 (Línea de atención a la conducta suicida) / 112 Emergencias.\n• Estados Unidos: 988 (Suicide & Crisis Lifeline) / 911.\n• México: 800 911 2000 (Línea de la Vida) / 911.\n• Otros países: tu centro de salud público local y directorio oficial del Ministerio de Salud.`}
+            solutionExplanation="Contar con contactos verificados de antemano ahorra minutos valiosos si algún día tú o un ser querido los necesita."
           />
 
           <QuickCheckQuiz
@@ -945,37 +1195,63 @@ console.log(versionMinima);`}
             <Heart className="w-8 h-8 text-rose-600 shrink-0" /> 15. Sistema semanal de mantenimiento emocional y revisión preventiva
           </h2>
           <p>
-            <strong>Introducción:</strong> Igual que revisas tus gastos o el aceite del coche, dedicar diez minutos cada domingo a evaluar sueño, carga semanal, movimiento y conexión humana detecta desajustes pequeños antes de que escalen a estrés crónico.
+            El bienestar mental sostenible no funciona como un curso que se completa una vez y se archiva para siempre; se parece mucho más al mantenimiento ligero y periódico de un jardín o un vehículo. Cuando revisas cada domingo durante diez minutos cómo han estado tu sueño, tu carga laboral, tu movimiento físico y tus vínculos cercanos, detectas desviaciones pequeñas en la primera semana —cuando todavía basta un ajuste sencillo— en lugar de descubrirlas tras tres meses de saturación acumulada.
           </p>
-          <CodeBlock
-            code={`// Check-in semanal de 10 minutos cada domingo:
-const revisionBienestar = {
-  suenoPromedioHoras: 7.5,
-  diasMovimientoExterior: 4,
-  limiteLaboralRespetado: true,
-  momentoSocialReal: "Cafe el miercoles",
-  ajusteProximaSemana: "Bloquear martes tarde sin reuniones para recuperar ritmo"
-};
-console.log(revisionBienestar);`}
-            language="javascript"
-            title="checkin_semanal_bienestar.js"
+          <p>
+            Este ritual semanal debe ser breve, honesto y libre de culpa. Su propósito no es ponerte una nota exigente ni regañarte por los días imperfectos, sino responder tres preguntas operativas: qué hábito o persona te aportó calma real esta semana, qué fricción o compromiso drenó tu energía por encima de lo razonable y qué único ajuste concreto protegerás en tu calendario de los próximos siete días.
+          </p>
+          <p>
+            Con el paso de los meses, estos microajustes semanales componen un sistema silencioso pero extraordinariamente resistente. Te enseñan a reconocer tus propios patrones de alerta temprana, blindan tus espacios de descanso antes de que se llenen de compromisos secundarios y te recuerdan que cuidar de ti cuando estás relativamente estable es la mejor inversión para atravesar con serenidad las temporadas inevitablemente intensas.
+          </p>
+
+          <ProtocolCard
+            title="Ritual de check-in emocional preventivo (10 minutos cada domingo)"
+            subtitle="Cuatro comprobaciones ligeras para anticiparte al desgaste antes de que escale"
+            duration="10 minutos"
+            intensity="Mantenimiento semanal"
+            accentColor="rose"
+            interactive={true}
+            steps={[
+              {
+                label: "Revisar los 3 pilares biológicos (sueño, luz y movimiento)",
+                detail: "¿Cuántas noches dormiste ≥ 7 horas y cuántos días saliste al aire libre a caminar o entrenar? Si fallaron, priorízalos primero esta semana."
+              },
+              {
+                label: "Auditar límites y sobrecarga de calendario",
+                detail: "Mira tu agenda de lunes a viernes: ¿hay bloques sin descanso o compromisos secundarios que puedes simplificar o mover?"
+              },
+              {
+                label: "Verificar conexión social real",
+                detail: "Asegura al menos un espacio concreto de encuentro presencial o conversación tranquila con alguien de confianza.",
+                cue: "Agendarlo el domingo evita que la semana laboral se lo trague."
+              },
+              {
+                label: "Definir +1 hábito protector y −1 fricción",
+                detail: "Elige una sola cosa que repetirás porque te dio calma y una sola fuente innecesaria de desgaste que recortarás los próximos siete días."
+              }
+            ]}
+            note="Si durante tres revisiones dominicales seguidas notas deterioro sostenido de sueño, ánimo o ansiedad, utiliza ese registro como señal clara para pedir apoyo profesional."
           />
-          <MistakeCard
-            title="Acordarte del autocuidado únicamente cuando ya estás desbordado o enfermo"
-            language="bash"
-            wrongCode={`# Ignorar sueno, movimiento y amigos los meses ocupados hasta llegar al limite`}
-            errorText="Convierte el bienestar en un bombero de emergencias en lugar de mantenimiento ligero preventivo."
-            fixedCode={`# Proteger un bloque minimo no negociable de descanso y vida personal cada semana en calendario`}
-            explanation="Cuidarte cuando estás bien es lo que te mantiene estable cuando llegan retos."
+
+          <MythVsEvidenceCard
+            title="Acordarte del autocuidado únicamente cuando ya estás desbordado"
+            mythLabel="Enfoque reactivo"
+            myth="Recortar sueño, paseos, pausas y vida social cada vez que llega una etapa ocupada, dejando el autocuidado para cuando ya estás al límite."
+            consequence="Convierte tu bienestar en una actuación de emergencia cuando precisamente en las semanas exigentes es cuando más necesitas tus amortiguadores básicos."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Reservar en tu calendario bloques mínimos no negociables de sueño, pausa diaria y vida personal como parte fija de tu semana laboral."
+            explanation="El mantenimiento ligero preventivo requiere una fracción del esfuerzo que exige recuperarse de un episodio severo de agotamiento."
+            source="Principios de salud mental preventiva y autocuidado sostenible (OMS / APA)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Completa tu primer check-in semanal en cuatro líneas respondiendo: ¿qué me dio calma esta semana, qué me drenó de más y qué único ajuste haré la próxima?"
+              "Completa hoy mismo tu primer check-in semanal en cuatro líneas respondiendo: qué me dio calma esta semana, qué me drenó de más y qué único ajuste concreto aplicaré los próximos siete días."
             ]}
-            solutionCode={`// Anota: +1 hábito protector a repetir | -1 fricción o compromiso a recortar.`}
-            language="javascript"
-            solutionExplanation="Ese ajuste ligero semana a semana transforma tu calidad de vida en pocos meses."
+            solutionText={`Resumen ultracorto de cierre semanal:\n• +1 hábito protector a repetir: _____________________\n• −1 fricción o carga a recortar: ___________________\n• 1 bloque de descanso o encuentro social ya agendado: _____`}
+            solutionExplanation="Mantener el ejercicio en menos de diez minutos asegura que puedas sostenerlo todo el año sin convertirlo en otra obligación pesada."
           />
 
           <QuickCheckQuiz
@@ -994,121 +1270,154 @@ console.log(revisionBienestar);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-rose-600 shrink-0" /> 6 Protocolos Prácticos de Bienestar Mental
+            <Wrench className="w-8 h-8 text-rose-600 shrink-0" /> 6 Protocolos y Plantillas Prácticas de Bienestar Mental
           </h2>
           <p className="text-slate-600 mb-8">
-            Guías paso a paso y plantillas en JavaScript y JSON para aplicar en momentos de pico de estrés, organizar límites, detectar desgaste y hacer revisiones semanales.
+            Plantillas editoriales listas para copiar en tu libreta, notas personales o espacio de trabajo: regulación de 90 segundos, reencuadre TCC + defusión ACT, guiones de límites asertivos, autoevaluación preventiva de burnout, descarga cognitiva nocturna y auditoría semanal de estresores.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Protocolo de 90 segundos ante pico de ansiedad o enfado</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "segundo_0_30": "Nombrar sin juzgar: 'Activacion fisica pasajera'",
-  "segundo_30_75": "4 ciclos de Suspiro Fisiologico (doble inhalacion nasal + exhalacion lenta)",
-  "segundo_75_90": "Soltar hombros y mandibula + beber un sorbo de agua fresca",
-  "regla": "No responder mensajes ni tomar decisiones hasta completar los 90 segundos"
-}`}
-              language="json"
-              title="proyecto_1_protocolo_90s.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Tarjeta de protocolo de 90 segundos ante pico de ansiedad o enfado"
+            category="Regulación aguda"
+            accentColor="rose"
+            template={`PROTOCOLO DE 90 SEGUNDOS (PRIMERO CUERPO, LUEGO MENTE)
+--------------------------------------------------
+• Segundos 0–20 → PAUSA Y ETIQUETADO
+  Aparta manos del teléfono o teclado. Nombra en calma:
+  «Esto es activación simpática pasajera; mi cuerpo está acelerado, no en peligro».
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla de reencuadre TCC + Defusión ACT</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function reencuadrar(pensamiento, hechosObjetivos, pasoPequeno) {
-  return {
-    defusion: "Estoy teniendo el pensamiento de que: " + pensamiento,
-    hechos: hechosObjetivos,
-    accionValor: pasoPequeno
-  };
-}
-console.log(reencuadrar("No voy a llegar a tiempo", "Llevo 70% avanzado", "Cerrar el modulo B en 20 min"));`}
-              language="javascript"
-              title="proyecto_2_tcc_act.js"
-            />
-          </div>
+• Segundos 20–70 → SUSPIRO FISIOLÓGICO (4 ciclos)
+  Inhala profundo por nariz → segundo sorbo nasal breve → exhala muy lento por boca (6–8 s).
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Banco de guiones breves para límites asertivos</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "sobrecargaLaboral": "Puedo hacer esto bien el jueves; si entra hoy, ¿cual de mis otras dos tareas movemos?",
-  "fueraDeHorario": "Lo reviso con toda atencion mañana a primera hora en horario laboral.",
-  "planSocialAgotado": "Me encantaria veros pronto, pero esta noche necesito descansar temprano para recuperar fuerzas."
-}`}
-              language="json"
-              title="proyecto_3_guiones_limites.json"
-            />
-          </div>
+• Segundos 70–90 → DESCARGA FÍSICA Y ANCLAJE
+  Suelta mandíbula y hombros, apoya firme ambos pies en el suelo y bebe un sorbo de agua fresca.
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Detector semanal de riesgo de agotamiento (Burnout)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function evaluarRiesgoBurnout({ agotamientoPersistente, cinismo, horasExtraHabituales }) {
-  const puntos = (agotamientoPersistente ? 1 : 0) + (cinismo ? 1 : 0) + (horasExtraHabituales ? 1 : 0);
-  return puntos >= 2 ? "Prioridad alta: recortar carga, descansar y consultar apoyo" : "Vigilar recuperacion";
-}
-console.log(evaluarRiesgoBurnout({ agotamientoPersistente: true, cinismo: false, horasExtraHabituales: true }));`}
-              language="javascript"
-              title="proyecto_4_alerta_burnout.js"
-            />
-          </div>
+REGLA DE ORO:
+No responder mensajes tensos ni tomar decisiones definitivas hasta completar los 90 segundos.`}
+            usageTip="Guarda esta tarjeta en una nota fijada de tu teléfono o en tu escritorio para tenerla visible antes de responder conversaciones difíciles."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Checklist de descarga cognitiva antes de dormir (5 min)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "horaCierrePantallas": "21:30",
-  "maxPrioridadesManana": 3,
-  "temaPendienteAparcado": "Anotado en libreta hasta las 09:00",
-  "respiracionSuave": "3 minutos antes de apagar luz"
-}`}
-              language="json"
-              title="proyecto_5_descarga_nocturna.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Plantilla combinada de Reencuadre TCC + Defusión ACT"
+            category="Claridad mental"
+            accentColor="rose"
+            template={`HOJA DE REENCUADRE Y ACCIÓN (TCC + ACT)
+--------------------------------------------------
+1. Pensamiento molesto que aparece hoy:
+   «__________________________________________________»
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Cuadro semanal de mantenimiento emocional preventivo</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`const mantenimientoSemanal = {
-  suenoMinimo7hDias: 6,
-  caminataLuzDiaDias: 5,
-  encuentroSocialReal: 2,
-  tiempoSinPantallasHoras: 4,
-  necesitaAjusteCarga: false
-};
-console.log("Semaforo semanal sano:", mantenimientoSemanal.suenoMinimo7hDias >= 5 && mantenimientoSemanal.encuentroSocialReal >= 1);`}
-              language="javascript"
-              title="proyecto_6_mantenimiento_semanal.js"
-            />
-          </div>
+2. Distancia ACT (Defusión):
+   «Estoy teniendo el pensamiento de que ________________________».
+
+3. Contraste con hechos objetivos (TCC):
+   • Qué hechos reales respaldan esta preocupación: ______________
+   • Qué hechos objetivos la matizan o contradicen: ______________
+
+4. Respuesta realista equilibrada:
+   ______________________________________________________
+
+5. Micro-acción de 10 minutos alineada con mis valores:
+   ______________________________________________________`}
+            usageTip="Aplícala siempre en papel o texto plano cuando notes que llevas más de diez minutos dando vueltas al mismo escenario mental."
+          />
+
+          <EditorialTemplateCard
+            title="3. Banco de guiones breves para límites asertivos sin culpa"
+            category="Límites y comunicación"
+            accentColor="rose"
+            template={`GUIONES BREVES PARA PONER LÍMITES CON RESPETO
+--------------------------------------------------
+• Sobrecarga laboral / nueva tarea urgente:
+  «Puedo encargarme bien de esto el jueves. Si necesita salir hoy, ¿cuál de mis otras dos prioridades prefieres que movamos?»
+
+• Mensajes fuera de horario laboral:
+  «Gracias por enviarlo; lo reviso con toda atención mañana a primera hora dentro de mi jornada».
+
+• Plan social cuando estás saturado o agotado:
+  «Me apetece muchísimo veros pronto, pero esta noche necesito acostarme temprano para recuperar fuerzas. ¿Quedamos el próximo fin de semana?»
+
+• Petición que no puedes asumir:
+  «Agradezco que cuentes conmigo, pero esta temporada tengo la capacidad cerrada y prefiero decirte que no a cumplir a medias».`}
+            usageTip="Adapta el tono a tu voz natural manteniendo siempre la misma estructura: amabilidad breve + límite claro + cero excusas inventadas."
+          />
+
+          <EditorialTemplateCard
+            title="4. Lista de alerta temprana de agotamiento laboral (Burnout)"
+            category="Prevención ocupacional"
+            accentColor="rose"
+            template={`AUTOCHEQUEO PREVENTIVO DE DESGASTE (ÚLTIMAS 4 SEMANAS)
+--------------------------------------------------
+Marca lo que se haya repetido de forma sostenida:
+[ ] Despierto agotado incluso después de dos días libres seguidos.
+[ ] Siento cinismo, irritabilidad o desapego creciente hacia tareas que antes valoraba.
+[ ] Tareas cotidianas me exigen mucho más esfuerzo por niebla mental o saturación.
+[ ] Trabajo fuera de horario de manera habitual sin recuperar realmente el descanso.
+[ ] He recortado sueño, ejercicio o contacto con amigos por falta de energía.
+
+CRITERIO DE ACCIÓN:
+• 0–1 marcas → Mantén tu check-in dominical y protege pausas diarias.
+• 2–3 marcas → Renegocia alcance laboral esta semana y blinda cierre de jornada.
+• ≥ 4 marcas o duración > 4 semanas → Prioridad alta: reducir carga y consultar con médico o psicólogo sanitario.`}
+            usageTip="Repasa esta lista al final de cada mes, especialmente en cierres trimestrales o proyectos de alta presión."
+          />
+
+          <EditorialTemplateCard
+            title="5. Plantilla de descarga cognitiva vespertina (5 minutos)"
+            category="Higiene mental nocturna"
+            accentColor="rose"
+            template={`CIERRE MENTAL DEL DÍA (5 MINUTOS EN PAPEL)
+--------------------------------------------------
+Fecha: ___/___/2026 | Hora de cierre de pantallas: ____:____
+
+1. TRES ÚNICAS PRIORIDADES CONCRETAS DE MAÑANA:
+   1) ________________________________________________
+   2) ________________________________________________
+   3) ________________________________________________
+
+2. PREOCUPACIÓN APARCADA HASTA MAÑANA:
+   Asunto: ___________________________________________
+   Hora diurna para revisarlo: ____:____
+
+3. UN GESTO VALIOSO O LOGRO PEQUEÑO DE HOY:
+   ___________________________________________________
+
+[ ] Libreta cerrada físicamente → «Ya está guardado hasta mañana».`}
+            usageTip="Realízala al terminar la jornada laboral o al menos dos horas antes de acostarte, nunca ya metido en la cama con el teléfono."
+          />
+
+          <EditorialTemplateCard
+            title="6. Auditoría semanal de estresores y mantenimiento emocional"
+            category="Revisión de domingo"
+            accentColor="rose"
+            template={`AUDITORÍA SEMANAL DE BIENESTAR Y ESTRESORES (10 MIN)
+--------------------------------------------------
+Semana del ___/___ al ___/___
+
+PILARES PROTECTORES DE LA SEMANA
+• Noches con ≥ 7 h de sueño reparador: ___ / 7
+• Días con luz exterior y ≥ 20 min de movimiento: ___ / 7
+• Encuentros sociales reales o llamadas de voz: ___
+• ¿Respeté mis límites de cierre laboral? [ Sí / Parcial / No ]
+
+MAPA RÁPIDO DE ESTRESORES
+• Qué persona, hábito o momento me dio más calma esta semana:
+  _____________________________________________________
+• Qué fricción, tarea o hábito drenó más mi energía:
+  _____________________________________________________
+
+DECISIÓN PARA LOS PRÓXIMOS 7 DÍAS
+• +1 hábito protector que mantendré en calendario:
+  _____________________________________________________
+• −1 carga o fricción concreta que simplificaré o recortaré:
+  _____________________________________________________`}
+            usageTip="Dedica diez minutos el domingo por la tarde con una infusión tranquila; guardar cuatro hojas seguidas te muestra con claridad qué dispara tu estrés y qué te devuelve equilibrio."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> Glosario de Bienestar Mental (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="rose" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1151,7 +1460,7 @@ console.log("Semaforo semanal sano:", mantenimientoSemanal.suenoMinimo7hDias >= 
             </div>
           </section>
 
-          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="bienestar-mental" />
 
           <div className="bg-rose-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

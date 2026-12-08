@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +160,7 @@ export default function GuiaPlanificacionAsimetrica() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-05-18',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/planificacion-financiera-asimetrica',
   };
 
@@ -221,7 +225,13 @@ export default function GuiaPlanificacionAsimetrica() {
             <Scale className="w-8 h-8 text-emerald-600 shrink-0" /> 1. Qué es realmente una decisión asimétrica: pérdida acotada frente a potencial favorable
           </h2>
           <p>
-            <strong>Introducción:</strong> La mayoría de personas evalúan opciones preguntando "¿qué tan probable es ganar?"; la planificación asimétrica pregunta primero "¿qué pasa en el peor escenario si me equivoco?". Una decisión sana tiene daño máximo pequeño y conocido frente a beneficio potencial amplio.
+            Cuando la mayoría de personas evalúan un cambio laboral, una inversión o un proyecto propio, formulan la pregunta en el orden inverso: «¿qué probabilidad tengo de que salga bien?». La planificación financiera asimétrica empieza por el lado opuesto y pregunta primero: «si sale mal en el peor escenario razonable, ¿cuánto pierdo exactamente y puedo absorber ese daño sin alterar mi estabilidad familiar?». Esa inversión del orden separa la prudencia patrimonial de la especulación impulsiva.
+          </p>
+          <p>
+            Una decisión posee <strong>asimetría positiva</strong> (también llamada estructura convexa) cuando su pérdida máxima está cerrada desde el minuto uno, mientras su potencial favorable supera varias veces el capital o tiempo comprometido. Por el contrario, una <strong>asimetría negativa</strong> ofrece pequeñas ganancias frecuentes que generan falsa sensación de calma, pero esconde una pérdida desproporcionada el día que cambia el ciclo. Recoger monedas en la vía del tren funciona durante meses seguidos hasta el único día en que pasa el tren.
+          </p>
+          <p>
+            Aplicar este filtro transforma cómo asignas tus recursos cotidianos. Puedes permitirte fallar cuatro veces en experimentos ligeros de coste acotado —como validar un servicio digital, negociar mejores condiciones o presentar una propuesta profesional— si un solo acierto paga diez veces todos los intentos previos. En cambio, una sola apuesta con riesgo abierto o deuda excesiva puede anular años de ahorro disciplinado aunque aciertes nueve veces de cada diez.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -231,6 +241,7 @@ export default function GuiaPlanificacionAsimetrica() {
                   <th className="p-4 font-bold">Tipo de decisión</th>
                   <th className="p-4 font-bold">Pérdida máxima</th>
                   <th className="p-4 font-bold">Potencial favorable</th>
+                  <th className="p-4 font-bold">Ejemplo cotidiano</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
@@ -238,48 +249,69 @@ export default function GuiaPlanificacionAsimetrica() {
                   <td className="p-4 font-bold text-slate-900">Asimetría Positiva</td>
                   <td className="p-4 text-emerald-700 font-semibold">Pequeña y conocida de antemano</td>
                   <td className="p-4 text-slate-700">Múltiples veces superior al riesgo inicial</td>
+                  <td className="p-4 text-slate-700">Validar un producto digital con $150 y 20 horas</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Simétrica Lineal</td>
+                  <td className="p-4 text-slate-700 font-semibold">Proporcional al importe invertido</td>
+                  <td className="p-4 text-slate-700">Proporcional al riesgo asumido</td>
+                  <td className="p-4 text-slate-700">Cartera indexada global diversificada a 20 años</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Asimetría Negativa</td>
                   <td className="p-4 text-rose-700 font-semibold">Grave o catastrófica (deuda, ruina)</td>
                   <td className="p-4 text-slate-700">Limitado y pequeño en comparación</td>
+                  <td className="p-4 text-slate-700">Avalar un préstamo ajeno o usar apalancamiento alto</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Comparacion de valor esperado y dano maximo:
-const opcionNegativa = { probabilidadExito: 0.90, ganancia: 500, perdidaSiFalla: -25000 };
-const opcionPositiva = { probabilidadExito: 0.25, ganancia: 8000, perdidaSiFalla: -300 };
 
-const ev = (o) => Math.round(o.probabilidadExito * o.ganancia + (1 - o.probabilidadExito) * o.perdidaSiFalla);
-console.log("EV Asimetria Negativa:", ev(opcionNegativa), "| EV Asimetria Positiva:", ev(opcionPositiva));`}
-            language="javascript"
-            title="valor_esperado_asimetrico.js"
-            output="EV Asimetria Negativa: -2050 | EV Asimetria Positiva: 1775"
+          <FormulaCard
+            title="Valor Esperado Asimétrico (VE)"
+            formula="VE = (p × Ganancia) − ((1 − p) × Pérdida máxima)"
+            variables={[
+              { symbol: "p", label: "Probabilidad estimada de éxito (entre 0 y 1)" },
+              { symbol: "Ganancia", label: "Beneficio neto si el escenario favorable se materializa" },
+              { symbol: "1 − p", label: "Probabilidad de fallo o escenario adverso" },
+              { symbol: "Pérdida máxima", label: "Daño total asumido en el peor caso, nunca superior a tu límite" },
+            ]}
+            example={{
+              title: "Por qué acertar el 90 % puede arruinarte frente a acertar solo el 25 %",
+              inputs: [
+                "Opción A (Negativa): 90 % de ganar $500 | 10 % de perder $25,000",
+                "Opción B (Positiva): 25 % de ganar $8,000 | 75 % de perder $300",
+              ],
+              calculation:
+                "VE Opción A = (0.90 × $500) − (0.10 × $25,000) = $450 − $2,500 = −$2,050\nVE Opción B = (0.25 × $8,000) − (0.75 × $300) = $2,000 − $225 = +$1,775",
+              result: "Opción A: −$2,050 (destruye valor)  |  Opción B: +$1,775 (asimetría favorable)",
+            }}
+            takeaway="La tasa de aciertos por sí sola no dice nada. Importa la combinación entre cuánto pierdes cuando fallas y cuánto multiplicas cuando aciertas."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Regla de oro asimetrica:
-// Evita apuestas que ganan 9 veces de cada 10 pero te arruinan la decima vez.`}
-            language="javascript"
-            title="principio_supervivencia.js"
+
+          <MythVsEvidenceCard
+            title="Frecuencia de aciertos frente a magnitud del daño"
+            mythLabel="Error frecuente"
+            myth="«Llevo catorce meses seguidos ganando un 2 % mensual con operativa apalancada; si acierto casi siempre, la estrategia es segura y predecible.»"
+            consequence="Un único evento de volatilidad extrema o caída de liquidez puede borrar en 48 horas varios años de pequeñas ganancias acumuladas e incluso dejarte con deuda."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Auditar antes de entrar cuál es la pérdida máxima exacta en un escenario de estrés y descartar de inmediato cualquier operación donde un solo error comprometa tu estabilidad."
+            explanation="En sistemas con colas gruesas, una racha larga de aciertos pequeños suele ocultar exposición a un evento raro pero devastador. Supervivencia siempre precede a frecuencia."
+            source="Nassim N. Taleb, Antifrágil; teoría de decisión bajo incertidumbre"
           />
-          <MistakeCard
-            title="Juzgar una estrategia por su porcentaje de aciertos en meses normales ignorando el daño de una sola crisis"
-            language="javascript"
-            wrongCode={`// "Llevo 14 meses ganando un 2% mensual apalancado, esto es super estable"`}
-            errorText="Un único evento extremo puede borrar en 48 horas varios años de pequeñas ganancias acumuladas."
-            fixedCode={`// Preguntar siempre antes de entrar: ¿Cual es mi perdida maxima exacta si ocurre lo peor?`}
-            explanation="La frecuencia de aciertos engaña cuando las pérdidas potenciales no están acotadas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Clasifica dos decisiones recientes de dinero o carrera según su lado negativo máximo frente a su beneficio potencial."
+              "Elige dos decisiones reales que estés valorando este trimestre (una financiera y otra profesional) y escribe en dos columnas: pérdida máxima si sale mal frente a beneficio realista si sale bien.",
+              "Identifica si alguna de tus rutinas actuales (deudas, contratos, inversiones) tiene forma de asimetría negativa oculta."
             ]}
-            solutionCode={`// Ejemplo: Curso técnico o proyecto ligero (coste máx $100 + 20h) vs préstamo para negocio sin validar ($20k deuda).`}
-            language="javascript"
-            solutionExplanation="Ver las dos caras de la asimetría cambia al instante qué proyectos vale la pena probar."
+            solutionText={`Ejemplo comparativo resuelto:
+• Decisión 1 (Asimetría positiva): Dedicar 20 horas y $100 a preparar una certificación técnica o lanzar un servicio de consultoría ligero → pérdida máxima conocida ($100 + 20 h de aprendizaje reutilizable); potencial favorable de +$3,000 a +$8,000 anuales en ingresos.
+• Decisión 2 (Asimetría negativa): Pedir un préstamo personal de $20,000 al 12 % para abrir un negocio sin clientes validados → pérdida máxima grave (deuda plurianual); beneficio incierto.`}
+            solutionExplanation="Poner por escrito el suelo de pérdida antes de calcular el potencial transforma el criterio con el que filtras oportunidades."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-01" accentColor="emerald" objective="Evalúas opciones financieras por pérdida máxima acotada y valor esperado." />
 
@@ -288,42 +320,97 @@ console.log("EV Asimetria Negativa:", ev(opcionNegativa), "| EV Asimetria Positi
             <AlertTriangle className="w-8 h-8 text-emerald-600 shrink-0" /> 2. Riesgo de ruina y por qué evitar el cero importa más que el rendimiento promedio
           </h2>
           <p>
-            <strong>Introducción:</strong> El rendimiento promedio engaña en series multiplicativas: si multiplicas tu capital por +50 % cuatro años y por -100 % un solo año, terminas exactamente en cero para siempre. En finanzas personales, eliminar primero todo riesgo de ruina es condición previa para que el tiempo trabaje a tu favor.
+            El rendimiento promedio que muestran los folletos y las redes sociales engaña porque la riqueza personal funciona de manera <strong>multiplicativa</strong>, no aditiva. Si cien personas juegan a un juego riesgoso en paralelo, el promedio del grupo puede parecer alto; pero si una misma persona repite ese riesgo año tras año, basta con tocar el cero una sola vez para quedar fuera para siempre. Cuatro años de +50 % seguidos de un año de −100 % no dejan un promedio brillante: dejan exactamente cero.
           </p>
-          <CodeBlock
-            code={`// Demostracion matematica de por que una caida fuerte exige una subida muchisimo mayor para empatar:
-[0.10, 0.30, 0.50, 0.80].forEach((caida) => {
-  const recuperacionNecesaria = ((1 / (1 - caida) - 1) * 100).toFixed(1);
-  console.log("Caida -" + caida * 100 + "% exige +" + recuperacionNecesaria + "% para volver a empatar");
-});`}
-            language="javascript"
-            title="asimetria_recuperacion_perdida.js"
-            output="Caida -10% exige +11.1% | Caida -30% exige +42.9% | Caida -50% exige +100.0% | Caida -80% exige +400.0%"
+          <p>
+            Incluso sin llegar a la quiebra total, las pérdidas profundas imponen una penalización aritmética brutal. Perder un 10 % se recupera con una subida del 11.1 %, algo habitual en cualquier ciclo bursátil sano. En cambio, sufrir una caída del 50 % exige duplicar tu capital (+100 %) simplemente para volver al punto de partida, y desplomarse un 80 % requiere multiplicar por cinco (+400 %) lo que queda. Por eso, evitar caídas irreversibles pesa más en tu patrimonio a veinte años que cazar unos puntos extra de rentabilidad en años buenos.
+          </p>
+          <p>
+            En la vida cotidiana de una familia, el riesgo de ruina rara vez viene de la bolsa diversificada: suele llegar por tres puertas muy concretas. La primera es combinar deuda de consumo cara con pérdida repentina de empleo sin fondo líquido. La segunda es sufrir un siniestro médico, de vivienda o de responsabilidad civil sin cobertura adecuada. La tercera es concentrar todos los ahorros en un único activo especulativo, negocio sin validar o fraude de alta rentabilidad prometida.
+          </p>
+
+          <FormulaCard
+            title="Asimetría Matemática de la Recuperación tras una Caída"
+            formula="Subida necesaria = [ 1 / (1 − Caída) ] − 1"
+            variables={[
+              { symbol: "Caída", label: "Descenso porcentual expresado en decimal (ej. 0.50 para −50 %)" },
+              { symbol: "Subida necesaria", label: "Porcentaje de revalorización requerido solo para empatar" },
+            ]}
+            example={{
+              title: "Escala real de recuperación según la profundidad de la pérdida",
+              inputs: [
+                "Caída de −10 % → requiere +11.1 %",
+                "Caída de −30 % → requiere +42.9 %",
+                "Caída de −50 % → requiere +100.0 %",
+                "Caída de −80 % → requiere +400.0 %",
+              ],
+              calculation:
+                "Si $10,000 caen un 50 %, quedan $5,000. Para volver a $10,000 necesitas ganar $5,000 sobre $5,000 → +100 %.\nSi caen un 80 %, quedan $2,000. Volver a $10,000 exige ganar $8,000 sobre $2,000 → +400 %.",
+              result: "A partir de −50 %, la cuesta arriba se vuelve exponencial",
+            }}
+            takeaway="Proteger la base frente a pérdidas irrecuperables es la palanca más eficaz para que el interés compuesto trabaje sin interrupciones."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Causas reales de ruina financiera cotidiana:
-// 1. Deuda personal cara + perdida simultanea de empleo sin colchon.
-// 2. Falta de seguro medico o de responsabilidad civil ante accidente grave.
-// 3. Concentrar el 100% de ahorros en un unico activo especulativo o negocio sin validar.`}
-            language="javascript"
-            title="fuentes_riesgo_ruina.js"
+
+          <ProtocolCard
+            title="Auditoría de Riesgo de Cola y Barreras contra el Cero"
+            subtitle="Revisa en orden las cinco defensas que impiden que un imprevisto te saque del tablero financiero."
+            duration="20 minutos"
+            intensity="Prioridad crítica"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Verifica tu pista de liquidez ante pérdida de ingresos",
+                detail: "Calcula cuántos meses de gastos esenciales (vivienda, comida, suministros, transporte básico) cubres hoy con efectivo inmediato sin tocar inversiones ni pedir crédito.",
+                cue: "Meta mínima: ≥ 3–6 meses (o ≥ 9 meses si eres autónomo o tus ingresos son variables).",
+              },
+              {
+                label: "Elimina puntos únicos de fallo en seguros catastróficos",
+                detail: "Confirma vigencia y límites de cobertura en salud mayor, responsabilidad civil (hogar/auto/profesional) e invalidez o vida si hay dependientes económicos.",
+                cue: "Asegura solo eventos capaces de quebrar tus finanzas, no averías pequeñas.",
+              },
+              {
+                label: "Detecta deuda tóxica o cuotas fijas al límite",
+                detail: "Lista tarjetas revolving, microcréditos o préstamos al consumo con TAE superior al 8 % y comprueba que tu cuota de vivienda sea ≤ 30 %–35 % del ingreso neto.",
+                cue: "Sin deuda rígida alta, una caída temporal de ingresos es manejable.",
+              },
+              {
+                label: "Audita concentración extrema en un solo activo o entidad",
+                detail: "Comprueba que ni tu empresa empleadora, ni una acción individual, ni una plataforma no regulada concentren un porcentaje capaz de dañar tu plan vital.",
+                cue: "Ningún activo individual no indexado debería superar el 5 %–10 % del patrimonio.",
+              },
+              {
+                label: "Revisa avales, márgenes y compromisos con terceros",
+                detail: "Asegúrate de no haber firmado avales solidarios ni mantener cuentas de margen que puedan exigir liquidez forzosa en una caída brusca.",
+                cue: "Sin riesgo de liquidación forzosa, las caídas de mercado son solo ruido temporal.",
+              },
+            ]}
+            note="Cerrar estas cinco puertas elimina la inmensa mayoría de caminos reales hacia la ruina financiera doméstica."
           />
-          <MistakeCard
-            title="Arriesgar una parte esencial de tu patrimonio buscando recuperar rápido una pérdida anterior"
-            language="javascript"
-            wrongCode={`// Perder 25% y doblar el apalancamiento "para empatar esta semana"`}
-            errorText="Doblar el tamaño de apuesta tras una pérdida dispara exponencialmente la probabilidad de ruina total."
-            fixedCode={`// Reducir exposicion tras errores, proteger la base y dejar al tiempo hacer su trabajo en activos sanos`}
-            explanation="Para terminar primero en maratones financieros, primero hay que terminar la carrera."
+
+          <MythVsEvidenceCard
+            title="Recuperar pérdidas aumentando el riesgo"
+            mythLabel="Error frecuente"
+            myth="«He perdido un 25 % de mi cartera en dos meses; voy a doblar el tamaño de la siguiente operación o usar margen para empatar antes de fin de año.»"
+            consequence="Escalar el riesgo justo tras una racha negativa multiplica exponencialmente la probabilidad de ruina total y conduce a decisiones impulsivas bajo estrés."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Reducir la exposición volátil cuando se comete un error, revisar el tamaño de posición y dejar que el ahorro mensual más el núcleo diversificado reconstruyan el capital con calma."
+            explanation="En horizontes financieros largos, sobrevivir para seguir invirtiendo durante décadas siempre vence a intentar recuperar en semanas una pérdida puntual."
+            source="Principio de ergodicidad en gestión patrimonial (Ole Peters; Edward Thorp)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Audita si existe hoy algún escenario creíble (avería médica, despido, caída bursátil del 40 %) capaz de dejarte sin liquidez en menos de 60 días."
+              "Simula mentalmente tres golpes creíbles (una baja laboral prolongada, un gasto médico o familiar urgente de $4,000 y una caída bursátil del −40 %) y comprueba si alguno te dejaría sin liquidez en menos de 60 días."
             ]}
-            solutionCode={`// Identifica cuál de las tres barreras falta: Fondo de emergencia | Seguros esenciales | Reducir deuda fija.`}
-            language="javascript"
-            solutionExplanation="Cerrar cualquier camino hacia el cero es la inversión con mejor retorno de tranquilidad."
+            solutionText={`Diagnóstico rápido en 3 barreras:
+1. Si la urgencia de $4,000 te obliga a usar tarjeta revolving → tu prioridad número uno es completar el fondo de emergencia líquido.
+2. Si un accidente o enfermedad grave desborda tus ahorros → refuerza primero tus seguros esenciales.
+3. Si una caída bursátil del −40 % te obligaría a vender para pagar facturas → tienes dinero de corto plazo mal ubicado en renta variable.`}
+            solutionExplanation="Identificar hoy qué barrera falta permite reforzarla en calma, cuando todavía no cuesta dinero ni sueño."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-02" accentColor="emerald" objective="Priorizas eliminar caminos hacia la ruina antes que optimizar rentabilidades." />
 
@@ -332,7 +419,13 @@ console.log("EV Asimetria Negativa:", ev(opcionNegativa), "| EV Asimetria Positi
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 3. Arquitectura Barbell aplicada a finanzas personales: extremo seguro + opcionalidad
           </h2>
           <p>
-            <strong>Introducción:</strong> Inspirada en el concepto popularizado por Nassim Taleb, la estrategia <strong>Barbell</strong> divide tus recursos en dos polos claros: un bloque amplio conservador, diversificado y líquido que asegura tu tranquilidad, y un extremo pequeño acotado destinado a proyectos u opcionalidad de alto potencial sin riesgo sistémico.
+            Popularizada en finanzas y gestión del riesgo por Nassim Taleb, la estrategia <strong>Barbell</strong> (halterofilia o mancuerna) rechaza las soluciones intermedias ambiguas donde crees estar protegido pero asumes riesgos ocultos. En su lugar, concentra el peso en dos polos transparentes y separados por un cortafuegos: una base amplia sumamente conservadora, líquida y diversificada que asegura tu tranquilidad pase lo que pase, y una porción pequeña estrictamente acotada destinada a proyectos u opcionalidad de alto potencial.
+          </p>
+          <p>
+            Adaptada a la economía real de una persona o familia, esta arquitectura se ordena en tres bloques con funciones bien distintas. El primero es el <strong>suelo líquido seguro</strong> (6 a 12 meses de gastos esenciales en cuentas reguladas o monetarios de muy corto plazo), cuyo papel es impedir que una crisis te obligue a vender activos buenos en mal momento. El segundo es el <strong>núcleo compuesto global</strong> (85 % a 95 % del capital invertible en fondos indexados de bajo coste y renta fija de calidad), encargado de hacer crecer tu poder adquisitivo durante décadas.
+          </p>
+          <p>
+            Solo cuando los dos primeros bloques están consolidados tiene sentido habilitar el tercer polo: un <strong>extremo opcional acotado</strong> de entre el 0 % y el 10 % máximo del capital invertible (o, mejor aún, unas horas semanales dedicadas a proyectos propios y formación). Si ese extremo opcional pierde el 50 % o incluso cae a cero, tu vida cotidiana y tu plan de jubilación no cambian en absoluto; pero si una sola iniciativa despega, el beneficio puede transformar tu trayectoria económica.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -364,32 +457,66 @@ console.log("EV Asimetria Negativa:", ev(opcionNegativa), "| EV Asimetria Positi
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Reparto ejemplo Barbell sobre $40,000 totales invertibles (tras fondo de emergencia aparte):
-const capitalInvertible = 40000;
-const nucleoDiversificadoETFs = capitalInvertible * 0.90; // $36,000 en indices amplios + renta fija
-const opcionalidadAcotada = capitalInvertible * 0.10;      // $4,000 max en experimentos/proyectos
-console.log({ nucleoDiversificadoETFs, opcionalidadAcotada });`}
-            language="javascript"
-            title="ejemplo_barbell_personal.js"
-            output="{ nucleoDiversificadoETFs: 36000, opcionalidadAcotada: 4000 }"
+          <FinanceCalculatorCard
+            mode="barbell"
+            title="Simulador de Estrategia Barbell: Suelo Patrimonial y Pata Asimétrica"
+            subtitle="Ajusta tu capital total, el porcentaje blindado y una caída severa en la pata asimétrica para comprobar cuánto resiste tu patrimonio."
+            accentColor="emerald"
+            defaults={{ totalCapital: 50000, safePct: 85, safeYield: 3.2, riskyDrawdown: 50 }}
           />
-          <MistakeCard
-            title="Invertir el 50 % o más en activos altamente especulativos creyendo que estás haciendo una estrategia Barbell"
-            language="javascript"
-            wrongCode={`// "Mitad en efectivo y mitad en opciones o tokens volatiles sin limite" -> riesgo enorme de perdida`}
-            errorText="Eso no es una haltera segura: perder la mitad de tu patrimonio cambia gravemente tu estabilidad."
-            fixedCode={`// Mantener el extremo especulativo estrictamente en <= 5-10% (y solo si el suelo ya esta completo)`}
-            explanation="El bloque seguro y el núcleo diversificado siempre deben dominar ampliamente el total."
+
+          <ScenarioCompareCard
+            title="Barbell disciplinado frente a cartera media frágil"
+            subtitle="Comparación sobre $50,000 de patrimonio financiero ante una crisis severa de mercado (−50 % en activos volátiles)."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Arquitectura Barbell (90 % sólido / 10 % opcional)",
+                badge: "Resiliente",
+                tone: "emerald",
+                metrics: [
+                  { label: "Base segura + núcleo", value: "$45,000" },
+                  { label: "Extremo opcional", value: "$5,000" },
+                  { label: "Daño si el opcional cae −50 %", value: "−$2,500 (−5 %)" },
+                ],
+                summary: "El suelo permanece intacto, puedes dormir tranquilo y conservas intacta la capacidad de aportar durante la caída.",
+              },
+              {
+                label: "Cartera media frágil (productos opacos / apalancados)",
+                badge: "Riesgo oculto",
+                tone: "rose",
+                metrics: [
+                  { label: "Exposición concentrada", value: "$35,000+" },
+                  { label: "Liquidez real sin penalización", value: "$3,000" },
+                  { label: "Daño en crisis de liquidez", value: "−$18,000 a −$25,000" },
+                ],
+                summary: "Parece «moderada» en años alcistas, pero combina comisiones elevadas, baja liquidez y fuertes caídas simultáneas cuando más necesitas efectivo.",
+              },
+            ]}
+            takeaway="La claridad entre lo intocable y lo acotado protege mucho mejor que mezclar productos intermedios complejos cuyo riesgo real solo aparece en crisis."
           />
+
+          <MythVsEvidenceCard
+            title="Confundir especulación al 50 % con estrategia Barbell"
+            mythLabel="Error frecuente"
+            myth="«Tengo la mitad de mis ahorros en efectivo y la otra mitad en activos altamente especulativos u opciones: estoy aplicando una estrategia Barbell.»"
+            consequence="Perder la mitad de tu patrimonio neto altera seriamente tu horizonte vital y suele provocar ventas por pánico en el peor punto del ciclo."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Mantener la suma de suelo seguro y núcleo indexado diversificado en el 90 %–100 % del patrimonio, limitando cualquier apuesta especulativa estrictamente a ≤ 5 %–10 %."
+            explanation="En una haltera patrimonial bien calibrada, el bloque conservador y compuesto domina ampliamente el total; el extremo opcional es deliberadamente pequeño para que su pérdida no duela."
+            source="Asignación patrimonial conservadora y control de drawdown"
+          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Clasifica todo tu ahorro e inversiones actuales en las tres cajas del cuadro: Suelo Líquido, Núcleo Diversificado y Extremo Opcional."
+              "Clasifica cada cuenta, fondo o activo que posees hoy dentro de las tres cajas (Suelo Líquido, Núcleo Compuesto, Extremo Opcional) y calcula el porcentaje exacto de cada bloque."
             ]}
-            solutionCode={`// Comprueba si tu bloque opcional supera hoy el 10 % antes de haber consolidado suelo y núcleo.`}
-            language="javascript"
-            solutionExplanation="Dibujar tus porcentajes actuales revela desequilibrios ocultos en dos minutos."
+            solutionText={`Regla de diagnóstico inmediato:
+• Si tu Suelo Líquido está por debajo de 3–6 meses de gastos esenciales → detén aportaciones al bloque opcional hasta completarlo.
+• Si tu Extremo Opcional supera el 10 % del total invertible → define un plan ordenado para reducir concentración hacia el Núcleo Compuesto.`}
+            solutionExplanation="Ver tus pesos reales sobre una hoja limpia revela desequilibrios que normalmente pasan desapercibidos al mirar cuentas sueltas."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-03" accentColor="emerald" objective="Estructuras tus activos entre suelo blindado, núcleo compuesto y extremo acotado." />
 
@@ -398,44 +525,68 @@ console.log({ nucleoDiversificadoETFs, opcionalidadAcotada });`}
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 4. Matriz de vulnerabilidades personales: salud, ingresos, deuda e inflación
           </h2>
           <p>
-            <strong>Introducción:</strong> Pensar el riesgo solo como "si sube o baja la bolsa" deja descubiertos tus riesgos mayores: incapacidad laboral temporal sin cobertura, concentración en un solo empleador o deuda fija cara cuando suben imprevistos. Cubrir esos flancos blinda toda tu vida financiera.
+            Reducir el riesgo financiero a «si la bolsa sube o baja este trimestre» deja sin vigilar las mayores amenazas de tu economía doméstica. Para la gran mayoría de personas en edad laboral, el activo más valioso que poseen no es su cartera actual, sino su <strong>capital humano</strong>: la capacidad de generar ingresos estables durante los próximos diez, veinte o treinta años. Una incapacidad laboral sin cobertura, un accidente con daños a terceros o una deuda fija ahogadora causan mucho más daño que una corrección temporal del mercado.
           </p>
-          <CodeBlock
-            code={`// Auditoria rapida de 4 riesgos vitales (puntuar proteccion):
-const proteccion = {
-  saludYResponsabilidadCivil: "Cobertura medica publica/privada + seguro hogar/auto vigentes",
-  continuidadIngresos: "6 meses liquidez + habilidades transferibles fuera de 1 empresa",
-  cargaDeudaFija: "Cero tarjetas revolving / cuota vivienda <= 30-35% ingreso neto",
-  proteccionInflacion: "Excedente largo plazo no queda parado al 0% decadas"
-};
-console.log("Pilares revisados:", Object.keys(proteccion).length);`}
-            language="javascript"
-            title="matriz_vulnerabilidades.js"
-            output="Pilares revisados: 4"
+          <p>
+            Por esa razón, la planificación asimétrica exige revisar cuatro flancos antes de optimizar rentabilidades: salud y responsabilidad civil, continuidad de ingresos, carga de deuda fija y protección frente a la inflación. Si tres de esos pilares están impecables pero el cuarto queda abierto, tu sistema completo hereda la fragilidad del eslabón más débil.
+          </p>
+          <p>
+            Este enfoque también aclara cómo contratar seguros con cabeza fría. El seguro existe para transferir <strong>eventos catastróficos</strong> de baja probabilidad e impacto impagable de tu bolsillo (hospitalización mayor, incendio del hogar, responsabilidad civil frente a terceros o fallecimiento si sostienes a tu familia). En cambio, pagar primas caras para asegurar la pantalla del teléfono o pequeños electrodomésticos destruye valor porque tu fondo de emergencia absorbe esos incidentes sin despeinarse.
+          </p>
+
+          <ProtocolCard
+            title="Matriz de Auditoría en 4 Pilares Vitales"
+            subtitle="Evalúa la solidez real de tu economía doméstica más allá de la cartera de inversión."
+            duration="25 minutos"
+            intensity="Revisión semestral"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Pilar 1 — Salud y responsabilidad civil",
+                detail: "Comprueba que cuentas con cobertura médica suficiente y seguros vigentes de hogar, vehículo o actividad profesional con límites altos ante daños a terceros.",
+                cue: "Cancela microseguros redundantes y prioriza coberturas catastróficas.",
+              },
+              {
+                label: "Pilar 2 — Continuidad de ingresos",
+                detail: "Evalúa cuánto tardarías en reemplazar tu fuente principal de ingresos si tu empleador o cliente clave desapareciera mañana.",
+                cue: "Combina ≥ 6 meses de liquidez con habilidades transferibles fuera de una sola empresa.",
+              },
+              {
+                label: "Pilar 3 — Carga de deuda fija",
+                detail: "Suma todas tus cuotas mensuales obligatorias (vivienda, préstamos, financiaciones) y divídelas entre tu ingreso neto estable.",
+                cue: "Objetivo sano: cero deuda de consumo cara y cuota de vivienda ≤ 30 %–35 %.",
+              },
+              {
+                label: "Pilar 4 — Protección contra la erosión inflacionaria",
+                detail: "Verifica que el ahorro destinado a horizontes mayores de cinco años no permanezca parado al 0 % perdiendo poder adquisitivo cada ejercicio.",
+                cue: "Separa liquidez de corto plazo del patrimonio productivo de largo plazo.",
+              },
+            ]}
+            note="Corregir un agujero en cualquiera de estos cuatro pilares aporta mayor estabilidad real que perseguir dos puntos extra en tu cartera."
           />
-          <CodeBlock
-            code={`// Regla sobre seguros:
-// Asegura SIEMPRE los eventos catastroficos que no puedes pagar de tu bolsillo (salud grave, incendio, responsabilidad civil);
-// no gastes primas caras en seguros para cosas menores que tu fondo de emergencia cubre (ej. rotura pantalla movil).`}
-            language="javascript"
-            title="criterio_seguros.js"
+
+          <MythVsEvidenceCard
+            title="Optimizar décimas bancarias ignorando riesgos catastróficos"
+            mythLabel="Error frecuente"
+            myth="«Dedico horas cada mes a mover ahorros entre cuentas promocionales para ganar un 0.5 % adicional, pero circulo o trabajo por cuenta propia con coberturas mínimas de responsabilidad y salud.»"
+            consequence="Un único siniestro serio sin cobertura adecuada puede consumir diez años de ahorro disciplinado en cuestión de días."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Cubrir primero los riesgos catastróficos mediante seguros bien dimensionados y fondo líquido intocable; optimizar rentabilidades marginales solo después."
+            explanation="El ahorro de unas decenas de dólares en primas necesarias crea una asimetría negativa extrema: ahorro mínimo garantizado frente a pérdida potencial ilimitada."
+            source="Principios de gestión integral del riesgo familiar (CFP Board)"
           />
-          <MistakeCard
-            title="Optimizar el rendimiento del 0.5 % extra en cuenta bancaria mientras conduces o trabajas sin seguro de responsabilidad o salud"
-            language="bash"
-            wrongCode={`# Pasar horas cazando depositos promocionales mientras ignoras coberturas ante accidentes graves`}
-            errorText="Un siniestro serio sin cobertura borra diez años de ahorro en una sola semana."
-            fixedCode={`# Cubrir primero riesgos catastroficos mediante fondo líquido + seguros esenciales proporcionales`}
-            explanation="Proteger la base elimina los mayores riesgos reales de ruina familiar."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Revisa tus pólizas y coberturas actuales (salud, hogar, auto, actividad profesional si eres freelance) detectando si falta algún riesgo catastrófico o sobran microseguros inútiles."
+              "Reúne tus pólizas vigentes (salud, hogar, auto, vida o responsabilidad profesional) y marca dos columnas: qué riesgo catastrófico sigue descubierto y qué microseguro prescindible puedes cancelar."
             ]}
-            solutionCode={`// Cancela garantías redundantes pequeñas y refuerza límites ante daños a terceros o salud mayor.`}
-            language="javascript"
-            solutionExplanation="Los seguros existen para la cola catastrófica, no para averías menores."
+            solutionText={`Acción recomendada:
+• Elimina seguros de garantía extendida o roturas menores cuyo coste de reposición sea inferior al 15 % de tu fondo de emergencia.
+• Destina ese ahorro anual a elevar límites de responsabilidad civil o completar la cobertura médica y de incapacidad si eres el sostén principal del hogar.`}
+            solutionExplanation="Los seguros inteligentes compran tranquilidad frente a la cola extrema, nunca frente a gastos cotidianos previsibles."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-04" accentColor="emerald" objective="Mapeas y cubres riesgos vitales de salud, ingresos y deuda antes de especular." />
 
@@ -444,41 +595,59 @@ console.log("Pilares revisados:", Object.keys(proteccion).length);`}
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 5. El coste oculto de la falsa seguridad y la concentración en un único activo
           </h2>
           <p>
-            <strong>Introducción:</strong> Creer que tener el 100 % en efectivo bajo el colchón o en un solo banco/inmueble/empresa "no tiene riesgo" es una ilusión óptica. La inflación constante garantiza pérdida silenciosa de poder adquisitivo, y la concentración extrema depende de un solo fallo local.
+            Existe una ilusión óptica muy extendida en finanzas personales: creer que mantener el 100 % de los ahorros inmovilizados en una cuenta corriente al 0 % equivale a «no asumir riesgo». En realidad, dejar parado dinero destinado a diez o veinte años garantiza casi con certeza una pérdida silenciosa de poder adquisitivo. Aunque la cifra en pantalla no oscile ni un céntimo, la cesta de bienes, vivienda y servicios que puedes comprar con ese saldo se encoge año tras año bajo la inflación acumulada.
           </p>
-          <CodeBlock
-            code={`// Perdida silenciosa de poder de compra en efectivo sin remunerar (inflacion 3% anual):
-const nominal = 20000;
-[5, 10, 20].forEach((anos) => {
-  const realHoy = Math.round(nominal / Math.pow(1.03, anos));
-  console.log("En " + anos + " años, $20,000 compran equivalente a:", realHoy);
-});`}
-            language="javascript"
-            title="erosion_inflacion_efectivo.js"
-            output="En 5 años, $20,000 compran equivalente a: 17252 | En 10 años: 14882 | En 20 años: 11074"
+          <p>
+            La segunda forma de falsa seguridad es la <strong>concentración familiar en lo conocido</strong>. Muchas personas acumulan ahorros exclusivamente en acciones de la misma empresa donde trabajan (vía planes de compra o RSUs), en un único banco local o en un inmueble situado en el mismo barrio que depende de la misma industria que paga su nómina. Todo parece sólido mientras el sector prospera, pero si esa industria entra en crisis, puedes perder empleo, valor de acciones y liquidez del inmueble exactamente el mismo semestre.
+          </p>
+          <p>
+            Superar la falsa seguridad no implica volverse temerario, sino emparejar cada horizonte con su vehículo adecuado. El dinero que necesitarás en los próximos uno a tres años pertenece a instrumentos líquidos, regulados y de mínima volatilidad; el patrimonio de largo plazo (≥ 7–10 años) necesita activos productivos diversificados globalmente en múltiples sectores y divisas para defender su valor real.
+          </p>
+
+          <FormulaCard
+            title="Erosión Real del Efectivo por Inflación Acumulada"
+            formula="Poder adquisitivo real = Capital nominal / (1 + i)^n"
+            variables={[
+              { symbol: "Capital nominal", label: "Saldo que aparece hoy en tu cuenta bancaria" },
+              { symbol: "i", label: "Tasa media de inflación anual (ej. 0.03 para 3 %)" },
+              { symbol: "n", label: "Número de años que el dinero permanece sin remuneración real" },
+            ]}
+            example={{
+              title: "Qué ocurre con $20,000 parados al 0 % bajo una inflación media del 3 % anual",
+              inputs: [
+                "Capital nominal: $20,000",
+                "Inflación anual media: 3 %",
+                "Horizontes: 5, 10 y 20 años",
+              ],
+              calculation:
+                "En 5 años: $20,000 / 1.03^5 = $17,252 reales (−13.7 %)\nEn 10 años: $20,000 / 1.03^10 = $14,882 reales (−25.6 %)\nEn 20 años: $20,000 / 1.03^20 = $11,074 reales (−44.6 %)",
+              result: "En 20 años pierdes casi la mitad de tu poder de compra sin ver jamás un número rojo",
+            }}
+            takeaway="La ausencia de volatilidad diaria en pantalla no equivale a seguridad real a largo plazo; el riesgo inflacionario es lento, invisible y acumulativo."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Ejemplo tipico de falsa seguridad concentrada:
-// Trabajar en Empresa X + tener el 80% de tus ahorros en acciones de Empresa X -> doble riesgo correlacionado.`}
-            language="javascript"
-            title="concentracion_oculta.js"
+
+          <MythVsEvidenceCard
+            title="Estabilidad nominal frente a preservación real de valor"
+            mythLabel="Error frecuente"
+            myth="«Prefiero guardar todo mi ahorro para la jubilación de dentro de veinte años en cuenta corriente: así el número nunca baja y no corro riesgos.»"
+            consequence="Tras dos décadas con un 3 % de inflación media, pierdes cerca del 45 % del poder adquisitivo real de tu esfuerzo de ahorro."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Mantener en cuentas líquidas remuneradas el colchón de emergencia y los gastos previstos a 1–3 años, mientras el excedente de largo plazo trabaja en activos productivos diversificados."
+            explanation="Asignar el instrumento correcto a cada plazo protege al mismo tiempo tu tranquilidad a corto plazo y tu capacidad de compra futura."
+            source="Datos históricos de inflación CPI y rendimientos reales (UBS Global Investment Returns Yearbook)"
           />
-          <MistakeCard
-            title="Confundir estabilidad nominal ('el número en pantalla no cambia') con preservación real de valor"
-            language="javascript"
-            wrongCode={`// Guardar ahorros previstos para 20 anos dentro de cuenta corriente al 0%`}
-            errorText="Tras veinte años con 3 % de inflación media pierdes casi la mitad del poder adquisitivo real."
-            fixedCode={`// Guardar en cuenta liquida/remunerada lo de 1-3 años y diversificar el resto en activos productivos globales`}
-            explanation="Asignar el vehículo correcto a cada plazo protege simultáneamente liquidez y poder de compra."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Calcula qué porcentaje de tu patrimonio total depende hoy de un único país, moneda o empleador y evalúa si conviene diversificar gradualmente."
+              "Calcula qué porcentaje de tu patrimonio neto total y de tus ingresos anuales depende hoy de un único país, una sola divisa o una única empresa empleadora."
             ]}
-            solutionCode={`// Un ETF global diversificado expone automáticamente a miles de compañías y varias divisas fuertes.`}
-            language="javascript"
-            solutionExplanation="La diversificación internacional reduce el riesgo idiosincrásico de una sola economía."
+            solutionText={`Criterio de ajuste gradual:
+• Si tienes más del 10 % de tu patrimonio en acciones de tu propia empresa (RSUs/ESPP), planifica ventas ordenadas conforme consoliden para trasladarlas a índices globales multisectoriales.
+• Un único fondo o ETF indexado mundial diversifica automáticamente entre miles de compañías de distintos sectores y monedas fuertes.`}
+            solutionExplanation="Desvincular tus ahorros de la suerte de tu empleador reduce de golpe uno de los riesgos más subestimados en finanzas personales."
           />
 
           <QuickCheckQuiz
@@ -509,42 +678,98 @@ const nominal = 20000;
             <Shield className="w-8 h-8 text-emerald-600 shrink-0" /> 6. Construir tu suelo blindado: liquidez escalonada, seguros esenciales y cero deuda tóxica
           </h2>
           <p>
-            <strong>Introducción:</strong> Tu suelo financiero se construye por capas de accesibilidad: efectivo inmediato para imprevistos urgentes (1–2 meses), reserva remunerada o letras de muy corto plazo (4–6 meses) y eliminación total de préstamos de consumo con tipos altos.
+            Un suelo financiero sólido no se construye mezclando todo en un solo depósito bloqueado, sino escalonando la liquidez por velocidad de acceso. Para un hogar con gastos esenciales de $1,500 mensuales y meta de seis meses ($9,000 en total), la <strong>Capa 1 inmediata</strong> reúne entre uno y dos meses ($2,500–$3,000) en una cuenta corriente o de ahorro a la vista disponible en segundos para urgencias médicas, reparaciones críticas o viajes imprevistos.
           </p>
-          <CodeBlock
-            code={`// Escalonamiento practico del suelo liquido (ejemplo para gastos esenciales de $1,500/mes):
-const suelo = {
-  capa1_Inmediata: 2500,          // Cuenta corriente / ahorro instantaneo disponible en 1 minuto
-  capa2_RemuneradaSegura: 6500,   // Cuenta remunerada o fondo monetario corto plazo (1-2 dias habiles)
-  totalColchonMeses: (2500 + 6500) / 1500
-};
-console.log("Meses blindados:", suelo.totalColchonMeses);`}
-            language="javascript"
-            title="liquidez_escalonada.js"
-            output="Meses blindados: 6"
+          <p>
+            La <strong>Capa 2 remunerada</strong> aloja el resto del colchón ($6,000–$6,500) en una cuenta remunerada cubierta por el fondo de garantía de depósitos, letras del tesoro a corto plazo o un fondo monetario líquido rescatable en 24–48 horas hábiles. Así tu reserva combate parcialmente la inflación sin sacrificar disponibilidad real cuando llega un bache laboral o familiar.
+          </p>
+          <p>
+            El complemento indispensable de esa escalera es eliminar toda deuda de consumo con tipos altos antes de buscar inversiones sofisticadas. Liquidar una tarjeta revolving o un préstamo personal al 12 % o 18 % TAE equivale a obtener una rentabilidad garantizada del 12 % o 18 % anual, libre de volatilidad y libre de impuestos. Ninguna inversión regulada ofrece una asimetría tan clara como extinguir deuda cara.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de Escalera de Liquidez en 2 Capas"
+            subtitle="Orden paso a paso para levantar tu suelo patrimonial antes de invertir en activos volátiles."
+            duration="15 días de configuración"
+            intensity="Base obligatoria"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Calcula tu gasto mensual estrictamente esencial",
+                detail: "Suma alquiler o hipoteca, alimentación básica, suministros, seguros obligatorios y transporte imprescindible. Excluye ocio y caprichos recortables.",
+                cue: "Ese número define cuánto vale realmente cada mes de tranquilidad.",
+              },
+              {
+                label: "Levanta primero la Capa 1 de acceso instantáneo",
+                detail: "Sitúa entre 1 y 2 meses de gastos esenciales en una cuenta bancaria corriente o remunerada sin comisiones ni retenciones.",
+                cue: "Debe estar disponible en menos de cinco minutos un domingo por la noche.",
+              },
+              {
+                label: "Extingue toda deuda tóxica (> 8 %–10 % TAE)",
+                detail: "Dirige todo excedente mensual a liquidar tarjetas de crédito aplazadas y préstamos personales caros antes de abrir posiciones de riesgo.",
+                cue: "Pagar una deuda al 15 % TAE es ganar un 15 % neto garantizado.",
+              },
+              {
+                label: "Completa la Capa 2 remunerada a 24–48 horas",
+                detail: "Acumula los 4 a 6 meses adicionales en cuenta remunerada garantizada o fondo monetario de muy baja duración sin penalización de rescate.",
+                cue: "Para ingresos freelance o sectores cíclicos, extiende el total a 9–12 meses.",
+              },
+              {
+                label: "Separa físicamente el suelo de tu cuenta de gastos diarios",
+                detail: "Usa una subcuenta o entidad distinta para que el colchón nunca se diluya por error en compras cotidianas.",
+                cue: "Solo se toca ante emergencia real y se repone con prioridad máxima.",
+              },
+            ]}
+            note="Con el suelo completo y sin deudas caras, tu capacidad para resistir caídas de mercado aumenta de forma drástica."
           />
-          <CodeBlock
-            code={`// Antes de invertir a largo plazo:
-// Liquidar cualquier deuda al > 8-10% TAE ofrece una ganancia segura equivalente libre de riesgo e impuestos.`}
-            language="javascript"
-            title="prioridad_deuda_cara.js"
+
+          <EditorialTemplateCard
+            title="Matriz Personal de Liquidez Escalonada"
+            category="Plantilla de suelo patrimonial"
+            accentColor="emerald"
+            template={`MATRIZ DE SUELO BLINDADO — REVISIÓN SEMESTRAL
+Fecha de revisión: [Mes / Año]
+
+1. Gasto mensual esencial del hogar: $[1,500]
+2. Objetivo de cobertura (meses): [6 meses] → Meta total: $[9,000]
+
+CAPA 1 — LIQUIDEZ INMEDIATA (1–2 meses, acceso en minutos)
+• Entidad / Cuenta: [Nombre del banco regulado]
+• Importe actual: $[2,500]  |  Objetivo: $[3,000]
+
+CAPA 2 — LIQUIDEZ REMUNERADA (4–6 meses, acceso 24–48 h sin penalización)
+• Vehículo: [Cuenta remunerada / Fondo monetario corto plazo]
+• Importe actual: $[6,500]  |  Objetivo: $[6,000]
+• Rentabilidad orientativa: [X.X % TAE]
+
+BARRERAS COMPLEMENTARIAS
+• Deudas de consumo > 8 % TAE: [$0 — objetivo obligatorio]
+• Seguro de salud y responsabilidad civil al día: [Sí / Fecha renovación]
+• Regla de uso: Solo desempleo, salud, avería grave del hogar o emergencia familiar.`}
+            usageTip="Guarda esta ficha en tu carpeta financiera y actualízala cada seis meses o cada vez que cambien tus gastos fijos del hogar."
           />
-          <MistakeCard
-            title="Inmovilizar todo tu fondo de emergencia en depósitos bloqueados con penalización por rescate anticipado"
-            language="bash"
-            wrongCode={`# Meter el ultimo euro del colchon en un plazo fijo a 24 meses sin salida liquida`}
-            errorText="Si ocurre una urgencia médica o avería el mes 4, pagas penalizaciones fuertes o recurres a tarjetas."
-            fixedCode={`# Mantener liquidez real disponible al instante o en 24-48h para la capa de emergencia`}
-            explanation="En el fondo de emergencia manda la disponibilidad inmediata, no ganar décimas extra de interés."
+
+          <MythVsEvidenceCard
+            title="Inmovilizar el fondo de emergencia por unas décimas extra"
+            mythLabel="Error frecuente"
+            myth="«Voy a meter todo mi colchón de emergencia en un depósito cerrado a 24 meses con penalización por rescate para rascar un 0.6 % más de interés.»"
+            consequence="Si ocurre una urgencia médica, laboral o del hogar en el mes cuatro, pagas penalizaciones severas o terminas financiándote con tarjeta cara."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Priorizar liquidez real inmediata o a 24–48 horas sin penalizaciones en el bloque de emergencia, dejando la búsqueda de rentabilidad para el núcleo de largo plazo."
+            explanation="El trabajo del fondo de emergencia es ser un seguro líquido, no batir al mercado. Sacrificar disponibilidad por unos dólares al año rompe su propósito."
+            source="Guía de reservas de liquidez doméstica (Finanzas para Todos / CFPB)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Divide hoy tu colchón en Capa 1 inmediata y Capa 2 remunerada a la vista confirmando que ningún imprevisto quede atascado."
+              "Divide hoy tu colchón actual en Capa 1 inmediata y Capa 2 remunerada a la vista y comprueba si existe algún plazo bloqueado o deuda cara pendiente."
             ]}
-            solutionCode={`// Usa /herramientas/calculadora-fondo-emergencia para validar tus meses objetivo según estabilidad laboral.`}
-            language="javascript"
-            solutionExplanation="Un suelo bien dimensionado reduce drásticamente el estrés financiero diario."
+            solutionText={`Paso práctico inmediato:
+Usa la herramienta /herramientas/calculadora-fondo-emergencia para validar tus meses objetivo según estabilidad laboral y dependientes. Si aún te falta capital para cerrar el colchón, automatiza una transferencia el día siguiente al cobro de tu nómina hasta completarlo.`}
+            solutionExplanation="Un suelo bien dimensionado reduce de raíz el estrés financiero diario y te permite invertir el resto sin ansiedad."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-06" accentColor="emerald" objective="Estructuras liquidez escalonada sólida y libre de deuda cara." />
 
@@ -553,41 +778,44 @@ console.log("Meses blindados:", suelo.totalColchonMeses);`}
             <TrendingUp className="w-8 h-8 text-emerald-600 shrink-0" /> 7. El núcleo compuesto: fondos indexados diversificados y renta fija de bajo coste
           </h2>
           <p>
-            <strong>Introducción:</strong> La columna vertebral del patrimonio a 10–30 años no necesita apuestas exóticas; funciona mejor con activos productivos globales diversificados (ETFs o fondos indexados con comisiones muy bajas) combinados con renta fija de calidad según tu tolerancia psicológica.
+            Una vez que tu suelo está protegido, la columna vertebral de tu patrimonio a diez, veinte o treinta años no necesita genialidades ni predicciones macroeconómicas: necesita captura disciplinada del crecimiento productivo global al menor coste posible. Un <strong>núcleo compuesto</strong> típico combina entre un 70 % y un 90 % en uno o dos fondos o ETFs indexados mundiales (que engloban miles de compañías de decenas de países con comisiones anuales TER ≤ 0.22 %) junto a un 10 %–30 % en renta fija de calidad de duración corta o media que actúa como amortiguador psicológico en caídas severas.
           </p>
-          <CodeBlock
-            code={`// El nucleo compuesto no busca pelotazos: captura el crecimiento economico global a bajo coste.
-const nucleoEjemplo = {
-  rentaVariableGlobal: 0.80, // Miles de empresas mundiales (TER <= 0.22%)
-  rentaFijaCortaMedia: 0.20, // Amortiguador ante caidas severas
-  aportacionAutomaticaMensual: 400
-};
-console.log(nucleoEjemplo);`}
-            language="javascript"
-            title="nucleo_compuesto_simple.js"
+          <p>
+            El enemigo silencioso de este bloque no suele ser la volatilidad temporal, sino las <strong>comisiones compuestas</strong>. Pagar un 2.00 % anual en un fondo bancario tradicional frente a un 0.20 % en un fondo indexado equivalente parece una diferencia pequeña en un año aislado, pero repetida durante veinte o treinta años de aportaciones periódicas traslada decenas de miles de dólares de tu bolsillo hacia la gestora. Las comisiones son uno de los pocos factores 100 % seguros y bajo tu control directo.
+          </p>
+          <p>
+            Automatizar la aportación mensual (por ejemplo, $300 o $400 cada inicio de mes sin mirar titulares) completa el diseño del núcleo. Comprar de forma mecánica cuando los mercados suben y cuando caen elimina la tentación de esperar «el momento perfecto» y deja que el tiempo haga el trabajo pesado mientras tú concentras tu energía en tu carrera y tu vida.
+          </p>
+
+          <FinanceCalculatorCard
+            mode="compound"
+            title="Simulador del Núcleo Compuesto: Poder Adquisitivo Real e Impacto del TER"
+            subtitle="Comprueba cómo crece tu núcleo indexado a largo plazo ajustado por inflación y cuánto capital retienes al mantener comisiones bajas."
+            accentColor="emerald"
+            defaults={{ initial: 10000, monthly: 400, years: 20, nominalRate: 7, inflation: 2.5, ter: 0.2 }}
           />
-          <CodeBlock
-            code={`// Diferencia de costes tras 20 anos ($300/mes orientativos al 6.5% bruto):
-// Con TER 0.20% vs fondo tradicional caro 2.00% -> decenas de miles retenidos en tu bolsillo en comisiones ahorradas.`}
-            language="javascript"
-            title="importancia_bajas_comisiones.js"
+
+          <MythVsEvidenceCard
+            title="Coleccionar fondos temáticos solapados de comisiones altas"
+            mythLabel="Error frecuente"
+            myth="«Para diversificar bien mi núcleo voy a repartir el ahorro en quince ETFs temáticos distintos: inteligencia artificial, robótica, nube, energía limpia y diez sectores más.»"
+            consequence="Terminas comprando repetidas veces las mismas grandes empresas con comisiones más altas y una cartera difícil de rebalancear en momentos de estrés."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Construir el núcleo con uno o dos vehículos indexados globales amplios (TER ≤ 0.25 %) complementados con un único fondo sencillo de renta fija gubernamental o agregada."
+            explanation="La simplicidad transparente y barata facilita sostener la estrategia durante décadas y reduce drásticamente los errores de ejecución."
+            source="SPIVA Scorecards (S&P Dow Jones Indices); filosofía Bogleheads"
           />
-          <MistakeCard
-            title="Complicar el núcleo compuesto con quince fondos temáticos solapados de comisiones altas"
-            language="javascript"
-            wrongCode={`// 15 ETFs distintos que compran las mismas 20 grandes tecnologicas pagando mas comision`}
-            errorText="Añades complejidad administrativa para rebalancear sin aportar diversificación verdadera."
-            fixedCode={`// 1 o 2 fondos/ETFs indexados globales amplios + amortiguador simple de renta fija`}
-            explanation="La simplicidad barata y constante supera casi siempre a carteras complejas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Revisa el TER anual de tus fondos o planes actuales: ¿pagas comisiones por encima del 0.50 % pudiendo indexarte más barato?"
+              "Revisa hoy el documento de datos fundamentales (KIID/DFI) de tus fondos, planes de pensiones o carteras actuales y anota el TER anual de cada producto."
             ]}
-            solutionCode={`// Anota el ISIN y TER de cada producto en cartera y compáralo con alternativas indexadas equivalentes.`}
-            language="javascript"
-            solutionExplanation="Las comisiones compuestas son uno de los pocos factores 100 % bajo tu control."
+            solutionText={`Criterio de auditoría de costes:
+• Lista en una tabla simple: Nombre del fondo | ISIN | TER anual (%) | Alternativa indexada equivalente.
+• Si pagas más de 0.60 %–1.00 % anual en fondos de renta variable general sin ventaja fiscal que lo justifique, evalúa migrar ordenadamente (revisando impacto fiscal en tu país) hacia vehículos indexados de bajo coste.`}
+            solutionExplanation="Cada punto porcentual ahorrado en comisiones queda dentro de tu patrimonio generando interés compuesto año tras año."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-07" accentColor="emerald" objective="Consolidar un núcleo pasivo diversificado y barato como motor principal." />
 
@@ -596,42 +824,57 @@ console.log(nucleoEjemplo);`}
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 8. Diseñar apuestas asimétricas acotadas (máximo 5–10 %) sin comprometer el futuro
           </h2>
           <p>
-            <strong>Introducción:</strong> Solo cuando tu suelo blindado está completo y tu núcleo automático funciona cada mes tiene sentido destinar una pequeña fracción opcional (máximo 5–10 % o tiempo libre) a iniciativas de alto potencial donde aceptas tranquilamente perder hasta el 100 % de ese presupuesto acotado.
+            Solo cuando tu suelo líquido está completo y tu núcleo indexado recibe aportaciones automáticas cada mes aparece el espacio legítimo para el extremo opcional de la haltera. Este bloque tiene una condición innegociable: su tamaño debe ser lo bastante pequeño (entre el 0 % y el 5 % al principio, y rara vez superior al 10 % del capital invertible) como para que perder el 100 % de ese presupuesto no retrase tu jubilación, no afecte tus recibos ni altere tu estado de ánimo.
           </p>
-          <CodeBlock
-            code={`// Regla de presupuesto estricto para experimentacion asimetrica:
-function presupuestoExperimental(patrimonioInvertible, sueloCompleto) {
-  if (!sueloCompleto) return 0; // Primero el colchon completo!
-  return Math.round(patrimonioInvertible * 0.05); // 5% maximo inicial
-}
-console.log("Tope experimental sobre $30,000:", presupuestoExperimental(30000, true));`}
-            language="javascript"
-            title="presupuesto_experimental_5pct.js"
-            output="Tope experimental sobre $30,000: 1500"
+          <p>
+            El error más común al oír hablar de «apuestas asimétricas» es pensar exclusivamente en activos financieros volátiles o especulación de pantalla. Sin embargo, las mejores asimetrías positivas cotidianas suelen ocurrir en el mundo real: destinar $80 y varios sábados a lanzar una plantilla profesional o un microservicio digital validado con clientes reales, financiar una certificación técnica demandada o probar un proyecto independiente con costes fijos casi nulos.
+          </p>
+          <p>
+            Para que este bloque conserve su ventaja matemática necesita un <strong>cortafuegos estricto</strong>. El dinero puede salir del bloque opcional hacia el núcleo seguro cuando algo sale extraordinariamente bien, pero jamás debe circular en dirección contraria para «rescatar» una apuesta perdedora. Si un experimento agota su presupuesto acotado, se cierra, se anota el aprendizaje y el bloque solo vuelve a llenarse poco a poco con nuevo ahorro futuro.
+          </p>
+
+          <FormulaCard
+            title="Presupuesto Máximo del Bloque Opcional Acotado"
+            formula="Tope opcional = Capital invertible × Porcentaje límite (0 %–10 %)"
+            variables={[
+              { symbol: "Capital invertible", label: "Patrimonio financiero neto excluyendo tu fondo de emergencia" },
+              { symbol: "Porcentaje límite", label: "Techo preescrito (0 % si falta el suelo; 5 % prudente; 10 % máximo)" },
+            ]}
+            example={{
+              title: "Cálculo del techo experimental sobre $30,000 invertibles (suelo ya completo)",
+              inputs: [
+                "Suelo líquido de 6 meses: completo y separado",
+                "Capital invertible: $30,000",
+                "Techo opcional elegido: 5 %",
+              ],
+              calculation:
+                "Núcleo compuesto diversificado (95 %) = $30,000 × 0.95 = $28,500\nTope máximo experimental (5 %) = $30,000 × 0.05 = $1,500",
+              result: "Presupuesto máximo acotado: $1,500 (cero riesgo para tu base)",
+            }}
+            takeaway="Si el suelo líquido aún no está completo, el presupuesto experimental correcto es exactamente $0; primero se asegura la supervivencia."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Mejores ejemplos cotidianos de asimetria positiva real:
-// 1. Validar un micro-servicio digital o plantilla por $80 y horas de sabado.
-// 2. Aprender un idioma o certificacion tecnica demandada que eleva salario 20% durante 15 anos.`}
-            language="javascript"
-            title="ejemplos_asimetria_cotidiana.js"
+
+          <MythVsEvidenceCard
+            title="Romper el cortafuegos para rescatar una apuesta perdedora"
+            mythLabel="Error frecuente"
+            myth="«He perdido los $1,500 de mi cubo experimental; voy a sacar otros $5,000 del núcleo indexado para promediar a la baja y recuperar lo perdido.»"
+            consequence="Destruyes exactamente la barrera de contención que hacía segura la arquitectura Barbell y conviertes un rasguño controlado en una hemorragia patrimonial."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Aceptar el límite firmado en frío: si el bloque opcional cae a cero, se detiene la experimentación y no se toca un solo céntimo del núcleo ni del colchón."
+            explanation="El valor del cortafuegos existe precisamente para los días difíciles; si se levanta ante la primera pérdida, la regla nunca existió."
+            source="Gestión disciplinada de presupuestos de riesgo (Risk Budgeting)"
           />
-          <MistakeCard
-            title="Romper tu límite del 5–10 % transfiriendo dinero del núcleo indexado tras perder en una apuesta opcional"
-            language="javascript"
-            wrongCode={`// "Perdi los $1,500 opcionales -> saco otros $5,000 de los ETFs para recuperar"`}
-            errorText="Destruyes precisamente la contención del riesgo que hacía segura tu arquitectura."
-            fixedCode={`// Si el cubo opcional falla, se detiene y solo vuelve a llenarse poco a poco con flujo nuevo futuro`}
-            explanation="La disciplina del cortafuegos protege tu núcleo frente a cualquier racha negativa."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Si decides mantener un bloque opcional, anota un techo duro en porcentaje y escríbelo en tus reglas personales."
+              "Define por escrito si hoy te conviene un bloque opcional del 0 %, 5 % o 10 % máximo y redacta tu regla de cortafuegos en una sola frase clara."
             ]}
-            solutionCode={`// Ejemplo: "Mi cubo experimental nunca superará el 5 % de mi cartera total invertible."`}
-            language="javascript"
-            solutionExplanation="Los límites numéricos firmados en calma evitan excepciones emocionales."
+            solutionText={`Ejemplo de cláusula escrita:
+«Mientras mi fondo de emergencia sea inferior a 6 meses, mi bloque opcional es 0 %. Una vez completo, nunca destinaré más del 5 % de mi capital invertible a experimentos o posiciones no indexadas, y jamás transferiré dinero del núcleo compuesto para cubrir pérdidas del bloque opcional.»`}
+            solutionExplanation="Los techos numéricos decididos en calma evitan improvisar excepciones emocionales cuando llega una moda o una racha negativa."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-08" accentColor="emerald" objective="Aíslas el riesgo opcional tras cortafuegos estrictos sin tocar núcleo ni colchón." />
 
@@ -640,38 +883,67 @@ console.log("Tope experimental sobre $30,000:", presupuestoExperimental(30000, t
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 9. Opcionalidad profesional: construir asimetría positiva con tiempo y habilidades
           </h2>
           <p>
-            <strong>Introducción:</strong> A menudo la mejor jugada asimétrica disponible no está en la bolsa sino en tu carrera: aprender habilidades complementarias raras, escribir en público, construir una red honesta de contactos o lanzar proyectos ligeros cuyo único riesgo real son algunas horas semanales.
+            Cuando el patrimonio financiero todavía está creciendo, la jugada más asimétrica que existe rara vez se encuentra en un gráfico bursátil: está en tu <strong>capacidad de generar ingresos</strong> y en la estructura de tu carrera profesional. Aprender una habilidad complementaria con demanda real, publicar trabajo útil con constancia o lanzar un microproyecto los fines de semana arriesga apenas unas horas semanales y costes simbólicos, pero puede elevar tus ingresos durante los próximos quince años.
           </p>
-          <CodeBlock
-            code={`// Comparacion de asimetria entre invertir horas vs arriesgar ahorros:
-// Lanzar herramienta gratuita o guia util en fin de semana:
-// - Coste maximo: $20 dominio + 30 horas (aprendes tecnologia/diseno/escritura igualmente).
-// - Potencial positivo: clientes, ofertas laborales mejores, trafico o ingresos adicionales durante anos.`}
-            language="javascript"
-            title="asimetria_habilidades_tiempo.js"
+          <p>
+            Una forma especialmente práctica de crear esta ventaja es el <strong>apilamiento de habilidades</strong> (<em>skill stacking</em>). Competir para ser el mejor del mundo en una sola disciplina exige años de sacrificio incierto; en cambio, combinar dos o tres habilidades sólidas en el 20 % superior —por ejemplo, análisis financiero más automatización, programación más comunicación clara, o diseño técnico más inglés profesional— te vuelve escaso y difícil de sustituir sin depender de golpes de suerte.
+          </p>
+          <p>
+            Compara las matemáticas con frialdad. Pasar quince horas semanales vigilando pantallas de corto plazo con una cuenta de $1,000, incluso logrando un extraordinario +30 % anual antes de impuestos, genera apenas $300 al año —menos de $0.40 por hora invertida—. Esas mismas 750 horas anuales aplicadas a conseguir un ascenso, cambiar a una empresa mejor remunerada o desarrollar una cartera propia de clientes pueden aumentar tu capacidad de ahorro en miles de dólares todos los años.
+          </p>
+
+          <ScenarioCompareCard
+            title="Dónde invertir 15 horas semanales con capital inicial pequeño"
+            subtitle="Misma inversión de tiempo (750 horas al año) asignada a dos palancas muy distintas."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Trading de corto plazo sobre $1,000",
+                badge: "Asimetría pobre",
+                tone: "rose",
+                metrics: [
+                  { label: "Capital expuesto", value: "$1,000" },
+                  { label: "Escenario optimista (+30 %)", value: "+$300 / año bruto" },
+                  { label: "Retorno por hora", value: "~$0.40 / hora" },
+                ],
+                summary: "Alto estrés, comisiones, impuestos a corto plazo y riesgo real de perder capital sin construir habilidades transferibles.",
+              },
+              {
+                label: "Apilamiento profesional + activos propios",
+                badge: "Alta asimetría positiva",
+                tone: "emerald",
+                metrics: [
+                  { label: "Coste económico directo", value: "$50 – $200" },
+                  { label: "Mejora salarial o clientes", value: "+$3,000 a +$10,000 / año" },
+                  { label: "Efecto acumulado a 10 años", value: "Recurrente y componible" },
+                ],
+                summary: "Aunque un proyecto no despegue a la primera, te quedas con el conocimiento, el portafolio y los contactos profesionales.",
+              },
+            ]}
+            takeaway="Al inicio de tu camino patrimonial, subir tu tasa de ahorro mensual mediante mejores ingresos multiplica tu riqueza mucho más rápido que intentar exprimir rentabilidades extremas sobre un capital pequeño."
           />
-          <CodeBlock
-            code={`// Combinacion rara de 2 habilidades medianamente buenas ("Skill Stacking"):
-// Ejemplo: Programacion + Finanzas claras | Diseno + Redaccion persuasiva -> enorme diferenciacion sin ser el top 1 mundial en nada.`}
-            language="javascript"
-            title="skill_stacking.js"
+
+          <MythVsEvidenceCard
+            title="Buscar atajos especulativos en vez de elevar tu tasa de ahorro"
+            mythLabel="Error frecuente"
+            myth="«Como solo puedo ahorrar $200 al mes, necesito multiplicar mi dinero rápido con activos muy volátiles para poder construir patrimonio algún día.»"
+            consequence="Asumir riesgo desmedido con capital pequeño suele acabar en pérdidas recurrentes, frustración y años perdidos sin consolidar ni carrera ni cartera."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Invertir tu energía disponible en habilidades demandadas, negociación salarial y proyectos ligeros de bajo coste que eleven tu ahorro mensual, canalizando luego ese excedente al núcleo compuesto."
+            explanation="Pasar de ahorrar $200 a $600 mensuales triplica el ritmo de crecimiento de tu base sin añadir un ápice de riesgo de ruina."
+            source="Economía del capital humano y planificación de carrera a largo plazo"
           />
-          <MistakeCard
-            title="Buscar atajos financieros especulativos en lugar de aumentar tu capacidad de generar ingresos y ahorro mensual"
-            language="bash"
-            wrongCode={`# Pasar 15 horas semanales mirando graficos de corto plazo con una cuenta de $1,000`}
-            errorText="Incluso acertando un +30 % ganas $300 antes de impuestos; esas 750 horas anuales valían miles en tu profesión."
-            fixedCode={`# Invertir esa energia en negociar sueldo, captar clientes o crear activos profesionales duraderos`}
-            explanation="Elevar tu tasa de ahorro mensual es el acelerador asimétrico más seguro cuando empiezas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Elige una habilidad complementaria a tu trabajo actual que puedas entrenar 3 horas por semana durante los próximos 90 días."
+              "Elige una habilidad complementaria directamente vinculada a tu sector que puedas practicar 3 horas por semana durante los próximos 90 días y define un entregable concreto verificable."
             ]}
-            solutionCode={`// Ejemplo: automatización, análisis de datos, comunicación escrita o negociación en inglés.`}
-            language="javascript"
-            solutionExplanation="Apilar habilidades aumenta tanto tu sueldo potencial como tu seguridad ante cambios sectoriales."
+            solutionText={`Plan de 90 días de Skill Stacking:
+• Habilidad base actual + Habilidad complementaria (ej. gestión comercial + análisis de datos; diseño + redacción persuasiva; contabilidad + inglés técnico).
+• Entregable al día 90: una cartera de 3 casos reales publicados, una automatización que ahorre horas en tu equipo o una propuesta formal de revisión salarial respaldada en métricas.`}
+            solutionExplanation="Medir la formación por un resultado tangible evita acumular cursos pasivos y convierte el tiempo libre en opcionalidad real."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-09" accentColor="emerald" objective="Aprovechas tu tiempo y apilamiento de habilidades como palanca asimétrica segura." />
 
@@ -680,7 +952,13 @@ console.log("Tope experimental sobre $30,000:", presupuestoExperimental(30000, t
             <AlertTriangle className="w-8 h-8 text-emerald-600 shrink-0" /> 10. Correlaciones ocultas en crisis y estrés de cartera ante caídas simultáneas
           </h2>
           <p>
-            <strong>Introducción:</strong> En mercados tranquilos parece que cinco acciones tecnológicas o distintos activos de riesgo están diversificados; en una crisis de liquidez, casi todo activo riesgoso cae al unísono. Solo la liquidez real, los bonos públicos de alta calidad y tu capacidad laboral descorrelacionada amortiguan el golpe.
+            En mercados tranquilos y alcistas resulta muy fácil engañarse con una sensación aparente de diversificación. Quien posee cinco empresas tecnológicas distintas, dos fondos temáticos de crecimiento y tres activos digitales puede pensar que reparte su riesgo entre diez cestas independientes. Sin embargo, cuando llega una contracción súbita del crédito o una crisis de liquidez, los inversores venden al mismo tiempo todo lo que perciben como arriesgado y las correlaciones entre esos diez activos saltan repentinamente hacia uno.
+          </p>
+          <p>
+            Lo más incómodo de una crisis real es que suele golpear varios frentes en simultáneo: caen los mercados de renta variable, se encarece la financiación, se congelan los bonus o las ventas de tu negocio y aparecen titulares alarmistas a diario. En ese entorno, lo único que verdaderamente amortigua el golpe es aquello que no depende de la euforia de mercado: tu suelo líquido intacto, bonos públicos de alta calidad y corto plazo, ausencia de deudas asfixiantes y una red profesional saludable.
+          </p>
+          <p>
+            Por eso conviene ejecutar periódicamente una <strong>prueba de estrés patrimonial conjunto</strong> sobre papel antes de que ocurra la tormenta. Simular qué valor tendría tu patrimonio si tu núcleo de renta variable cayera un 35 % y tu bloque opcional se desplomara un 80 % la misma semana revela al instante si tu arquitectura te permite resistir sin vender ni una participación en mínimos.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -712,33 +990,50 @@ console.log("Tope experimental sobre $30,000:", presupuestoExperimental(30000, t
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Simulador conjunto de caida combinada (stress patrimonial completo):
-function stressTotal({ fondoLiquido, nucleoRV, opcional, caidaRV = 0.35, caidaOpcional = 0.80 }) {
-  const saldoCrisis = fondoLiquido + nucleoRV * (1 - caidaRV) + opcional * (1 - caidaOpcional);
-  return { saldoCrisis: Math.round(saldoCrisis), liquidezIntacta: fondoLiquido };
-}
-console.log(stressTotal({ fondoLiquido: 10000, nucleoRV: 35000, opcional: 3000 }));`}
-            language="javascript"
-            title="stress_test_patrimonial.js"
-            output="{ saldoCrisis: 33350, liquidezIntacta: 10000 }"
+          <FormulaCard
+            title="Prueba de Estrés Patrimonial Combinado"
+            formula="Patrimonio en crisis = Suelo líquido + Núcleo × (1 − c₁) + Opcional × (1 − c₂)"
+            variables={[
+              { symbol: "Suelo líquido", label: "Fondo de emergencia separado en liquidez segura (caída 0 %)" },
+              { symbol: "c₁", label: "Caída simulada severa en el núcleo de renta variable (ej. 35 %)" },
+              { symbol: "c₂", label: "Caída extrema simulada en el bloque opcional (ej. 80 %)" },
+            ]}
+            example={{
+              title: "Simulación adversa sobre $48,000 totales ($10k suelo + $35k núcleo + $3k opcional)",
+              inputs: [
+                "Suelo líquido: $10,000 (intacto)",
+                "Núcleo RV: $35,000 con caída de −35 %",
+                "Bloque opcional: $3,000 con caída de −80 %",
+              ],
+              calculation:
+                "Suelo: $10,000\nNúcleo estresado: $35,000 × 0.65 = $22,750\nOpcional estresado: $3,000 × 0.20 = $600\nTotal en el peor punto: $10,000 + $22,750 + $600 = $33,350",
+              result: "Saldo en crisis: $33,350  |  Liquidez intacta para vivir: $10,000",
+            }}
+            takeaway="Cuando tu liquidez permanece 100 % separada de la caída, la corrección es solo un número temporal en pantalla que nunca te obliga a malvender."
+            accentColor="emerald"
           />
-          <MistakeCard
-            title="Confundir tener 10 activos distintos del mismo sector (ej. 10 techs o 10 altcoins) con diversificación real"
-            language="javascript"
-            wrongCode={`// Cartera "diversificada": 10 tokens similares o 8 empresas SaaS todas dependientes de tipos bajos`}
-            errorText="Cuando cambia el ciclo de liquidez caen todas entre un 60 % y un 90 % juntas."
-            fixedCode={`// Diversificar entre liquidez corta, indice amplio multi-sector/multi-pais y renta fija`}
-            explanation="La verdadera diversificación junta cosas que reaccionan distinto cuando llega una tormenta."
+
+          <MythVsEvidenceCard
+            title="Falsa diversificación dentro del mismo factor de riesgo"
+            mythLabel="Error frecuente"
+            myth="«Mi cartera está muy diversificada porque tengo repartido el dinero entre diez criptomonedas distintas y ocho empresas tecnológicas de crecimiento.»"
+            consequence="Todos esos activos dependen del mismo ciclo de tipos bajos y apetito especulativo; en una contracción monetaria caen entre un 60 % y un 90 % a la vez."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Combinar activos con motores económicos realmente distintos: liquidez corta regulada, índices globales multisectoriales de todos los continentes y renta fija de calidad."
+            explanation="La diversificación auténtica no se mide por el número de tickers en tu bróker, sino por cuán distinto reaccionan tus bloques durante una recesión."
+            source="Teoría moderna de carteras y estudios de correlación condicional en crisis"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Simula con el script anterior qué pasaría si tu núcleo de renta variable cayera un 35 % y tu bloque opcional un 80 % al mismo tiempo: ¿tu liquidez sigue intacta?"
+              "Aplica la fórmula de estrés patrimonial a tus cifras reales actuales (−35 % en renta variable y −80 % en posiciones especulativas) y verifica si tu fondo líquido sigue cubriendo ≥ 6 meses de gastos."
             ]}
-            solutionCode={`// Mientras tu fondo líquido permanezca al 100 % separado, no vendes nada en el fondo del ciclo.`}
-            language="javascript"
-            solutionExplanation="Probar la caída sobre papel quita miedo antes de que ocurra de verdad."
+            solutionText={`Lectura de tu prueba de estrés:
+• Si tu caída simulada total te provoca vértigo o te impediría dormir tranquilo → aumenta el peso de renta fija de calidad o liquidez antes de que llegue una corrección real.
+• Si tu fondo líquido permanece intacto y no necesitas ese capital durante los próximos 7+ años → tu arquitectura resiste el ciclo sin ventas forzadas.`}
+            solutionExplanation="Ensayar la caída sobre papel quita sorpresa y pánico el día en que los titulares financieros se tiñan de rojo."
           />
 
           <QuickCheckQuiz
@@ -769,43 +1064,57 @@ console.log(stressTotal({ fondoLiquido: 10000, nucleoRV: 35000, opcional: 3000 }
             <Scale className="w-8 h-8 text-emerald-600 shrink-0" /> 11. Tamaño de posición y límites duros de pérdida máxima asumible
           </h2>
           <p>
-            <strong>Introducción:</strong> El mejor analista puede equivocarse en una tesis concreta; lo que decide si sobrevive es el <strong>tamaño de posición</strong>. Si una idea experimental pesa máximo 2–3 % del patrimonio, un error total del 100 % apenas representa un rasguño temporal compensado en un trimestre de ahorro.
+            Incluso analistas profesionales con décadas de experiencia se equivocan con frecuencia en tesis concretas sobre empresas, sectores o proyectos emergentes. Lo que decide si un inversor prospera o se descapitaliza no es tener razón siempre, sino el <strong>tamaño de posición</strong> (<em>position sizing</em>) asignado a cada idea individual. Si una apuesta no indexada pesa como máximo un 2 % o 3 % de tu patrimonio invertible, un error catastrófico del 100 % apenas genera un rasguño recuperable en pocos meses de ahorro.
           </p>
-          <CodeBlock
-            code={`// Regla de limite individual de posicion especulativa (ej. max 2% por apuesta):
-const patrimonioInvertible = 50000;
-const limiteIndividual = patrimonioInvertible * 0.02;
-console.log("Maximo por experimento/proyecto aislado:", limiteIndividual);`}
-            language="javascript"
-            title="tamano_max_posicion.js"
-            output="Maximo por experimento/proyecto aislado: 1000"
+          <p>
+            Fijar un techo duro por posición aporta además un beneficio psicológico inmediato: te libera de vigilar cotizaciones cada hora. Cuando sabes exactamente cuánto es lo peor que puede pasar en dólares reales —por ejemplo, $1,000 sobre una cartera de $50,000—, desaparece la necesidad de reaccionar con nervios ante cada movimiento diario.
+          </p>
+          <p>
+            El momento de mayor peligro para el tamaño de posición no ocurre tras una pérdida, sino tras dos o tres aciertos consecutivos. La sobreconfianza susurra que «esta vez es seguro» y empuja a concentrar el 30 % o 40 % del capital en la siguiente oportunidad. Mantener el límite inamovible exactamente cuando te sientes más seguro es la marca de una disciplina patrimonial madura.
+          </p>
+
+          <FormulaCard
+            title="Impacto Patrimonial Máximo por Posición Individual"
+            formula="Daño máximo = Peso de posición (%) × Pérdida máxima del activo (%)"
+            variables={[
+              { symbol: "Peso de posición", label: "Porcentaje del patrimonio invertible dedicado a una única idea no indexada" },
+              { symbol: "Pérdida máxima", label: "Hasta el 100 % en activos especulativos o proyectos propios sin deuda" },
+            ]}
+            example={{
+              title: "Límite del 2 % individual sobre una cartera invertible de $50,000",
+              inputs: [
+                "Patrimonio invertible: $50,000",
+                "Techo individual por experimento o acción aislada: 2 % ($1,000)",
+                "Escenario extremo: caída total del −100 %",
+              ],
+              calculation:
+                "Importe máximo por posición = $50,000 × 0.02 = $1,000\nImpacto patrimonial total si cae a cero = 2 % × 100 % = −2 % del total",
+              result: "Pérdida máxima absoluta: $1,000 (−2 % total, recuperable en 2–3 meses de ahorro)",
+            }}
+            takeaway="Nunca permitas que una sola tesis individual —por convincente que suene— tenga el tamaño suficiente para herir tu plan de diez años."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Calculo rapido del impacto maximo si una posicion especulativa cae a cero:
-function impactoEnPatrimonio(pesoPosicionPct) {
-  return "Si cae 100% a cero, tu patrimonio baja solo un " + pesoPosicionPct + "% (recuperable en meses de ahorro)";
-}
-console.log(impactoEnPatrimonio(2));`}
-            language="javascript"
-            title="impacto_limite_posicion.js"
-            output="Si cae 100% a cero, tu patrimonio baja solo un 2% (recuperable en meses de ahorro)"
+
+          <MythVsEvidenceCard
+            title="Ampliar el tamaño de apuesta por exceso de confianza"
+            mythLabel="Error frecuente"
+            myth="«Mis últimas dos ideas individuales subieron un 60 %; ahora que entiendo cómo funciona esto, voy a mover el 45 % de mis ahorros a mi próxima gran convicción.»"
+            consequence="La historia financiera muestra que las grandes pérdidas patrimoniales nacen casi siempre de convicciones excesivas concentradas justo tras una buena racha."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Respetar un techo fijo por posición individual (≤ 2 %–3 % en apuestas especulativas y ≤ 5 % en acciones individuales consolidadas) sin hacer excepciones por entusiasmo."
+            explanation="El límite de posición no se diseñó para cuando dudas, sino precisamente para protegerte el día en que te sientes invencible."
+            source="Sesgo de sobreconfianza en finanzas conductuales (Barber & Odean)"
           />
-          <MistakeCard
-            title="Aumentar progresivamente el porcentaje en una posición individual tras tener dos rachas buenas"
-            language="javascript"
-            wrongCode={`// Empezar con 3%, ganar confianza y mover el 45% a la siguiente idea "casi segura"`}
-            errorText="La estadística demuestra que las convicciones excesivas sin límites duros causan las grandes pérdidas."
-            fixedCode={`// Respetar el techo por posición siempre, sin importar cuán segura parezca la oportunidad`}
-            explanation="El límite de posición protege precisamente cuando te sientes más invencible."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Comprueba si alguna acción individual, proyecto único o token supera hoy tu límite cómodo por posición aislada."
+              "Revisa todas tus posiciones individuales no indexadas (acciones sueltas, tokens, proyectos privados) y calcula qué porcentaje representa la más grande sobre tu patrimonio invertible."
             ]}
-            solutionCode={`// Si alguna posición individual no indexada supera el 5 %, evalúa recortar exceso hacia tu núcleo global.`}
-            language="javascript"
-            solutionExplanation="Mantener pesos acotados quita la tentación de vigilar precios todo el día."
+            solutionText={`Regla práctica de ajuste:
+• Si alguna posición aislada supera hoy el 5 % de tu cartera invertible sin formar parte de un índice amplio, define una reducción escalonada para devolverla bajo tu límite y redirigir el exceso hacia tu núcleo global diversificado.`}
+            solutionExplanation="Podar concentraciones excesivas en días tranquilos evita descubrir tu exposición real el día que la empresa anuncia un problema."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-11" accentColor="emerald" objective="Acotas pérdidas máximas mediante techos estrictos por posición." />
 
@@ -814,42 +1123,67 @@ console.log(impactoEnPatrimonio(2));`}
             <TrendingUp className="w-8 h-8 text-emerald-600 shrink-0" /> 12. Liquidez estratégica: estar listo para aprovechar rebajas reales cuando falta efectivo
           </h2>
           <p>
-            <strong>Introducción:</strong> Durante las crisis económicas o correcciones severas, la liquidez no solo compra tranquilidad; otorga capacidad de actuar mientras quienes iban sobre-apalancados se ven forzados a vender activos valiosos con descuento. No confundas tu fondo de emergencia con liquidez de inversión, pero entiende cómo tener ambos te vuelve resiliente.
+            Durante las correcciones severas de mercado, el efectivo cambia de valor psicológico y práctico: mientras los participantes sobreendeudados se ven obligados a liquidar buenos activos con descuento para cubrir pagos, quien mantiene liquidez ordenada conserva capacidad de elección. Sin embargo, para aprovechar esas rebajas sin poner en peligro a tu familia, debes trazar una línea infranqueable entre dos bolsas de dinero distintas.
           </p>
-          <CodeBlock
-            code={`// Separacion estricta entre 2 bolsas liquidas:
-// Bolsa A (Intocable): Fondo Emergencia 6 meses -> solo salud, hogar, desempleo.
-// Bolsa B (Rebalanceo Renta Fija / Monetario): dentro de tu cartera, al caer la bolsa un 25-30%,
-// puedes rebalancear parte hacia renta variable barata manteniendo intacta la Bolsa A.`}
-            language="javascript"
-            title="liquidez_emergencia_vs_rebalanceo.js"
+          <p>
+            La <strong>Bolsa A</strong> es tu fondo de emergencia familiar (6 a 12 meses de gastos esenciales). Es sagrada e intocable para invertir: existe exclusivamente para desempleo, salud y averías graves. La <strong>Bolsa B</strong> es el bloque de renta fija corta o monetario que vive <em>dentro</em> de tu cartera de inversión según tu distribución objetivo (por ejemplo, el 20 % de renta fija dentro de un núcleo 80/20).
+          </p>
+          <p>
+            Cuando la renta variable cae un 30 %, una cartera de $50,000 estructurada 80/20 ($40,000 en acciones globales y $10,000 en renta fija) pasa automáticamente a $28,000 en renta variable y $10,000 en renta fija ($38,000 totales, es decir, 73.7 % / 26.3 %). Al aplicar tu regla de rebalanceo para devolverla al 80/20, trasladas $2,400 desde la renta fija hacia renta variable rebajada, comprando barato de forma automática mientras tu Bolsa A familiar sigue al 100 % intacta.
+          </p>
+
+          <ScenarioCompareCard
+            title="Cómo actuar ante una caída bursátil del −30 %"
+            subtitle="Diferencia entre rebalancear con reglas internas frente a invadir tu fondo de emergencia familiar."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Rebalanceo contracíclico (Bolsa B interna)",
+                badge: "Disciplinado",
+                tone: "emerald",
+                metrics: [
+                  { label: "Fondo de emergencia (Bolsa A)", value: "100 % intacto" },
+                  { label: "Traspaso de Renta Fija → RV barata", value: "$2,400 mecánicos" },
+                  { label: "Riesgo de venta forzada", value: "Mínimo" },
+                ],
+                summary: "Compras participaciones con descuento siguiendo tu porcentaje preescrito sin comprometer ni un día de seguridad doméstica.",
+              },
+              {
+                label: "Vaciar el fondo de emergencia para «comprar la caída»",
+                badge: "Alto riesgo",
+                tone: "rose",
+                metrics: [
+                  { label: "Fondo de emergencia (Bolsa A)", value: "Agotado" },
+                  { label: "Si el mercado cae otro −25 %", value: "Sin colchón ni margen" },
+                  { label: "Riesgo de venta forzada", value: "Muy alto" },
+                ],
+                summary: "Si coincide un imprevisto laboral o familiar con la continuación de la caída, te ves obligado a vender inversiones en el peor mínimo.",
+              },
+            ]}
+            takeaway="La liquidez estratégica nace de tu distribución interna de activos y de tu ahorro mensual continuo, jamás de desproteger el suelo familiar."
           />
-          <CodeBlock
-            code={`// Ejemplo numerico de rebalanceo contraciclico con regla fija 80/20:
-const carteraAntes = { rv: 40000, rf: 10000 }; // Total $50k -> 80% / 20%
-const carteraTrasCaidaRV30pct = { rv: 28000, rf: 10000 }; // Total $38k -> 73.7% / 26.3%
-const comprarRVDesdeRF = Math.round(38000 * 0.80 - 28000);
-console.log("Traspasar de Renta Fija hacia RV barata:", comprarRVDesdeRF);`}
-            language="javascript"
-            title="rebalanceo_contraciclico.js"
-            output="Traspasar de Renta Fija hacia RV barata: 2400"
+
+          <MythVsEvidenceCard
+            title="Confundir fondo de emergencia con liquidez para cazar gangas"
+            mythLabel="Error frecuente"
+            myth="«La bolsa acaba de caer un 20 %, es una oportunidad histórica: voy a invertir la mitad de mi fondo de emergencia y ya lo repondré el año que viene.»"
+            consequence="Las caídas bursátiles suelen coincidir con despidos y frenazos económicos; vaciar tu colchón justo entonces te deja expuesto a vender en pérdidas."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Mantener la Bolsa A completamente separada en otra entidad y ejecutar compras contracíclicas únicamente con la parte de renta fija de tu cartera (Bolsa B) y tus aportes mensuales."
+            explanation="Solo puedes aprovechar oportunidades en una recesión si primero garantizas que tu propia economía doméstica no necesita ese dinero."
+            source="Principios de rebalanceo por bandas en gestión de carteras (Vanguard Research)"
           />
-          <MistakeCard
-            title="Gastar tu fondo de emergencia familiar para 'comprar la caída' en bolsa o cripto"
-            language="bash"
-            wrongCode={`# Vaciar el colchon de 6 meses porque el mercado bajo un 20% -> al mes siguiente baja otro 25% y pierdes el trabajo`}
-            errorText="Si llega un imprevisto personal mientras el mercado sigue cayendo, vendes forzado en pérdidas."
-            fixedCode={`# Mantener el fondo de emergencia sagrado aparte; usar solo la parte de renta fija del rebalanceo`}
-            explanation="Nunca sacrifiques el suelo de seguridad para acelerar una compra."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Define por escrito en qué umbral exacto de desviación de tu cartera (ej. +/- 5 % entre renta variable y renta fija) ejecutarías un rebalanceo tranquilo."
+              "Define por escrito tu banda de rebalanceo (por ejemplo, ±5 puntos porcentuales respecto a tu reparto objetivo de renta variable y renta fija) y confirma en qué cuenta separada vive tu Bolsa A."
             ]}
-            solutionCode={`// Ejemplo: Si 80/20 pasa a 73/27 por caída bursátil, traspasar el 7 % de renta fija/liquidez cartera hacia índice global.`}
-            language="javascript"
-            solutionExplanation="Las reglas mecánicas previas reemplazan emociones en momentos de miedo generalizado."
+            solutionText={`Regla mecánica sugerida:
+• Reparto objetivo del núcleo: 80 % Renta Variable Global / 20 % Renta Fija Corta.
+• Disparador de rebalanceo: si la renta variable baja del 75 % o supera el 85 %, restauro el 80/20 primero redirigiendo aportes nuevos y, si la desviación persiste, traspasando entre ambos bloques sin tocar nunca el fondo de emergencia.`}
+            solutionExplanation="Tener la regla escrita antes de una crisis sustituye el miedo y la duda por una operación rutinaria de cinco minutos."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-12" accentColor="emerald" objective="Distingues fondo intocable de reserva de rebalanceo dentro de tu cartera." />
 
@@ -858,37 +1192,74 @@ console.log("Traspasar de Renta Fija hacia RV barata:", comprarRVDesdeRF);`}
             <AlertTriangle className="w-8 h-8 text-emerald-600 shrink-0" /> 13. Detectar y evitar asimetrías negativas ocultas (apalancamiento, avales y modas)
           </h2>
           <p>
-            <strong>Introducción:</strong> Gran parte del éxito financiero consiste simplemente en decir no a trampas cotidianas con asimetría negativa oculta: avalar préstamos de terceros poniendo en riesgo tu casa, usar cuentas de margen o derivados complejos que prometen ingresos mensuales fijos con riesgo ilimitado detrás.
+            Gran parte de la preservación patrimonial consiste en aprender a decir «no» con rapidez a compromisos que ofrecen una recompensa pequeña o socialmente cómoda a cambio de un riesgo potencialmente devastador. Avalar un préstamo de un familiar o socio poniendo en garantía tu vivienda y tus ingresos futuros es el ejemplo clásico: si todo sale bien no ganas nada, pero si el negocio falla pierdes tu estabilidad durante una década.
           </p>
-          <CodeBlock
-            code={`// Lista negra de asimetrias negativas en finanzas cotidianas:
-const evitarSiempre = [
-  "Avalar deudas ajenas comprometiendo todo tu patrimonio presente y futuro",
-  "Operar futuros, CFDs o margen con apalancamiento elevado",
-  "Vender opciones descubiertas con beneficio acotado y perdida potencial ilimitada",
-  "Firmar hipoteca al 100% con tasa variable al limite absoluto de ingresos"
-];
-console.log("Trampas identificadas:", evitarSiempre.length);`}
-            language="javascript"
-            title="trampas_asimetria_negativa.js"
-            output="Trampas identificadas: 4"
+          <p>
+            En los mercados financieros, las asimetrías negativas suelen disfrazarse de ingresos constantes o herramientas sofisticadas: cuentas de margen con apalancamiento alto, contratos por diferencia (CFDs), venta de opciones descubiertas con beneficio limitado y pérdida teóricamente ilimitada, o plataformas no reguladas que prometen rentabilidades fijas desorbitadas. También pertenece a esta categoría firmar una hipoteca al 100 % a tipo variable cuando la cuota ya consume el límite absoluto de tu nómina.
+          </p>
+          <p>
+            Una regla práctica te protege de casi todas estas trampas: si no puedes explicar en dos frases sencillas de dónde sale exactamente el rendimiento y quién asume la pérdida en un escenario malo, el riesgo oculto eres tú. Los mercados regulados no regalan rentabilidades altas sin riesgo equivalente detrás.
+          </p>
+
+          <ProtocolCard
+            title="Filtro Anti-Trampas antes de Firmar o Invertir"
+            subtitle="Cinco comprobaciones rápidas para descartar asimetrías negativas ocultas antes de comprometer tu dinero."
+            duration="10 minutos"
+            intensity="Filtro obligatorio"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Comprueba supervisión oficial y custodia segregada",
+                detail: "Verifica que la entidad o bróker esté regulado por el organismo competente (CNMV, SEC, FCA u homólogo) y que tus activos estén segregados del balance de la plataforma.",
+                cue: "Si no aparece en el registro oficial del regulador, descártalo de inmediato.",
+              },
+              {
+                label: "Revisa si puedes perder más dinero del que aportas",
+                detail: "Descarta cuentas de margen, futuros minoristas, CFDs o avales solidarios donde una caída pueda generar deudas superiores al capital inicial.",
+                cue: "Regla asimétrica: la pérdida máxima nunca puede exceder lo asignado.",
+              },
+              {
+                label: "Contrasta la rentabilidad prometida contra el bono público",
+                detail: "Cualquier oferta de «rendimiento fijo garantizado» muy por encima de la deuda pública sin volatilidad esconde riesgo extremo de impago o estructura fraudulenta.",
+                cue: "A mayor promesa de retorno sin riesgo, mayor probabilidad de estafa o quiebra.",
+              },
+              {
+                label: "Analiza la liquidez real y las comisiones de salida",
+                detail: "Lee la letra pequeña sobre ventanas de reembolso, permanencias, comisiones ocultas o penalizaciones por cancelar anticipadamente.",
+                cue: "Si cuesta mucho salir, entra solo con dinero prescindible o no entres.",
+              },
+              {
+                label: "Aplica la prueba de las dos frases",
+                detail: "Intenta explicar por escrito en dos oraciones cómo genera dinero el producto y qué ocurre si falla. Si no queda cristalino, pasa de largo.",
+                cue: "La opacidad siempre favorece a quien cobra la comisión, nunca al ahorrador.",
+              },
+            ]}
+            note="Decir «no» a diez productos complejos cada año protege más patrimonio que cualquier acierto aislado."
           />
-          <MistakeCard
-            title="Creer que un esquema que promete '1 % semanal fijo sin riesgo' existe en mercados reales"
-            language="bash"
-            wrongCode={`# Entregar ahorros a gestores opacos o bots milagrosos con rentabilidad fija desorbitada`}
-            errorText="Todo rendimiento muy superior al bono público esconde riesgo extremo de crédito, fraude Ponzi o cola catastrófica."
-            fixedCode={`# Invertir unicamente en vehiculos regulados transparentes donde entiendes exactamente de donde sale el retorno`}
-            explanation="Si no puedes explicar en dos frases el riesgo detrás del rendimiento, el riesgo oculto eres tú."
+
+          <MythVsEvidenceCard
+            title="Promesas de rentabilidad fija extraordinaria sin riesgo"
+            mythLabel="Error frecuente"
+            myth="«Un conocido lleva ocho meses cobrando un 1 % semanal garantizado con un bot automático privado; me dice que entre cuanto antes.»"
+            consequence="Detrás de retornos fijos desorbitados suele haber esquemas Ponzi, apalancamiento extremo o contrapartes insolventes que colapsan de la noche a la mañana."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Invertir exclusivamente en vehículos transparentes, regulados y auditados donde comprendes el origen económico del retorno (dividendos, crecimiento empresarial o intereses reales)."
+            explanation="Un 1 % semanal compuesto equivale a más del 67 % anual; ningún sistema legítimo y sin riesgo ofrece ese rendimiento a inversores minoristas."
+            source="Alertas de prevención de fraude financiero (SEC Investor.gov / CNMV)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Revisa tus compromisos financieros o firmas actuales para verificar que no existan avales, márgenes o productos opacos que no comprendas al 100 %."
+              "Revisa tus contratos bancarios, tarjetas, cuentas de inversión y compromisos con terceros para verificar que no existan avales, productos estructurados opacos ni margen activado por defecto."
             ]}
-            solutionCode={`// Lee los anexos de riesgo de cualquier cuenta o contrato financiero antes de usarlo.`}
-            language="javascript"
-            solutionExplanation="Eliminar riesgos asimétricos ocultos protege el patrimonio acumulado durante décadas."
+            solutionText={`Checklist de limpieza contractual:
+• Desactiva el margen o préstamo sobre valores en tu bróker si no lo necesitas.
+• Verifica que tus tarjetas estén configuradas en pago total a fin de mes (0 % financiación aplazada).
+• Lee los anexos de riesgo de cualquier producto bancario antes de renovar o aportar nuevo capital.`}
+            solutionExplanation="Eliminar riesgos asimétricos silenciosos cierra fugas que pueden costar décadas de esfuerzo."
           />
           <ChapterCompleteButton guideSlug="planificacion-financiera-asimetrica" chapterId="asi-13" accentColor="emerald" objective="Identificas y evitas trampas de apalancamiento, avales y opacidad." />
 
@@ -897,38 +1268,58 @@ console.log("Trampas identificadas:", evitarSiempre.length);`}
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 14. Rebalanceo disciplinado: capturar ganancias asimétricas hacia el extremo seguro
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando un proyecto opcional o una inversión puntual crece mucho más rápido que el resto, la inercia humana dicta "no tocarlo porque quizá siga subiendo infinito". Sin una regla de rebalanceo hacia el núcleo seguro, ese éxito temporal puede desinflarse dejando el mismo saldo inicial años después.
+            Cuando una apuesta acotada o un activo volátil funciona extraordinariamente bien, aparece el segundo gran desafío emocional de la estrategia Barbell: la euforia. Si una posición diseñada para pesar el 5 % de tu cartera se multiplica y pasa a representar el 15 % o el 20 % del total, la inercia humana empuja a no tocarla por miedo a «perderse el resto de la subida». Sin una regla previa de recogida, ese triunfo sobre el papel puede evaporarse por completo en el siguiente cambio de ciclo.
           </p>
-          <CodeBlock
-            code={`// Regla automatica de rebalanceo cuando el bloque opcional supera el doble de su peso objetivo:
-const objetivoOpcionalPct = 0.05;
-const techoDisparadorPct = 0.10;
-const totalCartera = 60000;
-const valorActualOpcional = 8400; // 14% del total!
-if (valorActualOpcional / totalCartera >= techoDisparadorPct) {
-  const excesoATrasladar = valorActualOpcional - totalCartera * objetivoOpcionalPct;
-  console.log("Asegurar hacia nucleo/liquidez:", excesoATrasladar);
-}`}
-            language="javascript"
-            title="rebalanceo_al_seguro.js"
-            output="Asegurar hacia nucleo/liquidez: 5400"
+          <p>
+            El <strong>rebalanceo al seguro</strong> convierte ganancias volátiles temporales en riqueza consolidada permanente. El mecanismo es sencillo y mecánico: defines de antemano un peso objetivo para el bloque opcional (por ejemplo, 5 %) y un techo disparador (por ejemplo, 10 %). Cada vez que el bloque opcional alcanza o supera ese 10 %, vendes el exceso y trasladas ese dinero hacia tu núcleo compuesto diversificado o refuerzas tu suelo líquido.
+          </p>
+          <p>
+            De este modo conservas todavía tu 5 % expuesto por si la tendencia continúa, pero ya has asegurado el grueso de la ganancia en activos que protegerán a tu familia durante décadas. Es la diferencia entre presumir de una captura de pantalla durante seis meses y mejorar de verdad tu libertad financiera.
+          </p>
+
+          <FormulaCard
+            title="Regla de Rebalanceo al Seguro por Techo Opcional"
+            formula="Exceso a consolidar = Valor actual opcional − (Cartera total × Peso objetivo)"
+            variables={[
+              { symbol: "Valor actual opcional", label: "Importe que vale hoy tu bloque opcional tras una subida fuerte" },
+              { symbol: "Cartera total", label: "Suma de núcleo compuesto + bloque opcional" },
+              { symbol: "Peso objetivo", label: "Porcentaje diana preescrito (ej. 5 %; se activa al llegar al techo del 10 %)" },
+            ]}
+            example={{
+              title: "Consolidación cuando el bloque opcional salta al 14 % sobre $60,000",
+              inputs: [
+                "Cartera total actual: $60,000 ($51,600 núcleo + $8,400 opcional)",
+                "Peso actual opcional: 14 % (supera el techo disparador del 10 %)",
+                "Peso objetivo opcional: 5 %",
+              ],
+              calculation:
+                "Objetivo en dinero del bloque opcional = $60,000 × 0.05 = $3,000\nExceso a trasladar al núcleo seguro = $8,400 − $3,000 = $5,400",
+              result: "Consolidar $5,400 hacia el núcleo indexado o liquidez (manteniendo $3,000 opcionales)",
+            }}
+            takeaway="Considera siempre el impacto fiscal local antes de ejecutar ventas y, cuando sea posible, combina el recorte con aportes nuevos hacia el núcleo."
+            accentColor="emerald"
           />
-          <MistakeCard
-            title="No retirar ni un euro al núcleo seguro tras multiplicar una apuesta arriesgada"
-            language="javascript"
-            wrongCode={`// Ver crecer una posicion especulativa de $2,000 a $22,000 -> no rebalancear -> vuelve a $1,800`}
-            errorText="La euforia impide consolidar ganancias reales en activos estables para tu familia."
-            fixedCode={`// Aplicar regla preescrita de toma parcial hacia nucleo indexado o liquidez (ej. al llegar al 10% total)`}
-            explanation="Consolidar parte del éxito en el extremo seguro transforma ganancias de papel en libertad permanente."
+
+          <MythVsEvidenceCard
+            title="No consolidar ganancias tras multiplicar una apuesta arriesgada"
+            mythLabel="Error frecuente"
+            myth="«Mi pequeña posición de $2,000 ya vale $22,000; si vendo una parte ahora y sigue subiendo me arrepentiré toda la vida.»"
+            consequence="El ciclo gira bruscamente, la posición vuelve a $1,800 y pierdes la oportunidad de haber asegurado $15,000 reales en tu núcleo patrimonial."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Aplicar tu regla preescrita de toma parcial al alcanzar el techo porcentual, trasladando el excedente hacia activos diversificados o liquidez sin intentar adivinar el máximo exacto."
+            explanation="Nadie acierta el pico exacto de ningún mercado; recoger ganancias de manera escalonada transforma suerte pasajera en patrimonio estable."
+            source="Disciplina de rebalanceo sistemático y gestión de sesgo de arrepentimiento"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Establece hoy tu umbral objetivo (ej. 5 %) y umbral techo (ej. 10 %) para trasladar excesos hacia el núcleo seguro."
+              "Establece hoy por escrito tu peso objetivo del bloque opcional (ej. 5 %) y tu techo disparador de consolidación (ej. 10 %) junto con el destino exacto del dinero retirado."
             ]}
-            solutionCode={`// Tener la cifra antes de una subida evita la codicia en caliente.`}
-            language="javascript"
-            solutionExplanation="Vender parcialmente según regla escrita en frío protege ganancias acumuladas."
+            solutionText={`Regla lista para copiar en tu política personal:
+«Si mi bloque opcional alcanza el 10 % del patrimonio invertible total, venderé el exceso necesario para devolverlo al 5 % y transferiré el importe neto de impuestos directamente a mi fondo indexado global (o a reforzar mi Capa 2 si mis gastos fijos han crecido).»`}
+            solutionExplanation="Decidir la cifra en frío elimina la codicia en caliente cuando ves subidas rápidas."
           />
 
           <QuickCheckQuiz
@@ -959,38 +1350,67 @@ if (valorActualOpcional / totalCartera >= techoDisparadorPct) {
             <LineChart className="w-8 h-8 text-emerald-600 shrink-0" /> 15. Tu mapa patrimonial asimétrico en una página y revisión anual en calma
           </h2>
           <p>
-            <strong>Introducción:</strong> La complejidad innecesaria rompe en momentos difíciles. Resume toda tu arquitectura en una sola página con cuatro apartados claros (Suelo líquido, Seguros y cero deudas caras, Núcleo indexado, Opcionalidad acotada) y revísala en calma una vez al año.
+            Los sistemas financieros demasiado complejos parecen elegantes en una hoja de cálculo, pero se rompen justo cuando se dispara la volatilidad o falta tiempo en tu vida diaria. Toda tu arquitectura asimétrica debe caber en <strong>una sola página</strong> legible en tres minutos: tu meta de suelo líquido en meses, tu compromiso de cero deuda tóxica y seguros vigentes, el reparto exacto de tu núcleo compuesto y los techos estrictos de tu bloque opcional.
           </p>
-          <CodeBlock
-            code={`// Declaracion de Politica Patrimonial en 1 Pagina:
-const mapaAnual = {
-  sueloLiquidoIntactoMeses: 6,
-  deudaToxica: 0,
-  segurosCriticosVigentes: true,
-  nucleoIndexadoObjetivoPct: 95,
-  opcionalidadAcotadaTopePct: 5,
-  fechaProximaRevisionAnual: "Cada enero (60 minutos)"
-};
-console.log(mapaAnual);`}
-            language="javascript"
-            title="mapa_patrimonial_1_pagina.js"
+          <p>
+            Esta declaración escrita cumple una función similar a la lista de verificación de un piloto antes del despegue: te protege de ti mismo cuando los titulares anuncian el fin del mundo o cuando tu entorno presume de la moda financiera del mes. No se modifica por ruido trimestral, sino únicamente en una cita tranquila anual de sesenta minutos —por ejemplo cada mes de enero— o ante cambios vitales reales como el nacimiento de un hijo, una compra de vivienda, un cambio profesional importante o la cercanía de la jubilación.
+          </p>
+          <p>
+            Al cierre de esos sesenta minutos anuales solo verificas cuatro preguntas: ¿sigue intacto mi suelo de liquidez frente a mis gastos actuales?, ¿mis comisiones continúan bajas y sin deudas tóxicas?, ¿necesita rebalanceo mi núcleo o mi bloque opcional?, y ¿qué habilidad o proyecto asimétrico merece mi tiempo los próximos doce meses? Si las cuatro respuestas son sólidas, cierras la carpeta y vuelves a vivir tu vida.
+          </p>
+
+          <EditorialTemplateCard
+            title="Declaración de Política Patrimonial Asimétrica (1 Página)"
+            category="Hoja maestra anual"
+            accentColor="emerald"
+            template={`DECLARACIÓN DE POLÍTICA PATRIMONIAL ASIMÉTRICA
+Titular: [Tu nombre]  |  Última actualización: [Enero 2026]
+
+1. SUELO BLINDADO (INTOCABLE PARA INVERTIR)
+• Fondo de emergencia líquido: [6 meses] de gastos esenciales ($[9,600])
+  - Capa 1 inmediata: $[3,200]  |  Capa 2 remunerada 24–48 h: $[6,400]
+• Deudas de consumo > 8 % TAE y avales a terceros: $0 (prohibición permanente)
+• Seguros catastróficos vigentes: Salud, Hogar/Auto y Responsabilidad Civil.
+
+2. NÚCLEO COMPUESTO GLOBAL (MOTOR PRINCIPAL)
+• Peso objetivo sobre capital invertible: [95 %]
+• Distribución interna: [80 %] Renta Variable Global (TER ≤ 0.25 %) / [20 %] Renta Fija Corta-Media
+• Aportación automática mensual: $[400] el día [2] de cada mes.
+• Banda de rebalanceo: ±5 % sobre peso objetivo.
+
+3. EXTREMO OPCIONAL ACOTADO
+• Peso objetivo: [5 %]  |  Techo máximo disparador de recorte: [10 %]
+• Tope por posición individual aislada: ≤ [2 %–3 %]
+• Cortafuegos: jamás se transfieren fondos desde el Suelo ni el Núcleo para cubrir pérdidas.
+
+4. REVISIÓN PROGRAMADA
+• Cita anual: [Primer fin de semana de enero — 60 minutos en calma].
+• Único motivo para cambiar estas reglas fuera de fecha: cambio vital real (familia, vivienda, ingresos o salud).`}
+            usageTip="Imprime una copia o guárdala en tu gestor de notas y reléela siempre antes de tomar cualquier decisión patrimonial importante."
           />
-          <MistakeCard
-            title="Cambiar de estrategia cada tres meses siguiendo el último libro, video o noticia económica"
-            language="bash"
-            wrongCode={`# Modificar porcentajes objetivo cada trimestre segun titulares macroeconomicos`}
-            errorText="Rotar estrategias constantemente acumula costes, errores fiscales y pérdidas de timming."
-            fixedCode={`# Mantener tu política escrita 5+ años ajustando solo por cambios vitales reales (hijos, vivienda, edad)`}
-            explanation="Una estrategia buena sostenida diez años vence siempre a ir saltando entre teorías."
+
+          <MythVsEvidenceCard
+            title="Saltar de estrategia cada trimestre siguiendo titulares"
+            mythLabel="Error frecuente"
+            myth="«El trimestre pasado me pasé a bonos por miedo a una recesión, ahora leí un libro sobre dividendos y el mes que viene probaré rotación sectorial.»"
+            consequence="Cambiar de rumbo constantemente multiplica comisiones, genera peajes fiscales innecesarios y provoca comprar caro tras subidas y vender barato tras caídas."
+            evidenceLabel="Práctica asimétrica"
+            evidence="Sostener una política patrimonial sencilla y escrita durante 5–10+ años, revisándola una vez al año y ajustándola únicamente ante cambios reales en tu situación personal."
+            explanation="Una estrategia sensata ejecutada con constancia durante quince años supera de forma abrumadora a saltar cada semestre entre teorías de moda."
+            source="Estudios de brecha de comportamiento inversor (Morningstar Mind the Gap)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Escribe hoy tu propia Declaración de Política Patrimonial de una página con porcentajes exactos y fecha de revisión anual."
+              "Rellena hoy tu Declaración de Política Patrimonial de una página usando la plantilla superior y agenda en tu calendario un recordatorio recurrente anual de 60 minutos."
             ]}
-            solutionCode={`// Guarda una copia accesible y revísala una vez al año ajustando liquidez si suben o bajan gastos fijos.`}
-            language="javascript"
-            solutionExplanation="Tener las reglas escritas reduce la improvisación ante cualquier noticia."
+            solutionText={`Cierre de implementación:
+1. Completa tus números reales en los cuatro bloques de la plantilla.
+2. Verifica que tu pareja o persona de confianza sepa dónde está guardada la hoja en caso de emergencia.
+3. Bloquea una hora cada enero para recalcular gastos esenciales, revisar pólizas y ejecutar el rebalanceo si procede.`}
+            solutionExplanation="Convertir principios abstractos en una página concreta y una cita en el calendario cierra la brecha entre leer y ejecutar."
           />
 
           <QuickCheckQuiz
@@ -1012,107 +1432,176 @@ console.log(mapaAnual);`}
             <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Modelos Prácticos de Planificación Asimétrica
           </h2>
           <p className="text-slate-600 mb-8">
-            Herramientas en JavaScript y JSON para dimensionar tu suelo, simular caídas combinadas, acotar posiciones y ejecutar rebalanceos.
+            Seis fichas y plantillas copiables listas para trasladar a tu cuaderno, hoja de cálculo o gestor de notas y aplicar cada bloque de esta guía a tus números reales.
           </p>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Calculador de recuperación matemática tras caída porcentual</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Tabla de referencia de recuperación matemática tras caída</h3>
               <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
             </div>
-            <CodeBlock
-              code={`function subidaNecesaria(caidaDecimal) {
-  return ((1 / (1 - caidaDecimal) - 1) * 100).toFixed(1) + "%";
-}
-console.log("Caida 40% exige subida:", subidaNecesaria(0.40));`}
-              language="javascript"
-              title="proyecto_1_recuperacion_caida.js"
+            <EditorialTemplateCard
+              title="Referencia rápida de asimetría de pérdidas"
+              category="Modelo 1 · Control de ruina"
+              accentColor="emerald"
+              template={`TABLA DE RECUPERACIÓN TRAS CAÍDA PORCENTUAL
+Fórmula: Subida necesaria = [1 / (1 − Caída)] − 1
+
+• Caída de −10 % → exige +11.1 % para empatar (ruido normal de mercado)
+• Caída de −20 % → exige +25.0 % para empatar (corrección habitual)
+• Caída de −30 % → exige +42.9 % para empatar (mercado bajista moderado)
+• Caída de −40 % → exige +66.7 % para empatar (crisis seria)
+• Caída de −50 % → exige +100.0 % para empatar (duplicar capital restante)
+• Caída de −75 % → exige +300.0 % para empatar (cuadriplicar capital)
+• Caída de −90 % → exige +900.0 % para empatar (casi irrecuperable)
+
+Regla de uso: antes de aumentar exposición a un activo volátil, anota su caída histórica máxima y verifica que puedes soportarla sin vender.`}
+              usageTip="Pega esta tabla en la primera pestaña de tu hoja de patrimonio para recordar siempre por qué proteger el suelo importa más que perseguir picos."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de Suelo Blindado en 2 capas líquidas</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Ficha de Suelo Blindado en 2 capas líquidas</h3>
               <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
             </div>
-            <CodeBlock
-              code={`{
-  "gastoEsencialMes": 1600,
-  "capa1_InmediataCuentaVista": 3200,
-  "capa2_Remunerada24h": 6400,
-  "deudasConsumoCaras": 0,
-  "segurosCatastroficosAlDia": true
-}`}
-              language="json"
-              title="proyecto_2_suelo_blindado.json"
+            <EditorialTemplateCard
+              title="Ficha de construcción de suelo líquido"
+              category="Modelo 2 · Liquidez escalonada"
+              accentColor="emerald"
+              template={`FICHA DE SUELO BLINDADO EN 2 CAPAS
+• Gasto mensual esencial del hogar: $[1,600]
+• Meses de cobertura objetivo: [6 meses] → Total objetivo: $[9,600]
+
+Capa 1 (Acceso inmediato — 2 meses):
+  - Cuenta corriente / vista regulada: $[3,200]
+  - Plazo de disponibilidad: instantáneo
+
+Capa 2 (Remunerada segura — 4 meses):
+  - Cuenta remunerada / fondo monetario corto: $[6,400]
+  - Plazo de disponibilidad: 24–48 horas sin penalización
+
+Verificaciones de cierre:
+  [ ] Deudas de consumo > 8 % TAE liquidadas ($0)
+  [ ] Seguros catastróficos (salud + responsabilidad civil) vigentes
+  [ ] Cuenta separada de los gastos cotidianos`}
+              usageTip="Sustituye las cifras entre corchetes por tu presupuesto real y revisa los importes si cambian tu alquiler, hipoteca o situación familiar."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Asignador automático Barbell para cartera invertible</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Hoja de asignación Barbell para cartera invertible</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`function asignarBarbell(invertible, opcionalPct = 0.05) {
-  return {
-    nucleoGlobalIndexado: Math.round(invertible * (1 - opcionalPct)),
-    extremoOpcionalTope: Math.round(invertible * opcionalPct)
-  };
-}
-console.log(asignarBarbell(45000));`}
-              language="javascript"
-              title="proyecto_3_asignador_barbell.js"
+            <EditorialTemplateCard
+              title="Calculadora manual de reparto Barbell"
+              category="Modelo 3 · Asignación patrimonial"
+              accentColor="emerald"
+              template={`ASIGNACIÓN BARBELL (TRAS COMPLETAR EL SUELO LÍQUIDO)
+Capital invertible disponible: $[45,000]
+
+1. Bloque Núcleo Compuesto Global ([95 %]):
+   • Importe asignado: $[42,750]
+   • Sub-reparto sugerido:
+     - 80 % Renta Variable Global (TER ≤ 0.25 %): $[34,200]
+     - 20 % Renta Fija Corta/Media de calidad: $[8,550]
+
+2. Bloque Extremo Opcional Acotado ([5 %] máx.):
+   • Importe asignado: $[2,250]
+   • Techo por idea/posición individual (≤ 2 % del total): $[900]
+
+Comprobación de seguridad:
+• Si el bloque opcional cae a $0, el impacto total sobre la cartera es −5 % ($2,250), sin tocar el suelo familiar.`}
+              usageTip="Ajusta el peso del extremo opcional entre 0 % y 10 % según tu perfil; si prefieres simplicidad total, un 100 % en el núcleo compuesto es perfectamente válido."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Simulador Stress-Test conjunto (caída RV + caída opcional)</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha de Stress-Test conjunto (caída RV + caída opcional)</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`const estado = { suelo: 9600, nucleo: 42750, opcional: 2250 };
-const peorCaso = estado.suelo + estado.nucleo * 0.65 + estado.opcional * 0.15;
-console.log("Patrimonio en crisis severa:", Math.round(peorCaso), "| Suelo intacto:", estado.suelo);`}
-              language="javascript"
-              title="proyecto_4_stress_barbell.js"
+            <EditorialTemplateCard
+              title="Plantilla de simulación de crisis combinada"
+              category="Modelo 4 · Prueba de estrés"
+              accentColor="emerald"
+              template={`PRUEBA DE ESTRÉS PATRIMONIAL CONJUNTO
+Estado actual antes de crisis:
+• Suelo líquido (intacto): $[9,600]
+• Núcleo compuesto: $[42,750]
+• Extremo opcional: $[2,250]
+• Patrimonio financiero total: $[54,600]
+
+Escenario adverso simulado (caída −35 % núcleo y −85 % opcional):
+• Suelo líquido tras crisis: $[9,600] (100 % intacto)
+• Núcleo tras −35 %: $[42,750] × 0.65 = $[27,788]
+• Opcional tras −85 %: $[2,250] × 0.15 = $[338]
+• Total en el fondo de la crisis: $[37,726]
+
+Pregunta de validación psicológica:
+¿Puedo ver mi patrimonio bajar temporalmente a $[37,726] manteniendo mis $[9,600] líquidos intactos sin vender por pánico? [Sí / Ajustar peso de renta fija]`}
+              usageTip="Repite este ejercicio una vez al año a medida que crece tu capital: una caída del 30 % en porcentaje duele distinto en dinero real cuando tu cartera pasa de $10,000 a $100,000."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Calculador de rebalanceo al superar techo opcional (10 %)</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Protocolo de rebalanceo al superar el techo opcional (10 %)</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`function excesoRebalancear(nucleoActual, opcionalActual, metaOpcionalPct = 0.05, techoPct = 0.10) {
-  const tot = nucleoActual + opcionalActual;
-  if (opcionalActual / tot < techoPct) return 0;
-  return Math.round(opcionalActual - tot * metaOpcionalPct);
-}
-console.log("Consolidar hacia nucleo seguro:", excesoRebalancear(42000, 6200));`}
-              language="javascript"
-              title="proyecto_5_rebalanceo_techo.js"
+            <EditorialTemplateCard
+              title="Ficha de cálculo de rebalanceo al seguro"
+              category="Modelo 5 · Recogida disciplinada"
+              accentColor="emerald"
+              template={`REGLA DE CONSOLIDACIÓN DE GANANCIAS ASIMÉTRICAS
+Parámetros preescritos:
+• Meta del bloque opcional: [5 %]
+• Techo disparador de recorte: [10 %]
+
+Ejemplo de chequeo semestral:
+• Valor actual del núcleo: $[42,000]
+• Valor actual del bloque opcional: $[6,200]
+• Cartera total: $[48,200]
+• Peso real del bloque opcional: $6,200 / $48,200 = 12.9 % (≥ 10 % → activar recorte)
+
+Cálculo de consolidación:
+• Objetivo opcional (5 % de $48,200): $[2,410]
+• Exceso a trasladar hacia el núcleo seguro: $6,200 − $2,410 = $[3,790]
+• Destino: [Fondo indexado global / Renta fija corta], reservando impuestos de plusvalía si aplica.`}
+              usageTip="Aplica esta ficha con sangre fría cada vez que una posición especulativa se dispare; así aseguras el progreso real sin depender de adivinar techos."
             />
           </div>
 
           <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Hoja maestra JSON de revisión patrimonial anual</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Checklist de revisión patrimonial anual (60 minutos)</h3>
               <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
             </div>
-            <CodeBlock
-              code={`{
-  "revisionAnualMes": "Enero",
-  "mesesSueloLiquido": 6,
-  "ceroDeudasConsumoYAvles": true,
-  "maxPesoPosicionIndividualPct": 3,
-  "maxBloqueOpcionalPct": 5,
-  "rebalanceoAutomaticoAplicado": true
-}`}
-              language="json"
-              title="proyecto_6_politica_anual.json"
+            <EditorialTemplateCard
+              title="Guion completo de cita patrimonial anual"
+              category="Modelo 6 · Revisión anual"
+              accentColor="emerald"
+              template={`REVISIÓN PATRIMONIAL ANUAL — CITA DE 60 MINUTOS (ENERO)
+Minutos 0–15 · Suelo y defensas:
+[ ] Recalcular gasto esencial mensual y ajustar Capa 1 + Capa 2 a ≥ 6 meses.
+[ ] Confirmar $0 en deudas de consumo caras y $0 en avales a terceros.
+[ ] Revisar pólizas de salud, hogar, auto y responsabilidad civil.
+
+Minutos 15–35 · Núcleo compuesto y costes:
+[ ] Verificar que el TER medio del núcleo se mantiene ≤ 0.25 %.
+[ ] Comprobar desviaciones entre Renta Variable y Renta Fija (rebalancear si supera ±5 %).
+[ ] Actualizar importe de aportación automática mensual si subieron los ingresos.
+
+Minutos 35–50 · Extremo opcional y concentración:
+[ ] Verificar que ninguna posición aislada supera el 2 %–3 % ni el bloque opcional supera el 10 %.
+[ ] Consolidar excesos hacia el núcleo seguro según regla escrita.
+[ ] Auditar dependencia de acciones del empleador (≤ 5 %–10 %).
+
+Minutos 50–60 · Opcionalidad profesional:
+[ ] Elegir una habilidad complementaria o proyecto ligero para los próximos 12 meses.
+[ ] Cerrar carpeta y fijar fecha de la próxima revisión en enero del año siguiente.`}
+              usageTip="Acompaña esta revisión con un café tranquilo un fin de semana de enero; sesenta minutos ordenados valen más que mirar gráficos todo el año."
             />
           </div>
 
@@ -1120,7 +1609,7 @@ console.log("Consolidar hacia nucleo seguro:", excesoRebalancear(42000, 6200));`
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> Glosario de Planificación Asimétrica (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="emerald" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1162,7 +1651,7 @@ console.log("Consolidar hacia nucleo seguro:", excesoRebalancear(42000, 6200));`
             </div>
           </section>
 
-          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="planificacion-financiera-asimetrica" />
 
           <div className="bg-emerald-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

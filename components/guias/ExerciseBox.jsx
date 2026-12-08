@@ -8,11 +8,18 @@ export default function ExerciseBox({
   title = 'Ejercicios prácticos',
   tasks = [],
   solutionCode,
+  solutionText,
   solutionOutput,
   solutionExplanation,
   language = 'python',
+  variant = 'code',
 }) {
   const [open, setOpen] = useState(false);
+  const isEditorial = variant === 'editorial';
+  const resolvedEditorialSolution = solutionText || solutionCode;
+  const hasSolution = isEditorial
+    ? Boolean(resolvedEditorialSolution || solutionExplanation)
+    : Boolean(solutionCode);
 
   return (
     <div className="not-prose guide-widget my-6 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 sm:p-6">
@@ -26,7 +33,7 @@ export default function ExerciseBox({
           </h4>
         </div>
 
-        {solutionCode && (
+        {hasSolution && (
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -58,18 +65,26 @@ export default function ExerciseBox({
         ))}
       </ol>
 
-      {open && solutionCode && (
+      {open && hasSolution && (
         <div className="mt-5 pt-5 border-t border-indigo-200/80">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Solución comentada</span>
           </div>
-          <CodeBlock
-            code={solutionCode}
-            language={language}
-            title="Solución propuesta"
-            output={solutionOutput}
-          />
+          {isEditorial ? (
+            resolvedEditorialSolution && (
+              <div className="bg-white rounded-xl border border-indigo-100 p-4 sm:p-5 text-sm text-slate-800 leading-relaxed whitespace-pre-line shadow-xs">
+                {resolvedEditorialSolution}
+              </div>
+            )
+          ) : (
+            <CodeBlock
+              code={solutionCode}
+              language={language}
+              title="Solución propuesta"
+              output={solutionOutput}
+            />
+          )}
           {solutionExplanation && (
             <p className="mt-3 text-sm text-slate-700 leading-relaxed bg-white rounded-xl p-4 border border-indigo-100">
               {solutionExplanation}

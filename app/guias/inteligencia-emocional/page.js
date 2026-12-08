@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -132,7 +136,7 @@ export default function InteligenciaEmocionalGuidePage() {
     "author": { "@type": "Organization", "name": "AldiaDeTodo" },
     "publisher": { "@type": "Organization", "name": "AldiaDeTodo", "logo": { "@type": "ImageObject", "url": "https://aldiadetodo.com/favicon.ico" } },
     "datePublished": "2026-03-27",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-07",
     "mainEntityOfPage": "https://aldiadetodo.com/guias/inteligencia-emocional"
   };
 
@@ -186,7 +190,7 @@ export default function InteligenciaEmocionalGuidePage() {
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-3">
               <div className="text-slate-400">Práctica</div>
-              <div className="font-black text-white text-base">6 Scripts + Plan</div>
+              <div className="font-black text-white text-base">6 Plantillas + Plan</div>
             </div>
           </div>
         </div>
@@ -232,7 +236,7 @@ export default function InteligenciaEmocionalGuidePage() {
             ))}
           </div>
           <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-bold">
-            <a href="#proyectos" className="text-violet-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Scripts y Mapas</a>
+            <a href="#proyectos" className="text-violet-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Guiones y Mapas</a>
             <span className="text-slate-300">•</span>
             <a href="#glosario" className="text-violet-700 hover:underline flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Glosario (18 términos)</a>
             <span className="text-slate-300">•</span>
@@ -247,41 +251,41 @@ export default function InteligenciaEmocionalGuidePage() {
             <Brain className="w-8 h-8 text-violet-600 shrink-0" /> 1. Qué es y qué no es inteligencia emocional (lejos de la positividad tóxica)
           </h2>
           <p>
-            <strong>Introducción:</strong> Inteligencia emocional no significa sonreír siempre ni tragar frustraciones sin rechistar. Significa leer con honestidad lo que sientes, comprender qué necesidad te señala y elegir respuestas útiles para ti y respetuosas con quienes te rodean.
+            Inteligencia emocional no consiste en sonreír a la fuerza en un mal día, callar frustraciones para evitar roces ni manipular el estado de ánimo de otras personas. Esa versión deformada —conocida como <strong>positividad tóxica</strong>— obliga a ocultar el malestar real y acaba añadiendo vergüenza secundaria por sentir emociones completamente normales.
           </p>
-          <CodeBlock
-            code={`const inteligenciaEmocional = {
-  noEs: ["positividad forzada", "callar todo para evitar roces", "manipular emociones ajenas"],
-  siEs: ["detectar pronto tu estado", "bajar reaccion impulsiva", "comunicar limites claros"]
-};
-console.log(inteligenciaEmocional.siEs);`}
-            language="javascript"
-            title="que_es_inteligencia_emocional.js"
-            output='["detectar pronto tu estado","bajar reaccion impulsiva","comunicar limites claros"]'
+          <p>
+            En psicología aplicada (Salovey, Mayer y Goleman), la inteligencia emocional es un conjunto entrenable de cuatro capacidades concretas: detectar pronto qué estás sintiendo, comprender qué información o necesidad trae esa señal, regular el impulso reactivo para no actuar en piloto automático y comunicar límites o acuerdos con respeto. No eliges la primera chispa emocional, pero sí puedes entrenar qué haces en los segundos siguientes.
+          </p>
+          <p>
+            A diferencia de un rasgo fijo de personalidad, estas habilidades responden igual que cualquier competencia práctica: mejoran cuando observas tus patrones cotidianos, reduces la brecha entre sentir y reaccionar, y revisas tus conversaciones clave con honestidad en lugar de culpar siempre al carácter ajeno.
+          </p>
+          <DialogueCompareCard
+            title="Positividad tóxica frente a validación emocional realista"
+            context="Has tenido una semana de sobrecarga laboral y una propuesta en la que invertiste muchas horas fue rechazada."
+            beforeLabel="Invalidación / positividad forzada"
+            beforeText={`"No debería sentirme frustrado, soy adulto y tengo que ser siempre positivo. Otros están peor; borrón y cuenta nueva, aquí no ha pasado nada."`}
+            afterLabel="Validación realista (base de regulación)"
+            afterText={`"Hoy estoy agotado y decepcionado porque aposté mucho esfuerzo en esta propuesta. Tiene sentido sentirme así esta tarde; descansaré bien y mañana revisaré qué parte puedo reaprovechar."`}
+            whyItWorks="Reconocer el malestar sin dramatizarlo ni censurarlo baja la tensión interna más rápido que fingir entusiasmo. Además, deja espacio para decidir un paso realista al día siguiente."
+            accentColor="violet"
           />
-          <CodeBlock
-            code={`// Antidoto a la positividad toxica en un mal dia
-const validacionRealista = "Hoy estoy agotado y decepcionado; es normal sentirme asi ante lo ocurrido, veamos un paso pequeño.";
-console.log(validacionRealista);`}
-            language="javascript"
-            title="antidoto_positividad_toxica.js"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Creer que sentir ansiedad, tristeza o rabia demuestra falta de madurez emocional"
-            language="bash"
-            wrongCode={`# "No deberia sentirme frustrado, soy adulto y tengo que estar tranquilo siempre"`}
-            errorText="Juzgar la emoción primaria añade culpa secundaria encima del malestar original."
-            fixedCode={`# Distinguir sentir una emocion (involuntario y normal) de actuar un impulso (donde si decides)`}
-            explanation="No eliges la primera chispa emocional, pero sí qué haces en los segundos siguientes."
+            myth={`"Una persona emocionalmente inteligente nunca se altera, nunca duda y mantiene siempre buen humor."`}
+            consequence="Juzgar una emoción primaria como 'defectuosa' dispara culpa y lucha interna, multiplicando el malestar original."
+            evidence="Distingue entre sentir una emoción (involuntario y biológicamente esperable) y ejecutar un impulso dañino (donde sí intervienen tu pausa y tu criterio)."
+            explanation="La madurez emocional no se mide por la ausencia de emociones incómodas, sino por la claridad y responsabilidad con que respondes cuando aparecen."
+            source="Susan David — Emotional Agility"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Escribe una frase con la que sueles invalidarte cuando tienes un mal día y sustitúyela por una observación honesta sin culpa."
+              "Escribe una frase con la que sueles invalidarte cuando tienes un mal día ('soy un exagerado', 'no tengo derecho a quejarme').",
+              "Reescríbela como una observación honesta en primera persona sin culpa y añade un paso pequeño de cuidado."
             ]}
-            solutionCode={`// Ejemplo: cambiar "Soy un exagerado por agobiarme" por "Tengo carga acumulada esta semana; voy a priorizar descanso".`}
-            language="javascript"
-            solutionExplanation="La honestidad serena baja la tensión mucho más rápido que fingir."
+            solutionText={`Invalidación habitual: "Soy un blando por agobiarme con una semana normal de trabajo."\n\nObservación realista: "Llevo cinco días encadenando entregas sin pausas reales y estoy saturado; hoy corto a las 19:00 y mañana reordeno prioridades."`}
+            solutionExplanation="Nombrar tu estado con honestidad sobria desactiva la pelea interna y te devuelve capacidad de acción."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-01" accentColor="violet" objective="Diferenciar gestión emocional lúcida de positividad forzada o pasividad." />
 
@@ -290,63 +294,82 @@ console.log(validacionRealista);`}
             <Activity className="w-8 h-8 text-violet-600 shrink-0" /> 2. Función biológica de las emociones: datos internos, no órdenes absolutas
           </h2>
           <p>
-            <strong>Introducción:</strong> Las emociones evolucionaron como atajos de supervivencia para avisarnos rápido de oportunidades, pérdidas o amenazas. Tratarlas como órdenes ciegas ("estoy enfadado → debo atacar") es peligroso, pero ignorarlas por completo ("no importa lo que sienta") te deja sordo a avisos importantes sobre tus propios límites.
+            Las emociones evolucionaron como atajos biológicos de supervivencia para avisarnos en milisegundos de peligros, pérdidas, injusticias u oportunidades. Funcionan igual que los testigos del tablero de un coche: una luz roja de temperatura no te ordena golpear el volante ni seguir conduciendo más rápido; te indica que conviene detenerte, abrir el capó y comprobar qué está fallando.
+          </p>
+          <p>
+            Cuando tratas tus emociones como <strong>órdenes ciegas</strong> ("estoy furioso → envío este mensaje hiriente"), tomas decisiones que destruyen relaciones. Cuando las tratas como <strong>ruido a ignorar</strong> ("no importa lo que sienta"), sigues aceptando abusos o sobrecargas hasta romperte. El punto óptimo es leer cada emoción como un <strong>dato interno</strong> que formula una pregunta útil para contrastar después con hechos objetivos.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
                   <th className="p-3.5">Emoción</th>
-                  <th className="p-3.5">Dato que Suele Señalar</th>
-                  <th className="p-3.5">Pregunta Constructiva</th>
+                  <th className="p-3.5">Dato que suele señalar</th>
+                  <th className="p-3.5">Pregunta constructiva</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
                 <tr><td className="p-3.5 font-bold">Miedo / Alerta</td><td className="p-3.5">Posible riesgo, incertidumbre o falta de preparación</td><td className="p-3.5">¿Qué prevención realista necesito tomar hoy?</td></tr>
-                <tr><td className="p-3.5 font-bold">Rabia / Frustración</td><td className="p-3.5">Límite invadido, injusticia percibida u obstáculo</td><td className="p-3.5">¿Qué límite claro debo comunicar o proteger?</td></tr>
+                <tr><td className="p-3.5 font-bold">Rabia / Frustración</td><td className="p-3.5">Límite invadido, injusticia percibida u obstáculo repetido</td><td className="p-3.5">¿Qué límite claro debo comunicar o proteger?</td></tr>
                 <tr><td className="p-3.5 font-bold">Tristeza</td><td className="p-3.5">Pérdida, cansancio profundo o desconexión de algo valioso</td><td className="p-3.5">¿Qué necesito cuidar, aceptar o pedir apoyo para soltar?</td></tr>
+                <tr><td className="p-3.5 font-bold">Envidia puntual</td><td className="p-3.5">Un deseo o meta propia que llevas tiempo postergando</td><td className="p-3.5">¿Qué aspecto concreto de eso quiero construir en mi vida?</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Ver emociones como tablero de instrumentos del coche
-function leerSenalEmocional(emocion) {
-  const mapa = {
-    rabia: "Revisar limite o expectativa no acordada",
-    miedo: "Preparar respaldo o verificar riesgo real",
-    tristeza: "Bajar marcha, aceptar perdida o buscar consuelo",
-    envidia: "Indica un deseo propio aun no atendido"
-  };
-  return mapa[emocion] || "Observar con calma en el cuerpo";
-}
-console.log(leerSenalEmocional("rabia"));`}
-            language="javascript"
-            title="emociones_como_tablero.js"
-            output="Revisar limite o expectativa no acordada"
+          <ScenarioCompareCard
+            title="Tres formas de relacionarte con una señal emocional intensa"
+            subtitle="Ejemplo: sientes una oleada de irritación cuando un compañero vuelve a pasarte tareas fuera de hora"
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Obedecer el impulso",
+                badge: "Orden ciega",
+                tone: "rose",
+                metrics: [
+                  { label: "Reacción", value: "Responder con ironía o enojo" },
+                  { label: "Resultado", value: "Conflicto interpersonal" }
+                ],
+                summary: "Confundes intensidad emocional con permiso para atacar."
+              },
+              {
+                label: "Desconectar el tablero",
+                badge: "Negación",
+                tone: "amber",
+                metrics: [
+                  { label: "Reacción", value: "Tragar y decir 'no pasa nada'" },
+                  { label: "Resultado", value: "Desgaste acumulado" }
+                ],
+                summary: "El problema se repite cada semana porque nunca señalaste el límite."
+              },
+              {
+                label: "Leer el dato interno",
+                badge: "Gestión lúcida",
+                tone: "emerald",
+                metrics: [
+                  { label: "Lectura", value: "Límite de horario vulnerado" },
+                  { label: "Acción", value: "Pactar hora de corte en frío" }
+                ],
+                summary: "Usas la rabia como diagnóstico útil y respondes con serenidad firme."
+              }
+            ]}
+            takeaway="Una emoción intensa siempre merece ser escuchada como pista, nunca obedecida sin pasar por tu criterio."
           />
-          <CodeBlock
-            code={`// Dato util vs orden ciega
-const reglaConductor = "La luz roja del tablero pide parar a revisar aceite, no romper el salpicadero a martillazos";
-console.log(reglaConductor);`}
-            language="javascript"
-            title="datos_no_ordenes.js"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Actuar literalmente cada emoción en el segundo en que nace"
-            language="bash"
-            wrongCode={`# Sentir celos o desconfianza puntual -> revisar telefono ajeno o lanzar acusacion`}
-            errorText="Confunde hipótesis emocional rápida con hecho probado."
-            fixedCode={`# Tomar la emocion como pregunta a investigar despacio con pruebas y dialogo`}
-            explanation="Una emoción intensa merece ser escuchada, pero siempre filtrada por juicio sereno."
+            myth="Sentir una punzada de celos o desconfianza puntual y reaccionar revisando el teléfono ajeno o lanzando una acusación directa."
+            consequence="Confundes una hipótesis emocional rápida con un hecho verificado y dañas la confianza de forma difícil de reparar."
+            evidence="Toma la emoción como una pregunta que merece investigación serena mediante diálogo directo y hechos comprobables."
+            explanation="El cerebro emocional prioriza velocidad sobre precisión; tu corteza prefrontal existe precisamente para verificar antes de actuar."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Piensa en la emoción incómoda más repetida de tu último mes y responde qué necesidad o límite podría estar señalando."
+              "Identifica la emoción incómoda que más se ha repetido en tu último mes (irritación, inquietud, apatía, envidia).",
+              "Tradúcela en una necesidad o límite concreto que podría estar señalándote."
             ]}
-            solutionCode={`// Ejemplo: "Irritacion constante los jueves" -> señal de sobrecarga horaria sin pausas ni limite de cierre.`}
-            language="javascript"
-            solutionExplanation="Traducir emoción en necesidad concreta abre soluciones reales."
+            solutionText={`Ejemplo real:\n• Emoción repetida: irritación constante los jueves por la tarde.\n• Dato que señala: acumulación de reuniones sin pausas ni horario claro de cierre.\n• Acción útil: bloquear 45 minutos sin llamadas el jueves y comunicar hora de salida.`}
+            solutionExplanation="Traducir una emoción vaga en una necesidad observable abre soluciones prácticas inmediatas."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-02" accentColor="violet" objective="Interpretar emociones como señales informativas en vez de impulsos obligatorios." />
 
@@ -355,43 +378,52 @@ console.log(reglaConductor);`}
             <Activity className="w-8 h-8 text-violet-600 shrink-0" /> 3. Secuestro amigdalar y regla práctica de pausa de 90 segundos
           </h2>
           <p>
-            <strong>Introducción:</strong> Ante una ofensa percibida o susto repentino, los circuitos de alarma descargan hormonas de estrés en sangre cuyo pico químico primario dura alrededor de 90 segundos (Jill Bolte Taylor). Si no lo realimentas repitiendo historias furiosas en la cabeza, ese primer oleaje químico cede lo bastante para recuperar criterio.
+            Ante una crítica inesperada, un susto en la carretera o un correo provocador, los circuitos rápidos de amenaza (amígdala cerebral) disparan adrenalina y cortisol antes de que la corteza prefrontal termine de analizar el contexto. Es lo que se conoce como <strong>secuestro amigdalar</strong>: el pulso se acelera, la visión se estrecha y desaparece temporalmente tu capacidad de evaluar consecuencias a medio plazo.
           </p>
-          <CodeBlock
-            code={`// Protocolo rapido cuando notas calor facial o pulso acelerado
-const pausa90Segundos = [
-  "0-15s: Cerrar boca / apartar manos del teclado para no responder ya",
-  "15-45s: Relajar hombros, soltar mandibula y alargar 4 exhalaciones",
-  "45-90s: Nombrar mentalmente 'Estoy muy alterado ahora; contesto en 15 minutos'"
-];
-console.log(pausa90Segundos.length);`}
-            language="javascript"
-            title="pausa_90_segundos.js"
-            output="3"
+          <p>
+            La neuroanatomista Jill Bolte Taylor observó un principio práctico muy liberador: la oleada química primaria de una emoción dura aproximadamente <strong>90 segundos</strong> desde que se dispara hasta que se reabsorbe en el torrente sanguíneo. Si pasados dos minutos sigues furioso durante tres horas, ya no es la descarga inicial, sino el bucle de pensamientos repetitivos con el que vuelves a apretar el botón de alarma una y otra vez. Crear una pausa física de 90 segundos rompe ese bucle antes de que salga la frase de la que te arrepentirás.
+          </p>
+          <ProtocolCard
+            title="Protocolo de pausa de 90 segundos ante activación aguda"
+            subtitle="Qué hacer en cuanto notes calor facial, mandíbula tensa o pulso acelerado"
+            duration="90 segundos"
+            intensity="Intervención rápida"
+            accentColor="violet"
+            steps={[
+              {
+                label: "Segundos 0–15: Bloquear la salida impulsiva",
+                detail: "Cierra la boca o aparta físicamente las manos del teclado y del móvil para impedir responder mientras el pulso sube.",
+                cue: "Si estás en persona, bebe un sorbo de agua o apoya ambos pies firmes en el suelo."
+              },
+              {
+                label: "Segundos 15–45: Regular el sistema nervioso por el cuerpo",
+                detail: "Suelta los hombros, afloja la mandíbula y realiza 4 exhalaciones más largas que la inhalación (ej. inhalar en 4 s, exhalar en 6–7 s).",
+                cue: "Alargar la exhalación estimula el freno parasimpático y desacelera el ritmo cardíaco."
+              },
+              {
+                label: "Segundos 45–90: Etiquetar y ganar margen real",
+                detail: "Nombra en silencio lo que ocurre ('estoy muy alterado ahora mismo') y aplaza la respuesta formal si hace falta.",
+                cue: "Frase puente: 'Necesito 15 minutos para revisar esto con calma y te contesto bien'."
+              }
+            ]}
+            note="Fórmula del bucle: descarga química (90 s) + rumiación mental repetida = 3 horas de enfado. Cortar el diálogo interno deja que la ola baje sola."
           />
-          <CodeBlock
-            code={`// Por que el pico dura minutos si lo alimentamos
-const formulaBucle = "Descarga quimica (90s) + bucle mental repetido = 3 horas de enfado";
-console.log(formulaBucle);`}
-            language="javascript"
-            title="no_alimentar_descarga.js"
-          />
-          <MistakeCard
-            title="Responder en el segundo 10 convencido de que luego 'te arrepentirás menos'"
-            language="bash"
-            wrongCode={`# Contestar un correo provocador en menos de 60 segundos mientras tiemblan las manos`}
-            errorText="Bajo secuestro amigdalar se pierde visión de consecuencias a medio plazo."
-            fixedCode={`# Regla automatica de borrador: escribir, cerrar ventana y releer 2 horas despues`}
-            explanation="Casi ningún mensaje necesita enviarse mientras sigues con pulso acelerado."
+          <MythVsEvidenceCard
+            title="Responder en el segundo 10 convencido de que 'si no lo digo ahora, exploto'"
+            myth="Contestar un correo o mensaje provocador en menos de un minuto mientras todavía te tiemblan las manos."
+            consequence="Bajo secuestro amigdalar sobrestimas la hostilidad ajena y redactas respuestas definitivas para problemas temporales."
+            evidence="Aplica la regla del borrador en frío: escribe tu respuesta en un documento sin destinatario, cierra la ventana y reléela pasadas 2 horas."
+            explanation="Casi ningún mensaje cotidiano exige enviarse con el pulso disparado; esperar dos horas evita el 90 % de los arrepentimientos."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Elige un disparador típico tuyo (tráfico, error informático, crítica) y fija qué señal corporal te avisará para activar la pausa de 90 segundos."
+              "Elige un disparador frecuente en tu semana (tráfico, crítica en reunión, fallo informático o mensaje brusco).",
+              "Anota cuál es tu señal corporal temprana exacta y qué acción física harás en los primeros 15 segundos."
             ]}
-            solutionCode={`// Señal fisica personal: calor en cuello + acelerar palabras -> parar, exhalar y contar 4 exhalaciones largas.`}
-            language="javascript"
-            solutionExplanation="El cuerpo avisa segundos antes de que salga la frase de la que te arrepientes."
+            solutionText={`Mapa personal de alerta:\n• Disparador: correo con tono acusatorio en copia a terceros.\n• Señal física temprana: calor en cuello y ganas de escribir rápido.\n• Acción automática: levantarme de la silla, caminar 90 segundos haciendo 4 exhalaciones largas y no responder hasta pasada una hora.`}
+            solutionExplanation="El cuerpo avisa segundos antes de que salga la respuesta impulsiva; entrenar la señal física te da un interruptor fiable."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-03" accentColor="violet" objective="Frenar respuestas destructivas durante la descarga inicial de 90 segundos." />
 
@@ -400,46 +432,88 @@ console.log(formulaBucle);`}
             <BookOpen className="w-8 h-8 text-violet-600 shrink-0" /> 4. Granularidad emocional: por qué ampliar tu vocabulario reduce el malestar
           </h2>
           <p>
-            <strong>Introducción:</strong> Si solo usas dos etiquetas ("estoy bien" o "estoy fatal / estresado"), tu cerebro no sabe qué acción pedirte. Las investigaciones de Lisa Feldman Barrett muestran que las personas capaces de distinguir matices finos (<strong>granularidad emocional</strong>) se regulan mejor y reaccionan con menos impulsividad.
+            Si todo tu repertorio para describir días difíciles se reduce a "estoy mal" o "estoy estresado", tu mente carece de datos para ayudarte. No se resuelve igual estar <em>agotado</em> por falta de sueño que estar <em>decepcionado</em> por una promesa rota o <em>abrumado</em> por una tarea sin instrucciones claras.
           </p>
-          <CodeBlock
-            code={`// Pasar de etiqueta vaga 'estresado' a diagnostico util
-const vocabularioPreciso = {
-  enLugarDeMal: ["saturado por falta de pausas", "decepcionado por promesa rota", "abrumado por ambiguedad", "celoso", "solitario"],
-  ventaja: "Cada matiz preciso sugiere una solucion diferente y exacta"
-};
-console.log("Matices ejemplo:", vocabularioPreciso.enLugarDeMal.length);`}
-            language="javascript"
-            title="granularidad_emocional.js"
-            output="Matices ejemplo: 5"
+          <p>
+            Las investigaciones de Lisa Feldman Barrett sobre <strong>granularidad emocional</strong> y los estudios de neuroimagen sobre <strong>etiquetado afectivo</strong> (Matthew Lieberman) demuestran un efecto medible: poner una palabra precisa a la emoción reduce la activación amigdalar y activa la corteza prefrontal. Cuanto más fino es tu mapa léxico, menos impulsiva es tu reacción y más acertada resulta tu intervención.
+          </p>
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th className="p-3.5">Etiqueta vaga</th>
+                  <th className="p-3.5">Matiz granular preciso</th>
+                  <th className="p-3.5">Acción útil que sugiere</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr><td className="p-3.5 font-bold">&quot;Estresado&quot;</td><td className="p-3.5">Abrumado (exceso de ambigüedad)</td><td className="p-3.5">Dividir el proyecto en 1 paso pequeño y pedir prioridad</td></tr>
+                <tr><td className="p-3.5 font-bold">&quot;Estresado&quot;</td><td className="p-3.5">Saturado (falta de pausas físicas)</td><td className="p-3.5">Cerrar pantalla 20 minutos, hidratarte y cortar horario</td></tr>
+                <tr><td className="p-3.5 font-bold">&quot;Enfadado&quot;</td><td className="p-3.5">Decepcionado (expectativa incumplida)</td><td className="p-3.5">Conversar el acuerdo roto con calma en vez de atacar</td></tr>
+                <tr><td className="p-3.5 font-bold">&quot;Mal&quot;</td><td className="p-3.5">Solitario o desconectado</td><td className="p-3.5">Llamar a alguien de confianza y proponer un rato presencial</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ScenarioCompareCard
+            title="Etiqueta borrosa vs. Granularidad emocional precisa"
+            subtitle="Por qué el mismo domingo por la tarde lleva a resultados opuestos según cómo lo nombras"
+            accentColor="violet"
+            scenarios={[
+              {
+                label: "Baja granularidad",
+                badge: "Cajón de sastre",
+                tone: "rose",
+                metrics: [
+                  { label: "Diagnóstico", value: "'Tengo ansiedad / estoy mal'" },
+                  { label: "Respuesta típica", value: "Scroll infinito o rumiación" },
+                  { label: "Alivio real", value: "Nulo; el lunes sigue igual" }
+                ],
+                summary: "Al no saber si el origen es fatiga, tristeza o miedo a una reunión, aplicas parches que no atacan la causa."
+              },
+              {
+                label: "Alta granularidad",
+                badge: "Diagnóstico útil",
+                tone: "emerald",
+                metrics: [
+                  { label: "Diagnóstico", value: "'Inquieto por reunión del lunes'" },
+                  { label: "Respuesta típica", value: "15 min de esquema + descanso" },
+                  { label: "Alivio real", value: "Inmediato y sostenible" }
+                ],
+                summary: "Nombrar con exactitud el matiz baja la alarma y señala qué intervención concreta necesitas hoy."
+              }
+            ]}
+            takeaway="Si te prohíbes usar las palabras 'bien', 'mal' y 'estresado' durante una semana, tu claridad mental dará un salto inmediato."
           />
-          <CodeBlock
-            code={`// Ejemplos de traduccion de 'estresado' a necesidad concreta
-function precisarMalestar(palabraExacta) {
-  if (palabraExacta === "abrumado") return "Recortar alcance o pedir ayuda hoy";
-  if (palabraExacta === "decepcionado") return "Conversar expectativa rota con calma";
-  return "Nombrar matiz especifico en una libreta";
-}
-console.log(precisarMalestar("abrumado"));`}
-            language="javascript"
-            title="traducir_matiz_a_accion.js"
+          <EditorialTemplateCard
+            title="Pregunta rápida de precisión léxica (20 segundos)"
+            category="Herramienta diaria"
+            accentColor="violet"
+            template={`Cuando te sorprendas diciendo "estoy fatal" o "tengo mucho estrés", hazte esta pregunta:
+
+"Si hoy estuviera prohibido usar las palabras 'mal', 'estrés' o 'ansiedad', ¿qué DOS palabras exactas describirían lo que siento ahora?"
+
+• Familia de carga: saturado / abrumado / agotado / disperso
+• Familia de conflicto: frustrado / decepcionado / dolido / tenso
+• Familia de incertidumbre: inquieto / aprensivo / inseguro / desorientado
+• Familia de pérdida o pausa: melancólico / desanimado / solitario / aliviado`}
+            usageTip="Anotar dos palabras exactas al acabar la tarde en tu cuaderno o móvil entrena la granularidad en menos de un minuto."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Usar 'ansiedad' o 'estrés' como cajón de sastre para cualquier emoción desagradable"
-            language="bash"
-            wrongCode={`# "Tengo ansiedad" (cuando en realidad es tristeza tras una despedida o enfado por injusticia)`}
-            errorText="Si confundes tristeza con ansiedad o enfado, aplicarás respuestas que no alivian la causa real."
-            fixedCode={`# Preguntar: "Si no pudiera usar 'estresado' ni 'mal', ¿que dos palabras exactas lo describen?"`}
-            explanation="Nombrar con precisión el sentimiento ya empieza a ordenarlo."
+            myth={`Llamar "ansiedad" por igual al cansancio físico, a la tristeza tras una despedida y al enfado por una injusticia laboral.`}
+            consequence="Si aplicas técnicas de calma para lo que en realidad es un límite invadido o un duelo, el malestar reaparece una y otra vez."
+            evidence="Nombra el matiz exacto acompañado de su causa ('decepcionado porque no me consultaron', 'agotado por dormir 5 horas')."
+            explanation="Distinguir la emoción exacta dirige tu energía hacia la respuesta adecuada: descansar, poner un límite, pedir ayuda o aceptar una pérdida."
+            source="Lisa Feldman Barrett — How Emotions Are Made"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Hoy al terminar la tarde, anota tres palabras emocionales concretas que describan distintos momentos de tu día."
+              "Al terminar la tarde de hoy, anota tres momentos del día con una palabra emocional precisa para cada uno (prohibido usar 'bien', 'mal' o 'estresado')."
             ]}
-            solutionCode={`// Ejemplo: "10:00 impaciente por espera, 14:00 aliviado al entregar, 20:00 fatigado pero tranquilo".`}
-            language="javascript"
-            solutionExplanation="Entrena sensibilidad emocional sin drama."
+            solutionText={`Ejemplo de registro breve:\n• 10:00 — Impaciente por retraso en la confirmación de un envío.\n• 14:30 — Aliviado y satisfecho tras cerrar la presentación.\n• 20:00 — Fatigado físicamente pero tranquilo.`}
+            solutionExplanation="Practicar granularidad en días normales hace que el vocabulario aparezca solo cuando lleguen jornadas difíciles."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-04" accentColor="violet" objective="Ampliar precisión léxica emocional para elegir intervenciones acertadas." />
 
@@ -448,45 +522,66 @@ console.log(precisarMalestar("abrumado"));`}
             <Layers className="w-8 h-8 text-violet-600 shrink-0" /> 5. Los cinco pilares aplicados: autoconciencia, regulación, motivación, empatía, relación
           </h2>
           <p>
-            <strong>Introducción:</strong> El marco clásico divulgado por Daniel Goleman organiza la inteligencia emocional en competencias personales (autoconciencia, autorregulación y motivación intrínseca) y sociales (empatía y habilidades interpersonales). Todas se fortalecen en secuencia: sin autoconciencia difícilmente regulas nada.
+            El marco popularizado por Daniel Goleman organiza la inteligencia emocional en cinco competencias encadenadas: tres competencias personales (<strong>autoconciencia</strong>, <strong>autorregulación</strong> y <strong>motivación intrínseca</strong>) y dos competencias sociales (<strong>empatía</strong> y <strong>habilidades relacionales</strong>). Verlas como un sistema secuencial evita el error habitual de leer trucos de persuasión sin haber trabajado antes tus propios disparadores.
           </p>
-          <CodeBlock
-            code={`const pilaresOrdenPractico = [
-  "1. Autoconciencia: notar que siento y como afecta mi conducta hoy",
-  "2. Autorregulacion: pausar, reevaluar y responder alineado con valores",
-  "3. Motivacion intrinseca: avanzar por sentido y aprendizaje, no solo miedo",
-  "4. Empatia: leer perspectiva ajena sin invadir ni proyectar",
-  "5. Habilidades sociales: escuchar, acordar, dar feedback y gestionar conflicto"
-];
-console.log(pilaresOrdenPractico.length);`}
-            language="javascript"
-            title="cinco_pilares_practicos.js"
-            output="5"
+          <p>
+            Sin autoconciencia no detectas a tiempo que estás tenso; sin autorregulación reaccionas por impulso aunque entiendas el problema; y sin empatía realista tus habilidades sociales suenan a teatro. Evaluar cuál de los cinco pilares actúa hoy como tu cuello de botella te permite concentrar todo el esfuerzo del mes en el punto de mayor impacto. Por ejemplo, alguien con alta empatía pero baja autorregulación suele comprender muy bien el dolor de sus compañeros y, sin embargo, acabar agotado o explotar en casa porque no sabe pausar ni dosificar su carga.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="inteligencia-emocional-cinco-pilares"
+            title="Autoevaluación práctica de los cinco pilares emocionales"
+            subtitle="Marca los hábitos que ya practicas con constancia; los que queden sin marcar señalan tu pilar prioritario de este mes"
+            accentColor="violet"
+            items={[
+              {
+                id: "pilar-autoconciencia",
+                label: "Autoconciencia: detecto pronto qué emoción siento y qué disparador la activó",
+                detail: "Reconozco mis señales físicas de alerta (tensión, prisa, calor) antes de subir el tono.",
+                tag: "Pilar 1"
+              },
+              {
+                id: "pilar-regulacion",
+                label: "Autorregulación: hago pausas antes de responder cuando estoy alterado",
+                detail: "Consigo alinear mis respuestas con mis valores en lugar de descargar el impulso del momento.",
+                tag: "Pilar 2"
+              },
+              {
+                id: "pilar-motivacion",
+                label: "Motivación intrínseca: mantengo constancia por sentido y aprendizaje",
+                detail: "Tolero frustraciones intermedias sin abandonar al primer tropiezo ni depender solo de validación externa.",
+                tag: "Pilar 3"
+              },
+              {
+                id: "pilar-empatia",
+                label: "Empatía: comprendo la perspectiva ajena sin proyectar ni absorber su angustia",
+                detail: "Escucho hechos y preocupaciones del otro antes de juzgar sus intenciones.",
+                tag: "Pilar 4"
+              },
+              {
+                id: "pilar-relaciones",
+                label: "Habilidades sociales: doy feedback claro, fijo límites y negocio desacuerdos",
+                detail: "Puedo expresar molestias a tiempo y construir acuerdos sin agresividad ni sumisión.",
+                tag: "Pilar 5"
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Autoevaluacion rapida de los 5 pilares (1 a 5)
-const perfilEjemplo = { autoconciencia: 4, regulacion: 3, motivacion: 4, empatia: 4, relaciones: 3 };
-const pilarMasBajo = Object.entries(perfilEjemplo).sort((a, b) => a[1] - b[1])[0];
-console.log("Prioridad entrenar primero:", pilarMasBajo[0]);`}
-            language="javascript"
-            title="evaluar_pilar_prioritario.js"
-          />
-          <MistakeCard
-            title="Querer mejorar relaciones con los demás saltándote el trabajo de autoconciencia personal"
-            language="bash"
-            wrongCode={`# Leer tecnicas de influencia social sin saber por que te disparas cada vez que te corrigen`}
-            errorText="Tus puntos ciegos internos sabotean cualquier técnica externa bajo presión."
-            fixedCode={`# Empezar siempre por conocer tus disparadores personales y señales corporales de alarma`}
-            explanation="Lo que no ves en ti tiende a dirigir tus discusiones por detrás."
+          <MythVsEvidenceCard
+            title="Querer mejorar relaciones con los demás saltándote el trabajo de autoconciencia"
+            myth="Estudiar técnicas de influencia, carisma o liderazgo sin saber por qué te disparas cada vez que alguien cuestiona una idea tuya."
+            consequence="Bajo presión real, tus puntos ciegos internos sabotean cualquier guion aprendido y generan desconfianza."
+            evidence="Empieza siempre conociendo tus disparadores personales, tu ventana de tolerancia y tus patrones de reacción."
+            explanation="Aquello que no ves en ti tiende a dirigir tus conversaciones difíciles desde la sombra."
+            source="Daniel Goleman — Emotional Intelligence"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Puntúa del 1 al 5 tu nivel actual en los cinco pilares y elige solo el más bajo para priorizar este mes."
+              "Puntúa del 1 al 5 tu nivel actual en los cinco pilares (autoconciencia, autorregulación, motivación, empatía y habilidades sociales).",
+              "Elige únicamente el pilar con puntuación más baja para entrenarlo durante las próximas 4 semanas."
             ]}
-            solutionCode={`// Ejemplo: si empatia es 4 y autorregulacion 2, enfocarse primero en pausa y manejo de frustracion.`}
-            language="javascript"
-            solutionExplanation="Mejorar el cuello de botella eleva todo el sistema."
+            solutionText={`Ejemplo de diagnóstico:\nAutoconciencia: 4 | Autorregulación: 2 | Motivación: 4 | Empatía: 4 | Habilidades sociales: 3.\nPrioridad del mes → Autorregulación (entrenar pausa de 90 s y borrador en frío antes de contestar mensajes tensos).`}
+            solutionExplanation="Reforzar el cuello de botella eleva el rendimiento de todo tu sistema emocional."
           />
 
           <QuickCheckQuiz
@@ -508,42 +603,38 @@ console.log("Prioridad entrenar primero:", pilarMasBajo[0]);`}
             <ShieldCheck className="w-8 h-8 text-violet-600 shrink-0" /> 6. Regulación física y emocional frente a supresión dañina
           </h2>
           <p>
-            <strong>Introducción:</strong> Tragar todo en silencio apretando los dientes no es regularse: los estudios de James Gross muestran que la <strong>supresión expresiva</strong> mantiene subida la presión cardiovascular interna y deteriora la cercanía en conversaciones. Regular es reconocer internamente la emoción y modular su expresión con sentido.
+            Tragar cualquier molestia poniendo cara de póker no es regularse: es <strong>supresión expresiva</strong>. Los experimentos clásicos del psicólogo James Gross (Universidad de Stanford) demostraron que ocultar emociones hacia fuera mientras hierves por dentro eleva la presión arterial, consume recursos de memoria durante la conversación e incluso dispara la tensión fisiológica de quien habla contigo.
           </p>
-          <CodeBlock
-            code={`// Comparativa fisiologica: reprimir vs regular
-const estrategiasRegulacion = {
-  supresion: "Esconder cara de piedra por fuera mientras hierves por dentro (alto desgaste)",
-  regulacionSana: ["reencuadre temprano", "exhalacion larga", "pedir pausa breve", "expresion asertiva posterior"]
-};
-console.log("Alternativas sanas:", estrategiasRegulacion.regulacionSana.length);`}
-            language="javascript"
-            title="regulacion_vs_supresion.js"
-            output="Alternativas sanas: 4"
+          <p>
+            <strong>Regular</strong> funciona al revés: intervienes antes de llegar al estallido combinando descarga física saludable (caminar a buen paso 10 minutos, alargar la exhalación, escribir una nota privada que no envías), reencuadre temprano y expresión asertiva cuando el roce todavía mide un 3 sobre 10 en lugar de esperar a que llegue a 10 sobre 10. Además, conviene cuidar la base biológica de tu <strong>ventana de tolerancia</strong>: dormir menos de seis horas, saltarte comidas o encadenar pantallas sin descanso estrecha drásticamente tu margen de calma y hace que pequeños contratiempos parezcan ofensas enormes.
+          </p>
+          <DialogueCompareCard
+            title="Supresión acumulada frente a expresión regulada a tiempo"
+            context="En casa o en la oficina llevas tres semanas asumiendo una tarea común que nadie más recoge y empieza a pesarte."
+            beforeLabel="Supresión pasivo-agresiva (hasta explotar)"
+            beforeText={`Semana 1–3: "No pasa nada, ya lo recojo yo..." (apretando dientes).\nSemana 4 (por un detalle mínimo): "¡Estoy harto de ser el criado de todos, aquí nadie mueve un dedo!"`}
+            afterLabel="Regulación temprana (cuando el roce es 3/10)"
+            afterText={`"Oye, esta semana noté que dejar la cocina sin recoger por la noche me agobia mucho al arrancar la mañana. ¿Podemos acordar 5 minutos entre todos justo después de cenar?"`}
+            whyItWorks="Hablar en frío cuando la molestia aún es pequeña permite tono amable y acuerdos fáciles, protegiendo el vínculo de estallidos desproporcionados."
+            accentColor="violet"
           />
-          <CodeBlock
-            code={`// Canalizacion segura tras episodio tenso
-const descargaSana = "Caminar a buen paso 10 min o escribir notas privadas sin filtro que NO envias";
-console.log(descargaSana);`}
-            language="javascript"
-            title="canalizacion_fisica_segura.js"
-          />
-          <MistakeCard
-            title="Confundir autocontrol maduro con acumular silencios pasivo-agresivos durante semanas"
-            language="bash"
-            wrongCode={`# Decir "no pasa nada" 12 veces seguidas y explotar por un vaso sin lavar al mes`}
-            errorText="La acumulación sin canalización explota de forma desproporcionada sobre temas menores."
-            fixedCode={`# Expresar molestias pequeñas cuando aun son manejables (nivel 3/10, no 10/10)`}
-            explanation="Abordar roces pequeños a tiempo evita rupturas grandes después."
+          <MythVsEvidenceCard
+            title="Confundir autocontrol maduro con acumular silencios durante semanas"
+            myth="Creer que 'aguantar sin decir nada' evita conflictos y demuestra templanza."
+            consequence="La acumulación silenciosa filtra hostilidad en gestos fríos, ironías o una explosión desproporcionada sobre un incidente menor."
+            evidence="Combina canalización física breve (pausa o paseo de 10 minutos) con conversación clara en frío antes de que se acumule rencor."
+            explanation="Abordar pequeños desacuerdos mientras siguen siendo manejables evita rupturas graves meses después."
+            source="James J. Gross — Emotion Regulation: Conceptual and Empirical Foundations"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Identifica una molestia pequeña que estés callando esta semana por evitar incomodidad y prepárate para expresarla con calma antes de que escale."
+              "Identifica una molestia pequeña que estés callando esta semana por evitar incomodidad momentánea.",
+              "Redacta una frase calmada de 2 líneas para expresarla antes de que escale, más una vía de descarga física para cuando notes tensión alta."
             ]}
-            solutionCode={`// Ejemplo: "Oye, cuando dejamos la cocina sin recoger me agobio por la mañana; ¿acordamos 5 min tras cenar?"`}
-            language="javascript"
-            solutionExplanation="Expresar en frío protege el vínculo mucho mejor que aguantar hasta estallar."
+            solutionText={`Molestia en nivel 3/10:\n"He visto que en las últimas reuniones empezamos 10 minutos tarde y luego cortamos mi bloque; me ayudaría reservar el orden inverso la semana que viene."\nDescarga física segura: caminar 10 minutos sin móvil tras una jornada densa.`}
+            solutionExplanation="Expresar en frío cuida la relación mucho mejor que aguantar en silencio hasta perder la paciencia."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-06" accentColor="violet" objective="Regular activación tempranamente sin caer en supresión crónica." />
 
@@ -552,52 +643,54 @@ console.log(descargaSana);`}
             <Compass className="w-8 h-8 text-violet-600 shrink-0" /> 7. Reevaluación cognitiva: separar el hecho objetivo de la historia automática
           </h2>
           <p>
-            <strong>Introducción:</strong> Rara vez sufrimos solo por el hecho aislado; sufrimos multiplicado por la historia automática que nuestro cerebro fabrica en milisegundos ("me vio serio → seguro me van a despedir"). La <strong>reevaluación cognitiva</strong> contrasta esa primera interpretación con tres explicaciones alternativas plausibles.
+            Rara vez sufrimos únicamente por el hecho aislado que ocurrió; sufrimos multiplicado por la película instantánea que nuestro cerebro proyecta en menos de un segundo ("no me saludó en el pasillo → está enfadado conmigo → seguro quiere sacarme del proyecto"). Ese mecanismo automático prioriza detectar amenazas, pero se equivoca con muchísima frecuencia en entornos sociales ambiguos.
           </p>
-          <CodeBlock
-            code={`// Tecnica de 3 explicaciones alternativas antes de creer tu primer susto
-function reevaluarHecho(hechoNeutro, primeraHistoriaNegativa) {
-  return {
-    hecho: hechoNeutro,
-    historiaAutomatica: primeraHistoriaNegativa,
-    alternativasPlausibles: [
-      "1. Tuvo un mal dia o problema personal que nada tiene que ver conmigo",
-      "2. Esta distraido pensando en otra reunion",
-      "3. Malinterpreto algo puntual y puedo aclararlo tranquilo"
-    ]
-  };
-}
-console.log(reevaluarHecho("No me saludo en el pasillo", "Esta enfadado conmigo").alternativasPlausibles.length);`}
-            language="javascript"
-            title="reevaluacion_3_alternativas.js"
-            output="3"
+          <p>
+            La <strong>reevaluación cognitiva</strong> —una de las estrategias de regulación con mayor respaldo científico— consiste en separar lo que grabaría una <strong>cámara de vídeo</strong> (el hecho neutro observable) de tu <strong>novela mental</strong> (la interpretación), y obligarte a generar al menos tres explicaciones alternativas igualmente plausibles antes de decidir cómo responder. Reevaluar no equivale a engañarte con optimismo ingenuo ni a negar problemas reales: significa impedir que una hipótesis no verificada secuestre tu ánimo durante todo el día antes de reunir pruebas.
+          </p>
+          <ProtocolCard
+            title="Protocolo de cámara de vídeo + 3 alternativas plausibles"
+            subtitle="Cómo desmontar una lectura catastrófica antes de actuar sobre ella"
+            duration="3 minutos"
+            intensity="Claridad mental"
+            accentColor="violet"
+            steps={[
+              {
+                label: "Anotar solo lo que grabaría una cámara de vídeo",
+                detail: "Elimina adjetivos e intenciones supuestas. Ejemplo: 'Respondió en dos palabras: Ok, gracias' (y no 'me respondió borde porque me desprecia').",
+                cue: "Si la cámara no puede ver o grabar la intención, es interpretación, no hecho."
+              },
+              {
+                label: "Escribir tu historia automática tal cual llegó",
+                detail: "Sacar a la luz el miedo ('piensa que mi informe es mediocre') te permite examinarlo con distancia en lugar de fusionarte con él."
+              },
+              {
+                label: "Generar 3 explicaciones alternativas neutrales",
+                detail: "1) Iba caminando hacia otra reunión y respondió desde el móvil. 2) Tiene un asunto personal pendiente hoy. 3) Le pareció suficiente y cerró el tema sin darle vueltas.",
+                cue: "Abrir tres hipótesis plausibles deshace al instante la falsa certeza de la peor opción."
+              },
+              {
+                label: "Elegir verificación amable o espera serena",
+                detail: "Si el asunto es importante, pregunta con tono neutro; si es menor, deja pasar 24 horas antes de sacar conclusiones."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Separar camara de video (hecho) vs novela mental (interpretacion)
-const camaraVsNovela = {
-  camara: "Respondio en dos palabras 'Ok, gracias'.",
-  novela: "Me odia y cree que mi trabajo es horrible."
-};
-console.log(camaraVsNovela.camara);`}
-            language="javascript"
-            title="camara_vs_novela_mental.js"
-          />
-          <MistakeCard
-            title="Tratar tus suposiciones rápidas ('seguro piensa que...') como hechos verificados"
-            language="bash"
-            wrongCode={`# Leer mente ajena y enfadarte todo el fin de semana por algo que nunca confirmaste`}
-            errorText="La lectura de pensamiento sin datos es una de las mayores fuentes de conflicto inventado."
-            fixedCode={`# Preguntar directamente con tono neutro o esperar contexto real antes de concluir`}
-            explanation="Hechos observados + verificación amable ahorran semanas de desgaste."
+          <MythVsEvidenceCard
+            title="Tratar tus suposiciones rápidas ('seguro piensa que...') como hechos probados"
+            myth="Practicar 'lectura de mente' ante un silencio o una respuesta breve y pasarte todo el fin de semana molesto sin haber preguntado nada."
+            consequence="La lectura de pensamiento sin pruebas es una de las mayores fuentes de conflictos inventados y distanciamiento innecesario."
+            evidence="Contrasta tu hipótesis con hechos observables y, si hace falta aclaración, pregunta directamente con tono neutro."
+            explanation="La flexibilidad cognitiva —sostener más de una explicación posible— es sinónimo de estabilidad emocional."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Toma una interpretación negativa que te inquiete hoy y oblígate a escribir al menos dos explicaciones neutrales igualmente posibles."
+              "Elige una interpretación negativa que te haya inquietado en los últimos tres días.",
+              "Escribe el hecho en formato 'cámara de vídeo' y obliga a tu mente a redactar dos explicaciones neutras igualmente plausibles."
             ]}
-            solutionCode={`// Abrir dos alternativas realistas deshace inmediatamente la certeza absoluta del sesgo negativo.`}
-            language="javascript"
-            solutionExplanation="Flexibilidad cognitiva equivale a estabilidad emocional."
+            solutionText={`• Hecho (cámara): "Ayer envié la propuesta a las 11:00 y todavía no hay respuesta."\n• Novela automática: "No les gustó nada y están buscando otro candidato."\n• Alternativas neutras: 1) Están cerrando presupuesto trimestral y no han abierto el correo. 2) Necesitan contrastar fechas con otra persona antes de responder.`}
+            solutionExplanation="En cuanto ves dos explicaciones razonables distintas a la catástrofe, la intensidad emocional baja varios puntos."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-07" accentColor="violet" objective="Cuestionar interpretaciones automáticas generando alternativas plausibles." />
 
@@ -606,55 +699,61 @@ console.log(camaraVsNovela.camara);`}
             <Heart className="w-8 h-8 text-violet-600 shrink-0" /> 8. Empatía cognitiva frente a compasión para evitar desgaste por contagio
           </h2>
           <p>
-            <strong>Introducción:</strong> Sentir exactamente la angustia ajena hasta quedarte paralizado no ayuda ni al otro ni a ti. En neurociencia afectiva (Tania Singer), la <strong>compasión</strong> activa circuitos de cuidado sostenible con menos fatiga que el contagio emocional puro.
+            Absorber la angustia ajena hasta quedarte paralizado no te convierte en mejor amigo, mejor familiar ni mejor profesional. Los estudios de neurociencia afectiva liderados por Tania Singer revelan que el <strong>contagio emocional puro</strong> activa circuitos asociados al dolor y al estrés, generando <strong>fatiga por empatía</strong> (irritabilidad, cinismo y deseo de aislarte).
+          </p>
+          <p>
+            La alternativa sostenible es cultivar <strong>compasión lúcida</strong>: combinas empatía cognitiva (comprender con claridad qué vive el otro) con calidez humana y un ancla firme en tu propio equilibrio. Dos personas ahogándose en el mismo oleaje no salvan a nadie; quien mantiene los pies firmes en tierra sí puede lanzar el salvavidas y sostener el apoyo durante meses sin quemarse.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
                   <th className="p-3.5">Capacidad</th>
-                  <th className="p-3.5">Qué Ocurre Internamente</th>
-                  <th className="p-3.5">Efecto Sostenido</th>
+                  <th className="p-3.5">Qué ocurre internamente</th>
+                  <th className="p-3.5">Efecto sostenido</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Contagio Emocional</td><td className="p-3.5">Absorbes su pánico o tristeza como propia</td><td className="p-3.5">Agotamiento rápido y bloqueo de ayuda</td></tr>
-                <tr><td className="p-3.5 font-bold">Empatía Cognitiva</td><td className="p-3.5">Comprendes sus motivos y mirada con claridad</td><td className="p-3.5">Comunicación precisa, aunque fría si va sola</td></tr>
-                <tr><td className="p-3.5 font-bold">Compasión Lúcida</td><td className="p-3.5">Calidez humana + estabilidad emocional propia</td><td className="p-3.5">Apoyo efectivo a largo plazo sin quemarte</td></tr>
+                <tr><td className="p-3.5 font-bold">Contagio emocional</td><td className="p-3.5">Absorbes su pánico o tristeza como propios</td><td className="p-3.5">Agotamiento rápido, bloqueo y cinismo defensivo</td></tr>
+                <tr><td className="p-3.5 font-bold">Empatía cognitiva</td><td className="p-3.5">Comprendes sus motivos y mirada con lucidez</td><td className="p-3.5">Comunicación precisa, aunque fría si va sola</td></tr>
+                <tr><td className="p-3.5 font-bold">Compasión lúcida</td><td className="p-3.5">Calidez humana + estabilidad emocional propia</td><td className="p-3.5">Apoyo efectivo a largo plazo sin quemarte</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Ancla mental al acompañar dolor ajeno sin hundirte
-const fraseCuidadoSano = "Comprendo cuanto duele esto para ti, y mantengo mis pies en el suelo para poder acompañarte bien.";
-console.log(fraseCuidadoSano);`}
-            language="javascript"
-            title="compasion_con_ancla_propia.js"
+          <EditorialTemplateCard
+            title="Ancla de compasión y ritual de cierre tras acompañar cargas pesadas"
+            category="Protección del cuidador / líder"
+            accentColor="violet"
+            template={`ANCLA MENTAL DURANTE LA CONVERSACIÓN:
+"Comprendo cuánto duele esto para ti, y mantengo mis pies firmes en el suelo para poder acompañarte con lucidez."
+
+SEÑALES TEMPRANAS DE FATIGA POR EMPATÍA (revisar los viernes):
+• Irritabilidad rápida ante problemas pequeños de otras personas.
+• Deseo constante de desconectar de todo el mundo al acabar la jornada.
+• Sensación de cinismo o endurecimiento afectivo inusual.
+
+RITUAL FÍSICO DE TRANSICIÓN AL TERMINAR TU TURNO O AYUDA (5–10 min):
+1. Anotar en papel el único pendiente real de mañana (sacarlo de la cabeza).
+2. Cambio físico claro: lavarse manos/cara con agua fresca, cambiar de ropa o caminar 10 minutos sin auriculares.
+3. Declarar cerrado tu papel de apoyo intenso hasta el día siguiente.`}
+            usageTip="El ritual físico envía una señal clara a tu sistema nervioso de que tu jornada de cuidado terminó y toca recargar energía."
           />
-          <CodeBlock
-            code={`// Senales tempranas de fatiga por empatia en cuidadores/equipos
-const senalesDesgaste = ["irritabilidad ante problemas menores de otros", "necesidad de aislarte tras trabajar", "cinismo creciente"];
-console.log(senalesDesgaste.length);`}
-            language="javascript"
-            title="detectar_fatiga_empatia.js"
-            output="3"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Creer que eres mejor amigo o mejor profesional cuanto más sufres personalmente con cada caso"
-            language="bash"
-            wrongCode={`# No dormir pensando en problemas ajenos que no puedes resolver hoy`}
-            errorText="Lleva al agotamiento emocional y reduce tu lucidez real cuando sí te necesitan."
-            fixedCode={`# Cuidado calido durante el encuentro + ritual claro de soltar carga al terminar tu turno`}
-            explanation="Dos personas ahogándose no ayudan a nadie; una firme en tierra sí lanza el salvavidas."
+            myth="Llevarte a la cama las crisis ajenas que no puedes resolver de noche y perder el sueño como 'prueba de que te importa'."
+            consequence="El desgaste acumulado nubla tu criterio y acaba provocando rechazo o agotamiento justo cuando más te necesitan."
+            evidence="Ofrece presencia cálida y atenta durante el encuentro, y aplica límites claros y rituales de desconexión al terminar."
+            explanation="Cuidar tu descanso no es egoísmo: es el requisito básico para seguir cuidando con calidad mañana."
+            source="Tania Singer & Olga Klimecki — Empathy and Compassion (Current Biology)"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Si cuidas o lideras personas, define un pequeño ritual de cierre diario (lavarte manos, cambiar ropa, caminar 10 min) para dejar las cargas laborales fuera de casa."
+              "Define hoy un ritual físico concreto de 5 a 10 minutos para cerrar tu jornada laboral o de cuidado y separar cargas ajenas de tu descanso personal."
             ]}
-            solutionCode={`// Ritual fisico de transicion marca al cerebro que termina el papel de apoyo intenso del dia.`}
-            language="javascript"
-            solutionExplanation="Descansar recarga tu capacidad real de cuidar mañana."
+            solutionText={`Ejemplo de ritual de cierre:\nAl cerrar el portátil a las 19:00, escribo 3 pendientes para mañana en una nota física, salgo a caminar 10 minutos alrededor de la manzana sin mirar mensajes y al volver me cambio de ropa antes de cenar.`}
+            solutionExplanation="Marcar un límite físico entre ayudar y descansar protege tu lucidez a largo plazo."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-08" accentColor="violet" objective="Distinguir contagio emocional desgastante de compasión serena y sostenible." />
 
@@ -663,38 +762,36 @@ console.log(senalesDesgaste.length);`}
             <Users className="w-8 h-8 text-violet-600 shrink-0" /> 9. Escucha empática real sin absorber ni intentar arreglar la vida ajena
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando alguien querido se desahoga, nos incomoda su tristeza y saltamos enseguida a dar cinco consejos rápidos ("lo que tienes que hacer es...") cuando en realidad solo necesitaba sentirse escuchado y preguntado: "¿quieres que busquemos ideas o solo desahogarte?".
+            Cuando alguien a quien queremos llega agotado o triste, su malestar nos genera incomodidad interna y activamos de inmediato el "modo solucionador": interrumpimos su relato para recetarle cinco consejos rápidos ("lo que tienes que hacer es...", "pues yo en tu lugar..."). Con frecuencia eso no alivia nada; al contrario, hace que la persona se sienta incomprendida y cierre la conversación.
           </p>
-          <CodeBlock
-            code={`// La pregunta mas liberadora al inicio de un desahogo
-const preguntaCalibracion = "¿Hoy te viene mejor solo desahogarte un rato o quieres que pensemos soluciones juntos?";
-console.log(preguntaCalibracion);`}
-            language="javascript"
-            title="pregunta_desahogo_vs_solucion.js"
+          <p>
+            La pregunta más liberadora al comenzar un desahogo es calibrar explícitamente qué necesita el otro hoy: <em>"¿Te viene mejor solo desahogarte un rato o quieres que pensemos opciones juntos?"</em>. Acompañar con reflejos empáticos breves, respetar su autonomía para decidir y evitar el papel de rescatador permanente construye vínculos adultos sanos sin dependencia ni resentimiento.
+          </p>
+          <DialogueCompareCard
+            title="Acompañar a alguien que se desahoga sin invadir ni rescatar"
+            context="Un amigo cercano te cuenta agotado que lleva tres semanas con incertidumbre sobre una reestructuración en su empresa."
+            beforeLabel="Modo 'arreglador' impaciente"
+            beforeText={`"Mira, no le des más vueltas, lo que tienes que hacer hoy mismo es actualizar tu currículum, hablar con tu jefe y dejar de preocuparte porque así no solucionas nada."`}
+            afterLabel="Reflejo empático + pregunta de calibración"
+            afterText={`"Suena agotador llevar tantas semanas con esa incertidumbre encima. Dime una cosa para ayudarte mejor hoy: ¿te viene mejor solo desahogarte un rato o quieres que pensemos opciones juntos?"`}
+            whyItWorks="Primero valida la carga real en una frase sobria; después pregunta qué clase de apoyo quiere, evitando consejos no pedidos y respetando su capacidad de decisión."
+            accentColor="violet"
           />
-          <CodeBlock
-            code={`// Reflejo empatico breve sin consejos prematuros
-const reflejoSimple = "Suena agotador llevar tantas semanas con esa incertidumbre encima.";
-console.log(reflejoSimple);`}
-            language="javascript"
-            title="reflejo_empatico_breve.js"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Asumir la responsabilidad de resolver todos los problemas emocionales de tus seres queridos"
-            language="bash"
-            wrongCode={`# Cambiar toda tu agenda para rescatar a un adulto de consecuencias cotidianas repetidas`}
-            errorText="Crea dependencia mutua y resentimiento silencioso."
-            fixedCode={`# Acompañar, escuchar con respeto y confiar en la capacidad de la otra persona para decidir`}
-            explanation="Apoyar es caminar al lado, no cargar a cuestas indefinidamente."
+            myth="Reorganizar toda tu agenda semana tras semana para rescatar a otro adulto de consecuencias cotidianas repetidas."
+            consequence="Alimenta una dependencia mutua insana y acaba generando resentimiento silencioso en quien siempre rescata."
+            evidence="Acompaña con presencia, escucha respetuosa y límites claros de tiempo, confiando en la capacidad del otro adulto para tomar sus decisiones."
+            explanation="Apoyar de verdad consiste en caminar al lado un tramo, no en cargar indefinidamente con la mochila ajena."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Usa la pregunta de calibración ('¿prefieres solo escucha o ideas?') la próxima vez que alguien cercano te cuente un problema."
+              "Usa la pregunta de calibración ('¿prefieres solo escucha o que busquemos ideas juntos?') la próxima vez que un familiar, pareja o compañero te cuente un problema."
             ]}
-            solutionCode={`// Evita frustraciones de ambos lados y hace mucho mas util el tiempo juntos.`}
-            language="javascript"
-            solutionExplanation="Acertar con lo que el otro pide hoy mejora todo vínculo."
+            solutionText={`Aplicación real:\nSi responde "solo necesito soltarlo un rato", escucha sin dar consejos y acompaña con reflejos breves ("entiendo que te frustre", "vaya semana dura"). Si pide ideas, explora dos opciones sin imponer ninguna.`}
+            solutionExplanation="Acertar con el tipo de apoyo que la otra persona necesita en ese momento transforma la calidad de tus relaciones."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-09" accentColor="violet" objective="Acompañar conversaciones difíciles preguntando qué clase de apoyo se busca." />
 
@@ -703,42 +800,36 @@ console.log(reflejoSimple);`}
             <Compass className="w-8 h-8 text-violet-600 shrink-0" /> 10. Comunicación No Violenta aplicada a desacuerdos cotidianos
           </h2>
           <p>
-            <strong>Introducción:</strong> La inteligencia emocional se vuelve tangible cuando hablas en medio de un desacuerdo. Unir granularidad emocional con peticiones claras evita acusaciones en "tú" y hace mucho más probable obtener colaboración voluntaria.
+            Toda la regulación interna que practicas a solas se pone a prueba en cuanto aparece un desacuerdo con otra persona. Cuando unes <strong>granularidad emocional</strong> con mensajes en primera persona ("Yo") y <strong>peticiones concretas</strong> (CNV), dejas de responsabilizar al otro de tu estado interno y conviertes quejas abstractas en propuestas fáciles de acordar.
           </p>
-          <CodeBlock
-            code={`function fraseCnvEmocional(hecho, emocionPrecisa, necesidad, peticion) {
-  return \`Cuando \${hecho}, me siento \${emocionPrecisa} porque valoro \${necesidad}. ¿Estarias dispuesto a \${peticion}?\`;
-}
-console.log(fraseCnvEmocional("se cancela la reunion 5 min antes", "frustrado", "aprovechar bien la mañana", "avisar la vispera si no esta confirmada"));`}
-            language="javascript"
-            title="cnv_con_granularidad.js"
+          <p>
+            Observa la diferencia entre decir "tú me pones nervioso con tus prisas y no me apoyas nada" y decir "cuando cambiamos el orden de prioridades tres veces seguidas me saturo porque necesito claridad para terminar bien; ¿podemos cerrar la lista a las 09:30?". La primera frase empuja a discutir quién tiene la culpa; la segunda invita a pactar una conducta verificable. Este cambio de lenguaje también te devuelve agencia personal: dejas de esperar a que el entorno cambie por arte de magia y pasas a proponer condiciones concretas que cualquiera puede evaluar con serenidad.
+          </p>
+          <DialogueCompareCard
+            title="Pasar de acusación en 'Tú' a responsabilidad emocional en 'Yo'"
+            context="Un compañero cancela reuniones cinco minutos antes por segunda vez esta semana."
+            beforeLabel="Acusación global + queja vaga"
+            beforeText={`"Tú me pones de los nervios y no respetas mi trabajo. Tienes que ser más considerado y apoyarme más."`}
+            afterLabel="CNV con granularidad y petición verificable"
+            afterText={`"Cuando se cancela la reunión cinco minutos antes, me siento frustrado porque valoro aprovechar bien el bloque de la mañana. ¿Estarías dispuesto a avisarme la víspera antes de las 18:00 si ves que no está confirmada?"`}
+            whyItWorks="Sustituye 'ser más considerado' (concepto vago que cada persona define distinto) por un comportamiento observable y verificable que ambos pueden acordar."
+            accentColor="violet"
           />
-          <CodeBlock
-            code={`// Cambio rapido de acusacion 'Tu' a vivencia 'Yo'
-const cambioPronombre = {
-  ataque: "Tu me pones nervioso con tus prisas",
-  responsable: "Cuando cambiamos de orden tres veces seguidas me saturo y prefiero pausar 5 min"
-};
-console.log(cambioPronombre.responsable);`}
-            language="javascript"
-            title="mensajes_en_yo.js"
-          />
-          <MistakeCard
-            title="Hacer peticiones vagas como 'quiero que me respetes más' sin aterrizar conductas concretas"
-            language="bash"
-            wrongCode={`# "Tienes que apoyarme mas y ser mas considerado"`}
-            errorText="Cada persona define 'apoyo' distinto y nada cambia a la semana siguiente."
-            fixedCode={`# "¿Podemos turnarnos para llevar al niño martes y jueves?"`}
-            explanation="Peticiones observables permiten acuerdos verificables."
+          <MythVsEvidenceCard
+            title="Hacer peticiones vagas como 'quiero que me respetes más' sin aterrizar conductas"
+            myth={`"Necesito que te impliques más y me apoyes en casa."`}
+            consequence="Cada persona interpreta 'implicarse' de manera diferente y a los diez días el problema sigue intacto con más frustración."
+            evidence={`Formula una petición concreta y observable: "¿Podemos turnarnos para llevar al niño martes y jueves, y revisar compras el sábado por la mañana?"`}
+            explanation="Solo las conductas específicas pueden convertirse en acuerdos reales cuyo cumplimiento ambos comprueban sin peleas."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Traduce una queja abstracta ('no me valoran', 'no colaboras') en una única petición concreta medible."
+              "Toma una queja abstracta que hayas repetido alguna vez ('no me valoran', 'no colaboras', 'no me escuchan') y tradúcela en una única petición observable."
             ]}
-            solutionCode={`// Ejemplo: "Agradecería que antes de enviar cambios al cliente me incluyeras en copia para revisarlo juntos."`}
-            language="javascript"
-            solutionExplanation="La precisión convierte quejas en acuerdos."
+            solutionText={`Queja vaga: "Nunca cuentas conmigo antes de cambiar las cosas."\nPetición concreta: "Cuando haya cambios en el alcance del cliente, agradecería que me incluyeras en copia antes de enviar el correo para revisarlo 10 minutos juntos."`}
+            solutionExplanation="La precisión convierte el malestar repetido en un acuerdo práctico."
           />
 
           <QuickCheckQuiz
@@ -760,34 +851,50 @@ console.log(cambioPronombre.responsable);`}
             <ShieldCheck className="w-8 h-8 text-violet-600 shrink-0" /> 11. Límites emocionales sanos: decir no sin culpabilidad ni hostilidad
           </h2>
           <p>
-            <strong>Introducción:</strong> Un límite emocional no pretende controlar cómo reacciona el otro, sino definir qué estás dispuesto a hacer o tolerar tú. Aceptar que la otra persona pueda molestarse brevemente cuando fijas un límite sano es parte esencial de la madurez afectiva.
+            Mucha gente confunde un límite emocional con un intento de controlar la conducta del otro ("tienes que dejar de hablar así"). Un <strong>límite emocional sano</strong> no exige cambiar a la otra persona; define con claridad qué vas a hacer tú para cuidar tu bienestar cuando ocurre determinada situación.
           </p>
-          <CodeBlock
-            code={`// Diferencia entre amenaza hacia otro vs limite propio claro
-const limitePropio = {
-  amenazaControl: "Deja de gritarme o eres una mala persona",
-  limiteSano: "Quiero hablar contigo, pero si el tono sube prefiero pausar y retomar en una hora"
-};
-console.log(limitePropio.limiteSano);`}
-            language="javascript"
-            title="limite_propias_acciones.js"
+          <p>
+            El paso más difícil al fijar límites no suele ser pronunciar la frase, sino <strong>tolerar la incomodidad ajena</strong> que aparece justo después. Si retiras un límite razonable cada vez que alguien frunce el ceño o se molesta, enseñas sin querer que basta mostrarse disgustado para anular tus necesidades. Sostener un límite con tono cordial permite que el otro adulto gestione su propia decepción mientras tu relación gana honestidad a largo plazo.
+          </p>
+          <DialogueCompareCard
+            title="Amenaza de control frente a límite propio claro"
+            context="Una discusión en casa o en el trabajo empieza a subir de volumen y pierdes la serenidad."
+            beforeLabel="Intento de control / etiqueta moral"
+            beforeText={`"¡Deja de gritarme ahora mismo! Eres una persona imposible y contigo nunca se puede hablar como gente normal."`}
+            afterLabel="Límite propio firme y sereno"
+            afterText={`"Quiero resolver esto contigo, pero no voy a seguir la conversación si sube el volumen. Voy a hacer una pausa de 30 minutos y retomamos cuando ambos estemos más tranquilos."`}
+            whyItWorks="No pretende mandar sobre el comportamiento del otro ni insultarle; declara con calma una acción propia que sí depende al 100 % de ti."
+            accentColor="violet"
           />
-          <MistakeCard
+          <EditorialTemplateCard
+            title="Tres límites emocionales cotidianos listos para usar"
+            category="Límites sanos"
+            accentColor="violet"
+            template={`1. LÍMITE DE HORARIO Y DESCONEXIÓN:
+"A partir de las 20:00 dejo silenciadas las notificaciones laborales hasta las 08:30 de mañana; te leo a primera hora."
+
+2. LÍMITE DE TIEMPO EN UN DESAHOGO:
+"Me importa mucho lo que me estás contando; ahora mismo solo tengo 10 minutos antes de una cita. ¿Lo retomamos con calma hoy a las 19:00?"
+
+3. LÍMITE ANTE FAVOR REPETIDO SIN MARGEN:
+"Agradezco la confianza, pero este domingo necesito descansar y no podré encargarme; puedo ayudarte el lunes a organizarlo."`}
+            usageTip="Si te surge culpa automática tras decir no con justicia, recuérdate: incomodar brevemente a alguien no equivale a hacerle daño."
+          />
+          <MythVsEvidenceCard
             title="Retirar un límite justo apenas ves que la otra persona se disgusta"
-            language="bash"
-            wrongCode={`# "Bueno vale, lo hago yo el domingo aunque este agotado, no te enfades"`}
-            errorText="Enseña que basta incomodidad ajena para anular tus necesidades legítimas."
-            fixedCode={`# Sostener el limite con tono amable permitiendo que el otro gestione su decepcion`}
-            explanation="Es sano tolerar la breve incomodidad ajena cuando dices no con justicia."
+            myth={`"Bueno, vale, no te enfades, lo hago yo el domingo aunque esté agotado."`}
+            consequence="Refuerza la dinámica de presión emocional y erosiona tu autoestima y tu descanso."
+            evidence="Sostén el límite con amabilidad firme, reconociendo que entiendes su decepción sin revocar tu decisión."
+            explanation="Los límites consistentes educan a tu entorno con claridad sobre cómo relacionarse contigo de forma sana."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Identifica un límite personal pequeño (horario de desconexión, conversaciones personales, favores repetidos) que quieras sostener firme esta semana."
+              "Elige un límite pequeño y concreto (horario de mensajes, tono en discusiones o favores repetidos) que quieras mantener firme durante los próximos 7 días."
             ]}
-            solutionCode={`// "A partir de las 20:00 dejo notificaciones laborales silenciadas hasta mañana a las 08:30."`}
-            language="javascript"
-            solutionExplanation="Los límites consistentes educan a tu entorno sobre cómo relacionarse contigo."
+            solutionText={`Compromiso de la semana:\n"Desde hoy lunes silenciaré los grupos de trabajo entre las 20:00 y las 08:30 y avisaré de manera neutra: 'Te contesto mañana a primera hora'."`}
+            solutionExplanation="Empezar con un límite pequeño y sostenerlo con constancia entrena tu tolerancia a la incomodidad pasajera."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-11" accentColor="violet" objective="Sostener límites propios claros sin chantaje ni necesidad de agradar siempre." />
 
@@ -796,53 +903,70 @@ console.log(limitePropio.limiteSano);`}
             <Activity className="w-8 h-8 text-violet-600 shrink-0" /> 12. Manejo maduro de críticas, errores públicos y sensación de vergüenza
           </h2>
           <p>
-            <strong>Introducción:</strong> La investigación de Brené Brown separa dos emociones vecinas con efectos opuestos: la <strong>culpa</strong> dice &quot;cometí un error concreto&quot; (motiva reparar); la <strong>vergüenza</strong> dice &quot;soy un fraude completo&quot; (paraliza y empuja a esconder errores o atacar a la defensiva).
+            Cuando cometes un fallo visible o recibes una corrección delante de otras personas, la forma en que te hablas por dentro define si reparas rápido o te bloqueas. La investigadora Brené Brown documentó una distinción decisiva: la <strong>culpa</strong> se enfoca en la conducta ("cometí un error en este envío") y empuja a reparar; la <strong>vergüenza</strong> ataca toda tu identidad ("soy un fraude y un incapaz") y empuja a esconder el fallo, huir o atacar con excusas.
+          </p>
+          <p>
+            Separar tu valía personal de la calidad de un borrador o de una decisión puntual te vuelve mucho más sólido profesionalmente. Asumir un error con serenidad, agradecer el dato verificable y anunciar cómo vas a corregirlo genera más confianza que fingir infalibilidad o culpar al resto del equipo.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
-                  <th className="p-3.5">Emoción tras Fallo</th>
-                  <th className="p-3.5">Frase Interna Típica</th>
-                  <th className="p-3.5">Conducta Resultante</th>
+                  <th className="p-3.5">Emoción tras fallo</th>
+                  <th className="p-3.5">Frase interna típica</th>
+                  <th className="p-3.5">Conducta resultante</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Culpa Reparadora</td><td className="p-3.5">"Cometí un error en este envío"</td><td className="p-3.5">Disculpa clara y corrección rápida</td></tr>
-                <tr><td className="p-3.5 font-bold">Vergüenza Paralizante</td><td className="p-3.5">"Soy un fracaso total"</td><td className="p-3.5">Esconder el error, huir o atacar</td></tr>
-                <tr><td className="p-3.5 font-bold">Autocompasión Lúcida</td><td className="p-3.5">"Fallar es humano; qué ajusto mañana"</td><td className="p-3.5">Responsabilidad serena y aprendizaje</td></tr>
+                <tr><td className="p-3.5 font-bold">Culpa reparadora</td><td className="p-3.5">&quot;Cometí un error en este envío&quot;</td><td className="p-3.5">Disculpa sobria y corrección rápida</td></tr>
+                <tr><td className="p-3.5 font-bold">Vergüenza paralizante</td><td className="p-3.5">&quot;Soy un fracaso total&quot;</td><td className="p-3.5">Esconder el error, desaparecer o atacar a la defensiva</td></tr>
+                <tr><td className="p-3.5 font-bold">Autocompasión lúcida</td><td className="p-3.5">&quot;Fallar es humano; qué ajusto mañana&quot;</td><td className="p-3.5">Responsabilidad serena y aprendizaje duradero</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Pasar de verguenza paralizante a aprendizaje concreto
-function procesarError(pensamientoVerguenza, hechoEspecifico) {
-  return {
-    frenarEtiquetaGlobal: "Un fallo puntual no anula toda mi valia profesional",
-    hechoCorregible: hechoEspecifico,
-    siguientePaso: "Reparar impacto y documentar mejora"
-  };
-}
-console.log(procesarError("soy un desastre", "envie tabla sin actualizar fecha"));`}
-            language="javascript"
-            title="culpa_reparadora_vs_verguenza.js"
+          <ProtocolCard
+            title="Protocolo de 4 pasos para procesar una crítica o error público"
+            subtitle="Cómo convertir un tropiezo incómodo en reparación rápida sin hundirte en vergüenza"
+            duration="2 minutos"
+            intensity="Resiliencia"
+            accentColor="violet"
+            steps={[
+              {
+                label: "Ganar un respiro antes de justificarte",
+                detail: "Frena el reflejo de defenderte al instante diciendo: 'Gracias por señalarlo, déjame revisarlo bien ahora mismo'.",
+                cue: "Ese margen de 2 minutos desactiva la respuesta defensiva automática."
+              },
+              {
+                label: "Separar el dato útil del tono del mensajero",
+                detail: "Pregúntate: ¿qué porcentaje de esta observación es un hecho verificable y corregible? Quédate con la parte útil aunque el mensajero haya sido torpe."
+              },
+              {
+                label: "Sustituir etiqueta global por hecho específico",
+                detail: "Cambia 'soy un desastre' por 'envié la tabla sin actualizar la fecha de la columna final'. Un fallo puntual no borra tu trayectoria."
+              },
+              {
+                label: "Reparar impacto y documentar la mejora",
+                detail: "Comunica la corrección con fecha exacta ('lo actualizo hoy antes de las 15:00') y añade un breve chequeo para que no se repita."
+              }
+            ]}
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Atacar con excusas o desaparecer cuando alguien señala un fallo real tuyo"
-            language="bash"
-            wrongCode={`# "Es que tu tampoco me avisaste y ademas nadie usa ese documento"`}
-            errorText="Destruye confianza mucho más que el error técnico original."
-            fixedCode={`# "Tienes razon en ese dato, se me paso revisarlo. Lo corrijo hoy antes de las 15:00"`}
-            explanation="Asumir errores con serenidad proyecta seguridad adulta real."
+            myth={`"Es que tú tampoco me avisaste a tiempo y además nadie lee ese anexo."`}
+            consequence="La actitud evasiva destruye mucha más confianza que el fallo técnico inicial."
+            evidence={`"Tienes razón en ese dato, se me pasó revisarlo. Lo corrijo hoy antes de las 15:00 y te envío la versión actualizada."`}
+            explanation="Reconocer un error sin dramatismo ni excusas proyecta una seguridad adulta que casi todo el mundo respeta."
+            source="Brené Brown — Shame Resilience Theory"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Si recibes una corrección esta semana, espera un respiro antes de justificarte y di primero 'Gracias por señalarlo, déjame revisarlo bien'."
+              "Recuerda una crítica reciente que te dolió o te puso a la defensiva.",
+              "Separa en dos líneas: 1) qué hecho concreto modificable contenía y 2) qué frase de reparación serena usarías hoy."
             ]}
-            solutionCode={`// Ganar unos minutos evita respuestas defensivas precipitadas y abre espacio para extraer cualquier dato valioso.`}
-            language="javascript"
-            solutionExplanation="Separar identidad personal de calidad de un borrador te vuelve imparable."
+            solutionText={`• Hecho concreto: faltaba contrastar dos cifras antes de la reunión.\n• Respuesta serena: "Gracias por detectarlo; hoy antes de las 16:00 reviso la fuente y subo la versión corregida con el origen de los datos."`}
+            solutionExplanation="Separar tu identidad del error convierte cada corrección en mejora rápida en lugar de herida prolongada."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-12" accentColor="violet" objective="Transformar críticas y fallos en reparación práctica sin hundirse en vergüenza." />
 
@@ -851,37 +975,53 @@ console.log(procesarError("soy un desastre", "envie tabla sin actualizar fecha")
             <Users className="w-8 h-8 text-violet-600 shrink-0" /> 13. Inteligencia emocional en equipos de trabajo y liderazgo cotidiano
           </h2>
           <p>
-            <strong>Introducción:</strong> Los estados de ánimo en oficinas y chats se contagian rápido de arriba abajo. Un responsable que mantiene calma transparente ante incidentes, reconoce méritos específicos y admite sus propios fallos genera equipos mucho más resilientes que un jefe autoritario imprevisible.
+            Los estados emocionales en oficinas, proyectos y grupos de chat se contagian por <strong>co-regulación</strong>, especialmente desde quienes coordinan o lideran. Cuando un responsable reacciona con pánico a cada imprevisto o marca todo como urgente, el equipo entra en alerta crónica, esconde los fallos por miedo y pierde capacidad para distinguir un problema menor de una crisis verdadera.
           </p>
-          <CodeBlock
-            code={`// Cuatro conductas de liderazgo emocionalmente maduro
-const liderazgoEstable = [
-  "Separar crisis tecnica de busqueda de culpables (post-mortem sin culpa)",
-  "Agradecer esfuerzos concretos en publico y corregir en privado",
-  "Cuidar carga laboral antes de pedir horas extraordinarias",
-  "Modelar serenidad bajo presion en lugar de contagiar panico"
-];
-console.log(liderazgoEstable.length);`}
-            language="javascript"
-            title="liderazgo_estabilidad_equipo.js"
-            output="4"
+          <p>
+            Un liderazgo emocionalmente estable —tengas o no personas a tu cargo— se nota en cuatro conductas observables: separar el análisis de incidentes de la caza de culpables (<em>post-mortem</em> sin culpa), agradecer logros específicos en público y corregir en privado, calibrar la gravedad real de las peticiones y legitimar que cualquier miembro señale riesgos a tiempo sin ser ridiculizado.
+          </p>
+          <ProtocolCard
+            title="Cuatro hábitos de estabilidad emocional en equipos de trabajo"
+            subtitle="Prácticas concretas que reducen el estrés contagioso y aceleran la resolución de incidencias"
+            duration="Rutina de equipo"
+            intensity="Co-regulación"
+            accentColor="violet"
+            steps={[
+              {
+                label: "Calibrar la urgencia real antes de escribir al grupo",
+                detail: "Evita mayúsculas y mensajes alarmistas ('¡TODO MAL YA!') para ajustes menores; indica impacto real y hora exacta de resolución.",
+                cue: "Ejemplo: 'Necesitamos corregir este precio en portada antes del viernes a las 12:00'."
+              },
+              {
+                label: "Aplicar análisis sin culpa tras un incidente",
+                detail: "En lugar de preguntar '¿quién metió la pata?', enfoca el equipo en '¿qué fallo de proceso lo permitió y qué salvaguarda añadimos?'.",
+                cue: "Los equipos sin miedo reportan errores en 10 minutos; los temerosos los ocultan 10 días."
+              },
+              {
+                label: "Reconocer conductas específicas en público y corregir en privado",
+                detail: "Detalla qué acción concreta ayudó al proyecto para que el equipo vea qué estándares se valoran de verdad."
+              },
+              {
+                label: "Preguntar proactivamente por riesgos y carga real",
+                detail: "Antes de cerrar un plan, pregunta: '¿Qué parte podría atascarnos que aún no hemos visto y cómo vamos de capacidad real?'"
+              }
+            ]}
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Transmitir tus prisas o ansiedad personal al equipo con mensajes alarmistas constantes"
-            language="bash"
-            wrongCode={`# "¡URGENTE TODO MAL REVISAD YA!" por un ajuste menor de diseño`}
-            errorText="Cuando todo es emergencia, el equipo vive en alarma falsa y pierde criterio para distinguir emergencias reales."
-            fixedCode={`# Calibrar gravedad real: "Necesitamos corregir este titulo antes del viernes 12:00"`}
-            explanation="La calma contagiosa permite al equipo pensar mejor y resolver más rápido."
+            myth={`Escribir "¡¡URGENTE REVISAD TODO YA!!" en el canal general por un ajuste estético secundario.`}
+            consequence="Cuando todo se trata como emergencia máxima, el equipo se agota y deja de reaccionar con agilidad cuando llega un fallo crítico real."
+            evidence="Calibra serenamente gravedad, impacto y plazo exacto, modelando calma operativa bajo presión."
+            explanation="La calma bien comunicada es igual de contagiosa que el pánico, pero permite a todo el grupo pensar con claridad."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "En tu próximo proyecto en grupo, modela reconocimiento público explícito y pregunta proactivamente dónde ven riesgos tus compañeros."
+              "En tu próxima reunión de proyecto, modela dos conductas de co-regulación: un reconocimiento específico y una pregunta abierta sobre riesgos ('¿qué podría fallar que aún no vimos?')."
             ]}
-            solutionCode={`// Preguntar "¿que podria salir mal aqui que aun no vimos?" legitima hablar claro sin miedo.`}
-            language="javascript"
-            solutionExplanation="Los equipos seguros detectan fallos semanas antes."
+            solutionText={`Frase práctica en reunión:\n"Quiero destacar lo bien que dejó Ana el resumen de pruebas ayer; nos ahorró una hora. Antes de cerrar el plan del viernes, ¿dónde ve cada uno el mayor riesgo o cuello de botella?"`}
+            solutionExplanation="Invitar explícitamente a señalar riesgos convierte la cautela en colaboración útil."
           />
           <ChapterCompleteButton guideSlug="inteligencia-emocional" chapterId="iem-13" accentColor="violet" objective="Contribuir a climas laborales claros, estables y orientados a soluciones." />
 
@@ -890,35 +1030,38 @@ console.log(liderazgoEstable.length);`}
             <Heart className="w-8 h-8 text-violet-600 shrink-0" /> 14. Autocompasión práctica frente a autocrítica destructiva
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchos temen ser amables consigo mismos pensando que se volverán vagos. Sin embargo, el trabajo de Kristin Neff demuestra que la <strong>autocompasión</strong> (amabilidad ante el tropiezo + recordar que fallar es común + conciencia equilibrada) reduce ansiedad y aumenta la perseverancia tras un fracaso.
+            Una de las creencias más arraigadas y erróneas sobre el rendimiento personal es pensar que insultarte por dentro te vuelve más exigente y disciplinado. Las investigaciones de la psicóloga Kristin Neff demuestran lo contrario: la <strong>autocrítica cruel</strong> activa los mismos circuitos de amenaza que un ataque externo, eleva el cortisol y alimenta la procrastinación por miedo a volver a equivocarte.
           </p>
-          <CodeBlock
-            code={`// Tres pasos de autocompasion practica ante un tropiezo (sin victimismo)
-const tresPasosNeff = {
-  1_atencionEquilibrada: "Esto duele y me frustra ahora mismo",
-  2_humanidadComun: "Equivocarse en esto es parte normal de aprender, no soy el unico",
-  3_amabilidadPractica: "¿Que consejo honesto y alentador le daria a un amigo en este exacto caso?"
-};
-console.log(tresPasosNeff["3_amabilidadPractica"]);`}
-            language="javascript"
-            title="autocompasion_3_pasos.js"
+          <p>
+            La <strong>autocompasión práctica</strong> no tiene nada que ver con excusarte ni bajar tus estándares. Combina tres pasos objetivos: <strong>atención equilibrada</strong> (reconocer que el tropiezo duele sin exagerarlo), <strong>humanidad común</strong> (recordar que cometer errores forma parte normal del aprendizaje humano, no es una maldición exclusiva tuya) y <strong>amabilidad firme</strong> (hablarte con la misma lucidez respetuosa que ofrecerías a un buen amigo en ese mismo caso).
+          </p>
+          <DialogueCompareCard
+            title="Autocrítica destructiva vs. Autocompasión práctica (3 pasos de Neff)"
+            context="Te olvidaste de adjuntar un documento clave en un envío importante y te tocó rectificar horas después."
+            beforeLabel="Autocrítica hostil (bloquea y desgasta)"
+            beforeText={`"Siempre lo arruinas todo, eres un despistado sin remedio. Seguro piensan que no sirves para este puesto."`}
+            afterLabel="Autocompasión firme (responsabilidad sin insultos)"
+            afterText={`"Qué fastidio haber olvidado el adjunto, me incomoda mucho ahora mismo (Atención). A cualquiera con este ritmo se le escapa un archivo alguna vez (Humanidad común). Ya envié la corrección; voy a añadir una revisión de 10 segundos antes de enviar y cierro bien el día (Amabilidad práctica)."`}
+            whyItWorks="Asume al 100 % la responsabilidad del fallo y crea una mejora concreta, pero elimina el maltrato verbal que solo paraliza y consume energía."
+            accentColor="violet"
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Hablar contigo mismo con insultos que jamás permitirías dirigir a un amigo"
-            language="bash"
-            wrongCode={`# "Siempre lo arruinas todo, no sirves para nada"`}
-            errorText="Activa respuesta de amenaza interna, eleva cortisol y empuja a evitar retos futuros."
-            fixedCode={`# "La regue en este paso; me fastidia, voy a corregirlo y descansar bien hoy"`}
-            explanation="Firmeza con los hechos y trato digno contigo mismo."
+            myth="Creer que si no te castigas duramente tras un error te volverás conformista o descuidado."
+            consequence="La hostilidad interna dispara evitación, ansiedad anticipatoria y abandono temprano ante retos exigentes."
+            evidence="Aplica el 'experimento del amigo': háblate con honestidad sobre los hechos y con el mismo trato digno que darías a alguien que aprecias."
+            explanation="Firmeza con los hechos y respeto contigo mismo generan mucha más perseverancia real que el látigo interno."
+            source="Kristin Neff — Self-Compassion: The Proven Power of Being Kind to Yourself"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Aplica el experimento del amigo: ante un error reciente tuyo, escribe en 3 líneas qué le dirías exactamente a un buen amigo si te contara ese mismo tropiezo."
+              "Piensa en un tropiezo reciente por el que te sigues reprochando.",
+              "Escribe en 3 líneas exactamente qué le dirías a un buen amigo si te contara ese mismo fallo, y léetelo en segunda persona."
             ]}
-            solutionCode={`// Descubriras de golpe la brecha absurda entre la dureza contigo y la sabiduria serena con otros.`}
-            language="javascript"
-            solutionExplanation="Aplica ese mismo tono firme y respetuoso hacia ti."
+            solutionText={`Respuesta del experimento del amigo:\n"Es normal que te dé rabia haber fallado en esa entrevista porque te importaba mucho. No borra todo lo que sabes hacer; descansa hoy, apunta las dos preguntas que te costaron y úsalas para llegar más suelto a la siguiente."`}
+            solutionExplanation="Ver por escrito la brecha entre tu crueldad interna y tu sabiduría con otros transforma tu diálogo interior en minutos."
           />
 
           <QuickCheckQuiz
@@ -940,37 +1083,58 @@ console.log(tresPasosNeff["3_amabilidadPractica"]);`}
             <ArrowRight className="w-8 h-8 text-violet-600 shrink-0" /> 15. Plan de entrenamiento emocional en 4 semanas aplicables a tu rutina
           </h2>
           <p>
-            <strong>Introducción:</strong> Igual que un idioma, la madurez emocional se integra practicando un pequeño ajuste cada semana en situaciones reales del hogar y el trabajo.
+            Igual que aprender un idioma o mejorar tu condición física, la inteligencia emocional no cambia subrayando libros en silencio, sino ensayando pequeños ajustes en situaciones reales de baja y media tensión. Cuando entrenas primero la pausa y la granularidad en roces cotidianos, esas herramientas responden automáticamente el día en que surge un conflicto serio.
           </p>
-          <CodeBlock
-            code={`// Rutina semanal progresiva de 4 semanas
-const plan4Semanas = {
-  semana1: "Registro de granularidad: nombrar 2 emociones exactas al final de la tarde",
-  semana2: "Pausa de 90s antes de responder mensajes tensos + exhalacion lenta",
-  semana3: "Reevaluar 1 interpretacion negativa diaria + aplicar pregunta desahogo/solucion",
-  semana4: "Practicar 1 limite sano sin excusas y 1 ajuste compasivo ante un fallo propio"
-};
-console.log("Semanas planificadas:", Object.keys(plan4Semanas).length);`}
-            language="javascript"
-            title="plan_entrenamiento_4_semanas.js"
-            output="Semanas planificadas: 4"
+          <p>
+            Este programa de cuatro semanas sigue la secuencia natural de los pilares: primero claridad interna y vocabulario preciso, después regulación física, a continuación reevaluación y escucha calibrada, y por último límites firmes y autocompasión. Dedica cinco minutos cada domingo a marcar tu avance y observa qué situación concreta resolviste con mayor serenidad que el mes anterior; esa evidencia cotidiana es el mejor combustible para mantener el hábito todo el año.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="inteligencia-emocional-plan-4-semanas"
+            title="Programa de entrenamiento emocional en 4 semanas"
+            subtitle="Marca cada bloque semanal tras practicarlo en situaciones reales de tu hogar y trabajo"
+            accentColor="violet"
+            items={[
+              {
+                id: "ie-sem1-granularidad",
+                label: "Semana 1 — Registro diario de granularidad emocional",
+                detail: "Al final de cada tarde anota 2 emociones precisas vividas ese día (sin usar 'bien/mal/estresado') y qué señal te dio cada una.",
+                tag: "Semana 1"
+              },
+              {
+                id: "ie-sem2-pausa90",
+                label: "Semana 2 — Pausa de 90 segundos + borrador en frío",
+                detail: "Ante cualquier mensaje o comentario tenso, haz 4 exhalaciones largas y aplaza respuestas escritas calientes al menos 2 horas.",
+                tag: "Semana 2"
+              },
+              {
+                id: "ie-sem3-reevaluacion-escucha",
+                label: "Semana 3 — Reevaluación cognitiva y escucha calibrada",
+                detail: "Aplica 'cámara vs. novela' con 2 alternativas neutras al día y usa la pregunta '¿desahogo o ideas?' con alguien cercano.",
+                tag: "Semana 3"
+              },
+              {
+                id: "ie-sem4-limites-autocompasion",
+                label: "Semana 4 — Un límite sano sin excusas y autocompasión tras fallo",
+                detail: "Sostén un límite de horario o disponibilidad con amabilidad y aplica los 3 pasos de Neff ante tu siguiente tropiezo.",
+                tag: "Semana 4"
+              }
+            ]}
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Pensar que leer psicología sustituye a ensayar pausas y límites en vivo"
-            language="bash"
-            wrongCode={`# Acumular 10 libros subrayados sin aplicar la pausa cuando discutes hoy`}
-            errorText="El conocimiento intelectual no cambia hábitos emocionales si no ensayas en frío y en pequeñas tensiones reales."
-            fixedCode={`# Elegir 1 micro-reto de esta semana y revisarlo el domingo en 5 minutos`}
-            explanation="Pequeños ensayos reales cambian tu patrón mucho más que leer teoría."
+            myth="Acumular diez libros subrayados sobre gestión emocional sin aplicar la pausa de 90 segundos en tu siguiente discusión."
+            consequence="El conocimiento intelectual no altera reacciones automáticas si no se ensaya en frío y en pequeñas tensiones reales."
+            evidence="Elige un único micro-reto semanal y revisa durante 5 minutos cada domingo qué situación manejaste mejor."
+            explanation="La repetición en situaciones reales es lo que convierte una idea buena en un hábito emocional estable."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Arranca hoy con Semana 1 anotando al acabar el día dos emociones precisas vividas hoy y qué señal te dio cada una."
+              "Arranca hoy mismo con la Semana 1 anotando al acabar el día dos emociones precisas que hayas experimentado y la necesidad o señal que trajeron."
             ]}
-            solutionCode={`// Ejemplo: "11:00 frustrado por cambio de agenda -> pedir aviso previo. 19:00 sereno tras caminar".`}
-            language="javascript"
-            solutionExplanation="En un mes notarás mucha mayor claridad y calma antes de reaccionar."
+            solutionText={`Ejemplo de inicio hoy:\n• 11:15 — Frustrado por cambio de última hora en la agenda → señal de acordar aviso previo.\n• 19:30 — Aliviado y sereno tras caminar 20 minutos sin pantalla → confirmar valor de la pausa física diaria.`}
+            solutionExplanation="En cuatro semanas de práctica ligera notarás mucho mayor espacio entre el estímulo y tu respuesta."
           />
 
           <QuickCheckQuiz
@@ -992,119 +1156,134 @@ console.log("Semanas planificadas:", Object.keys(plan4Semanas).length);`}
             <Wrench className="w-8 h-8 text-violet-600 shrink-0" /> 6 Herramientas y Mapas de Inteligencia Emocional
           </h2>
           <p className="text-slate-600 mb-8">
-            Utilidades en JavaScript y JSON para precisar vocabulario emocional, aplicar reevaluación cognitiva, formular límites respetuosos y transformar autocrítica en aprendizaje.
+            Plantillas copiables para tu cuaderno o aplicación de notas: diccionario de granularidad emocional, diario de reevaluación cognitiva, tarjeta de pausa aguda, guiones de límites y chequeo de equilibrio empático.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Traductor de etiquetas vagas a emociones granulares</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`const mapaGranular = {
-  "mal_por_carga": ["saturado", "abrumado", "agotado"],
-  "mal_por_conflicto": ["frustrado", "dolido", "decepcionado"],
-  "mal_por_futuro": ["inquieto", "aprensivo", "inseguro"]
-};
-console.log(mapaGranular.mal_por_conflicto);`}
-              language="javascript"
-              title="proyecto_1_traductor_granular.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Diccionario de bolsillo: de etiquetas vagas a granularidad emocional"
+            category="Nivel: Principiante"
+            accentColor="violet"
+            template={`CUANDO DIGAS "ESTOY MAL POR CARGA", ELIGE EL MATIZ EXACTO:
+• Saturado (demasiados estímulos seguidos sin descanso) → Pausa de 15 min sin pantalla.
+• Abrumado (tarea demasiado grande o confusa) → Recortar alcance al primer paso de 10 min.
+• Agotado (déficit físico de sueño o comida) → Descansar antes de decidir nada importante.
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de diario de reevaluación cognitiva</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "hechoObjetivo": "No respondio al mensaje de ayer",
-  "emocionInicial": "Inseguro (7/10)",
-  "historiaAutomatica": "Seguro se molesto conmigo",
-  "dosAlternativasNeutras": ["Dia muy ocupado", "Lo leyo sin poder contestar y se le paso"],
-  "accionSaludable": "Mandar seguimiento breve y amable mañana si sigue sin respuesta"
-}`}
-              language="json"
-              title="proyecto_2_diario_reevaluacion.json"
-            />
-          </div>
+CUANDO DIGAS "ESTOY MAL POR CONFLICTO", DISTINGUE:
+• Frustrado (obstáculo o límite bloqueado) → Revisar proceso o petición concreta.
+• Dolido (vínculo herido) → Expresar impacto en privado con tono calmado.
+• Decepcionado (expectativa no cumplida) → Aclarar acuerdos explícitos para la próxima vez.
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Selector de estrategia ante descarga emocional aguda</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function decidirIntervencion(intensidad1a10, impulsoDeResponderYa) {
-  if (intensidad1a10 >= 7 || impulsoDeResponderYa) {
-    return "Pausa 90s + exhalar largo + aplazar respuesta escrita 2 horas";
-  }
-  return "Nombrar matiz emocional exacto y dialogar con CNV";
-}
-console.log(decidirIntervencion(8, true));`}
-              language="javascript"
-              title="proyecto_3_intervencion_descarga.js"
-            />
-          </div>
+CUANDO DIGAS "TENGO ANSIEDAD POR EL FUTURO", PRECISA:
+• Inquieto / Aprensivo / Inseguro → Separar qué depende de mí hoy y preparar 1 plan mínimo.`}
+            usageTip="Guarda esta lista fijada en tus notas del móvil para consultarla en 10 segundos cuando sientas malestar difuso."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Guiones JSON de Límites Asertivos sin Culpa</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "horario": "Dejo avisos laborales silenciados de 20:00 a 08:30; te leo temprano mañana.",
-  "tono": "Prefiero hablarlo cuando ambos estemos tranquilos; retomamos en 30 minutos.",
-  "desahogoSinTiempo": "Me importa mucho lo que cuentas; ahora solo tengo 10 min, ¿lo vemos a las 19:00?"
-}`}
-              language="json"
-              title="proyecto_4_guiones_limites.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Diario de reevaluación cognitiva (cámara vs. novela)"
+            category="Nivel: Principiante"
+            accentColor="violet"
+            template={`FECHA Y MOMENTO: [Ej. Martes 16:30]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Reencuadre de vergüenza a culpa constructiva</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function transformarAutocritica(errorConcreto) {
-  return {
-    descartar: "Soy un incapaz",
-    adoptar: \`Cometi un error en [\${errorConcreto}]. Puedo repararlo hoy y ajustar mi revision futura.\`
-  };
-}
-console.log(transformarAutocritica("entregar cifra sin contrastar"));`}
-              language="javascript"
-              title="proyecto_5_antiverguenza.js"
-            />
-          </div>
+1. HECHO OBJETIVO (lo que grabaría una cámara de vídeo):
+   Ej.: "No respondió al mensaje que envié ayer por la tarde."
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Chequeo semanal de equilibrio empático y recarga</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function evaluarDesgasteEmpatico(horasApoyoIntenso, horasDescansoPropio) {
-  const proporcion = horasDescansoPropio / Math.max(1, horasApoyoIntenso);
-  return proporcion < 0.5
-    ? "Riesgo de fatiga por empatia: proteger limite y desconexion esta semana"
-    : "Balance de cuidado saludable";
-}
-console.log(evaluarDesgasteEmpatico(20, 6));`}
-              language="javascript"
-              title="proyecto_6_balance_empatico.js"
-            />
-          </div>
+2. EMOCIÓN INICIAL E INTENSIDAD (1–10):
+   Ej.: "Inseguro (7/10)."
+
+3. HISTORIA AUTOMÁTICA (mi primera interpretación):
+   Ej.: "Seguro se molestó conmigo o piensa que mi propuesta es mala."
+
+4. DOS ALTERNATIVAS NEUTRAS IGUALMENTE PLAUSIBLES:
+   • Alternativa A: "Ha tenido un día lleno de reuniones y no ha revisado mensajes."
+   • Alternativa B: "Lo leyó de pasada sin poder responder y se le quedó pendiente."
+
+5. ACCIÓN SALUDABLE Y EMOCIÓN TRAS REEVALUAR:
+   Ej.: "Enviar un seguimiento breve y amable mañana a las 10:00 si no contesta. Intensidad actual: 3/10."`}
+            usageTip="Escribir estos cinco renglones en papel reduce la rumiación mental mucho más rápido que dar vueltas en tu cabeza."
+          />
+
+          <EditorialTemplateCard
+            title="3. Tarjeta de intervención rápida ante descarga emocional aguda"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={`EVALUACIÓN RÁPIDA EN 5 SEGUNDOS:
+• Intensidad actual (1–10): ___
+• ¿Siento urgencia física de contestar o actuar YA? [Sí / No]
+
+SI INTENSIDAD ≥ 7 O HAY IMPULSO INMEDIATO:
+1. No enviar mensaje ni tomar decisiones definitivas ahora.
+2. Activar pausa de 90 segundos: soltar mandíbula + 4 exhalaciones largas (4 s in / 6 s out).
+3. Escribir borrador en nota privada sin destinatario y esperar 2 horas antes de releer.
+
+SI INTENSIDAD ≤ 6 Y PULSO ESTABLE:
+1. Nombrar el matiz emocional exacto (granularidad).
+2. Aplicar reevaluación cognitiva o formular petición concreta con CNV.`}
+            usageTip="Tener reglas predefinidas según la intensidad evita negociar contigo mismo en pleno secuestro amigdalar."
+          />
+
+          <EditorialTemplateCard
+            title="4. Guiones de límites emocionales sanos sin culpa"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={`LÍMITE DE HORARIO:
+"Dejo avisos laborales silenciados de 20:00 a 08:30 para descansar bien; te leo temprano mañana."
+
+LÍMITE DE TONO EN DISCUSIONES:
+"Me importa resolver esto, pero prefiero hablarlo cuando ambos estemos tranquilos; retomamos en 30 minutos."
+
+LÍMITE DE TIEMPO ANTE DESAHOGO LARGO:
+"Me importa mucho lo que cuentas; ahora solo tengo 10 minutos libres, ¿lo vemos con calma a las 19:00?"
+
+LÍMITE ANTE CULPABILIZACIÓN AJENA:
+"Entiendo que esta decisión te incomode, y aun así necesito mantener mi descanso esta semana."`}
+            usageTip="Adapta los horarios y palabras a tu voz natural y sostén el límite sin añadir tres párrafos de excusas."
+          />
+
+          <EditorialTemplateCard
+            title="5. Plantilla de reencuadre: de vergüenza paralizante a culpa reparadora"
+            category="Nivel: Intermedio"
+            accentColor="violet"
+            template={`1. FRENAR LA ETIQUETA GLOBAL DE VERGÜENZA:
+   Descartar: "Soy un incapaz / siempre lo estropeo todo."
+   Recordar: "Un error concreto no define toda mi valía ni borra mi trabajo bien hecho."
+
+2. DESCRIBIR EL FALLO ESPECÍFICO (CULPA REPARADORA):
+   "Cometí un error puntual en [describir el hecho exacto sin adjetivos]."
+
+3. PLAN DE REPARACIÓN Y APRENDIZAJE:
+   • Qué comunico / reparo hoy: "[disculpa sobria + solución + hora exacta]"
+   • Qué salvaguarda añado para el futuro: "[lista de verificación / margen previo]"
+   • Trato hacia mí (autocompasión): "Equivocarse al aprender es humano; corrijo y sigo adelante."`}
+            usageTip="Aplícala en cuanto detectes ganas de esconder un fallo o de justificarte a la defensiva."
+          />
+
+          <EditorialTemplateCard
+            title="6. Chequeo semanal de equilibrio empático y recarga personal"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="violet"
+            template={`REVISIÓN DE LOS VIERNES (5 MINUTOS)
+
+1. BALANCE DE CARGA EMOCIONAL DE ESTA SEMANA:
+   • Horas aproximadas de apoyo intenso / gestión de personas o clientes: ___ h
+   • Horas reales de descanso sin pantallas ni responsabilidades ajenas: ___ h
+   • Regla orientativa: si tu descanso genuino está por debajo de la mitad de tu carga intensa, existe riesgo de fatiga por empatía.
+
+2. TERMÓMETRO DE DESGASTE (marcar si apareció):
+   [ ] Irritabilidad rápida ante problemas menores de otros
+   [ ] Deseo de aislarme al acabar la jornada
+   [ ] Cinismo o agotamiento al empezar el día
+
+3. UN AJUSTE PROTECTOR PARA LA PRÓXIMA SEMANA:
+   • Límite que voy a reforzar: [ej. no atender llamadas a mediodía]
+   • Bloque innegociable de recarga agendado: [día y hora]`}
+            usageTip="Especialmente valioso si trabajas en docencia, sanidad, soporte, liderazgo de equipos o cuidado familiar."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-violet-600 shrink-0" /> Glosario de Inteligencia Emocional (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="violet" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1148,7 +1327,7 @@ console.log(evaluarDesgasteEmpatico(20, 6));`}
           </section>
         </article>
 
-        <AuthorBox datePublished="2026-03-27" dateReviewed="2026-12-06" />
+        <AuthorBox datePublished="2026-03-27" dateReviewed="2026-12-07" />
         <RelatedGuides currentSlug="inteligencia-emocional" category="crecimiento" />
       </main>
     </div>

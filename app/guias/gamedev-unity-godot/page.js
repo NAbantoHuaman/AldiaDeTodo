@@ -225,7 +225,7 @@ var velocidad: float = 200.0  # píxeles por segundo
 
 func _process(delta: float) -> void:
     position.x += velocidad * delta`}
-            language="python"
+            language="gdscript"
             title="game_loop_godot.gd"
           />
           <CodeBlock
@@ -235,12 +235,12 @@ public float velocidad = 5.0f;
 void Update() {
     transform.Translate(Vector3.right * velocidad * Time.deltaTime);
 }`}
-            language="javascript"
+            language="csharp"
             title="GameLoopUnity.cs"
           />
           <MistakeCard
             title="Mover personajes sumando un número fijo por frame sin multiplicar por delta"
-            language="python"
+            language="gdscript"
             wrongCode={`func _process(_delta): position.x += 4`}
             errorText="A 120 FPS tu jugador corre al doble de velocidad que a 60 FPS."
             fixedCode={`func _process(delta): position.x += 240.0 * delta`}
@@ -296,7 +296,7 @@ void Update() {
             code={`# En esta guía verás ambos equivalentes lado a lado cuando difieran:
 # Godot 4 -> @export var vida: int = 3
 # Unity   -> public int vida = 3;`}
-            language="python"
+            language="gdscript"
             title="sintaxis_equivalente.gd"
           />
           <MistakeCard
@@ -333,7 +333,7 @@ func disparar() -> void:
     var bala = BALA_SCENE.instantiate()
     bala.global_position = global_position
     get_tree().current_scene.add_child(bala)`}
-            language="python"
+            language="gdscript"
             title="instanciar_escena_godot.gd"
           />
           <CodeBlock
@@ -343,12 +343,12 @@ public GameObject balaPrefab;
 void Disparar() {
     Instantiate(balaPrefab, transform.position, Quaternion.identity);
 }`}
-            language="javascript"
+            language="csharp"
             title="InstanciarPrefabUnity.cs"
           />
           <MistakeCard
             title="Usar preload/Instantiate buscando rutas con strings frágiles repartidos por 20 scripts"
-            language="python"
+            language="gdscript"
             wrongCode={`get_node("/root/Nivel1/CarpetaTemporal/Jugador")`}
             errorText="Apenas mueves el nodo de carpeta o pasas al Nivel 2 el juego explota con null."
             fixedCode={`@export var jugador: Node2D # o @onready var sprite: Sprite2D = $Sprite2D dentro del propio prefab`}
@@ -377,19 +377,19 @@ void Disparar() {
 var direccion: Vector2 = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
 velocity = direccion * 220.0
 move_and_slide()`}
-            language="python"
+            language="gdscript"
             title="vector_normalizado_godot.gd"
           />
           <CodeBlock
             code={`// Unity: normalizar vector 2D antes de multiplicar por velocidad
 Vector2 dir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 if (dir.sqrMagnitude > 1f) dir.Normalize();`}
-            language="javascript"
+            language="csharp"
             title="VectorNormalizadoUnity.cs"
           />
           <MistakeCard
             title="Olvidar normalizar movimiento top-down dejando que ir en diagonal sea 41 % más rápido"
-            language="python"
+            language="gdscript"
             wrongCode={`velocity = Vector2(1, 1) * speed # magnitud real = 1.414 * speed`}
             errorText="Los jugadores descubren al minuto que caminar en diagonal esquiva todos los enemigos."
             fixedCode={`velocity = Vector2(1, 1).normalized() * speed`}
@@ -417,18 +417,18 @@ if (dir.sqrMagnitude > 1f) dir.Normalize();`}
             code={`# Preguntar por acción nombrada ("saltar"), nunca por código físico de tecla
 if Input.is_action_just_pressed("saltar") and is_on_floor():
     velocity.y = -420.0`}
-            language="python"
+            language="gdscript"
             title="input_map_acciones.gd"
           />
           <CodeBlock
             code={`# Aceleración y frenado suave usando move_toward (evita movimiento robótico instantáneo)
 velocity.x = move_toward(velocity.x, direccion.x * MAX_SPEED, ACELERACION * delta)`}
-            language="python"
+            language="gdscript"
             title="aceleracion_suave.gd"
           />
           <MistakeCard
             title="Usar is_action_pressed (mientras se mantiene pulsado) para un salto o disparo único"
-            language="python"
+            language="gdscript"
             wrongCode={`if Input.is_action_pressed("saltar"): Disparar()`}
             errorText="Dispara 60 balas por segundo mientras presionas un toque normal."
             fixedCode={`if Input.is_action_just_pressed("disparar"): disparar() # o is_action_just_released / cooldown`}
@@ -486,19 +486,19 @@ func _physics_process(delta: float) -> void:
         velocity.y = JUMP_VELOCITY
         coyote_timer = 0.0
     move_and_slide()`}
-            language="python"
+            language="gdscript"
             title="salto_coyote_time.gd"
           />
           <CodeBlock
             code={`# Capas de colisión (Layers vs Masks):
 # Capa 1: Suelo | Capa 2: Jugador | Capa 3: Monedas
 # Si Moneda vive en Capa 3 y su Mask mira solo Capa 2 -> los enemigos no activan monedas`}
-            language="python"
+            language="gdscript"
             title="capas_colision.gd"
           />
           <MistakeCard
             title="Poner cuerpos físicos y move_and_slide() dentro de _process en lugar de _physics_process"
-            language="python"
+            language="gdscript"
             wrongCode={`func _process(delta): move_and_slide() # framerate variable rompe colisiones`}
             errorText="A bajos FPS el personaje atraviesa suelos delgados (tunneling)."
             fixedCode={`func _physics_process(delta): move_and_slide() # paso fijo de física`}
@@ -511,7 +511,7 @@ func _physics_process(delta: float) -> void:
             ]}
             solutionCode={`if Input.is_action_just_released("saltar") and velocity.y < 0:
     velocity.y *= 0.5`}
-            language="python"
+            language="gdscript"
             solutionExplanation="Recortar la velocidad ascendente al soltar da control milimétrico en plataformas."
           />
           <ChapterCompleteButton guideSlug="gamedev-unity-godot" chapterId="gd-06" accentColor="violet" objective="Programas saltos responsivos y colisiones ordenadas por capas." />
@@ -530,7 +530,7 @@ signal vida_cambiada(nueva_vida: int)
 func recibir_dano(cantidad: int) -> void:
     vida = max(0, vida - cantidad)
     vida_cambiada.emit(vida)`}
-            language="python"
+            language="gdscript"
             title="signals_godot.gd"
           />
           <CodeBlock
@@ -541,12 +541,12 @@ public void RecibirDano(int cantidad) {
     vida = Mathf.Max(0, vida - cantidad);
     OnVidaCambiada?.Invoke(vida);
 }`}
-            language="javascript"
+            language="csharp"
             title="EventosUnity.cs"
           />
           <MistakeCard
             title="Olvidar desuscribirse de eventos estáticos en C# al destruir/cambiar de escena"
-            language="javascript"
+            language="csharp"
             wrongCode={`void OnEnable() { GameEvents.OnScore += Sumar; } // sin OnDisable`}
             errorText="Al recargar escena el evento intenta llamar a un objeto destruido (MissingReferenceException / memory leak)."
             fixedCode={`void OnDisable() { GameEvents.OnScore -= Sumar; }`}
@@ -558,7 +558,7 @@ public void RecibirDano(int cantidad) {
               "Diseña la señal que emitiría un cofre al abrirse para avisar simultáneamente al inventario y a un logro."
             ]}
             solutionCode={`signal cofre_abierto(item_id: String, cantidad: int)`}
-            language="python"
+            language="gdscript"
             solutionExplanation="Cualquier cantidad de sistemas puede conectarse a la misma señal sin editar el script del cofre."
           />
           <ChapterCompleteButton guideSlug="gamedev-unity-godot" chapterId="gd-07" accentColor="violet" objective="Desacoplas jugabilidad de UI y logros usando Signals y Events." />
@@ -606,19 +606,19 @@ func _physics_process(delta: float) -> void:
             if not is_on_floor(): estado_actual = Estado.JUMP
         Estado.JUMP:
             if is_on_floor(): estado_actual = Estado.IDLE`}
-            language="python"
+            language="gdscript"
             title="fsm_personaje.gd"
           />
           <CodeBlock
             code={`// Unity C#: misma máquina limpia con enum + switch
 public enum Estado { Idle, Run, Jump }
 Estado estadoActual = Estado.Idle;`}
-            language="javascript"
+            language="csharp"
             title="FsmUnity.cs"
           />
           <MistakeCard
             title="Acumular 8 booleanos en el script del jugador en vez de un enum de Estado"
-            language="python"
+            language="gdscript"
             wrongCode={`if not muerto and not escalando and (en_suelo or dash) and not herido:`}
             errorText="Cada nueva habilidad multiplica bugs imposibles de depurar."
             fixedCode={`# Modela los comportamientos excluyentes con enum + match / clases de estado`}
@@ -646,7 +646,7 @@ Estado estadoActual = Estado.Idle;`}
             code={`# Cámara con seguimiento suave (lerp) + límites del mapa
 func _process(delta: float) -> void:
     global_position = global_position.lerp(objetivo.global_position, 8.0 * delta)`}
-            language="python"
+            language="gdscript"
             title="camara_suave_lerp.gd"
           />
           <CodeBlock
@@ -654,12 +654,12 @@ func _process(delta: float) -> void:
 camara.limit_left = 0
 camara.limit_right = 1920
 camara.limit_bottom = 1080`}
-            language="python"
+            language="gdscript"
             title="limites_camara_godot.gd"
           />
           <MistakeCard
             title="Atar la cámara rígida pixel a pixel sin suavizado ni límites de bordes de nivel"
-            language="python"
+            language="gdscript"
             wrongCode={`# Cámara hija directa sin smoothing -> vibra al saltar micro-pasos y muestra el vacío fuera del mapa`}
             errorText="Hace ver el juego amateur y marea al hacer saltos cortos."
             fixedCode={`# Activa Position Smoothing y configura limit_left / limit_right / limit_bottom de la cámara`}
@@ -688,7 +688,7 @@ camara.limit_bottom = 1080`}
 func alternar_pausa() -> void:
     get_tree().paused = not get_tree().paused
     menu_pausa.visible = get_tree().paused`}
-            language="python"
+            language="gdscript"
             title="sistema_pausa_godot.gd"
           />
           <CodeBlock
@@ -696,12 +696,12 @@ func alternar_pausa() -> void:
 func _on_jugador_vida_cambiada(nueva_vida: int) -> void:
     barra_vida.value = nueva_vida
     etiqueta_hp.text = "HP: %d" % nueva_vida`}
-            language="python"
+            language="gdscript"
             title="actualizar_hud_signal.gd"
           />
           <MistakeCard
             title="Olvidar configurar ProcessMode / UnscaledTime en el menú de pausa"
-            language="python"
+            language="gdscript"
             wrongCode={`get_tree().paused = true # congela también el botón "Reanudar" y no puedes despausar`}
             errorText="El jugador queda atrapado para siempre en la pantalla de pausa."
             fixedCode={`# Pon process_mode = PROCESS_MODE_WHEN_PAUSED (o Always) en tu nodo de Menú de Pausa`}
@@ -713,7 +713,7 @@ func _on_jugador_vida_cambiada(nueva_vida: int) -> void:
               "¿Dónde conviene colocar los nodos visuales del HUD dentro de Godot para que no se muevan al moverse la Camera2D?"
             ]}
             solutionCode={`// Dentro de un nodo CanvasLayer separado de las coordenadas del mundo.`}
-            language="python"
+            language="gdscript"
             solutionExplanation="CanvasLayer fija el HUD a la pantalla aunque la cámara viaje kilómetros."
           />
 
@@ -752,7 +752,7 @@ func _on_jugador_vida_cambiada(nueva_vida: int) -> void:
 func reproducir_sfx_variado(player: AudioStreamPlayer) -> void:
     player.pitch_scale = randf_range(0.92, 1.08)
     player.play()`}
-            language="python"
+            language="gdscript"
             title="audio_pitch_variado.gd"
           />
           <CodeBlock
@@ -761,12 +761,12 @@ func destello_impacto(sprite: Sprite2D) -> void:
     var tw = create_tween()
     sprite.modulate = Color(2, 2, 2)
     tw.tween_property(sprite, "modulate", Color.WHITE, 0.08)`}
-            language="python"
+            language="gdscript"
             title="destello_tween_godot.gd"
           />
           <MistakeCard
             title="Dejar volumen maestro al 100 % sin Audio Buses (Música vs SFX) ni límite de voces"
-            language="python"
+            language="gdscript"
             wrongCode={`# 15 monedas recogidas a la vez disparando 15 sonidos idénticos sumando decibelios`}
             errorText="Satura los altavoces y molesta al jugador."
             fixedCode={`# Separa buses Master / Música / SFX para ajustes en menú y limita instancias simultáneas`}
@@ -797,7 +797,7 @@ const RUTA_SAVE = "user://progreso.json"
 func guardar_progreso(record: int, nivel: int) -> void:
     var f = FileAccess.open(RUTA_SAVE, FileAccess.WRITE)
     f.store_string(JSON.stringify({ "record": record, "nivel": nivel }))`}
-            language="python"
+            language="gdscript"
             title="guardado_json_godot.gd"
           />
           <CodeBlock
@@ -808,12 +808,12 @@ func cargar_progreso() -> Dictionary:
     var texto = FileAccess.get_file_as_string(RUTA_SAVE)
     var parsed = JSON.parse_string(texto)
     return parsed if typeof(parsed) == TYPE_DICTIONARY else { "record": 0, "nivel": 1 }`}
-            language="python"
+            language="gdscript"
             title="cargar_json_seguro.gd"
           />
           <MistakeCard
             title="Intentar guardar partidas dentro de res:// (carpeta de recursos del proyecto)"
-            language="python"
+            language="gdscript"
             wrongCode={`FileAccess.open("res://save.json", FileAccess.WRITE)`}
             errorText="Funciona en el editor pero falla en el juego exportado porque res:// es de solo lectura."
             fixedCode={`FileAccess.open("user://save.json", FileAccess.WRITE)`}
@@ -825,7 +825,7 @@ func cargar_progreso() -> Dictionary:
               "¿Qué ocurre la primera vez que alguien abre tu juego si no compruebas FileAccess.file_exists antes de leer?"
             ]}
             solutionCode={`// Devolverá error null al intentar abrir un archivo que aún no existe; inicializa siempre valores por defecto limpios.`}
-            language="python"
+            language="gdscript"
             solutionExplanation="Manejar la ausencia inicial de save.json es obligatorio."
           />
           <ChapterCompleteButton guideSlug="gamedev-unity-godot" chapterId="gd-12" accentColor="violet" objective="Persistes partidas en JSON en rutas portables y cambias escenas limpio." />
@@ -847,7 +847,7 @@ func cargar_progreso() -> Dictionary:
           />
           <MistakeCard
             title="Poner búsquedas pesadas o cargas de disco dentro de Update / _process cada frame"
-            language="javascript"
+            language="csharp"
             wrongCode={`void Update() { var jugador = GameObject.FindWithTag("Player"); } // busca toda la escena 60x/seg`}
             errorText="Consume CPU innecesaria cada cuadro y genera micro-tirones."
             fixedCode={`// Cachea referencias una sola vez en Start() / _ready() y reutilízalas`}
@@ -917,7 +917,7 @@ func cargar_progreso() -> Dictionary:
           />
           <MistakeCard
             title="Ignorar mayúsculas y minúsculas en rutas de archivos al desarrollar en Windows"
-            language="python"
+            language="gdscript"
             wrongCode={`preload("res://Sprites/Heroe.png") # en disco el archivo se llama 'heroe.png'`}
             errorText="Windows no distingue mayúsculas pero Web, Linux y macOS SÍ -> falla al exportar."
             fixedCode={`# Usa siempre minúsculas con guiones bajos (snake_case) en todos los nombres de archivos y scripts`}
@@ -971,7 +971,7 @@ func cargar_progreso() -> Dictionary:
               "Elige uno de los 6 prototipos jugables siguientes y constrúyelo esta semana en Godot o Unity."
             ]}
             solutionCode={`// Empieza por el Prototipo 1 (Controlador top-down normalizado) o el Prototipo 3 (Sistema completo de vidas + Signal hacia HUD).`}
-            language="python"
+            language="gdscript"
             solutionExplanation="Ver tu código moverse en pantalla es la mejor chispa para seguir aprendiendo."
           />
           <QuickCheckQuiz
@@ -1005,7 +1005,7 @@ func _physics_process(delta: float) -> void:
     var dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
     velocity = velocity.move_toward(dir * SPEED, 1200.0 * delta)
     move_and_slide()`}
-              language="python"
+              language="gdscript"
               title="proyecto_1_topdown_mover.gd"
             />
           </div>
@@ -1023,7 +1023,7 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed("ui_accept") and coyote > 0.0:
         velocity.y = -420.0; coyote = 0.0
     move_and_slide()`}
-              language="python"
+              language="gdscript"
               title="proyecto_2_plataformas_coyote.gd"
             />
           </div>
@@ -1041,7 +1041,7 @@ func danar(dmg: int) -> void:
     hp = max(0, hp - dmg)
     salud_actualizada.emit(hp, 100)
     if hp == 0: jugador_derrotado.emit()`}
-              language="python"
+              language="gdscript"
               title="proyecto_3_salud_signals.gd"
             />
           </div>
@@ -1056,7 +1056,7 @@ func danar(dmg: int) -> void:
 var estado := IA.PATRULLA
 func actualizar(dist_al_jugador: float) -> void:
     estado = IA.PERSEGUIR if dist_al_jugador < 250.0 else IA.PATRULLA`}
-              language="python"
+              language="gdscript"
               title="proyecto_4_ia_fsm.gd"
             />
           </div>
@@ -1069,7 +1069,7 @@ func actualizar(dist_al_jugador: float) -> void:
             <CodeBlock
               code={`func aplicar_shake(cam: Camera2D, fuerza: float) -> void:
     cam.offset = Vector2(randf_range(-fuerza, fuerza), randf_range(-fuerza, fuerza))`}
-              language="python"
+              language="gdscript"
               title="proyecto_5_camera_shake.gd"
             />
           </div>
@@ -1085,7 +1085,7 @@ func actualizar(dist_al_jugador: float) -> void:
     var f = FileAccess.open("user://record.json", FileAccess.WRITE)
     f.store_string(JSON.stringify({ "record": puntos }))
     return puntos`}
-              language="python"
+              language="gdscript"
               title="proyecto_6_record_json.gd"
             />
           </div>

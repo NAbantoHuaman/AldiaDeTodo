@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -186,7 +190,7 @@ export default function NarrativaStorytellingGuidePage() {
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-3">
               <div className="text-slate-400">Práctica</div>
-              <div className="font-black text-white text-base">6 Plantillas JS/JSON</div>
+              <div className="font-black text-white text-base">6 Guiones Copiables</div>
             </div>
           </div>
         </div>
@@ -224,7 +228,7 @@ export default function NarrativaStorytellingGuidePage() {
             ))}
           </div>
           <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-bold">
-            <a href="#proyectos" className="text-rose-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Guiones y Editores</a>
+            <a href="#proyectos" className="text-rose-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Guiones y Plantillas</a>
             <span className="text-slate-300">•</span>
             <a href="#glosario" className="text-rose-700 hover:underline flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Glosario (18 términos)</a>
             <span className="text-slate-300">•</span>
@@ -239,42 +243,54 @@ export default function NarrativaStorytellingGuidePage() {
             <Compass className="w-8 h-8 text-rose-600 shrink-0" /> 1. Por qué el cerebro recuerda historias mucho mejor que listas sueltas
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando escuchas diapositivas llenas de viñetas desconectadas, tu mente solo procesa datos sueltos y olvida casi todo en una hora. Cuando ordenas esos mismos hechos en una secuencia de <strong>causa, obstáculo y resolución</strong>, activas atención emocional y memoria visual a la vez.
+            Cuando asistes a una presentación repleta de viñetas desconectadas o lees un informe lleno de cifras aisladas, tu mente solo activa áreas básicas de decodificación lingüística y olvida la mayor parte en cuestión de horas. Sin un hilo que conecte por qué importa un número respecto al siguiente, cada dato compite contra el anterior por un espacio mínimo en la memoria de trabajo.
           </p>
-          <CodeBlock
-            code={`// Comparativa entre lista suelta y relato causal
-const comunicacion = {
-  listaOlvidable: ["Dato A: coste 12%", "Dato B: retraso 4 dias", "Dato C: nuevo software"],
-  hiloNarrativo: "Pagabamos 12% extra por retrasos de 4 dias en envios, hasta que automatizamos el chequeo"
-};
-console.log(comunicacion.hiloNarrativo);`}
-            language="javascript"
-            title="datos_vs_hilo_causal.js"
+          <p>
+            Cuando organizas exactamente esos mismos hechos en una secuencia de <strong>causa, obstáculo y resolución</strong>, el cerebro construye una simulación mental completa: conecta contexto, tensión práctica y consecuencia. Por eso la narrativa no consiste en adornar datos con literatura, sino en darles una columna vertebral lógica que permita recordarlos y explicarlos a terceros al salir de la sala. Incluso en informes financieros o revisiones de ingeniería, un relato causal limpio reduce el tiempo de debate y facilita alinear decisiones entre perfiles distintos.
+          </p>
+          <ProtocolCard
+            title="Las 4 piezas mínimas para convertir cualquier informe en un hilo causal"
+            subtitle="Transforma una lista plana de viñetas ('coste 12 %', 'retraso 4 días', 'nuevo software') en un relato claro"
+            duration="5 minutos"
+            intensity="Estructura base"
+            accentColor="rose"
+            steps={[
+              {
+                label: "Situación de partida normal",
+                detail: "Sitúa al oyente en 1 frase sobre cómo operaba el proceso antes del cambio.",
+                cue: "Ejemplo: 'Hasta mayo procesábamos 200 pedidos semanales con revisión manual en almacén'."
+              },
+              {
+                label: "Quiebre o fricción medible",
+                detail: "Señala qué se rompió, qué coste oculto apareció o qué límite impidió seguir igual.",
+                cue: "Ejemplo: 'Un retraso medio de 4 días disparó un 12 % de sobrecoste en envíos urgentes'."
+              },
+              {
+                label: "Decisión elegida bajo restricciones",
+                detail: "Explica qué acción concreta se tomó (y por qué se descartó el atajo obvio)."
+              },
+              {
+                label: "Resultado verificado y aprendizaje",
+                detail: "Cierra con el antes y después medible: 'Al automatizar el chequeo bajamos el retraso a 18 horas y recuperamos ese 12 % en seis semanas'."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Elementos minimos para convertir cualquier informe en relato util
-const piezasMinimas = ["Situacion normal", "Quiebre medible", "Accion elegida", "Resultado verificado"];
-console.log("Piezas:", piezasMinimas.length);`}
-            language="javascript"
-            title="piezas_minimas_relato.js"
-            output="Piezas: 4"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Pensar que poner 25 cifras en pantalla equivale a explicar una idea"
-            language="bash"
-            wrongCode={`# Diapositiva con tabla de 8 columnas x 12 filas sin titular ni hilo`}
-            errorText="La audiencia se pierde leyendo celdas al azar en lugar de escuchar tu recomendación."
-            fixedCode={`# Destacar una sola anomalia significativa con su causa y decision recomendada`}
-            explanation="Los datos validan la historia; la historia da sentido a los datos."
+            myth="Proyectar una tabla de ocho columnas por doce filas llena de porcentajes sin titular ni conclusión marcada."
+            consequence="La audiencia deja de escucharte mientras lee celdas al azar intentando adivinar qué número debe mirar."
+            evidence="Destaca una sola anomalía significativa con su causa raíz y la decisión concreta que recomiendas hoy."
+            explanation="Los datos validan la historia, pero es la historia la que da sentido y prioridad a los datos."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Toma tres puntos sueltos de un informe reciente tuyo y únelos en una sola oración causal ('antes pasaba X, surgió Y, hicimos Z')."
+              "Toma tres viñetas sueltas de un informe, correo o proyecto reciente tuyo.",
+              "Únelas en una única oración causal con el patrón: situación inicial → quiebre detectado → cambio aplicado y resultado."
             ]}
-            solutionCode={`// Ejemplo: "Tardabamos 3h en cerrar caja cada viernes, detectamos 4 formatos distintos y unificamos en 1 plantilla de 15 min."`}
-            language="javascript"
-            solutionExplanation="Un hilo causal claro convierte rutina gris en logro memorable."
+            solutionText={`Viñetas originales: "Cierre de caja lento. Cuatro hojas distintas. Nueva plantilla."\n\nHilo causal: "Tardábamos 3 horas cada viernes en cerrar caja porque cada tienda usaba una hoja distinta; unificamos todo en una sola plantilla y el cierre bajó a 15 minutos."`}
+            solutionExplanation="Conectar tres hechos mediante causa y efecto transforma una rutina gris en un logro fácil de recordar."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-01" accentColor="rose" objective="Organizar hechos sueltos bajo relaciones claras de causa y consecuencia." />
 
@@ -283,46 +299,38 @@ console.log("Piezas:", piezasMinimas.length);`}
             <Users className="w-8 h-8 text-rose-600 shrink-0" /> 2. Tu público o cliente como protagonista (y tu marca o idea como guía)
           </h2>
           <p>
-            <strong>Introducción:</strong> El fallo más caro en páginas web y presentaciones comerciales es abrir diciendo "Somos líderes apasionados fundados en 2018 con visión innovadora". Al lector solo le interesa una cosa al inicio: qué problema suyo resuelves y cómo mejora su vida hoy. El protagonista es él; tú eres el guía con el plano claro.
+            El error más costoso en páginas de inicio, presentaciones comerciales y perfiles profesionales es abrir hablando de uno mismo: "Somos una empresa fundada en 2018 con vocación innovadora y un equipo apasionado". Al lector que acaba de llegar no le interesa tu biografía todavía; en los primeros cinco segundos solo busca saber si entiendes su problema y cómo le ayudas a resolverlo hoy.
           </p>
-          <CodeBlock
-            code={`// Inversion del foco en textos de portada o presentacion
-const cambioFoco = {
-  egocentrico: "Nuestra plataforma integra 18 modulos propietarios avanzados",
-  centradoEnLector: "Cierra tu facturacion mensual en 15 minutos sin errores de hojas de calculo"
-};
-console.log(cambioFoco.centradoEnLector);`}
-            language="javascript"
-            title="cliente_como_heroe.js"
+          <p>
+            En narrativa aplicada, <strong>tu cliente o audiencia es el protagonista</strong> que quiere cruzar un obstáculo, y tú ocupas el papel del <strong>guía competente</strong>. Un buen guía cumple exactamente tres funciones en este orden: demuestra empatía precisa hacia la fricción del lector, respalda su criterio con pruebas sobrias sin arrogancia y entrega un plan claro de 3 pasos para empezar sin miedo. Cuando cambias el centro de gravedad de tu ego hacia la transformación práctica de quien te escucha, tu mensaje deja de sonar a autobombo y empieza a funcionar como una brújula útil.
+          </p>
+          <DialogueCompareCard
+            title="Invertir el foco en una portada o presentación comercial"
+            context="Encabezado principal de una herramienta de facturación para autónomos y pequeñas empresas."
+            beforeLabel="Copy egocéntrico (tú como héroe)"
+            beforeText={`"Somos líderes en software financiero desde 2018. Nuestra plataforma integra 18 módulos propietarios avanzados diseñados con pasión por la excelencia."`}
+            afterLabel="Foco en el lector (público protagonista, marca como guía)"
+            afterText={`"Cierra tu facturación mensual en 15 minutos sin errores de hojas de cálculo.\nMás de 1.400 autónomos automatizan sus recibos en 3 pasos: sube tus gastos, revisa el borrador y exporta el trimestre listo para tu gestoría."`}
+            whyItWorks="La segunda versión habla desde la primera palabra del resultado concreto que obtiene el lector, aporta prueba sobria (1.400 autónomos) y muestra un camino simple."
+            accentColor="rose"
           />
-          <CodeBlock
-            code={`// Papel exacto del guia competente
-const rolGuia = {
-  1_empatia: "Entiende claramente la frustracion del usuario",
-  2_autoridadDiscreta: "Muestra casos o pruebas reales sin arrogancia",
-  3_planClaro: "Da 3 pasos simples para empezar sin miedo"
-};
-console.log(Object.keys(rolGuia).length);`}
-            language="javascript"
-            title="rol_del_guia_competente.js"
-            output="3"
-          />
-          <MistakeCard
-            title="Competir por atención contando lo brillante que eres mientras el usuario busca ayuda práctica"
-            language="bash"
-            wrongCode={`# Tres parrafos sobre premios de tu empresa antes de decir que producto ofreces`}
-            errorText="Si dos héroes compiten por protagonismo, el público desconecta al instante."
-            fixedCode={`# Hablar primero de su problema -> presentar tu herramienta -> dar prueba breve de respaldo`}
-            explanation="Cuando haces brillar al usuario, confía mucho más en tu criterio como guía."
+          <MythVsEvidenceCard
+            title="Competir por protagonismo contando lo brillante que eres antes de mencionar el problema del usuario"
+            myth="Dedicar tres párrafos iniciales a tus premios, tu historia fundacional y tus valores antes de decir qué hace exactamente tu servicio."
+            consequence="Cuando dos protagonistas compiten por atención, el público desconecta en segundos y cierra la pestaña."
+            evidence="Habla primero de su obstáculo actual → presenta tu solución en lenguaje llano → aporta una prueba verificable de respaldo."
+            explanation="Cuando haces brillar y entender al lector primero, te concede de forma natural la autoridad del guía."
+            source="Donald Miller — Building a StoryBrand"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Revisa el perfil profesional o portada de tu proyecto y cuenta cuántas veces dices 'nosotros/yo' frente a 'tú/tu equipo'."
+              "Revisa tu biografía profesional, currículum o portada web y cuenta cuántas veces aparece 'yo/nosotros/nuestro' frente a 'tú/tu equipo'.",
+              "Reescribe el primer párrafo enfocándolo al 100 % en el problema que resuelves y el resultado concreto que obtiene quien te lee."
             ]}
-            solutionCode={`// Reescribe el primer parrafo enfocandolo 100 % en el resultado concreto que obtiene quien te lee.`}
-            language="javascript"
-            solutionExplanation="Cambiar de 'quién soy' a 'cómo te ayudo' duplica interés en 5 segundos."
+            solutionText={`Antes: "Soy consultor con 10 años de experiencia apasionado por la eficiencia operativa y las metodologías ágiles."\n\nDespués: "Ayudo a equipos de 5 a 25 personas a reducir a la mitad sus reuniones semanales y entregar proyectos a tiempo mediante procesos escritos simples."`}
+            solutionExplanation="Pasar de 'quién soy' a 'cómo mejora tu semana conmigo' multiplica el interés inmediato."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-02" accentColor="rose" objective="Colocar a la audiencia como protagonista y asumir el papel claro de guía." />
 
@@ -331,61 +339,80 @@ console.log(Object.keys(rolGuia).length);`}
             <Activity className="w-8 h-8 text-rose-600 shrink-0" /> 3. Conflicto y fricción real: por qué sin problema no existe historia
           </h2>
           <p>
-            <strong>Introducción:</strong> "Todo salió perfecto desde el primer minuto" aburre enseguida porque no genera tensión ni credibilidad. Lo que engancha es ver cómo alguien enfrenta una restricción real (tiempo, dinero, duda, fallo técnico) y qué decisión tomó para superarla.
+            "Tuvimos una gran idea, lanzamos el proyecto y todo salió perfecto desde el primer día." Nadie recuerda un relato así porque carece de tensión y suena artificial. El interés humano se activa cuando vemos a alguien enfrentarse a una restricción tangible —presupuesto corto, plazo imposible, fallo técnico o duda honesta— y observamos qué decisión toma cuando algo relevante está en juego.
+          </p>
+          <p>
+            El conflicto en comunicación profesional nunca exige inventar dramas falsos; basta iluminar las tres capas que ya existen en casi cualquier proyecto serio: el <strong>conflicto externo</strong> (el problema práctico medible), el <strong>conflicto interno</strong> (la incertidumbre o miedo humano al decidir) y el <strong>conflicto de criterio</strong> (elegir entre un atajo rápido dudoso o una solución honesta más trabajosa).
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
-                  <th className="p-3.5">Nivel del Conflicto</th>
-                  <th className="p-3.5">Ejemplo Real</th>
-                  <th className="p-3.5">Por qué Engancha</th>
+                  <th className="p-3.5">Nivel del conflicto</th>
+                  <th className="p-3.5">Ejemplo real</th>
+                  <th className="p-3.5">Por qué engancha</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Externo (Práctico)</td><td className="p-3.5">Se cayó el servidor dos horas antes del evento</td><td className="p-3.5">Genera pregunta inmediata: ¿cómo lo salvaron?</td></tr>
-                <tr><td className="p-3.5 font-bold">Interno (Duda)</td><td className="p-3.5">Miedo a subir tarifas y perder clientes fijos</td><td className="p-3.5">Conecta emocionalmente por identificación humana</td></tr>
-                <tr><td className="p-3.5 font-bold">Filosófico (Criterio)</td><td className="p-3.5">Atajo dudoso frente a transparencia lenta</td><td className="p-3.5">Muestra valores reales sin sermones</td></tr>
+                <tr><td className="p-3.5 font-bold">Externo (práctico)</td><td className="p-3.5">Se cayó el servidor dos horas antes del lanzamiento</td><td className="p-3.5">Genera curiosidad inmediata: ¿cómo lo salvaron?</td></tr>
+                <tr><td className="p-3.5 font-bold">Interno (duda humana)</td><td className="p-3.5">Miedo a subir tarifas y perder clientes de toda la vida</td><td className="p-3.5">Conecta emocionalmente por identificación real</td></tr>
+                <tr><td className="p-3.5 font-bold">De criterio (valores)</td><td className="p-3.5">Atajo opaco a corto plazo frente a transparencia más lenta</td><td className="p-3.5">Muestra principios reales mediante hechos, no sermones</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Triangulo minimo de tension honesta
-const tensionReal = {
-  deseo: "Lanzar tienda local rentable antes de navidad",
-  obstaculo: "Solo habia 300 € de presupuesto de anuncios",
-  dilema: "Invertir en anuncios caros o crear alianzas con 5 comercios vecinos"
-};
-console.log(tensionReal.dilema);`}
-            language="javascript"
-            title="tres_capas_conflicto.js"
+          <ScenarioCompareCard
+            title="Cómo cambia el interés según las capas de tensión incluidas"
+            subtitle="Mismo proyecto real: lanzar una tienda local antes de campaña navideña con solo 300 €"
+            accentColor="rose"
+            scenarios={[
+              {
+                label: "Descripción plana",
+                badge: "Sin tensión",
+                tone: "slate",
+                metrics: [
+                  { label: "Relato", value: "Lanzamos la tienda y vendimos bien" },
+                  { label: "Recuerdo a 24 h", value: "Muy bajo" }
+                ],
+                summary: "Al ocultar qué estuvo en juego, parece una nota de prensa genérica."
+              },
+              {
+                label: "Solo fricción externa",
+                badge: "Informativo",
+                tone: "amber",
+                metrics: [
+                  { label: "Relato", value: "Solo había 300 € para campañas" },
+                  { label: "Recuerdo a 24 h", value: "Medio" }
+                ],
+                summary: "Ya despierta curiosidad técnica sobre cómo resolvieron la falta de presupuesto."
+              },
+              {
+                label: "Tensión completa",
+                badge: "Memorable",
+                tone: "emerald",
+                metrics: [
+                  { label: "Dilema", value: "Anuncios caros vs. 5 alianzas locales" },
+                  { label: "Recuerdo a 24 h", value: "Muy alto" }
+                ],
+                summary: "Al sumar la duda real del dueño y la decisión arriesgada, el caso se vuelve creíble y compartible."
+              }
+            ]}
+            takeaway="Prueba rápida de interés narrativo: si en tu borrador nada estuvo en riesgo ni hubo que elegir entre dos opciones difíciles, busca qué obstáculo real te saltaste."
           />
-          <CodeBlock
-            code={`// Prueba acida de interes narrativo
-function tieneTension(hayObstaculoClaro) {
-  return hayObstaculoClaro ? "Historia con traccion natural" : "Solo descripcion plana: buscar que estuvo en juego";
-}
-console.log(tieneTension(true));`}
-            language="javascript"
-            title="prueba_tension_narrativa.js"
-            output="Historia con traccion natural"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Omitir dificultades reales por miedo a parecer poco profesional"
-            language="bash"
-            wrongCode={`# "Triplicamos ventas en 30 dias sin ningun tropiezo ni esfuerzo"`}
-            errorText="El lector actual detecta al instante relatos demasiado pulidos y desconfía."
-            fixedCode={`# Contar las dos hipotesis fallidas de las primeras semanas antes del acierto`}
-            explanation="Mostrar fricciones superadas hace diez veces más creíble tu éxito final."
+            myth={`"Triplicamos ventas en 30 días desde el primer intento sin ningún tropiezo."`}
+            consequence="El lector moderno sospecha de inmediato de los relatos demasiado pulidos y asume que estás exagerando o escondiendo el coste real."
+            evidence="Cuenta brevemente las dos hipótesis que fallaron durante las primeras semanas antes de dar con el ajuste correcto."
+            explanation="Mostrar fricciones reales superadas con método multiplica por diez la credibilidad de tu resultado final."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Toma un caso de éxito tuyo y anota qué obstáculo externo y qué duda interna estuvieron presentes antes de lograrlo."
+              "Toma un caso de éxito o proyecto terminado tuyo y anota en 3 líneas: 1) el obstáculo externo real, 2) la duda interna principal y 3) el punto de inflexión que lo destrabó."
             ]}
-            solutionCode={`// "Estabamos a punto de cancelar el formato hasta que un usuario sugirio simplificarlo a 3 pasos."`}
-            language="javascript"
-            solutionExplanation="Ese punto de inflexión real es el corazón de tu historia."
+            solutionText={`• Obstáculo externo: el 65 % de los usuarios abandonaba el registro en el paso 4.\n• Duda interna: temíamos que eliminar campos nos hiciera perder datos útiles para ventas.\n• Punto de inflexión: un cliente comentó en llamada que rellenar 11 campos en móvil le desesperaba → recortamos a 3 campos y el registro subió un 42 %.`}
+            solutionExplanation="Ese punto de inflexión genuino es el corazón que hace memorable tu historia."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-03" accentColor="rose" objective="Identificar fricciones externas e internas genuinas que sostienen la atención." />
 
@@ -394,43 +421,49 @@ console.log(tieneTension(true));`}
             <Target className="w-8 h-8 text-rose-600 shrink-0" /> 4. El método ABT (Y, Pero, Por tanto) para ordenar cualquier argumento
           </h2>
           <p>
-            <strong>Introducción:</strong> Formulado por el científico y cineasta Randy Olson, el <strong>ABT (And, But, Therefore)</strong> es la herramienta más versátil para presentaciones, resúmenes ejecutivos y aperturas de artículos. Sustituye cadenas aburridas de "y además... y luego... y también..." por contraste claro y acción.
+            Formulado por el biólogo y cineasta Randy Olson tras analizar miles de guiones y ponencias científicas, el <strong>método ABT</strong> (<em>And, But, Therefore</em> — <strong>Y, Pero, Por tanto</strong>) es el esqueleto narrativo más útil que existe para resúmenes ejecutivos, presentaciones técnicas, correos de propuesta y aperturas de artículos.
           </p>
-          <CodeBlock
-            code={`function redactarABT(acuerdoY, quiebrePero, solucionPorTanto) {
-  return \`\${acuerdoY} Y \${acuerdoY ? "" : ""}PERO \${quiebrePero}, POR TANTO \${solucionPorTanto}.\`;
-}
-const pitch = "Queremos responder rapido a clientes Y tenemos 4 personas en soporte, PERO cada correo tarda 12 min buscando datos en 3 sistemas, POR TANTO proponemos unificar la ficha este trimestre.";
-console.log(pitch);`}
-            language="javascript"
-            title="formula_abt_ejecutiva.js"
+          <p>
+            Casi todos los informes aburridos caen en la trampa <strong>AAA</strong> ("tenemos esto, Y además aquello, Y también hicimos lo otro..."): acumulan información sin dirección. Introducir un único <strong>PERO</strong> nítido crea contraste instantáneo y despierta la atención del cerebro, que necesita inmediatamente escuchar el <strong>POR TANTO</strong> que propone la acción o resolución.
+          </p>
+          <DialogueCompareCard
+            title="Estructura plana AAA frente a argumento ejecutivo ABT"
+            context="Resumen inicial de una reunión trimestral de dirección sobre retención de clientes."
+            beforeLabel="Patrón AAA (lista interminable sin tensión)"
+            beforeText={`"Tenemos clientes fieles Y buen margen comercial Y lanzamos dos funciones nuevas en enero Y nuestro equipo de soporte creció a cuatro personas Y queremos mejorar los resultados del trimestre."`}
+            afterLabel="Patrón ABT (Y / PERO / POR TANTO)"
+            afterText={`"Tenemos clientes fieles Y un margen comercial sólido, PERO estamos perdiendo renovaciones en el cuarto mes porque cada agente tarda 12 minutos buscando datos en tres sistemas distintos; POR TANTO, proponemos unificar la ficha de cliente este trimestre y rediseñar el acompañamiento inicial."`}
+            whyItWorks="En una sola frase el comité entiende el valor actual (Y), el problema exacto que cuesta dinero (PERO) y la decisión concreta que se solicita aprobar (POR TANTO)."
+            accentColor="rose"
           />
-          <CodeBlock
-            code={`// Comparativa: AAA (aburrido) vs ABT (efectivo)
-const estilo = {
-  aaa: "Tenemos datos Y tenemos equipo Y tenemos clientes Y queremos crecer.",
-  abt: "Tenemos clientes fieles Y buen margen, PERO perdemos renovaciones al mes 4, POR TANTO revisaremos el onboarding."
-};
-console.log(estilo.abt);`}
-            language="javascript"
-            title="aaa_vs_abt.js"
+          <EditorialTemplateCard
+            title="Esqueleto ABT de una sola oración (para presentaciones y correos)"
+            category="Estructura maestra"
+            accentColor="rose"
+            template={`[ACUERDO / CONTEXTO]: Queremos [objetivo compartido] Y actualmente contamos con [fortaleza o situación de partida],
+
+PERO [obstáculo concreto, métrica rota o coste oculto que impide avanzar],
+
+POR TANTO, proponemos [acción clara y verificable] para lograr [resultado esperado en plazo definido].`}
+            usageTip="Si tu propuesta principal no cabe todavía en un ABT de 35–45 palabras, sigue afinando tu diagnóstico antes de abrir las diapositivas."
           />
-          <MistakeCard
-            title="Encadenar presentaciones enteras con conectores 'Y además...' sin nunca señalar la tensión central"
-            language="bash"
-            wrongCode={`# Diapositiva 1: contexto. Diapositiva 2: mas contexto. Diapositiva 3: otro grafico...`}
-            errorText="Sin un 'PERO' nítido que marque qué está roto o en juego, nadie recuerda qué estás pidiendo."
-            fixedCode={`# Poner el resumen ABT completo en la diapositiva 1 o primer parrafo`}
-            explanation="El cerebro adora la palabra 'pero' porque despierta curiosidad inmediata."
+          <MythVsEvidenceCard
+            title="Encadenar presentaciones enteras con conectores 'Y además...' sin señalar la tensión central"
+            myth="Diapositiva 1: contexto. Diapositiva 2: más antecedentes. Diapositiva 3: otro gráfico de actividad sin conectar con ningún problema."
+            consequence="Al terminar la reunión nadie recuerda qué decisión estabas pidiendo ni por qué era urgente actuar hoy."
+            evidence="Coloca tu oración ABT completa en la diapositiva 1 o en el primer párrafo del documento y usa el resto para demostrar cada pieza."
+            explanation="La palabra 'PERO' es el interruptor neurológico de atención: marca exactamente dónde está el problema que justifica tu propuesta."
+            source="Randy Olson — Houston, We Have a Narrative"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Resume tu proyecto laboral o personal actual en exactamente una oración siguiendo la fórmula Y / PERO / POR TANTO."
+              "Resume tu proyecto laboral o personal prioritario de este trimestre en exactamente una oración siguiendo el patrón Y / PERO / POR TANTO.",
+              "Recórtala hasta que quede por debajo de 45 palabras manteniendo cifras o hechos concretos."
             ]}
-            solutionCode={`// Practicar tres versiones de 25 palabras afina muchisimo tu claridad estrategica.`}
-            language="javascript"
-            solutionExplanation="Si no cabe en un ABT claro, todavía no tienes claro tu argumento."
+            solutionText={`Ejemplo de 38 palabras:\n"Publicamos artículos útiles cada semana Y recibimos 12.000 visitas mensuales, PERO el 80 % de los lectores se marcha sin guardar recursos ni suscribirse; POR TANTO, añadiremos una plantilla descargable específica al final de las diez guías más leídas."`}
+            solutionExplanation="Comprimir una estrategia entera en un ABT nítido aclara tus propias prioridades al instante."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-04" accentColor="rose" objective="Comprimir cualquier argumento complejo usando el patrón Y / PERO / POR TANTO." />
 
@@ -439,47 +472,53 @@ console.log(estilo.abt);`}
             <Layers className="w-8 h-8 text-rose-600 shrink-0" /> 5. Gancho de los primeros 10 segundos sin clickbait ni promesas falsas
           </h2>
           <p>
-            <strong>Introducción:</strong> Tienes pocos segundos para responder la pregunta silenciosa del lector o asistente: "¿por qué debería quedarme a escuchar esto ahora?". Un buen gancho plantea una pregunta relevante, rompe una idea asumida o mete al oyente directo en una escena concreta —y cumple exactamente lo que promete.
+            Ya sea frente a una sala, en el asunto de un correo o en las dos primeras líneas de un artículo, dispones de unos diez segundos para responder la pregunta silenciosa de tu audiencia: <em>"¿Por qué debería prestar atención a esto ahora mismo?"</em>. Desperdiciar ese pico máximo de atención con agradecimientos largos, excusas sobre el sonido o frases vacías ("hoy vengo a hablarles sobre la importancia de...") hunde el interés antes de empezar.
           </p>
-          <CodeBlock
-            code={`// Cuatro aperturas limpias sin exageracion artificial
-const aperturasHonestas = {
-  escenaMediaRes: "Eran las 08:55 del lunes cuando desaparecio toda la base de facturas del mes...",
-  datoContraintuitivo: "Revisamos 40 webs lentas y el 80% del problema venia de una sola foto sin comprimir.",
-  preguntaDirecta: "¿Cuantas horas perdiste este mes buscando archivos que sabes que guardaste?",
-  costeOculto: "Cada reunion semanal de una hora sin agenda cuesta en realidad cinco horas de equipo."
-};
-console.log(Object.keys(aperturasHonestas).length);`}
-            language="javascript"
-            title="cuatro_ganchos_honestos.js"
-            output="4"
+          <p>
+            Un <strong>gancho honesto</strong> despierta curiosidad legítima en una o dos frases y cumple rigurosamente su promesa dentro del cuerpo del texto. A diferencia del <strong>clickbait</strong> —que gana un clic engañoso a cambio de destruir tu reputación—, una apertura íntegra se apoya en una escena concreta, un dato contraintuitivo verificado, una pregunta que el lector ya se hace o un coste oculto medible.
+          </p>
+          <ProtocolCard
+            title="Cuatro fórmulas de apertura honesta + filtro anti-clickbait"
+            subtitle="Elige una de estas cuatro puertas de entrada y pásala siempre por el doble filtro final"
+            duration="10 segundos de lectura"
+            intensity="Apertura de impacto"
+            accentColor="rose"
+            steps={[
+              {
+                label: "Escena 'in media res' (entrar en mitad de la acción)",
+                detail: "Arranca en el momento exacto del problema: 'Eran las 08:55 del lunes cuando desapareció la carpeta con todas las facturas del mes...'",
+                cue: "Activa de inmediato el bucle abierto: el oyente quiere saber cómo se resolvió."
+              },
+              {
+                label: "Dato contraintuitivo verificable",
+                detail: "Rompe una suposición común con pruebas propias: 'Auditamos 40 webs lentas y en el 80 % el culpable era una sola imagen sin comprimir'."
+              },
+              {
+                label: "Pregunta directa sobre una fricción cotidiana",
+                detail: "Apunta a un dolor que tu lector reconoce al instante: '¿Cuántas horas perdiste este mes buscando un archivo que sabes que guardaste?'"
+              },
+              {
+                label: "Coste oculto medible + filtro de integridad",
+                detail: "Visibiliza una pérdida ignorada ('Cada reunión semanal de una hora con cinco personas cuesta en realidad cinco horas de equipo') y verifica siempre: 1) ¿El texto cumple al 100 % el titular? 2) ¿Aporto prueba real?"
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Test rapido anti-clickbait
-function pasaFiltroHonestidad(textoCumpleTitular, aportaPruebaReal) {
-  return textoCumpleTitular && aportaPruebaReal;
-}
-console.log("Titular integro:", pasaFiltroHonestidad(true, true));`}
-            language="javascript"
-            title="filtro_anti_clickbait.js"
-            output="Titular integro: true"
-          />
-          <MistakeCard
-            title="Arrancar charlas agradeciendo durante tres minutos o disculpándose por las diapositivas"
-            language="bash"
-            wrongCode={`# "Bueno gracias por venir, no pude dormir bien y las letras salieron pequeñas pero..."`}
-            errorText="Desperdicia tu pico máximo de atención inicial en excusas irrelevantes."
-            fixedCode={`# Abrir directo con gancho de 20 segundos -> luego saludo breve y mapa de la charla`}
-            explanation="Captas primero el interés y después contextualizas con calma."
+          <MythVsEvidenceCard
+            title="Arrancar charlas disculpándose o agradeciendo durante tres minutos seguidos"
+            myth={`"Bueno, muchas gracias a todos por estar aquí, perdonad porque dormí poco y las letras de la diapositiva salieron algo pequeñas..."`}
+            consequence="Quemas el momento más alto de atención de toda tu presentación en excusas irrelevantes y proyectas inseguridad."
+            evidence="Abre directamente con un gancho de 20 segundos (escena o dato concreto), haz una pausa breve y entonces saluda y presenta el mapa de la charla."
+            explanation="Primero ganas el derecho a ser escuchado; después das el saludo y el contexto con total serenidad."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Toma tu último artículo, vídeo o correo clave y reescribe su primera frase usando una de las 4 fórmulas anteriores."
+              "Abre tu último artículo, presentación o correo largo y revisa los dos primeros párrafos.",
+              "Comprueba si el gancho real está enterrado en el párrafo 3; corta el calentamiento y reescribe la primera frase usando una de las 4 fórmulas."
             ]}
-            solutionCode={`// Cortar los primeros 2 parrafos de calentamiento suele dejar el verdadero gancho ya enterrado en el parrafo 3.`}
-            language="javascript"
-            solutionExplanation="Casi todo borrador mejora recortando sus tres primeras frases introductorias."
+            solutionText={`Párrafo 1 original (calentamiento): "En la actualidad las empresas buscan constantemente formas de mejorar su productividad interna en un entorno cambiante."\n\nNueva apertura directa: "Cada reunión de actualización de 60 minutos con seis personas consume seis horas de trabajo real: aquí tienes la agenda de 3 bloques que nos permitió recortarlas a 25 minutos."`}
+            solutionExplanation="Casi todo primer borrador gana fuerza inmediata al podar sus dos o tres frases iniciales de calentamiento."
           />
 
           <QuickCheckQuiz
@@ -501,40 +540,37 @@ console.log("Titular integro:", pasaFiltroHonestidad(true, true));`}
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> 6. Mostrar en lugar de contar (Show, Don&apos;t Tell) en textos cotidianos
           </h2>
           <p>
-            <strong>Introducción:</strong> Decir "soy muy puntual" o "nuestra app es intuitiva" es <em>contar</em> (y nadie lo cree por decreto). Mostrar cómo llegaste 10 minutos antes bajo lluvia o cómo un usuario nuevo completó su primer envío en 42 segundos sin leer manual es <em>mostrar</em> —y resulta irresistiblemente creíble.
+            Declarar "ofrecemos un soporte excelente", "nuestra aplicación es intuitiva" o "soy un profesional proactivo" es <strong>contar</strong>: afirmas una conclusión abstracta y le pides al lector que te crea por acto de fe. Como todo el mundo usa exactamente los mismos adjetivos, el cerebro los filtra como ruido publicitario en menos de un segundo.
           </p>
-          <CodeBlock
-            code={`const mostrarVsContar = {
-  contarDebil: "Somos rapidos y nos preocupamos mucho por los clientes.",
-  mostrarFuerte: "Cuando un pedido se atrasa mas de 2h en aduana, avisamos proactivamente antes de que pregunten y enviamos reemplazo el mismo dia."
-};
-console.log(mostrarVsContar.mostrarFuerte);`}
-            language="javascript"
-            title="show_dont_tell_negocios.js"
+          <p>
+            <strong>Mostrar</strong> (<em>Show, Don&apos;t Tell</em>) consiste en presentar la escena observable, la conducta o la cifra verificable para que sea el propio lector quien saque esa conclusión. Aplica la <strong>prueba de la cámara de cine</strong>: cada vez que escribas un adjetivo calificativo ("rápido", "cercano", "sencillo", "estresante"), pregúntate qué vería y oiría una cámara grabando esa situación real.
+          </p>
+          <DialogueCompareCard
+            title="Contar con adjetivos vagos vs. Mostrar con hechos observables"
+            context="Descripción de servicio al cliente y perfil profesional en una propuesta comercial."
+            beforeLabel="Contar (adjetivos autoproclamados)"
+            beforeText={`"Ofrecemos una atención personalizada excelente, rápida y cercana. Somos un equipo altamente resolutivo y apasionado por el detalle."`}
+            afterLabel="Mostrar (escena y prueba verificable)"
+            afterText={`"Hablas directamente por teléfono o correo con el técnico que lleva tu cuenta, sin centralitas ni respuestas automáticas. Cuando un pedido se retrasa más de 2 horas en tránsito, te avisamos antes de que preguntes y despachamos el reemplazo ese mismo día."`}
+            whyItWorks="Ni una sola vez necesita usar las palabras 'excelente' o 'cercano', y sin embargo el lector visualiza exactamente cómo se siente trabajar con ese equipo."
+            accentColor="rose"
           />
-          <CodeBlock
-            code={`// Regla de sustitucion de adjetivos calificativos por escenas o hechos
-const reglaEscena = "Cada vez que escribas 'excelente', 'facil' o 'estresante', pregunta: ¿que veria una camara de cine ahi?";
-console.log(reglaEscena);`}
-            language="javascript"
-            title="prueba_camara_cine.js"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Llenar currículums y webs de adjetivos autoproclamados ('proactivo', 'disruptivo', 'líder')"
-            language="bash"
-            wrongCode={`# "Profesional altamente resolutivo, apasionado por la excelencia y sinergias"`}
-            errorText="Son palabras gastadas que aparecen idénticas en millones de perfiles."
-            fixedCode={`# "Reduje un 35% las incidencias de soporte escribiendo 12 guias con capturas que usaron 400 clientes"`}
-            explanation="Verbo de acción + resultado concreto convence mil veces más que diez adjetivos."
+            myth={`"Profesional altamente resolutivo, orientado a resultados y apasionado por la excelencia y las sinergias."`}
+            consequence="Son fórmulas gastadas que aparecen idénticas en millones de perfiles y no prueban absolutamente nada."
+            evidence={`"Reduje un 35 % las incidencias de soporte en cuatro meses escribiendo 12 guías con capturas que consultaron 400 clientes."`}
+            explanation="Verbo de acción + resultado concreto + contexto convence mil veces más que diez adjetivos seguidos."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Caza dos adjetivos genéricos en tu bio o propuesta comercial y cámbialos hoy por hechos visibles o conductas comprobables."
+              "Caza dos adjetivos genéricos en tu currículum, bio o propuesta comercial ('rápido', 'intuitivo', 'personalizado', 'sólido').",
+              "Sustituye cada uno por una conducta observable o un dato verificable que supere la prueba de la cámara de cine."
             ]}
-            solutionCode={`// Ejemplo: cambiar "atencion personalizada" por "hablas directo con el tecnico que lleva tu proyecto sin bots ni centralitas".`}
-            language="javascript"
-            solutionExplanation="Los hechos específicos crean imágenes mentales inmediatas."
+            solutionText={`• "App muy intuitiva" → "Un usuario nuevo completa su primer envío en 42 segundos sin leer manual ni ver tutoriales."\n• "Atención cercana" → "Respondemos consultas en menos de 4 horas laborables con nombre propio de quien revisa tu caso."`}
+            solutionExplanation="Las conductas concretas crean imágenes mentales inmediatas y generan confianza sin alardear."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-06" accentColor="rose" objective="Sustituir adjetivos abstractos por escenas observables y pruebas reales." />
 
@@ -543,46 +579,55 @@ console.log(reglaEscena);`}
             <Compass className="w-8 h-8 text-rose-600 shrink-0" /> 7. Detalles específicos frente a adjetivos vacíos y jerga corporativa
           </h2>
           <p>
-            <strong>Introducción:</strong> La paradoja narrativa dice que cuanto más específico y concreto es un detalle real, más universal resulta emocionalmente. Hablar de "una taza de café fría al lado del portátil a las 23:10" conecta infinitamente más que decir "trabajé mucho por la noche".
+            Existe una paradoja bien conocida entre editores y guionistas: cuanto más concreto y específico es un detalle real, más universal resulta para quien te lee. Escribir "trabajé muchísimo por la noche" resbala sin dejar huella; escribir "una taza de café fría al lado del portátil a las 23:10 revisando la columna de impuestos" conecta de golpe con cualquiera que haya vivido un cierre apretado.
           </p>
-          <CodeBlock
-            code={`// Transformacion de lenguaje nebuloso a especifico
-const especificar = {
-  vago: "Mejoramos mucho la velocidad con gran esfuerzo.",
-  preciso: "Bajamos la carga de 4,8 s a 0,9 s quitando dos librerias pesadas que nadie usaba."
-};
-console.log(especificar.preciso);`}
-            language="javascript"
-            title="detalle_especifico.js"
+          <p>
+            En entornos de oficina suele ocurrir el vicio opuesto: esconder ideas claras bajo capas de <strong>jerga corporativa vacía</strong> ("solución integral 360", "hacer un <em>double click</em>", "optimizaciones sustanciales en diversos frentes") creyendo que así sonamos más formales. En la práctica, el exceso de abstracción suena burocrático o evasivo; la precisión sencilla transmite dominio auténtico del oficio.
+          </p>
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th className="p-3.5">Jerga inflada / frase vaga</th>
+                  <th className="p-3.5">Traducción concreta y clara</th>
+                  <th className="p-3.5">Qué gana el lector</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr><td className="p-3.5">&quot;Solución integral 360 disruptiva&quot;</td><td className="p-3.5">Herramienta que unifica agenda y facturación</td><td className="p-3.5">Sabe en 3 segundos qué compra o usa</td></tr>
+                <tr><td className="p-3.5">&quot;Hacer un double click en sinergias&quot;</td><td className="p-3.5">Revisar en detalle los dos gastos repetidos</td><td className="p-3.5">Cero ambigüedad sobre la acción</td></tr>
+                <tr><td className="p-3.5">&quot;Optimizaciones sustanciales de rendimiento&quot;</td><td className="p-3.5">Bajamos la carga de 4,8 s a 0,9 s</td><td className="p-3.5">Prueba objetiva imposible de falsificar</td></tr>
+                <tr><td className="p-3.5">&quot;Bajar a tierra el roadmap estratégico&quot;</td><td className="p-3.5">Definir las 3 entregas de este mes</td><td className="p-3.5">Responsabilidad y plazos visibles</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <DialogueCompareCard
+            title="Limpiar vaguedad burocrática en un informe de avances"
+            context="Correo semanal de estado enviado al cliente o dirección tras corregir fallos técnicos."
+            beforeLabel="Lenguaje nebuloso y evasivo"
+            beforeText={`"Hemos implementado optimizaciones sustanciales en diversos frentes clave de la plataforma con gran esfuerzo para maximizar la experiencia global."`}
+            afterLabel="Precisión con detalles verificables"
+            afterText={`"Esta semana corregimos los tres errores de cobro con tarjeta reportados el lunes (tasa de fallo reducida del 3,4 % al 0,2 %) y bajamos el tiempo de carga de 4,8 s a 0,9 s retirando dos complementos que nadie usaba."`}
+            whyItWorks="Demuestra rigor real sin inflar palabras: cualquiera puede comprobar qué cambió, por qué importaba y qué impacto medible tuvo."
+            accentColor="rose"
           />
-          <CodeBlock
-            code={`// Diccionario para limpiar jerga inflada
-const traductorJerga = {
-  "hacer un double click": "profundizar en este punto",
-  "bajar a tierra": "aplicar hoy en pasos",
-  "solucion integral 360": "herramienta que hace A y B"
-};
-console.log(Object.keys(traductorJerga).length);`}
-            language="javascript"
-            title="limpiador_jerga.js"
-            output="3"
-          />
-          <MistakeCard
-            title="Redondear todo a frases vacías pensando que suena más formal"
-            language="bash"
-            wrongCode={`# "Hemos implementado optimizaciones sustanciales en diversos frentes"`}
-            errorText="La vaguedad suena burocrática o evasiva, como si intentaras ocultar falta de avance real."
-            fixedCode={`# "Corregimos los tres fallos de cobro reportados esta semana; la tasa de error bajo al 0,2 %"`}
-            explanation="El lenguaje sencillo y exacto transmite dominio real del tema."
+          <MythVsEvidenceCard
+            title="Redondear todo a frases abstractas pensando que suena más serio"
+            myth="Evitar cifras exactas, fechas o nombres de tareas porque 'suena demasiado simple'."
+            consequence="Cuando un texto es tan genérico que cualquier competidor podría copiarlo sin cambiar una sola letra, no te diferencia ni genera confianza."
+            evidence="Aporta magnitudes reales, horas concretas, herramientas específicas y causas verificables en español llano."
+            explanation="Quien domina de verdad su materia siempre puede explicarla con sencillez y precisión."
+            source="Plain Language Guidelines (plainlanguage.gov)"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Elige un texto tuyo reciente y subraya cualquier frase que podría haber escrito un competidor sin cambiar ni una letra; hazla específica."
+              "Revisa un texto profesional tuyo reciente (propuesta, perfil o informe) y subraya cualquier frase que podría copiar un competidor sin cambiar ni una palabra.",
+              "Reescribe esas frases añadiendo un número concreto, un plazo real o un detalle observable propio de tu trabajo."
             ]}
-            solutionCode={`// Si tu competidor puede copiar y pegar tu eslogan sin cambiar nada, todavia es demasiado generico.`}
-            language="javascript"
-            solutionExplanation="Los detalles concretos te diferencian sin exagerar."
+            solutionText={`Frase genérica: "Ofrecemos formación práctica adaptada a tus necesidades."\nVersión específica: "Cuatro sesiones de 90 minutos en directo trabajando sobre los informes y correos reales que tu equipo envía cada semana."`}
+            solutionExplanation="Los detalles concretos te distinguen de inmediato sin necesidad de exagerar."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-07" accentColor="rose" objective="Aportar credibilidad inmediata sustituyendo vaguedades por cifras y detalles." />
 
@@ -591,59 +636,74 @@ console.log(Object.keys(traductorJerga).length);`}
             <Activity className="w-8 h-8 text-rose-600 shrink-0" /> 8. Storytelling con datos en presentaciones ejecutivas e informes
           </h2>
           <p>
-            <strong>Introducción:</strong> Una gráfica sin contexto pide demasiado trabajo mental al comité. En el enfoque de Cole Nussbaumer Knaflic (<em>Storytelling with Data</em>), cada gráfico responde: ¿qué cambió?, ¿por qué ocurrió? y ¿qué acción concreta propones ahora?
+            Mostrar una gráfica con un título puramente descriptivo ("Ventas Q1–Q4 2026") obliga al comité a descifrar por su cuenta qué pasó, si el dato es bueno o malo y qué se espera de ellos. Siguiendo el enfoque de Cole Nussbaumer Knaflic (<em>Storytelling with Data</em>), cada diapositiva con datos debe responder en menos de cinco segundos a tres preguntas: <strong>qué cambió</strong>, <strong>por qué ocurrió</strong> y <strong>qué decisión concreta propones hoy</strong>.
+          </p>
+          <p>
+            La limpieza visual trabaja a favor de la historia. Retira efectos 3D, rejillas pesadas y leyendas lejanas; coloca todos los datos de contexto en <strong>gris neutro</strong> y reserva <strong>un único color de acento</strong> para la barra o línea que contiene el hallazgo principal. Etiqueta directamente el punto clave explicando la causa y cierra con la pregunta de decisión exacta.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
-                  <th className="p-3.5">Elemento Visual</th>
-                  <th className="p-3.5">Error Común</th>
-                  <th className="p-3.5">Enfoque Narrativo</th>
+                  <th className="p-3.5">Elemento visual</th>
+                  <th className="p-3.5">Error común</th>
+                  <th className="p-3.5">Enfoque narrativo</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Título de Diapositiva</td><td className="p-3.5">"Ventas Q1–Q4 2026"</td><td className="p-3.5">"Las renovaciones cayeron 18 % en Q3 tras subir precios"</td></tr>
-                <tr><td className="p-3.5 font-bold">Color</td><td className="p-3.5">8 colores arcoíris en barras</td><td className="p-3.5">Gris neutro de fondo + 1 solo color acento en el hallazgo</td></tr>
-                <tr><td className="p-3.5 font-bold">Anotación</td><td className="p-3.5">Dejar al oyente adivinar el pico</td><td className="p-3.5">Etiqueta directa junto al punto explicando la causa</td></tr>
+                <tr><td className="p-3.5 font-bold">Título de diapositiva</td><td className="p-3.5">&quot;Ventas Q1–Q4 2026&quot;</td><td className="p-3.5">&quot;Las renovaciones cayeron 18 % en Q3 tras subir precios&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Uso del color</td><td className="p-3.5">8 colores arcoíris en barras</td><td className="p-3.5">Gris neutro de fondo + 1 solo color acento en el hallazgo</td></tr>
+                <tr><td className="p-3.5 font-bold">Anotación directa</td><td className="p-3.5">Dejar al oyente adivinar el pico</td><td className="p-3.5">Etiqueta junto al punto explicando la causa exacta</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Titular de accion en una diapositiva con grafico
-const slideEfectiva = {
-  tituloConclusion: "El 72 % de bajas ocurre antes del dia 14: simplificar primer arranque",
-  colorPrincipal: "destacar unicamente barra del dia 1-14 en rose; resto en gris suave",
-  preguntaDeCierre: "¿Aprobamos acortar formulario de 11 campos a 3 esta semana?"
-};
-console.log(slideEfectiva.tituloConclusion);`}
-            language="javascript"
-            title="diapositiva_con_datos.js"
+          <ScenarioCompareCard
+            title="Diapositiva sobrecargada vs. Diapositiva narrativa con dato ancla"
+            subtitle="Presentación de producto sobre bajas tempranas de usuarios nuevos"
+            accentColor="rose"
+            scenarios={[
+              {
+                label: "Gráfica sin tesis",
+                badge: "Ruido visual",
+                tone: "rose",
+                metrics: [
+                  { label: "Titular", value: "Métricas de retención 2026" },
+                  { label: "Formato", value: "Tarta 3D con 9 porciones" },
+                  { label: "Decisión", value: "Ninguna explícita" }
+                ],
+                summary: "El comité debate durante 20 minutos cómo interpretar los colores y sale sin acuerdo."
+              },
+              {
+                label: "Slide narrativa limpia",
+                badge: "Orientada a decisión",
+                tone: "emerald",
+                metrics: [
+                  { label: "Titular", value: "72 % de bajas ocurre ≤ día 14" },
+                  { label: "Formato", value: "Barras grises + 1 barra en rose" },
+                  { label: "Cierre", value: "¿Reducimos formulario de 11 a 3 campos?" }
+                ],
+                summary: "El hallazgo se entiende en 3 segundos y la conversación se enfoca directo en aprobar el cambio."
+              }
+            ]}
+            takeaway="Si eliminas bordes 3D, rejillas oscuras y colores redundantes, el dato clave salta a la vista sin esfuerzo."
           />
-          <CodeBlock
-            code={`// Limpieza visual rapida antes de presentar
-const podaGrafica = ["quitar bordes 3D", "quitar rejilla pesada", "etiquetar directo en barra"];
-console.log(podaGrafica.length);`}
-            language="javascript"
-            title="limpiar_ruido_visual.js"
-            output="3"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Usar gráficos de tarta con nueve porciones de colores chillones"
-            language="bash"
-            wrongCode={`# Tarta 3D inclinada con 9 categorias del 4% al 15%`}
-            errorText="El ojo humano compara pésimamente áreas y ángulos inclinados; imposible ordenarlas rápido."
-            fixedCode={`# Usar grafico de barras horizontales ordenadas de mayor a menor con gris + 1 acento`}
-            explanation="Ordenar barras permite captar la diferencia exacta en menos de dos segundos."
+            myth="Elegir tartas 3D inclinadas con categorías del 4 % al 15 % pensando que resultan más visuales."
+            consequence="El ojo humano compara pésimamente áreas y ángulos inclinados; resulta imposible ordenar las categorías de un vistazo."
+            evidence="Utiliza gráficos de barras horizontales ordenados de mayor a menor, con valores escritos junto a cada barra y gris neutro + un solo color de énfasis."
+            explanation="Ordenar barras en una misma línea base permite captar diferencias exactas en menos de dos segundos."
+            source="Cole Nussbaumer Knaflic — Storytelling with Data"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Cambia el título descriptivo de un gráfico de tu último informe por un titular de una frase que exprese la conclusión principal."
+              "Abre el último informe o presentación con gráficas que hayas preparado.",
+              "Cambia el título descriptivo de un gráfico por un titular de una frase que exprese la conclusión principal y añade una pregunta concreta de cierre."
             ]}
-            solutionCode={`// Ejemplo: cambiar "Soporte Tickets 2026" por "Dos errores repetidos causan el 60 % de llamadas a soporte".`}
-            language="javascript"
-            solutionExplanation="Cuando el título resume la conclusión, nadie pierde el rumbo."
+            solutionText={`Título descriptivo: "Tickets de soporte — Trimestre 3"\n\nTítulo narrativo: "Dos errores repetidos en el formulario de cobro causan el 60 % de las llamadas a soporte."\nPregunta de cierre: "¿Priorizamos corregir ambos campos en el sprint de esta semana?"`}
+            solutionExplanation="Cuando el título resume la tesis, nadie pierde el rumbo aunque mire la diapositiva dos semanas después."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-08" accentColor="rose" objective="Comunicar hallazgos numéricos destacando conclusiones claras sin ruido gráfico." />
 
@@ -652,44 +712,54 @@ console.log(podaGrafica.length);`}
             <Layers className="w-8 h-8 text-rose-600 shrink-0" /> 9. Narrativa en formatos digitales breves: hilos, newsletters y vídeo corto
           </h2>
           <p>
-            <strong>Introducción:</strong> Adaptar una historia a un correo semanal, hilo escrito o vídeo de 60 segundos exige ajustar el ritmo: en pantalla pequeña nadie espera tres minutos de introducción lenta antes de entender de qué trata la pieza.
+            Adaptar una buena historia a una newsletter semanal, un hilo escrito o un vídeo de 60 segundos exige respetar las reglas físicas de lectura en pantalla pequeña. En el teléfono nadie tolera tres párrafos lentos de contexto antes de saber qué gana leyendo, ni muros compactos de 18 líneas seguidas sin respiro visual.
           </p>
-          <CodeBlock
-            code={`// Anatomia de micro-historia educativa de 150 palabras (newsletter / post)
-const microHistoria = {
-  1_escenaInicial: "2 frases situando el problema real ocurrido esta semana",
-  2_tensionYError: "Que intentamos primero que no funciono",
-  3_giroAprendizaje: "El cambio concreto que destrabo el resultado",
-  4_aplicacionLector: "Una pregunta o plantilla util para quien lee hoy"
-};
-console.log(Object.keys(microHistoria).length);`}
-            language="javascript"
-            title="microhistoria_digital.js"
-            output="4"
+          <p>
+            El formato más versátil en comunicación digital actual es la <strong>micro-historia educativa de 120 a 150 palabras</strong>. En cuatro bloques breves —escena inicial, intento fallido, giro de aprendizaje y aplicación inmediata para el lector— entregas valor práctico real con párrafos de <strong>2–3 líneas</strong> que mantienen un ritmo ágil de principio a fin. Este mismo esqueleto se traslada sin fricción a un vídeo breve de un minuto: diez segundos de escena, veinte de obstáculo, veinte de solución concreta y diez de cierre aplicable.
+          </p>
+          <ProtocolCard
+            title="Anatomía de una micro-historia digital de 150 palabras"
+            subtitle="Estructura replicable para newsletters, artículos breves, publicaciones profesionales o guiones de 60 segundos"
+            duration="120–150 palabras"
+            intensity="Lectura móvil"
+            accentColor="rose"
+            steps={[
+              {
+                label: "Escena inicial concreta (2 frases)",
+                detail: "Sitúa un problema real ocurrido esta semana con un detalle específico que atrape atención en la primera pantalla.",
+                cue: "Sin saludos largos ni 'en el correo de hoy quería hablaros sobre...'."
+              },
+              {
+                label: "Tensión y primer intento fallido (2–3 frases)",
+                detail: "Cuenta qué probaste primero que no funcionó o qué duda bloqueaba el avance."
+              },
+              {
+                label: "Giro y aprendizaje accionable (2–3 frases)",
+                detail: "Muestra el cambio concreto que destrabó el resultado y por qué funcionó."
+              },
+              {
+                label: "Aplicación directa para el lector (1–2 frases)",
+                detail: "Cierra con una pregunta práctica, regla de bolsillo o paso único que quien te lee pueda probar hoy mismo.",
+                cue: "Mantén párrafos de ≤ 3 líneas en móvil e interlineado limpio."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Regla de parrafos cortos para lectura movil
-const formatoMovil = "Maximo 2-3 lineas por parrafo en pantalla movil + interlineado limpio";
-console.log(formatoMovil);`}
-            language="javascript"
-            title="formato_lectura_movil.js"
-          />
-          <MistakeCard
-            title="Escribir bloques densos de 18 líneas seguidas sin pausas visuales en artículos o correos"
-            language="bash"
-            wrongCode={`# Muro compacto de 300 palabras sin puntos y aparte ni respiro`}
-            errorText="En móvil parece una pared impenetrable y provoca abandono inmediato."
-            fixedCode={`# Alternar parrafos breves de 2-3 frases con subtítulos claros y ejemplos`}
-            explanation="El aire visual guía el ojo y mantiene ritmo ágil."
+          <MythVsEvidenceCard
+            title="Escribir bloques densos de 18 líneas seguidas sin pausas visuales"
+            myth="Publicar correos o artículos como muros compactos de 300 palabras sin puntos y aparte ni subtítulos."
+            consequence="En pantalla móvil un bloque tan denso parece una pared impenetrable y provoca abandono inmediato antes de la cuarta línea."
+            evidence="Alterna párrafos cortos de 2–3 frases, subtítulos descriptivos y ejemplos concretos para dar aire visual al ojo."
+            explanation="El espacio en blanco no desperdicia pantalla: guía la mirada y reduce la fatiga de lectura."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Redacta un borrador de 120 palabras siguiendo los 4 bloques de micro-historia sobre algo práctico que aprendiste trabajando esta semana."
+              "Redacta una micro-historia educativa de entre 110 y 150 palabras sobre un aprendizaje práctico real de tu última semana usando los 4 bloques.",
+              "Compruébala en la pantalla de tu móvil para verificar que ningún párrafo supera las 3–4 líneas."
             ]}
-            solutionCode={`// Cortar por debajo de 150 palabras obliga a ir directo a la idea central sin relleno.`}
-            language="javascript"
-            solutionExplanation="Escribir breve bien exige más claridad que escribir largo."
+            solutionText={`Ejemplo (124 palabras):\nEl martes perdimos 40 minutos en una llamada de cinco personas intentando elegir proveedor de envíos.\n\nAl principio pedimos opiniones abiertas y cada uno defendía una opción con criterios distintos: precio, velocidad o atención.\n\nCortamos el debate cinco minutos, escribimos en pantalla tres criterios ponderados y puntuamos las tres ofertas sobre datos reales. En ocho minutos teníamos decisión unánime.\n\nCuando un grupo entra en bucle opinando, casi nunca falta información: falta acordar primero los criterios de decisión. Antes de tu próxima reunión importante, escribe los 3 criterios en el encabezado de la agenda.`}
+            solutionExplanation="Limitar la extensión por debajo de 150 palabras te obliga a conservar solo la escena esencial y la lección útil."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-09" accentColor="rose" objective="Estructurar micro-relatos educativos claros adaptados a lectura digital." />
 
@@ -698,46 +768,52 @@ console.log(formatoMovil);`}
             <Target className="w-8 h-8 text-rose-600 shrink-0" /> 10. Copywriting honesto: fórmulas PAS y Antes-Después-Puente sin humo
           </h2>
           <p>
-            <strong>Introducción:</strong> Explicar bien qué problema resuelves ayuda a que quien sí necesita tu servicio te entienda y quien no lo necesita no pierda su dinero. Las estructuras <strong>PAS</strong> (Problema-Agitación-Solución) y <strong>BAB</strong> (Antes-Después-Puente) funcionan perfectamente con transparencia total, sin inventar escasez falsa ni promesas irreales.
+            El buen <strong>copywriting</strong> no consiste en convencer a nadie de comprar algo que no necesita mediante trucos psicológicos baratos, sino en explicar con tanta claridad qué problema resuelves que la persona adecuada entienda al instante el valor real —y quien no lo necesita se ahorre su dinero.
           </p>
-          <CodeBlock
-            code={`// Estructura PAS transparente para pagina o propuesta
-const ejemploPAS = {
-  problema: "Pierdes cada domingo 2 horas pasando facturas de PDF a Excel a mano.",
-  agitacionRealista: "Un error de dedo te cuesta recargos o rehacer el trimestre entero.",
-  solucionTransparente: "Plantilla automatizada que lee campos clave y exporta CSV listo para revisar en 5 min."
-};
-console.log(ejemploPAS.solucionTransparente);`}
-            language="javascript"
-            title="copywriting_pas_honesto.js"
+          <p>
+            Dos estructuras clásicas funcionan de maravilla con transparencia absoluta: <strong>PAS</strong> (<em>Problema → Agitación realista del coste → Solución clara</em>) y <strong>BAB</strong> (<em>Antes → Después → Puente</em>). Ambas ordenan el texto alrededor de la realidad verificable del cliente, muestran qué coste práctico ahorra y cierran con un único <strong>Call to Action (CTA)</strong> limpio sin contadores falsos ni urgencia inventada.
+          </p>
+          <DialogueCompareCard
+            title="Copywriting manipulador con humo vs. Copywriting honesto (PAS)"
+            context="Página de presentación de una herramienta sencilla para organizar facturas de autónomos."
+            beforeLabel="Humo y urgencia falsa (despierta desconfianza)"
+            beforeText={`"¡¡ÚLTIMAS 2 PLAZAS — LA OFERTA EXPIRA EN 04:59!! Descubre el secreto revolucionario definitivo para multiplicar tu libertad financiera sin esfuerzo. ¡No te quedes fuera!"`}
+            afterLabel="Fórmula PAS transparente y verificable"
+            afterText={`"Problema: Pierdes dos horas cada domingo pasando facturas de PDF a hojas de cálculo a mano.\nCoste real: Un solo error de dedo te obliga a rehacer el trimestre o asumir recargos evitables.\nSolución: Una plantilla guiada que extrae los campos clave y exporta tu resumen listo para revisar en 5 minutos. Pruébala gratis con tus próximas 10 facturas."`}
+            whyItWorks="No promete milagros ni finge escasez falsa; describe un dolor real con precisión, explica su coste cotidiano y ofrece una prueba concreta sin riesgo."
+            accentColor="rose"
           />
-          <CodeBlock
-            code={`// Estructura Antes - Despues - Puente (BAB)
-const ejemploBAB = {
-  antes: "Reuniones semanales de 60 minutos sin conclusiones escritas.",
-  despues: "Llamadas de 25 min cerrando con responsables y fechas en 3 lineas.",
-  puente: "Usa nuestra agenda de 3 bloques antes de enviar la proxima invitacion."
-};
-console.log(ejemploBAB.despues);`}
-            language="javascript"
-            title="formula_bab_clara.js"
+          <EditorialTemplateCard
+            title="Plantilla combinada PAS y Antes–Después–Puente (BAB)"
+            category="Redacción comercial honesta"
+            accentColor="rose"
+            template={`OPCIÓN A — FÓRMULA PAS (ideal para propuestas y páginas de servicio):
+• Problema: [Describe la fricción cotidiana exacta en 1 frase]
+• Agitación realista: [Señala el coste real en tiempo, dinero o errores si sigue igual]
+• Solución + CTA: [Explica qué hace tu propuesta en lenguaje llano + paso único siguiente]
+
+OPCIÓN B — FÓRMULA ANTES–DESPUÉS–PUENTE (ideal para casos de uso):
+• Antes: "Reuniones semanales de 60 minutos sin conclusiones escritas."
+• Después: "Llamadas de 25 minutos cerrando con responsables y fechas en 3 líneas."
+• Puente: "Usa nuestra agenda de 3 bloques antes de enviar tu próxima invitación."`}
+            usageTip="Lee el resultado en voz alta: si te daría vergüenza decírselo cara a cara a un cliente tomando un café, quítale exageraciones."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Usar contadores falsos de 'últimas 2 plazas que expiran en 04:59' cada día"
-            language="bash"
-            wrongCode={`# Temporizador perpetuo que vuelve a empezar cada vez que recargas la pagina`}
-            errorText="Hoy cualquiera comprueba el truco en segundos y queda asociado a estafa de baja calidad."
-            fixedCode={`# Explicar plazos reales cuando existen de verdad o garantizar condiciones estables y honestas`}
-            explanation="La credibilidad compuesta vale cien veces más que un pico forzado de ventas."
+            myth="Insertar temporizadores perpetuos que se reinician cada vez que recargas la página para forzar compras impulsivas."
+            consequence="Cualquier usuario detecta el engaño en segundos y asocia tu nombre para siempre con marketing de baja calidad."
+            evidence="Indica plazos reales únicamente cuando existan límites genuinos de agenda o plazas, y mantén condiciones estables y claras el resto del año."
+            explanation="La credibilidad acumulada a lo largo de los años vende mucho más y genera menos devoluciones que un pico artificial."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Describe un servicio o proyecto que ofreces usando 3 frases limpias en formato Antes–Después–Puente."
+              "Describe un servicio, producto o proyecto interno que ofreces usando 3 frases limpias en formato Antes–Después–Puente.",
+              "Asegúrate de incluir una única acción siguiente concreta (CTA) al final."
             ]}
-            solutionCode={`// Probar leerlo en voz alta asegura que no suene a anuncio exagerado, sino a conversacion util.`}
-            language="javascript"
-            solutionExplanation="Claridad transparente convierte mejor con menos arrepentimientos."
+            solutionText={`• Antes: Cada lunes el equipo de ventas revisaba cuatro hojas de cálculo distintas para preparar presupuestos.\n• Después: Generan propuestas coherentes y sin erratas en menos de 8 minutos desde una única plantilla.\n• Puente: Revisa el modelo editable de una página y pruébalo con tu próximo presupuesto esta semana.`}
+            solutionExplanation="La claridad honesta atrae clientes bien informados y reduce objeciones desde el primer contacto."
           />
 
           <QuickCheckQuiz
@@ -759,36 +835,56 @@ console.log(ejemploBAB.despues);`}
             <ShieldCheck className="w-8 h-8 text-rose-600 shrink-0" /> 11. Casos de estudio creíbles mostrando restricciones y errores reales
           </h2>
           <p>
-            <strong>Introducción:</strong> Un caso de éxito real tiene cuatro actos sencillos: contexto inicial difícil, qué probaste o elegiste bajo restricciones reales, qué resultado dio y para quién NO aplica esa solución. Ese último matiz dispara la confianza.
+            Un caso de estudio convincente no es un cartel publicitario inflado; es la crónica breve y verificable de un problema real resuelto bajo restricciones reales. Cuando incluyes el punto de partida exacto, las limitaciones de tiempo o presupuesto con las que trabajaste, la decisión concreta que tomaste y el horizonte en que se midió el resultado, tu lector reconoce al instante que la historia ocurrió de verdad.
           </p>
-          <CodeBlock
-            code={`// Plantilla de caso de estudio en 4 bloques medibles
-const casoEstudio = {
-  puntoPartida: "Clinica local con 38 % de citas olvidadas al mes",
-  restriccion: "Equipo de recepcion saturado sin presupuesto para app nueva",
-  accion: "Recordatorio SMS automatico 24h antes con confirmacion en 1 palabra",
-  resultadoYAplicabilidad: "Bajo inasistencia al 11 % en 6 semanas (requiere numero movil activo)"
-};
-console.log(casoEstudio.resultadoYAplicabilidad);`}
-            language="javascript"
-            title="caso_estudio_creible.js"
+          <p>
+            Hay un cuarto elemento que casi nadie añade y que dispara la credibilidad profesional: indicar con claridad <strong>para quién NO aplica</strong> o qué requisito exigió para funcionar. Ese límite honesto filtra expectativas irreales y demuestra criterio técnico por encima de cualquier eslogan. Además, conviene enlazar cada resultado con el esfuerzo real que exigió (horas de implementación, cambios de hábito o formación interna) para que el lector confíe tanto en el proceso como en las cifras finales.
+          </p>
+          <ScenarioCompareCard
+            title="Caso inflado sin contexto vs. Caso de estudio honesto y verificable"
+            subtitle="Cómo presentar el resultado de una mejora real en una clínica local"
+            accentColor="rose"
+            scenarios={[
+              {
+                label: "Caso inflado",
+                badge: "Genera sospecha",
+                tone: "rose",
+                metrics: [
+                  { label: "Titular", value: "¡Multiplicamos x5 resultados!" },
+                  { label: "Base y plazo", value: "Omitidos" },
+                  { label: "Restricciones", value: "Ninguna mencionada" }
+                ],
+                summary: "Un porcentaje enorme sin punto de partida (ej. pasar de 1 a 5 en un año) despierta escepticismo inmediato."
+              },
+              {
+                label: "Caso honesto (4 bloques)",
+                badge: "Alta credibilidad",
+                tone: "emerald",
+                metrics: [
+                  { label: "Partida", value: "38 % de citas olvidadas/mes" },
+                  { label: "Acción", value: "SMS 24 h antes (sin app nueva)" },
+                  { label: "Resultado", value: "Bajó al 11 % en 6 semanas" }
+                ],
+                summary: "Aclara el límite honesto: requiere teléfono móvil activo y actualizar la agenda el día anterior."
+              }
+            ]}
+            takeaway="Dar magnitudes absolutas, horizonte temporal y condiciones de aplicabilidad atrae clientes mucho más maduros."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Publicar casos diciendo 'aumentamos un 500 %' sin explicar punto de partida ni plazo"
-            language="bash"
-            wrongCode={`# "Cliente paso a multiplicar x5 su facturacion" (de 1 cliente a 5 en un año entero)`}
-            errorText="Porcentajes enormes sin base numérica ni contexto despiertan escepticismo instantáneo."
-            fixedCode={`# Dar magnitudes absolutas claras, periodo exacto y condicion de contexto`}
-            explanation="La honestidad métrica atrae clientes maduros mucho mejores."
+            myth="Destacar un porcentaje llamativo ocultando que se partía de una base diminuta o que requirió una inversión extraordinaria."
+            consequence="Los clientes experimentados detectan la trampa estadística de inmediato y descartan el resto de tu portafolio."
+            evidence="Muestra siempre el punto de partida absoluto, la restricción principal, la acción exacta, el resultado en plazo real y el límite de aplicabilidad."
+            explanation="La honestidad métrica genera confianza instantánea y cierra objeciones antes incluso de la primera llamada."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Documenta un proyecto real tuyo con los 4 campos de la plantilla incluyendo explícitamente una restricción o límite que encontraste."
+              "Documenta un proyecto real tuyo en 200 palabras cubriendo cuatro bloques: punto de partida medible, restricción real, acción elegida y resultado + para quién aplica."
             ]}
-            solutionCode={`// Un caso bien documentado de 250 palabras vale mas que veinte promesas generales.`}
-            language="javascript"
-            solutionExplanation="Las historias verificables cierran objeciones antes de la llamada."
+            solutionText={`• Punto de partida: despacho contable de 6 personas que tardaba 90 minutos por cierre buscando archivos sueltos.\n• Restricción: sin presupuesto para software nuevo ni tiempo para migraciones largas.\n• Acción: estructura compartida única + nomenclatura fecha-cliente.\n• Resultado y límite: búsqueda reducida a 12 minutos en 4 semanas (requirió 3 semanas de revisión estricta hasta consolidar el hábito).`}
+            solutionExplanation="Un único caso bien documentado de 200 palabras vale más que veinte promesas abstractas."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-11" accentColor="rose" objective="Construir casos de estudio honestos con métricas, contexto y restricciones." />
 
@@ -797,52 +893,81 @@ console.log(casoEstudio.resultadoYAplicabilidad);`}
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> 12. Ritmo, cadencia y poda editorial: cortar palabras de relleno
           </h2>
           <p>
-            <strong>Introducción:</strong> Escribir bien suele ser reescribir quitando grasa. Alternar frases de longitud media con frases cortas da musicalidad al texto, y leerlo en voz alta antes de enviarlo detecta al segundo pasajes enredados o aburridos.
+            Escribir con fuerza rara vez ocurre en el primer borrador; ocurre en la <strong>poda editorial</strong>. Cuando redactas en caliente, tu mente añade muletillas escritas ("cabe destacar que en la actualidad..."), verbos débiles acompañados de sustantivos pesados ("hacer una revisión" en vez de "revisar") y adverbios redundantes que restan velocidad y claridad al texto.
+          </p>
+          <p>
+            El segundo secreto de un texto memorable es la <strong>cadencia</strong>: alternar frases explicativas de longitud media con frases cortas que rematan la idea. Un párrafo compuesto únicamente de oraciones largas asfixia al lector; uno compuesto solo de frases de tres palabras suena telegráfico. Leer tu borrador en voz alta te muestra al segundo dónde te quedas sin aire y dónde conviene cortar un 20 %.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
-                  <th className="p-3.5">Vicio de Edición</th>
-                  <th className="p-3.5">Borrador Pesado</th>
-                  <th className="p-3.5">Versión Podada y Clara</th>
+                  <th className="p-3.5">Vicio de edición</th>
+                  <th className="p-3.5">Borrador pesado</th>
+                  <th className="p-3.5">Versión podada y clara</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Rodeo Inicial</td><td className="p-3.5">"Cabe destacar que en la actualidad el uso..."</td><td className="p-3.5">"Hoy el uso de..."</td></tr>
-                <tr><td className="p-3.5 font-bold">Voz Pasiva Larga</td><td className="p-3.5">"La decisión fue tomada por el equipo"</td><td className="p-3.5">"El equipo decidió"</td></tr>
-                <tr><td className="p-3.5 font-bold">Adverbios Redundantes</td><td className="p-3.5">"Subió muy drásticamente hacia arriba"</td><td className="p-3.5">"Se duplicó en tres meses"</td></tr>
+                <tr><td className="p-3.5 font-bold">Rodeo inicial</td><td className="p-3.5">&quot;Cabe destacar que en la actualidad el uso...&quot;</td><td className="p-3.5">&quot;Hoy el uso de...&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Voz pasiva larga</td><td className="p-3.5">&quot;La decisión fue tomada por el equipo&quot;</td><td className="p-3.5">&quot;El equipo decidió&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Verbo débil + sustantivo</td><td className="p-3.5">&quot;Realizar una evaluación detallada&quot;</td><td className="p-3.5">&quot;Evaluar a fondo&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Adverbios redundantes</td><td className="p-3.5">&quot;Subió muy drásticamente hacia arriba&quot;</td><td className="p-3.5">&quot;Se duplicó en tres meses&quot;</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Checklist de 3 pasadas rapidas de edicion
-const podaTresPasadas = [
-  "1. Cortar primer parrafo si solo sirve para calentar motores",
-  "2. Cambiar verbos debiles + sustantivo ('hacer una revision') por verbo directo ('revisar')",
-  "3. Leer en voz alta marcando donde te quedas sin aire para partir frases"
-];
-console.log(podaTresPasadas.length);`}
-            language="javascript"
-            title="poda_editorial_3_pasos.js"
-            output="3"
+          <InteractiveChecklistCard
+            storageKey="narrativa-poda-editorial"
+            title="Checklist de poda editorial en 3 pasadas antes de enviar o publicar"
+            subtitle="Aplica estos cinco controles a cualquier texto clave para ganar claridad recortando un 20 % de relleno"
+            accentColor="rose"
+            items={[
+              {
+                id: "poda-calentamiento",
+                label: "Revisar si el primer párrafo solo calienta motores y cortarlo",
+                detail: "Muchos borradores arrancan con verdadero vigor recién en la tercera o cuarta frase.",
+                tag: "Pasada 1"
+              },
+              {
+                id: "poda-verbos",
+                label: "Cambiar verbos débiles + sustantivo por verbos activos directos",
+                detail: "Sustituye 'llevar a cabo una implementación' por 'implantar' y 'tomar una decisión' por 'decidir'.",
+                tag: "Pasada 2"
+              },
+              {
+                id: "poda-adverbios",
+                label: "Eliminar adverbios inflados ('muy', 'realmente', 'drásticamente') y jerga",
+                detail: "Cuando el verbo y el dato son exactos, el adverbio sobra.",
+                tag: "Pasada 2"
+              },
+              {
+                id: "poda-voz-alta",
+                label: "Leer el texto completo en voz alta marcando dónde te quedas sin aire",
+                detail: "Divide toda frase donde tropieces y alterna frases medias con una corta de remate.",
+                tag: "Pasada 3"
+              },
+              {
+                id: "poda-20pct",
+                label: "Comprobar la meta de poda (recortar ~20 % sin perder información útil)",
+                detail: "Ejemplo: bajar un borrador de 500 palabras a ~400 palabras más nítidas.",
+                tag: "Pasada 3"
+              }
+            ]}
           />
-          <MistakeCard
-            title="Enviar el primer borrador directo pensando que el lector apreciará leer toda tu corriente mental"
-            language="bash"
-            wrongCode={`# Texto de 900 palabras cuando la idea real cabe limpia en 420 palabras`}
-            errorText="Dejar que el lector pode mentalmente tu texto hace que pierda interés a la mitad."
-            fixedCode={`# Recortar un 20 % siempre que termines un borrador importante`}
-            explanation="El respeto al lector se nota sobre todo en lo que decidiste quitar."
+          <MythVsEvidenceCard
+            title="Enviar el primer borrador directo pensando que el lector apreciará toda tu corriente mental"
+            myth="Mandar un documento de 900 palabras tal cual salió del teclado cuando la idea central cabe limpia en 420."
+            consequence="Obligas al lector a hacer él mismo el trabajo de edición y provocas que abandone a mitad de lectura."
+            evidence="Reserva siempre cinco minutos de poda para recortar al menos un 20 % antes de pulsar enviar."
+            explanation="El respeto al tiempo del lector se nota sobre todo en todo el relleno que decidiste quitar."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Toma un correo o entrada de blog tuya de 300 palabras e intenta reducirla a 210 conservando exactamente toda la información útil."
+              "Elige un correo o texto tuyo reciente de unas 250–300 palabras y recórtalo un 20–25 % conservando el 100 % de los hechos útiles."
             ]}
-            solutionCode={`// Notaras de inmediato cuanto relleno automatico solemos arrastrar por costumbre.`}
-            language="javascript"
-            solutionExplanation="Concisión y precisión siempre van de la mano."
+            solutionText={`Ejemplo de poda:\nOriginal (26 palabras): "En el momento actual nos encontramos realizando una revisión exhaustiva con el objetivo principal de poder llevar a cabo una reducción significativa en los tiempos de espera."\nPodado (11 palabras): "Estamos revisando el proceso para reducir los tiempos de espera."`}
+            solutionExplanation="Menos palabras de relleno significan más impacto, menos malentendidos y lectura mucho más ágil."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-12" accentColor="rose" objective="Editar textos propios podando rodeos, voz pasiva pesada y relleno." />
 
@@ -851,34 +976,36 @@ console.log(podaTresPasadas.length);`}
             <Users className="w-8 h-8 text-rose-600 shrink-0" /> 13. Vulnerabilidad útil frente a exhibicionismo personal en entornos profesionales
           </h2>
           <p>
-            <strong>Introducción:</strong> Compartir un error o duda humana conecta profundamente, pero existe una frontera clara: <strong>compartir desde la cicatriz ayuda al lector</strong>; volcar en público una herida aún abierta buscando consuelo confunde el rol profesional y suele incomodar a quien lee.
+            Contar un tropiezo real o una duda humana genera una conexión genuina que ningún relato de éxito perfecto logra imitar. Pero en comunicación profesional existe una frontera muy clara: conviene compartir <strong>desde la cicatriz</strong> (una experiencia ya procesada de la que extrajiste un criterio útil para quien te escucha) y evitar volcar en público una <strong>herida abierta</strong> buscando consuelo emocional de una audiencia o de tus clientes.
           </p>
-          <CodeBlock
-            code={`// Filtro antes de compartir una historia personal delicada
-function esVulnerabilidadUtil(tieneAprendizajeClaroParaAudiencia, estaEmocionalmenteProcesado) {
-  return tieneAprendizajeClaroParaAudiencia && estaEmocionalmenteProcesado;
-}
-console.log("Publicar historia personal:", esVulnerabilidadUtil(true, true));`}
-            language="javascript"
-            title="filtro_vulnerabilidad_util.js"
-            output="Publicar historia personal: true"
+          <p>
+            Antes de incluir una anécdota personal delicada en una charla o publicación, aplica dos filtros simples: ¿está emocionalmente procesada? y ¿aporta una herramienta práctica al lector? Usa la <strong>regla 30/70</strong>: dedica como máximo un 30 % del espacio al contexto del fallo y al menos un 70 % al criterio concreto que instauraste después para evitar repetirlo.
+          </p>
+          <DialogueCompareCard
+            title="Falsa humildad / drama forzado vs. Vulnerabilidad útil desde la cicatriz"
+            context="Publicación profesional o apertura de charla sobre gestión de proyectos y sobrecarga."
+            beforeLabel="Falsa humildad o exhibicionismo calculado"
+            beforeText={`"Confieso con lágrimas en los ojos que mi mayor defecto es ser demasiado perfeccionista y trabajar demasiado duro por mis clientes. A veces doy tanto que me olvido de mí..."`}
+            afterLabel="Vulnerabilidad sobria orientada al aprendizaje (regla 30/70)"
+            afterText={`"Hace dos años acepté tres proyectos a la vez sin dejar margen de imprevistos y entregué uno con cuatro días de retraso. Desde entonces aplico una regla simple: bloqueo un 20 % de colchón en cada calendario y solo confirmo fecha tras revisar la carga real del equipo. Así evitamos repetir el fallo."`}
+            whyItWorks="La primera versión suena a maquillaje buscando aplausos; la segunda asume un fallo específico sin victimismo y regala una regla práctica inmediatamente útil para el lector."
+            accentColor="rose"
           />
-          <MistakeCard
-            title="Usar fórmulas falsas de 'falsa humildad' o dramas forzados para pedir aplausos en redes"
-            language="bash"
-            wrongCode={`# "Confieso con lagrimas que soy demasiado perfeccionista y trabajo demasiado duro"`}
-            errorText="Las audiencias detectan enseguida el maquillaje calculado."
-            fixedCode={`# Contar un fallo concreto y la regla practica que instauraste despues para no repetirlo`}
-            explanation="La sinceridad sobria orientada al aprendizaje ajeno nunca pasa de moda."
+          <MythVsEvidenceCard
+            title="Usar fórmulas de 'falsa humildad' o dramas forzados para pedir aplausos en redes"
+            myth="Disfrazar virtudes de defectos ('trabajo demasiado', 'soy excesivamente exigente') o dramatizar un pequeño fallo para generar comentarios de apoyo."
+            consequence="Las audiencias detectan al instante el artificio emocional y pierden respeto por tu criterio profesional."
+            evidence="Cuenta un tropiezo concreto ya resuelto y centra la mayor parte del texto en la regla o salvaguarda práctica que puede ayudar a otros."
+            explanation="La sinceridad sobria al servicio del lector construye autoridad duradera sin perder dignidad."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Si cuentas un tropiezo en charla o publicación, asegúrate de dedicar más espacio al criterio práctico aprendido que al lamento."
+              "Redacta una breve anécdota profesional sobre un error real ya superado aplicando la proporción 30 % contexto del tropiezo → 70 % aprendizaje accionable."
             ]}
-            solutionCode={`// Regla 30/70: 30 % contexto del tropiezo -> 70 % aprendizaje accionable para el oyente.`}
-            language="javascript"
-            solutionExplanation="Mantiene siempre foco de servicio hacia quien te escucha."
+            solutionText={`30 % tropiezo: "En mi primera presentación ante dirección metí 35 diapositivas y me quedé sin tiempo justo antes de explicar el presupuesto."\n70 % aprendizaje: "Ahora diseño siempre el cierre primero: una diapositiva ABT con la decisión, tres bloques con un dato cada uno y cinco minutos reservados para preguntas. Si alguien interrumpe, la decisión clave ya quedó clara desde el minuto uno."`}
+            solutionExplanation="Mantener el foco en la utilidad para el oyente distingue una lección memorable de un desahogo."
           />
           <ChapterCompleteButton guideSlug="narrativa-storytelling" chapterId="nar-13" accentColor="rose" objective="Compartir aprendizajes de errores pasados con enfoque útil y sobriedad." />
 
@@ -887,35 +1014,65 @@ console.log("Publicar historia personal:", esVulnerabilidadUtil(true, true));`}
             <Compass className="w-8 h-8 text-rose-600 shrink-0" /> 14. Cómo construir un banco personal de historias cotidianas verificables
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando te piden un ejemplo en directo o tienes que escribir un artículo el lunes, quedarte mirando la pantalla en blanco ocurre porque no capturaste anécdotas reales cuando pasaron. Anotar tres líneas cada viernes construye en meses una biblioteca invaluable.
+            Cuando llega el lunes y tienes que preparar una charla, un boletín o una propuesta comercial, quedarte mirando la pantalla en blanco casi nunca significa que te falten ideas: significa que no capturaste las escenas reales cuando ocurrieron. La memoria borra en 48 horas los detalles específicos —la pregunta exacta de un cliente, el fallo curioso en una entrega, la frase que desbloqueó una reunión— y solo deja resúmenes grises.
           </p>
-          <CodeBlock
-            code={`// Ficha de 3 lineas para tu banco personal de relatos
-const entradaBancoHistorias = {
-  fechaYContexto: "2026-12-03 — llamada cliente tienda",
-  momentoClave: "Pregunto por que la pagina de pago pedia 14 campos si enviaban digital",
-  leccionAplicable: "Quitar friccion innecesaria sube conversion mas que cambiar colores de botones"
-};
-console.log(entradaBancoHistorias.leccionAplicable);`}
-            language="javascript"
-            title="ficha_banco_historias.js"
+          <p>
+            Las mejores historias profesionales no nacen de hazañas extremas, sino de observaciones cotidianas bien guardadas. Mantener un <strong>banco personal de historias</strong> (una nota fija en el móvil o un cuaderno) y apuntar dos o tres entradas breves cada viernes te dará más de cien ejemplos propios y verificables al cabo de un año, listos para ilustrar cualquier idea sin recurrir a citas gastadas de hace décadas.
+          </p>
+          <ProtocolCard
+            title="Rutina semanal de 5 minutos para alimentar tu banco de relatos"
+            subtitle="Cómo capturar materia prima narrativa real antes de que la memoria borre los detalles"
+            duration="5 min cada viernes"
+            intensity="Hábito ligero"
+            accentColor="rose"
+            steps={[
+              {
+                label: "Revisar los momentos de fricción o sorpresa de la semana",
+                detail: "Repasa mentalmente tres preguntas: ¿qué pregunta inesperada me hizo un cliente o compañero?, ¿qué salió distinto a lo planeado?, ¿qué pequeño ajuste ahorró tiempo?",
+                cue: "Si te hizo sonreír, frustrarte o cambiar de opinión, ahí hay una historia."
+              },
+              {
+                label: "Anotar la ficha mínima de 3 líneas el mismo día",
+                detail: "Guarda únicamente: Fecha y contexto + Escena exacta (con 1 detalle concreto) + Lección aplicable."
+              },
+              {
+                label: "Etiquetar por tema para recuperar en 5 segundos",
+                detail: "Usa 4–5 etiquetas simples (ej. Datos, Clientes, Errores, Límites, Edición) para encontrar ejemplos al instante antes de una presentación."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Confiar en que ya te acordarás de aquella conversación brillante de hace dos meses"
-            language="bash"
-            wrongCode={`# No apuntar nada y terminar usando ejemplos inventados o de libros de hace 20 años`}
-            errorText="Pierdes frescura y autenticidad propia."
-            fixedCode={`# Nota rapida en el movil bajo etiqueta 'Historias reales': fecha + momento + idea`}
-            explanation="Tus propios proyectos y conversaciones son tu mina narrativa irrepetible."
+          <EditorialTemplateCard
+            title="Ficha de 3 líneas para tu banco personal de historias"
+            category="Captura rápida"
+            accentColor="rose"
+            template={`FECHA Y CONTEXTO: [Ej. 2026-12-03 — llamada con cliente de tienda online]
+ETIQUETA: [Ej. Fricción / Diseño / Ventas]
+
+MOMENTO CLAVE (escena observable):
+"El cliente preguntó por qué nuestra página de pago pedía 14 campos de dirección postal cuando vendía un curso 100 % digital."
+
+LECCIÓN APLICABLE:
+"Quitar fricción innecesaria eleva resultados mucho más que discutir colores de botones."
+
+FORMATO DONDE ENCAJA:
+[Apertura de charla / Newsletter semanal / Caso de estudio]`}
+            usageTip="Dos entradas de este tamaño cada semana superan las 100 historias propias y auténticas en un solo año."
+          />
+          <MythVsEvidenceCard
+            title="Confiar en que ya te acordarás de aquella conversación brillante dentro de dos meses"
+            myth="No apuntar ninguna escena durante el mes y terminar copiando ejemplos ajenos de libros famosos al preparar tu presentación."
+            consequence="Tus ejemplos suenan repetidos, pierden autenticidad propia y no conectan con la realidad concreta de tu audiencia."
+            evidence="Dedica 30 segundos a guardar fecha, escena exacta y aprendizaje en una nota titulada 'Banco de Historias' en tu teléfono."
+            explanation="Tus propios proyectos, fallos y conversaciones cotidianas son tu repertorio narrativo irrepetible."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Abre una nota titulada 'Banco de Historias' y apunta hoy mismo dos pequeñas situaciones reales de tu último mes."
+              "Crea hoy mismo una nota llamada 'Banco de Historias' en tu aplicación habitual o cuaderno y registra dos situaciones reales de tu último mes usando la ficha de 3 líneas."
             ]}
-            solutionCode={`// Con 2 entradas por semana tendras mas de 100 ejemplos propios autenticos al acabar el año.`}
-            language="javascript"
-            solutionExplanation="Nunca volverás a empezar una presentación desde cero."
+            solutionText={`Entrada 1:\n• Contexto: Revisión trimestral del equipo.\n• Escena: Cambiamos una tabla de 12 columnas por un gráfico de 1 barra destacada y el ajuste se aprobó en 4 minutos.\n• Lección: La claridad visual ahorra debates largos.\n\nEntrada 2:\n• Contexto: Correo a proveedor.\n• Escena: Al poner la petición y fecha en la primera línea recibí respuesta en 15 minutos en vez de tres días.\n• Lección: Facilitar la lectura acelera las decisiones.`}
+            solutionExplanation="Con este archivo vivo nunca volverás a empezar un correo clave o una presentación desde una hoja en blanco."
           />
 
           <QuickCheckQuiz
@@ -937,35 +1094,58 @@ console.log(entradaBancoHistorias.leccionAplicable);`}
             <ArrowRight className="w-8 h-8 text-rose-600 shrink-0" /> 15. Sistema de 30 días para escribir y exponer ideas memorables
           </h2>
           <p>
-            <strong>Introducción:</strong> La claridad narrativa se afila publicando o presentando piezas reales pequeñas, pidiendo feedback específico sobre dónde dudó la audiencia y mejorando el siguiente borrador.
+            La narrativa clara no se perfecciona esperando a escribir un libro o subir a un gran auditorio; se afila en las piezas pequeñas que ya produces cada semana: correos internos, resúmenes de reunión, presentaciones de cinco diapositivas y descripciones de proyecto. Cada mensaje cotidiano es un laboratorio real de estructura, ritmo y precisión.
           </p>
-          <CodeBlock
-            code={`const planNarrativa30Dias = {
-  semana1: "Capturar 3 momentos cotidianos reales + escribir 3 resumenes ABT de trabajo",
-  semana2: "Aplicar Show Don't Tell y poda -20% en tus dos correos mas largos",
-  semana3: "Diseñar 1 grafico o slide con titular conclusion y color unico de acento",
-  semana4: "Publicar o exponer un caso de estudio honesto de 200 palabras con prueba real"
-};
-console.log(planNarrativa30Dias.semana4);`}
-            language="javascript"
-            title="plan_narrativa_30_dias.js"
+          <p>
+            La prueba más fiable de que tu historia funcionó no es un halago educado al terminar, sino la <strong>prueba de recuerdo</strong>: preguntar a un compañero cinco minutos después qué recuerda sin mirar notas y cuál entiende que es el siguiente paso. Este sistema de cuatro semanas convierte esa disciplina en un hábito sencillo y acumulativo: cada viernes tendrás una pieza real publicada o presentada, un criterio más afilado para podar relleno y un banco creciente de ejemplos verificables propios.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="narrativa-plan-30-dias"
+            title="Sistema de 30 días para escribir y presentar con claridad narrativa"
+            subtitle="Marca cada semana al completar sus prácticas reales en tu trabajo o proyecto personal"
+            accentColor="rose"
+            items={[
+              {
+                id: "nar-sem1-abt-banco",
+                label: "Semana 1 — Banco de historias y 3 resúmenes ABT reales",
+                detail: "Captura 3 escenas cotidianas en tu nota y redacta 3 correos o aperturas de reunión usando Y / PERO / POR TANTO.",
+                tag: "Semana 1"
+              },
+              {
+                id: "nar-sem2-show-poda",
+                label: "Semana 2 — Show, Don't Tell y poda editorial del 20 %",
+                detail: "Cambia adjetivos vagos por pruebas concretas y recorta un 20 % en tus dos textos o informes más largos de la semana.",
+                tag: "Semana 2"
+              },
+              {
+                id: "nar-sem3-datos-gancho",
+                label: "Semana 3 — Una gráfica narrativa y un gancho de 10 segundos",
+                detail: "Rediseña una diapositiva con titular-conclusión, gris neutro + 1 color de acento, y abre tu siguiente charla sin rodeos.",
+                tag: "Semana 3"
+              },
+              {
+                id: "nar-sem4-caso-prueba",
+                label: "Semana 4 — Caso de estudio honesto y prueba de recuerdo",
+                detail: "Publica o expone un caso de 200 palabras con restricciones reales y pregunta a un colega qué recuerda exactamente tras leerlo.",
+                tag: "Semana 4"
+              }
+            ]}
           />
-          <MistakeCard
-            title="Esperar a escribir un libro o dar una charla TED para empezar a practicar narrativa"
-            language="bash"
-            wrongCode={`# Guardar toda teoria sin aplicarla a un correo semanal ni a una reunion de 10 min`}
-            errorText="Sin práctica en piezas cortas reales la teoría se oxida rápido."
-            fixedCode={`# Practicar hoy en correos internos, resúmenes de proyecto y descripciones cortas`}
-            explanation="Cada mensaje cotidiano es un campo perfecto para comunicar mejor."
+          <MythVsEvidenceCard
+            title="Esperar a escribir un libro o dar una gran conferencia para practicar storytelling"
+            myth="Guardar toda esta teoría en una carpeta 'para cuando tenga una gran ponencia' mientras sigues enviando correos confusos cada lunes."
+            consequence="Sin entrenamiento semanal en piezas cortas, el día que llegue la gran presentación volverás a tus viejos hábitos rígidos."
+            evidence="Aplica hoy mismo el método ABT, la poda del 20 % y las pruebas específicas en tus correos, informes y reuniones de 10 minutos."
+            explanation="Dominar lo pequeño cada semana te prepara con soltura para cualquier escenario grande."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Elige tu pieza real de la Semana 1 y pruébala con un compañero pidiéndole solo una cosa: '¿Qué recuerdas exactamente después de leerla?'"
+              "Envía tu pieza práctica de la Semana 1 a un compañero de confianza y hazle únicamente esta pregunta tras leerla: '¿Qué idea principal recuerdas sin volver a mirar el texto y qué acción te pide?'"
             ]}
-            solutionCode={`// Lo que tu lector recuerda espontaneamente tras cerrar la pestaña te indica si tu estructura ABT funciono.`}
-            language="javascript"
-            solutionExplanation="Medir por recuerdo real vale más que cualquier halago superficial."
+            solutionText={`Criterio de éxito:\nSi tu lector resume la tesis y el siguiente paso en 15 segundos con sus propias palabras, tu estructura ABT y tu poda editorial funcionaron. Si duda o pregunta "¿y qué hay que hacer?", sube la conclusión al principio y corta el segundo párrafo.`}
+            solutionExplanation="Medir tus textos por el recuerdo real del lector vale más que cualquier felicitación superficial."
           />
 
           <QuickCheckQuiz
@@ -984,121 +1164,127 @@ console.log(planNarrativa30Dias.semana4);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-rose-600 shrink-0" /> 6 Guiones y Editores de Narrativa Práctica
+            <Wrench className="w-8 h-8 text-rose-600 shrink-0" /> 6 Guiones y Plantillas de Narrativa Práctica
           </h2>
           <p className="text-slate-600 mb-8">
-            Utilidades en JavaScript y JSON para construir argumentos ABT, auditar jerga vacía, estructurar casos de estudio honestos y alimentar tu banco personal de relatos.
+            Modelos editoriales listos para copiar y adaptar en tus presentaciones, propuestas comerciales, auditorías de textos, casos de estudio y banco personal de historias.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Constructor rápido de pitch ABT (Y / Pero / Por tanto)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function generarPitchABT(situacion, contextoPositivoY, conflictoPero, solucionPorTanto) {
-  return \`\${situacion} Y \${contextoPositivoY}. PERO \${conflictoPero}. POR TANTO, \${solucionPorTanto}.\`;
-}
-console.log(generarPitchABT("Publicamos guias gratis", "superamos 50 temas", "algunas eran muy teoricas", "las rehacemos con ejercicios reales"));`}
-              language="javascript"
-              title="proyecto_1_generador_abt.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Plantilla de pitch ejecutivo ABT (Y / Pero / Por tanto)"
+            category="Nivel: Principiante"
+            accentColor="rose"
+            template={`ESTRUCTURA EN UNA ORACIÓN (meta ≤ 45 palabras):
+[Situación de partida compartida] Y [fortaleza o dato positivo actual],
+PERO [obstáculo concreto o métrica que frena el resultado],
+POR TANTO, [acción clara que proponemos y plazo].
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de Caso de Estudio Honesto</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "clienteYContexto": "Despacho contable de 6 personas saturado en cierres trimestrales",
-  "obstaculoReal": "Archivos nombrados distinto por cada empleado en carpetas locales",
-  "cambioAplicado": "Estructura compartida PARA + nomenclatura fecha-cliente",
-  "resultadoMedible": "De 90 minutos buscando archivos por cierre a 12 minutos",
-  "limiteHonesto": "Requirio 3 semanas de revision estricta hasta fijar el habito"
-}`}
-              language="json"
-              title="proyecto_2_caso_estudio.json"
-            />
-          </div>
+EJEMPLO COMPLETO:
+"Publicamos guías gratuitas útiles Y superamos los 50 temas visitados cada día, PERO varios capítulos resultaban demasiado teóricos para aplicarlos rápido; POR TANTO, estamos rehaciendo cada guía con plantillas copiables y ejercicios reales este trimestre."
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Detector automático de adjetivos vacíos y jerga corporativa</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function auditarJerga(texto) {
-  const palabrasSospechosas = ["disruptivo", "revolucionario", "sinergia", "integral 360", "lider indiscutible"];
-  const halladas = palabrasSospechosas.filter(p => texto.toLowerCase().includes(p));
-  return { limpiarJerga: halladas.length > 0, encontradas: halladas };
-}
-console.log(auditarJerga("Ofrecemos una solucion disruptivo e integral 360 para ti"));`}
-              language="javascript"
-              title="proyecto_3_detector_jerga.js"
-            />
-          </div>
+TEST DE COMPROBACIÓN:
+¿Se entiende la tensión sin explicar nada más? [Sí / No]
+¿Queda clara la acción siguiente? [Sí / No]`}
+            usageTip="Pon tu oración ABT en la primera diapositiva o en las tres primeras líneas de cualquier propuesta escrita."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha JSON de Entrada para Banco Personal de Historias</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "fecha": "2026-12-05",
-  "etiqueta": "Presentaciones / Datos",
-  "escena": "Mostramos una grafica de 1 barra frente a 12 celdas y se aprobo el cambio en 4 min",
-  "aprendizajeCentral": "La claridad visual ahorra debates largos",
-  "formatoSugerido": "Apertura newsletter o charla"
-}`}
-              language="json"
-              title="proyecto_4_banco_relatos.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Ficha de caso de estudio honesto en 5 bloques"
+            category="Nivel: Principiante"
+            accentColor="rose"
+            template={`TÍTULO CON RESULTADO REAL: [Ej. Cómo un despacho de 6 personas redujo de 90 a 12 minutos la búsqueda de archivos en cierres]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Auditor de poda del 20 % y longitud media de párrafos</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function metaPoda(palabrasBorrador) {
-  return {
-    borradorActual: palabrasBorrador,
-    metaTrasPoda20: Math.round(palabrasBorrador * 0.8),
-    palabrasARecortar: Math.round(palabrasBorrador * 0.2)
-  };
-}
-console.log(metaPoda(500));`}
-              language="javascript"
-              title="proyecto_5_calculadora_poda.js"
-            />
-          </div>
+1. CLIENTE Y CONTEXTO INICIAL:
+   Despacho contable de 6 personas saturado al final de cada trimestre.
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Verificador de equilibrio foco-lector vs egocentrismo en portada</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function auditarFocoLector(texto) {
-  const palabrasNosotros = (texto.match(/\\b(nosotros|nuestro|nuestra|yo|somos)\\b/gi) || []).length;
-  const palabrasTu = (texto.match(/\\b(tu|tus|ti|usted|equipo)\\b/gi) || []).length;
-  return { palabrasNosotros, palabrasTu, centradoEnCliente: palabrasTu >= palabrasNosotros };
-}
-console.log(auditarFocoLector("Ahorra tiempo en tu equipo reduciendo tus entregas lentas."));`}
-              language="javascript"
-              title="proyecto_6_auditor_foco_lector.js"
-            />
-          </div>
+2. OBSTÁCULO Y RESTRICCIÓN REAL:
+   Cada empleado guardaba archivos con nombres distintos en carpetas locales y no había presupuesto para software nuevo.
+
+3. CAMBIO APLICADO:
+   Estructura compartida única + nomenclatura fecha-cliente + revisión semanal de 10 minutos.
+
+4. RESULTADO MEDIBLE (con horizonte):
+   Tiempo de búsqueda por cierre reducido de 90 minutos a 12 minutos tras 4 semanas.
+
+5. LÍMITE HONESTO (cuándo aplica y qué exige):
+   Requirió 3 semanas de disciplina estricta revisando los nombres cada viernes; no funciona si el equipo mantiene carpetas privadas paralelas.`}
+            usageTip="El bloque 5 ('Límite honesto') es el que convierte un testimonio normal en una prueba comercial de altísima confianza."
+          />
+
+          <EditorialTemplateCard
+            title="3. Lista de auditoría de jerga vacía y adjetivos huecos"
+            category="Nivel: Intermedio"
+            accentColor="rose"
+            template={`PALABRAS SOSPECHOSAS PARA CAZAR Y ELIMINAR DE TUS TEXTOS:
+× Disruptivo / revolucionario / innovador → Sustituir por qué hace distinto en la práctica.
+× Sinergias / integral 360 / holístico → Sustituir por las 2 o 3 piezas exactas que conecta.
+× Líder indiscutible / máxima excelencia → Sustituir por una cifra, caso o garantía verificable.
+× Proactivo / apasionado / resolutivo → Sustituir por un logro concreto con verbo de acción.
+× Hacer un double click / bajar a tierra → Sustituir por "profundizar en" o "aplicar hoy en pasos".
+
+REGLA DE ORO (PRUEBA DE LA CÁMARA):
+Si una cámara de cine no puede grabar esa palabra ni una tabla puede medirla, cámbiala por una escena o un dato concreto.`}
+            usageTip="Pasa esta lista por tu portada web, tu perfil profesional y tu próxima propuesta comercial antes de publicarlos."
+          />
+
+          <EditorialTemplateCard
+            title="4. Ficha semanal para tu banco personal de historias"
+            category="Nivel: Intermedio"
+            accentColor="rose"
+            template={`FECHA: [AAAA-MM-DD]
+ETIQUETA TEMÁTICA: [Presentaciones / Clientes / Liderazgo / Errores / Productividad]
+
+ESCENA CONCRETA (2–3 líneas con un detalle visual o frase real):
+Ej.: "Mostramos una gráfica de una sola barra destacada frente a 12 celdas grises y dirección aprobó el ajuste en 4 minutos."
+
+APRENDIZAJE CENTRAL (1 frase):
+Ej.: "Reducir el ruido visual ahorra debates largos y acelera decisiones."
+
+DÓNDE PUEDO USARLA:
+[ ] Apertura de charla   [ ] Newsletter   [ ] Propuesta comercial   [ ] Caso de estudio`}
+            usageTip="Guarda esta plantilla vacía en la parte superior de tu nota 'Banco de Historias' para duplicarla cada viernes en 2 minutos."
+          />
+
+          <EditorialTemplateCard
+            title="5. Hoja de poda editorial del 20 % y control de lectura móvil"
+            category="Nivel: Intermedio"
+            accentColor="rose"
+            template={`CONTROL NUMÉRICO DE PODA:
+• Palabras del primer borrador: _____ palabras
+• Meta tras poda del 20 % (multiplicar por 0,8): _____ palabras
+• Palabras que voy a recortar: _____ palabras
+
+CUATRO CORTES DE ALTO IMPACTO:
+1. Recortar el párrafo de calentamiento inicial si la tesis real empieza más abajo.
+2. Sustituir rodeos ('cabe destacar que', 'en el marco actual') por inicio directo.
+3. Pasar voz pasiva ('fue aprobado por dirección') a voz activa ('dirección aprobó').
+4. Partir cualquier párrafo que supere 3–4 líneas en pantalla móvil y leer en voz alta buscando cadencia natural.`}
+            usageTip="Dejar reposar el borrador al menos 30 minutos antes de podarlo te permite ver repeticiones que en caliente resultan invisibles."
+          />
+
+          <EditorialTemplateCard
+            title="6. Auditor de equilibrio foco-lector vs. egocentrismo en portadas"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="rose"
+            template={`TEST EN 60 SEGUNDOS PARA TU PORTADA, BIO O CORREO DE PRESENTACIÓN:
+
+1. CONTEO DE PRONOMBRES EN LOS PRIMEROS 2 PÁRRAFOS:
+   • Veces que aparece "nosotros / nuestro / yo / somos / nuestra empresa": ___
+   • Veces que aparece "tú / tus / tu equipo / tu negocio / ahorras / logras": ___
+   • Regla de equilibrio: las menciones orientadas al lector deben ser ≥ a las menciones sobre ti.
+
+2. CHECKLIST DE GUÍA COMPETENTE:
+   [ ] ¿Nombro en las dos primeras líneas el problema concreto que vive el lector?
+   [ ] ¿Aporto al menos 1 dato o ejemplo observable (Show, Don't Tell)?
+   [ ] ¿Presento un plan claro de ≤ 3 pasos y un único botón o acción siguiente?`}
+            usageTip="Cuando el contador de 'tú' supera al de 'nosotros', la tasa de lectura y respuesta mejora casi de inmediato."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-rose-600 shrink-0" /> Glosario de Narrativa y Storytelling (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="rose" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">

@@ -7,9 +7,14 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -148,8 +153,8 @@ export default function ArquitecturaDecisionesGuidePage() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 overflow-x-clip">
-      <script type="application/ld+json" dangerouslySetHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="bg-slate-950 text-white pt-10 pb-20 px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none" />
@@ -239,43 +244,69 @@ export default function ArquitecturaDecisionesGuidePage() {
             <Compass className="w-8 h-8 text-indigo-600 shrink-0" /> 1. Calidad de decisión frente a suerte del resultado (evitar Resulting)
           </h2>
           <p>
-            <strong>Introducción:</strong> Como explicó la jugadora y autora Annie Duke, el mundo real mezcla calidad de decisión con azar. Si apuestas todo tu ahorro a una sola acción volátil y por pura suerte sube, no fuiste un genio financiero: tuviste suerte con un mal proceso. Evaluar decisiones solo por su desenlace final (<strong>Resulting</strong>) distorsiona todo aprendizaje futuro.
+            A diferencia del ajedrez, donde toda la información está sobre el tablero y no existe azar, la vida profesional, financiera y personal se parece más al póker: mezcla calidad de decisión con información incompleta y suerte. Como popularizó la autora Annie Duke, el error más dañino al aprender de la experiencia es el <strong>resulting</strong>: juzgar si una decisión fue inteligente o torpe mirando únicamente cómo salió al final.
           </p>
-          <CodeBlock
-            code={`// Matriz de Annie Duke: Proceso vs Resultado
-const matrizProcesoResultado = {
-  buenProceso_buenResultado: "Merecido (reforzar metodo)",
-  buenProceso_malResultado: "Mala suerte / varianza normal (NO tirar un buen proceso por panico)",
-  malProceso_buenResultado: "Peligro oculto: suerte tonta creando falsa confianza",
-  malProceso_malResultado: "Leccion clara necesaria"
-};
-console.log(matrizProcesoResultado.malProceso_buenResultado);`}
-            language="javascript"
-            title="matriz_proceso_vs_resultado.js"
+          <p>
+            Si concentras todos tus ahorros en un activo especulativo sin investigar y sube un 40 % por puro azar, no tomaste una buena decisión: corriste un riesgo imprudente que por suerte no explotó todavía. A la inversa, una decisión impecable respaldada por datos puede terminar en mal resultado por un imprevisto externo. Auditar tus elecciones preguntando <em>&ldquo;qué información real tenía entonces y qué probabilidades manejaba&rdquo;</em> evita tanto abandonar buenos métodos por pánico como repetir imprudencias disfrazadas de éxito.
+          </p>
+          <ScenarioCompareCard
+            title="Matriz de Annie Duke: Proceso de decisión frente a suerte del desenlace"
+            subtitle="Cómo interpretar resultados para mejorar tu criterio sin engañarte"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Buen proceso + Mal resultado",
+                badge: "Varianza normal",
+                tone: "amber",
+                metrics: [
+                  { label: "Diagnóstico", value: "Mala suerte puntual" },
+                  { label: "Error habitual", value: "Tirar el método por pánico" },
+                  { label: "Acción lúcida", value: "Ajustar detalles, mantener base" },
+                ],
+                summary: "Un buen proceso gana al repetirse decenas de veces, no necesariamente en un solo tiro.",
+              },
+              {
+                label: "Mal proceso + Buen resultado",
+                badge: "Peligro oculto",
+                tone: "rose",
+                metrics: [
+                  { label: "Diagnóstico", value: "Suerte tonta" },
+                  { label: "Error habitual", value: "Creerse invencible y subir apuesta" },
+                  { label: "Acción lúcida", value: "Corregir antes del siguiente golpe" },
+                ],
+                summary: "Es el cuadrante más engañoso porque premia malos hábitos y construye exceso de confianza.",
+              },
+              {
+                label: "Buen proceso + Buen resultado",
+                badge: "Merecido",
+                tone: "emerald",
+                metrics: [
+                  { label: "Diagnóstico", value: "Criterio + ejecución" },
+                  { label: "Error habitual", value: "No documentar por qué funcionó" },
+                  { label: "Acción lúcida", value: "Estandarizar como regla" },
+                ],
+                summary: "Refuerza el método documentando los supuestos que sí se cumplieron.",
+              },
+            ]}
+            takeaway="Nunca copies una decisión ajena solo porque salió bien una vez; examina siempre el proceso y los riesgos ocultos detrás del resultado."
           />
-          <CodeBlock
-            code={`// Como auditar una decision sin sesgo retrospectivo
-const auditoriaHonesta = "¿Que informacion real tenia disponible en aquel momento y que probabilidades contemplaba?";
-console.log(auditoriaHonesta);`}
-            language="javascript"
-            title="evitar_resulting.js"
-          />
-          <MistakeCard
-            title="Cambiar una estrategia sólida al primer mes negativo por confundir varianza con fallo estructural"
-            language="bash"
-            wrongCode={`# Abandonar diversificacion indexada o dieta saludable tras 2 semanas con resultado plano`}
-            errorText="Reaccionar al ruido corto destruye estrategias buenas a largo plazo."
-            fixedCode={`# Revisar si fallo la ejecucion o fue solo azar temporal dentro del rango esperado`}
-            explanation="El buen proceso gana cuando se repite muchas veces, no necesariamente en un solo tiro."
+          <MythVsEvidenceCard
+            title="Abandonar una estrategia sólida tras el primer bache por varianza"
+            mythLabel="Error frecuente"
+            myth="«Esta inversión diversificada o este plan de prospección dio resultados planos dos semanas; claramente no sirve y voy a cambiar de estrategia hoy.»"
+            consequence="Saltar constantemente de método al menor ruido de corto plazo destruye el interés compuesto y te mantiene siempre empezando de cero."
+            evidenceLabel="Práctica recomendada"
+            evidence="Evaluar primero si falló la ejecución o si el resultado cae dentro de la varianza normal esperada antes de tocar una estrategia bien fundamentada."
+            explanation="Separar señal real de ruido estadístico es la base de toda arquitectura decisoria madura."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Recuerda una buena decisión que salió mal hace meses y un descuido tuyo que salió bien por pura casualidad; sepáralos con honestidad hoy."
+              "Recuerda una buena decisión tuya que salió mal hace meses y un descuido tuyo que salió bien por pura casualidad; sepáralos por escrito con honestidad."
             ]}
-            solutionCode={`// Reconocer donde tuviste pura suerte te vuelve muchisimo mas prudente cuando tomes la proxima apuesta.`}
-            language="javascript"
-            solutionExplanation="Humildad estadística mejora cada decisión futura."
+            solutionText={`Buen proceso con mala suerte: Comparé tres proveedores con referencias y contrato claro, pero el elegido sufrió un imprevisto logístico externo.\nMal proceso con buena suerte: Acepté un proyecto sin definir alcance por escrito y por suerte el cliente fue razonable.\nLección: No repetir la falta de contrato aunque aquella vez saliera bien.`}
+            solutionExplanation="Reconocer dónde tuviste pura suerte te vuelve mucho más prudente antes de tu próxima apuesta relevante."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-01" accentColor="indigo" objective="Separar calidad de tu proceso decisorio de la varianza del resultado final." />
 
@@ -284,7 +315,10 @@ console.log(auditoriaHonesta);`}
             <Layers className="w-8 h-8 text-indigo-600 shrink-0" /> 2. Puertas reversibles (Tipo 2) frente a decisiones irreversibles (Tipo 1)
           </h2>
           <p>
-            <strong>Introducción:</strong> Tratar todas las decisiones con el mismo protocolo lento asfixia tu agenda. Muchas elecciones cotidianas son <strong>puertas de dos sentidos (Tipo 2)</strong>: si pruebas y no encaja, vuelves atrás en días con mínimo coste. Reservar el análisis lento y profundo exclusivamente para puertas de un solo sentido (Tipo 1) multiplica agilidad y seguridad.
+            Uno de los mayores ladrones de energía mental es aplicar el mismo protocolo pesado a todas las elecciones por igual. Muchas decisiones diarias y profesionales son <strong>puertas bidireccionales (Tipo 2)</strong>: puedes cruzar, probar durante tres semanas y volver atrás con un coste mínimo si no encaja. En cambio, unas pocas decisiones al año son <strong>puertas unidireccionales (Tipo 1)</strong>, muy caras o prácticamente imposibles de deshacer una vez firmadas.
+          </p>
+          <p>
+            Para decisiones Tipo 2 conviene aplicar la <strong>regla del 70 %</strong>: actúa en cuanto tengas cerca del 70 % de la información que te gustaría poseer, porque esperar al 95 % cuesta más en retraso y oportunidades perdidas que corregir el rumbo después. Al etiquetar cada decisión antes de empezar a debatirla, evitas tanto la imprudencia ante compromisos vitales como la burocracia asfixiante en pruebas baratas. Reservar deliberación lenta, Pre-mortem y segundas opiniones exclusivamente para puertas Tipo 1 multiplica a la vez tu velocidad operativa y tu seguridad estratégica.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -302,42 +336,36 @@ console.log(auditoriaHonesta);`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Clasificador automatico de puerta Tipo 1 vs Tipo 2
-function clasificarDecision(costoDeshacerAlto, tiempoRevertirMeses) {
-  if (costoDeshacerAlto || tiempoRevertirMeses >= 6) {
-    return "TIPO 1: Analisis lento, Pre-mortem y revision externa";
-  }
-  return "TIPO 2: Decidir rapido al 70% de informacion y revisar en 2 semanas";
-}
-console.log(clasificarDecision(false, 0.5));`}
-            language="javascript"
-            title="puertas_tipo_1_vs_2.js"
-            output="TIPO 2: Decidir rapido al 70% de informacion y revisar en 2 semanas"
+          <InteractiveChecklistCard
+            storageKey="decisiones-filtro-tipo1"
+            title="Clasificador rápido: ¿es realmente una puerta Tipo 1?"
+            subtitle="Marca los criterios que se cumplen antes de abrir un análisis largo; si ninguno aplica, es Tipo 2 y puedes decidir hoy"
+            accentColor="indigo"
+            items={[
+              { id: "t1-1", label: "Deshacer la decisión costaría ≥ 6 meses de tiempo o un daño financiero serio", detail: "Si puedes cancelar en 30 días sin penalización fuerte, trátala como puerta Tipo 2.", tag: "Coste" },
+              { id: "t1-2", label: "Involucra contratos plurianuales, vivienda, salud, socios o reputación crítica", detail: "Compromisos que siguen condicionándote años después merecen protocolo completo.", tag: "Compromiso" },
+              { id: "t1-3", label: "Un fallo afectaría de forma irreversible a terceros o a tu colchón vital", detail: "Cuando existe riesgo asimétrico a la baja, frena y exige segunda opinión externa.", tag: "Impacto" },
+              { id: "t1-4", label: "He verificado si puedo convertirla primero en un piloto reversible pequeño", detail: "Muchas aparentes Tipo 1 se resuelven más seguro probando una versión Tipo 2 durante 14 días.", tag: "Piloto" },
+              { id: "t1-5", label: "Si es Tipo 2: tengo ya ≥ 70 % de datos y fecha de revisión en 2–3 semanas", detail: "Decide hoy, mide resultados reales y corrige si no cumple expectativas.", tag: "Regla 70 %" },
+            ]}
           />
-          <CodeBlock
-            code={`// Regla del 70 % de informacion en decisiones Tipo 2
-const regla70 = "Si esperas tener el 95 % de certeza en una decision reversible, ya llegaste demasiado tarde.";
-console.log(regla70);`}
-            language="javascript"
-            title="regla_70_por_ciento.js"
-          />
-          <MistakeCard
-            title="Aplicar comités lentos de dos meses a una prueba de diseño reversible de cien euros"
-            language="bash"
-            wrongCode={`# Tres reuniones directivas para decidir el color de un boton o una suscripcion de 15 $/mes`}
-            errorText="Desperdicia más dinero en salarios de reunión que el coste total de probar la opción en vivo."
-            fixedCode={`# Delegar decisiones Tipo 2 con fecha de revision a las 3 semanas`}
-            explanation="Reservar calma pesada para lo que de verdad cuesta deshacer."
+          <MythVsEvidenceCard
+            title="Aplicar comités lentos de semanas a una prueba reversible barata"
+            mythLabel="Error frecuente"
+            myth="«Tres reuniones de una hora con seis personas para aprobar una suscripción mensual de 20 € o un ajuste de página.»"
+            consequence="El coste en tiempo y salarios de deliberar supera varias veces el coste total de probar la herramienta un mes y cancelar si no convence."
+            evidenceLabel="Práctica recomendada"
+            evidence="Delegar y ejecutar rápido todas las decisiones Tipo 2 fijando de antemano una fecha de revisión a las 3 semanas."
+            explanation="Ahorrar rigor pesado para lo que de verdad cuesta revertir mantiene ágil a cualquier persona o equipo."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Toma tres decisiones que tienes paradas esta semana y etiqueta cada una explícitamente como Tipo 1 o Tipo 2; resuelve hoy mismo las Tipo 2."
+              "Anota tres decisiones que tienes aparcadas esta semana, etiqueta cada una como Tipo 1 o Tipo 2 y cierra hoy mismo todas las Tipo 2."
             ]}
-            solutionCode={`// Destrabar hoy las puertas reversibles despeja mentalmente toda la semana para pensar tranquilo en la Tipo 1.`}
-            language="javascript"
-            solutionExplanation="Clasificar antes de analizar ahorra horas cada semana."
+            solutionText={`1. Probar nuevo gestor de tareas mensual → Tipo 2 (decidir hoy en 15 min, revisar en 21 días).\n2. Cambiar tarifa piloto para nuevos clientes → Tipo 2 (probar con las próximas 3 propuestas).\n3. Firmar alquiler comercial de 3 años → Tipo 1 (reservar 2 semanas, criterios escritos y Pre-mortem).`}
+            solutionExplanation="Desatascar hoy las puertas reversibles despeja tu mente para pensar con calma en la única decisión Tipo 1."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-02" accentColor="indigo" objective="Distinguir decisiones reversibles rápidas de compromisos críticos irreversibles." />
 
@@ -346,43 +374,52 @@ console.log(regla70);`}
             <Target className="w-8 h-8 text-indigo-600 shrink-0" /> 3. Superar la parálisis por análisis fijando presupuestos de tiempo
           </h2>
           <p>
-            <strong>Introducción:</strong> Recopilar catorce pestañas de reseñas para comprar unos auriculares o mirar treinta pisos sin ofertar nunca oculta miedo a elegir bajo forma de "prudencia". Fijar de antemano un presupuesto máximo de tiempo y aplicar <strong>satisfacción suficiente (satisficing)</strong> en temas menores rompe la parálisis.
+            Abrir dieciocho pestañas de reseñas para elegir unos auriculares de noventa euros o visitar treinta viviendas sin presentar nunca una oferta suele disfrazar miedo a equivocarse bajo el nombre de &ldquo;prudencia&rdquo;. El economista Herbert Simon distinguió entre <em>maximizadores</em> —que se agotan buscando la opción teóricamente perfecta y suelen quedar menos satisfechos tras elegir— y quienes practican <strong>satisfacción suficiente (satisficing)</strong>: fijan tres requisitos claros y eligen la primera opción que los cumple.
           </p>
-          <CodeBlock
-            code={`// Presupuesto maximo de tiempo de analisis segun impacto
-function presupuestoTiempoAnalisis(impactoAnualEuros) {
-  if (impactoAnualEuros < 200) return "Maximo 15 minutos -> elegir primera opcion decente";
-  if (impactoAnualEuros < 2000) return "Maximo 2 horas + 1 noche de sueño";
-  return "Plan completo: criterios ponderados + Pre-mortem + consulta";
-}
-console.log(presupuestoTiempoAnalisis(120));`}
-            language="javascript"
-            title="presupuesto_tiempo_decision.js"
-            output="Maximo 15 minutos -> elegir primera opcion decente"
+          <p>
+            Para cortar la parálisis antes de empezar, asigna siempre un <strong>presupuesto máximo de tiempo proporcional al impacto anual</strong> y fija una fecha límite real. En búsquedas secuenciales como alquileres o proveedores, una regla práctica inspirada en el problema de la parada óptima ayuda a calibrar el mercado sin quedar atrapado: observa las primeras 3 o 4 opciones para entender precios y calidades reales, y elige la primera siguiente que supere a las anteriores.
+          </p>
+          <ProtocolCard
+            title="Presupuesto de tiempo y regla de cierre contra la parálisis"
+            subtitle="Define antes de investigar cuánto tiempo máximo merece esta decisión"
+            duration="Proporcional"
+            intensity="Agilidad"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "Impacto anual < 200 € → Máximo 15 minutos",
+                detail: "Define 2 requisitos mínimos, revisa máximo 3 alternativas y compra o aprueba la primera que cumpla (satisficing).",
+                cue: "Una hora de investigación buscando ahorrar 10 € destruye tu recurso más escaso: atención.",
+              },
+              {
+                label: "Impacto anual entre 200 € y 2.000 € → Máximo 2 horas + 1 noche",
+                detail: "Calibra 3–4 opciones, compara sobre una tabla breve de 3 criterios y cierra al día siguiente tras dormir.",
+                cue: "Poner límite en el reloj impide caer en madrigueras infinitas de comparativas.",
+              },
+              {
+                label: "Impacto > 2.000 € o decisión vital → Protocolo completo con fecha límite",
+                detail: "Aplica criterios ponderados previos, ≥ 3 opciones reales, análisis Pre-mortem, segunda opinión y fecha límite inamovible.",
+                cue: "Sin fecha límite escrita, incluso los análisis serios derivan en posposición indefinida.",
+              },
+            ]}
           />
-          <CodeBlock
-            code={`// Estrategia de parada optima: 37 % explorar -> elegir siguiente mejor (secretaria)
-const paradaPractica = "En compras o alquileres: revisa las primeras 3-4 opciones para calibrar mercado y elige la primera siguiente que supere a todas.";
-console.log(paradaPractica);`}
-            language="javascript"
-            title="calibrar_y_elegir.js"
-          />
-          <MistakeCard
-            title="No decidir nunca asumiendo que esperar no es ya una decisión implícita"
-            language="bash"
-            wrongCode={`# Dejar pasar seis meses sin subir tarifas o sin pedir revision medica por "seguir pensandolo"`}
-            errorText="No elegir es elegir activamente mantener la situación actual con todo su coste acumulado."
-            fixedCode={`# Poner fecha limite inamovible de decision en calendario: "Si al viernes 12:00 no hay mejor dato, ejecuto opcion A"`}
-            explanation="Toda demora tiene un precio oculto; hazlo explícito."
+          <MythVsEvidenceCard
+            title="Creer que no decidir aún equivale a no haber tomado ninguna decisión"
+            mythLabel="Error frecuente"
+            myth="«Llevo seis meses dándole vueltas a actualizar mis tarifas o pedir cita médica, pero todavía no decido nada.»"
+            consequence="No elegir es elegir activamente mantener el estado actual durante seis meses más, pagando todos sus costes acumulados."
+            evidenceLabel="Práctica recomendada"
+            evidence="Fijar una fecha y hora límite explícita con opción por defecto: «Si el viernes a las 12:00 no aparece un dato decisivo nuevo, ejecuto la opción A.»"
+            explanation="Hacer visible el coste de oportunidad de la demora disuelve la falsa seguridad de quedarse quieto."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Elige una compra o decisión menor pendiente hace días, dale exactamente 15 minutos en temporizador y ciérrala hoy cuando cumpla tus tres requisitos mínimos."
+              "Elige una compra o decisión menor que llevas días aplazando, pon un temporizador de exactamente 15 minutos y ciérrala hoy en cuanto una opción cumpla tus tres requisitos mínimos."
             ]}
-            solutionCode={`// Descubriras que el alivio de cerrar supera con creces la hipotetica diferencia del 2 % entre la opcion 1 y 2.`}
-            language="javascript"
-            solutionExplanation="Cuidar tiempo es cuidar el recurso más escaso."
+            solutionText={`Decisión atascada: Elegir silla ergonómica o auriculares de trabajo.\nRequisitos mínimos: Garantía ≥ 2 años, presupuesto ≤ 180 €, buenas reseñas de durabilidad.\nCierre: Al minuto 12 elijo la primera que cumple los tres y cierro todas las pestañas.`}
+            solutionExplanation="El alivio mental de cerrar pendientes pequeños supera con creces la diferencia marginal del 2 % entre la primera y la segunda opción."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-03" accentColor="indigo" objective="Acotar duración de análisis con criterios de suficiencia frente a perfeccionismo." />
 
@@ -391,42 +428,38 @@ console.log(paradaPractica);`}
             <Brain className="w-8 h-8 text-indigo-600 shrink-0" /> 4. Encuadre del problema: escapar de falsos dilemas binarios (&apos;o A o B&apos;)
           </h2>
           <p>
-            <strong>Introducción:</strong> Las investigaciones sobre decisiones ejecutivas de Paul Nutt muestran que los dilemas formulados como "¿hacemos A o hacemos B?" fallan más de la mitad de las veces porque ocultan una tercera o cuarta vía mucho mejor ("¿y cómo conseguimos X sin perder Y?").
+            El investigador Paul Nutt analizó durante décadas cientos de decisiones organizacionales reales y halló un patrón llamativo: cuando una decisión se plantea como un dilema binario cerrado (&ldquo;¿hacemos A o hacemos B?&rdquo;), fracasa más de la mitad de las veces. En cambio, cuando las personas se obligan a generar al menos tres alternativas distintas antes de votar, la tasa de acierto sube drásticamente.
           </p>
-          <CodeBlock
-            code={`// Test para escapar de falsos dilemas binarios (Chip y Dan Heath)
-const testDesaparicion = {
-  dilemaOriginal: "¿Acepto trabajo mal pagado O sigo en paro?",
-  preguntaAbierta: "Si ambas opciones estuvieran prohibidas esta tarde, ¿que tercera y cuarta via crearia?",
-  nuevasVias: ["Negociar jornada parcial mientras busco", "Ofrecer proyecto piloto freelance de 3 semanas"]
-};
-console.log(testDesaparicion.nuevasVias);`}
-            language="javascript"
-            title="test_desaparicion_opciones.js"
+          <p>
+            Para romper esa visión de túnel, Chip y Dan Heath proponen el <strong>test de la desaparición</strong>: imagina que las dos opciones obvias que tienes en mente acaban de quedar prohibidas esta misma tarde; ¿qué tercera y cuarta vía diseñarías entonces? Sustituir la mentalidad de &ldquo;O&rdquo; por preguntas integradoras de &ldquo;Y&rdquo; —<em>&ldquo;¿cómo logramos calidad Y entrega el viernes acotando el alcance inicial?&rdquo;</em>— suele destapar soluciones híbridas mucho mejores que los dos extremos iniciales.
+          </p>
+          <DialogueCompareCard
+            title="Test de desaparición: falso dilema binario frente a tercera vía híbrida"
+            context="Te enfrentas a una disyuntiva laboral o de proyecto presentada como todo o nada."
+            beforeLabel="Marco binario cerrado ('O A O B')"
+            beforeText={`«O pago horas extra agotadoras para entregar todo el viernes, O entrego tarde al cliente y pierdo su confianza. Igual en mi carrera: o sigo infeliz aquí, o renuncio mañana sin red.»`}
+            afterLabel="Encuadre ampliado (≥ 3 opciones + 'Y')"
+            afterText={`«Si ambas opciones extremas estuvieran prohibidas, ¿qué más existe? Propongo entregar el viernes el núcleo crítico probado al 100 % y dejar el módulo secundario en fase 2 el miércoles siguiente. Y en carrera: pactar jornada reducida o validar proyectos piloto mientras busco con calma.»`}
+            whyItWorks="Cuestiona restricciones artificiales asumidas sin comprobar y abre salidas donde preservas tanto calidad como estabilidad."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Combinar 'Y' en lugar de 'O' cuando sea posible
-const mentalidadY = "En lugar de elegir entre velocidad O calidad minima, ¿como acotamos alcance para entregar calidad a tiempo?";
-console.log(mentalidadY);`}
-            language="javascript"
-            title="preguntas_integradoras.js"
-          />
-          <MistakeCard
-            title="Aceptar la primera forma en que alguien te presenta una disyuntiva cerrada"
-            language="bash"
-            wrongCode={`# "¿Prefieres pagar horas extra caras O entregar tarde al cliente?"`}
-            errorText="Acepta como inamovibles restricciones artificiales que quizás sí eran negociables."
-            fixedCode={`# Cuestionar el marco: "¿Que parte es vital para el cliente el viernes y que modulo puede ir en fase 2 la semana que viene?"`}
-            explanation="El mayor salto de calidad está casi siempre en reformular mejor la pregunta."
+          <MythVsEvidenceCard
+            title="Aceptar sin cuestionar la primera disyuntiva cerrada que te presentan"
+            mythLabel="Error frecuente"
+            myth="«El cliente o mi jefe planteó dos opciones A o B, así que debo escoger la menos mala sin proponer nada distinto.»"
+            consequence="Te encierra en soluciones extremas cuando las partes involucradas a menudo solo necesitaban ver una alternativa intermedia viable."
+            evidenceLabel="Práctica recomendada"
+            evidence="Reformular siempre el problema generando ≥ 3 opciones (incluyendo una vía híbrida o escalonada) antes de entrar a valorar pros y contras."
+            explanation="El mayor salto de calidad en una decisión casi siempre ocurre al reescribir mejor la pregunta, no al analizar más deprisa dos malas opciones."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Toma un dilema actual de tu vida ('o hago esto o hago lo otro') y oblígate a inventar al menos dos opciones intermedias o híbridas distintas."
+              "Toma un dilema actual que estás formulando como «o hago A o hago B» y oblígate a redactar dos opciones intermedias o híbridas adicionales."
             ]}
-            solutionCode={`// Encontrar una tercera via suele disolver tensiones que parecian irresolubles en formato blanco o negro.`}
-            language="javascript"
-            solutionExplanation="Ampliar el menú de opciones antes de votar es clave."
+            solutionText={`Dilema original: «O acepto un trabajo mal pagado o sigo sin ingresos.»\nOpción C (híbrida): Aceptar jornada parcial temporal mientras reservo 15 h/semana a buscar roles mejor pagados.\nOpción D (piloto): Proponer un encargo freelance acotado de 3 semanas a dos antiguos contactos del sector.`}
+            solutionExplanation="Ampliar el menú de alternativas disuelve tensiones que parecían callejones sin salida en blanco y negro."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-04" accentColor="indigo" objective="Romper falsos dilemas generando alternativas híbridas antes de elegir." />
 
@@ -435,49 +468,47 @@ console.log(mentalidadY);`}
             <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 5. Definir tus criterios explícitos antes de enamorarte de una opción
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando miras primero pisos, coches o candidatos sin haber escrito qué tres requisitos son irrenunciables, el cerebro se deja seducir por un detalle llamativo (cocina bonita, carisma en entrevista) y reescribe las reglas a posteriori para justificar lo que ya desea emocionalmente.
+            Si visitas pisos en alquiler, concesionarios de coches o entrevistas a candidatos sin haber escrito previamente tus criterios, tu cerebro emocional toma el mando en los primeros cinco minutos. Una terraza soleada o una conversación carismática generan entusiasmo inmediato, y a partir de ese segundo tu mente racional deja de actuar como juez y pasa a trabajar como abogado defensor inventando excusas para justificar el capricho.
           </p>
-          <CodeBlock
-            code={`// Fijar criterios y lineas rojas ANTES de mirar candidatos
-const criteriosPrevios = {
-  lineasRojas: ["Presupuesto mensual <= 900 EUR", "Distancia transporte <= 35 min"],
-  criteriosPonderados: [
-    { nombre: "Luz y silencio", peso: 0.4 },
-    { nombre: "Estado cocina/baño", peso: 0.35 },
-    { nombre: "Zona comercial", peso: 0.25 }
-  ]
-};
-console.log("Lineas rojas:", criteriosPrevios.lineasRojas.length);`}
-            language="javascript"
-            title="criterios_antes_candidatos.js"
-            output="Lineas rojas: 2"
+          <p>
+            El remedio es simple y sumamente eficaz: redactar en frío, antes de mirar ninguna alternativa, exactamente <strong>dos o tres líneas rojas de veto automático</strong> (condiciones no negociables como presupuesto máximo o distancia de desplazamiento) y <strong>tres criterios ponderados</strong> según su importancia real. Escribir esos pesos por adelantado te inmuniza contra el marketing llamativo y la presión comercial de última hora. Si una opción espectacular rompe una línea roja escrita en calma, queda descartada de inmediato sin debate emocional.
+          </p>
+          <EditorialTemplateCard
+            title="Hoja de Líneas Rojas y Criterios en Frío (Antes de Mirar Opciones)"
+            category="Blindaje anti-impulso"
+            accentColor="indigo"
+            template={`DECISIÓN: [Ej. Alquiler de vivienda / Cambio de empleo / Selección de proveedor]
+
+1. LÍNEAS ROJAS DE VETO AUTOMÁTICO (si falla una sola → descartada sin excepciones):
+   [ ] Límite 1: [Ej. Alquiler mensual ≤ 900 € gastos incluidos]
+   [ ] Límite 2: [Ej. Trayecto al trabajo o transporte ≤ 35 minutos]
+
+2. CRITERIOS PONDERADOS (suma total = 100 %):
+   • Criterio A — [Ej. Luz natural y silencio nocturno]: Peso 40 %
+   • Criterio B — [Ej. Estado de cocina, baño y aislamiento]: Peso 35 %
+   • Criterio C — [Ej. Servicios y comercio en el barrio]: Peso 25 %
+
+REGLA DE COMPROMISO:
+«No modificaré las líneas rojas después de visitar una opción vistosa.»`}
+            usageTip="Guarda esta hoja fechada antes de abrir portales o iniciar entrevistas; si una opción incumple un límite en frío, ahórrate la visita."
           />
-          <CodeBlock
-            code={`// Regla del veto inmediato en lineas rojas
-function cumpleMinimos(piso) {
-  return piso.alquiler <= 900 && piso.minutosTransporte <= 35;
-}
-console.log("Piso caro muy bonito pasa filtro:", cumpleMinimos({ alquiler: 1150, minutosTransporte: 20 }));`}
-            language="javascript"
-            title="veto_lineas_rojas.js"
-            output="Piso caro muy bonito pasa filtro: false"
-          />
-          <MistakeCard
-            title="Ir subiendo tus límites ('solo son 200 euros más al mes') después de ver una opción vistosa"
-            language="bash"
-            wrongCode={`# Cambiar la regla de presupuesto despues de enamorarte de la vista del piso`}
-            errorText="Anula por completo el propósito protector de fijar límites en frío."
-            fixedCode={`# Si una opcion rompe una linea roja escrita antes en calma, queda descartada automaticamente`}
-            explanation="Decidir reglas en frío protege a tu versión futura de caprichos en caliente."
+          <MythVsEvidenceCard
+            title="Mover los límites hacia arriba después de enamorarte de una opción llamativa"
+            mythLabel="Error frecuente"
+            myth="«Mi tope eran 900 € al mes, pero este piso de 1.150 € tiene unas vistas increíbles; ya recortaré de otro lado.»"
+            consequence="Anula por completo el propósito protector de fijar reglas en calma y convierte un entusiasmo de una tarde en asfixia mensual durante años."
+            evidenceLabel="Práctica recomendada"
+            evidence="Respetar las líneas rojas escritas en frío como filtro binario de entrada; solo las opciones que pasan el veto llegan a la puntuación ponderada."
+            explanation="Las reglas redactadas con cabeza fría protegen a tu versión futura de las concesiones que harías en caliente."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Antes de tu próxima decisión de compra importante, alquiler o cambio laboral, escribe exactamente 2 líneas rojas de veto y 3 criterios ordenados por peso."
+              "Para tu próxima decisión relevante (compra importante, cambio laboral, formación o contratación), escribe hoy exactamente 2 líneas rojas de veto y 3 criterios ordenados por porcentaje."
             ]}
-            solutionCode={`// Hacer esto en cinco minutos ahorra meses de arrepentimiento financiero o laboral.`}
-            language="javascript"
-            solutionExplanation="Los criterios escritos son tu ancla contra el marketing y el impulso."
+            solutionText={`Decisión: Elegir máster o formación profesional.\nLíneas rojas: Coste ≤ 2.500 € y compatible con jornada laboral (≤ 8 h/semana).\nCriterios: 45 % proyectos prácticos reales, 35 % reputación/profesorado verificable, 20 % red de antiguos alumnos.`}
+            solutionExplanation="Cinco minutos escribiendo criterios previos ahorran meses de frustración financiera o profesional."
           />
 
           <QuickCheckQuiz
@@ -499,7 +530,10 @@ console.log("Piso caro muy bonito pasa filtro:", cumpleMinimos({ alquiler: 1150,
             <Brain className="w-8 h-8 text-indigo-600 shrink-0" /> 6. Cuatro sesgos costosos: coste hundido, confirmación, anclaje y aversión
           </h2>
           <p>
-            <strong>Introducción:</strong> Conocer sesgos cognitivos de memoria no evita caer en ellos —hasta premios Nobel de economía los padecen cuando deciden deprisa—. La única defensa útil son <strong>preguntas de verificación externa</strong> aplicadas justo antes de decidir.
+            Memorizar una lista enciclopédica de cien sesgos cognitivos apenas reduce tus errores cotidianos: incluso los psicólogos que los descubrieron caen en ellos cuando deciden deprisa o bajo presión. La única defensa práctica consiste en instalar <strong>preguntas antídoto externas</strong> justo antes de comprometer tiempo o dinero en los cuatro sesgos más frecuentes y costosos.
+          </p>
+          <p>
+            El <strong>coste hundido</strong> te ata a proyectos zombis solo por lo ya gastado; el antídoto es la pregunta del sucesor (&ldquo;si entrara hoy de cero con presupuesto limpio, ¿invertiría aquí?&rdquo;). El <strong>sesgo de confirmación</strong> filtra solo pruebas favorables; el antídoto es redactar tres razones serias por las que tu opción favorita podría fracasar. El <strong>anclaje</strong> te hipnotiza con la primera cifra vista y la <strong>aversión a la pérdida</strong> te paraliza exagerando el miedo al cambio mientras oculta el coste silencioso de no hacer nada.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -511,46 +545,40 @@ console.log("Piso caro muy bonito pasa filtro:", cumpleMinimos({ alquiler: 1150,
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Coste Hundido</td><td className="p-3.5">Seguir en proyecto roto por lo ya gastado</td><td className="p-3.5">"Si hoy empezara de cero, ¿invertiría aquí?"</td></tr>
-                <tr><td className="p-3.5 font-bold">Confirmación</td><td className="p-3.5">Buscar solo datos a favor de tu favorita</td><td className="p-3.5">"¿Qué dato demostraría que estoy equivocado?"</td></tr>
-                <tr><td className="p-3.5 font-bold">Anclaje</td><td className="p-3.5">Quedar fijado a primer precio o cifra vista</td><td className="p-3.5">"¿Qué dice referencia externa de mercado?"</td></tr>
-                <tr><td className="p-3.5 font-bold">Aversión a Pérdida</td><td className="p-3.5">Evitar un cambio bueno por miedo doble al fallo</td><td className="p-3.5">"¿Qué pierdo seguro si no cambio en 1 año?"</td></tr>
+                <tr><td className="p-3.5 font-bold">Coste Hundido</td><td className="p-3.5">Seguir en proyecto roto por lo ya gastado</td><td className="p-3.5">&ldquo;Si hoy empezara de cero, ¿invertiría aquí?&rdquo;</td></tr>
+                <tr><td className="p-3.5 font-bold">Confirmación</td><td className="p-3.5">Buscar solo datos a favor de tu favorita</td><td className="p-3.5">&ldquo;¿Qué dato demostraría que estoy equivocado?&rdquo;</td></tr>
+                <tr><td className="p-3.5 font-bold">Anclaje</td><td className="p-3.5">Quedar fijado a primer precio o cifra vista</td><td className="p-3.5">&ldquo;¿Qué dice referencia externa de mercado?&rdquo;</td></tr>
+                <tr><td className="p-3.5 font-bold">Aversión a Pérdida</td><td className="p-3.5">Evitar un cambio bueno por miedo doble al fallo</td><td className="p-3.5">&ldquo;¿Qué pierdo seguro si no cambio en 1 año?&rdquo;</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Test limpio de Coste Hundido ("Pregunta del Sucesor")
-function testCosteHundido(siEntrariaDeCeroHoy) {
-  return siEntrariaDeCeroHoy ? "Continuar con inversion fresca" : "Cortar perdidas hoy: lo pasado ya no vuelve";
-}
-console.log(testCosteHundido(false));`}
-            language="javascript"
-            title="antidoto_coste_hundido.js"
-            output="Cortar perdidas hoy: lo pasado ya no vuelve"
+          <DialogueCompareCard
+            title="Antídoto contra el sesgo de confirmación al pedir consejo"
+            context="Estás evaluando seguir inyectando presupuesto en una iniciativa que lleva meses sin despegar."
+            beforeLabel="Pregunta sesgada buscando validación"
+            beforeText={`«Ya invertimos 8.000 € y seis meses en esto, no podemos tirarlo ahora. ¿Verdad que con un último empujón tiene sentido seguir adelante?»`}
+            afterLabel="Pregunta del sucesor + búsqueda activa de puntos ciegos"
+            afterText={`«Olvida lo que ya gastamos, ese dinero no vuelve. Estoy dudando entre cerrar esta línea hoy o reasignar el equipo al proyecto B. Si llegaras nuevo a mi silla, ¿qué tres puntos ciegos ves en seguir con A?»`}
+            whyItWorks="Libera a tu interlocutor de la presión social de darte la razón y corta el apego al gasto pasado para juzgar únicamente el valor futuro."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Regla de desconfirmacion activa (Consider the Opposite)
-const preguntaDesconfirmacion = "Antes de aprobar la opcion favorita, redacta 3 razones solidas por las que podria fracasar.";
-console.log(preguntaDesconfirmacion);`}
-            language="javascript"
-            title="considerar_el_opuesto.js"
-          />
-          <MistakeCard
-            title="Preguntar a un amigo que piensa igual que tú para validar una decisión arriesgada"
-            language="bash"
-            wrongCode={`# Pedir consejo formulado como "¿Verdad que tengo razon en hacer X?"`}
-            errorText="Convierte a tus amigos en espejos de tu sesgo de confirmación."
-            fixedCode={`# Preguntar en neutro: "Estoy dudando entre A y B; ¿que puntos ciegos ves en A?"`}
-            explanation="Pedir objeciones concretas da diez veces más valor que pedir ánimos."
+          <MythVsEvidenceCard
+            title="Pedir consejo formulado para que tus amigos te den la razón"
+            mythLabel="Error frecuente"
+            myth="«Le cuento a un amigo que piensa igual que yo todas las ventajas de mi idea y le pregunto si cree que hago bien.»"
+            consequence="Convierte a personas bienintencionadas en un eco de tu sesgo de confirmación, reforzando ceguera justo antes de equivocarte."
+            evidenceLabel="Práctica recomendada"
+            evidence="Consultar a alguien con criterio independiente exponiendo los hechos en tono neutro y pidiendo explícitamente las objeciones más fuertes contra tu opción favorita."
+            explanation="Una objeción incómoda escuchada antes de firmar vale diez veces más que diez aplausos corteses."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Pasa tu proyecto o compromiso más dudoso actual por el Test de Coste Hundido del día cero y escribe honestamente tu respuesta."
+              "Pasa tu proyecto, suscripción o compromiso más dudoso actual por el Test de Coste Hundido del día cero y escribe honestamente qué haría un sucesor recién llegado."
             ]}
-            solutionCode={`// "Si llegara alguien nuevo hoy a mi silla con presupuesto limpio, cancelaria esta iniciativa mañana" -> señal inequívoca para cerrar.`}
-            language="javascript"
-            solutionExplanation="Soltar proyectos zombis libera recursos para proyectos vivos."
+            solutionText={`Iniciativa evaluada: Un curso o proyecto secundario que llevo cuatro meses arrastrando sin tracción.\nPregunta del día cero: «Si hoy tuviera esas 5 horas semanales libres sin haber empezado esto, ¿lo elegiría de nuevo?» → No.\nDecisión: Cerrarlo esta semana y liberar energía para una iniciativa viva.`}
+            solutionExplanation="Soltar proyectos zombis devuelve tiempo, capital y claridad a las apuestas que sí tienen futuro."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-06" accentColor="indigo" objective="Detectar sesgos mediante preguntas antídoto estructuradas antes de elegir." />
 
@@ -559,42 +587,58 @@ console.log(preguntaDesconfirmacion);`}
             <ArrowRight className="w-8 h-8 text-indigo-600 shrink-0" /> 7. Pensamiento de segundo y tercer orden: &apos;¿y qué pasa después de eso?&apos;
           </h2>
           <p>
-            <strong>Introducción:</strong> Pensar en primer orden ve solo el efecto inmediato agradable ("si salto este paso entrego antes" / "si como tres pasteles me siento bien hoy"). El pensamiento de segundo orden pregunta siempre <strong>"¿y luego qué?"</strong> anticipando incentivos perversos y consecuencias de cadena.
+            El pensamiento de primer orden se queda en el efecto inmediato y visible: &ldquo;si recorto pruebas de calidad entrego tres días antes&rdquo;, &ldquo;si bajo un 30 % el precio cierro ventas esta semana&rdquo; o &ldquo;si pago solo tickets cerrados por hora el equipo irá más rápido&rdquo;. El problema es que cada decisión altera incentivos y desata reacciones en cadena semanas y meses después.
           </p>
-          <CodeBlock
-            code={`// Cadena causal en tres ordenes (ej. recortar pruebas de calidad)
-const cadenaConsecuencias = {
-  orden1_inmediato: "Entregamos funcion 3 dias antes",
-  orden2_semanas: "Suben errores en produccion y soporte se satura apagando fuegos",
-  orden3_meses: "El equipo pierde confianza de clientes y las siguientes entregas tardan el doble"
-};
-console.log(cadenaConsecuencias.orden3_meses);`}
-            language="javascript"
-            title="pensamiento_segundo_orden.js"
+          <p>
+            El <strong>pensamiento de segundo y tercer orden</strong> obliga a hacer una pregunta sencilla antes de aprobar cualquier atajo atractivo: <em>&ldquo;¿y luego qué ocurre?&rdquo;</em>. Según la ley de Goodhart, cuando una métrica aislada se convierte en objetivo único deja de medir valor real (si pagas por tickets cerrados, la gente trocea incidencias o responde deprisa sin arreglar el problema). Trazar el efecto dominó a una semana, seis meses y dos años evita resolver hoy un problema creando una crisis mucho mayor el trimestre próximo.
+          </p>
+          <ScenarioCompareCard
+            title="Efecto dominó en 1.º, 2.º y 3.º orden: atajo atractivo vs. solución estructural"
+            subtitle="Ejemplo real al recortar pruebas de calidad o bajar precios para cumplir una meta mensual"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Atajo de primer orden",
+                badge: "Brilla hoy, quema mañana",
+                tone: "rose",
+                metrics: [
+                  { label: "1.º orden (días)", value: "Entrega 3 días antes / ahorro hoy" },
+                  { label: "2.º orden (semanas)", value: "Errores en vivo y soporte saturado" },
+                  { label: "3.º orden (meses)", value: "Rotación de clientes y retraso doble" },
+                ],
+                summary: "Hipoteca la confianza y la capacidad operativa futura para maquillar una métrica inmediata.",
+              },
+              {
+                label: "Decisión de segundo orden",
+                badge: "Sostenible",
+                tone: "emerald",
+                metrics: [
+                  { label: "1.º orden (días)", value: "Acotar alcance + mantener calidad" },
+                  { label: "2.º orden (semanas)", value: "Lanzamiento limpio sin incendios" },
+                  { label: "3.º orden (meses)", value: "Más retención y velocidad real" },
+                ],
+                summary: "Asume una conversación franca hoy a cambio de meses de operación tranquila y margen sano.",
+              },
+            ]}
+            takeaway="Buena parte de las crisis urgentes que apagas hoy son consecuencias de segundo orden de atajos que parecían listos hace seis meses."
           />
-          <CodeBlock
-            code={`// Aplicar regla a incentivos de equipo
-const leyGoodhart = "Cuando mides unicamente 'tickets cerrados por hora', el equipo parte tickets grandes o responde rapido sin resolver el fallo real.";
-console.log(leyGoodhart);`}
-            language="javascript"
-            title="incentivos_segundo_orden.js"
-          />
-          <MistakeCard
-            title="Tomar atajos financieros u operativos que brillan este mes a costa de hipotecar los próximos doce"
-            language="bash"
-            wrongCode={`# Despedir soporte senior para ahorrar este trimestre mientras se hunde retencion anual`}
-            errorText="Confunde ahorro contable inmediato con creación real de valor."
-            fixedCode={`# Trazar siempre impacto a 1 semana, 6 meses y 2 años antes de aprobar recortes`}
-            explanation="Muchas crisis actuales son decisiones de primer orden tomadas hace seis meses."
+          <MythVsEvidenceCard
+            title="Confundir ahorro contable inmediato con creación real de valor"
+            mythLabel="Error frecuente"
+            myth="«Recortar soporte senior o mantenimiento este trimestre mejora el margen del balance inmediatamente.»"
+            consequence="Hunde la retención anual, dispara quejas y obliga a gastar el doble meses después contratando y recuperando clientes perdidos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mapear siempre los efectos encadenados a 1 semana, 6 meses y 2 años —incluyendo cómo reaccionarán clientes y equipo a los nuevos incentivos—."
+            explanation="Anticipar la segunda y tercera ficha del dominó diferencia las decisiones estratégicas de los parches costosos."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Ante tu próximo cambio de hábito, tarifa o norma, escribe qué ocurrirá en primer orden (esta semana) y en segundo orden (en 3 meses)."
+              "Ante tu próximo cambio de tarifa, hábito, contratación o regla interna, redacta en tres líneas sus efectos de 1.º orden (esta semana), 2.º orden (en 3 meses) y 3.º orden (en 1 año)."
             ]}
-            solutionCode={`// Ejemplo: bajar tarifa 30 % atrae rapido volumen (orden 1) pero exige trabajar 60h/sem quemando calidad (orden 2).`}
-            language="javascript"
-            solutionExplanation="Ver la segunda ficha de dominó evita arrepentimientos evitables."
+            solutionText={`Cambio evaluado: Bajar tarifa un 25 % para llenar agenda rápido.\n- 1.º orden (semana): Entran tres clientes nuevos enseguida.\n- 2.º orden (3 meses): Necesito trabajar 55 h/semana para mantener ingresos y cae la calidad.\n- 3.º orden (1 año): Agotamiento y posicionamiento percibido como proveedor barato.\nAlternativa elegida: Mantener tarifa y ofrecer un diagnóstico inicial acotado de entrada.`}
+            solutionExplanation="Escribir la cadena completa suele frenar atajos tentadores antes de comprometer tu año."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-07" accentColor="indigo" objective="Evaluar efectos encadenados a medio plazo antes de aprobar atajos atractivos." />
 
@@ -603,43 +647,80 @@ console.log(leyGoodhart);`}
             <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 8. Análisis Pre-mortem (Gary Klein) para blindar proyectos antes de empezar
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando un equipo termina de diseñar un plan brillante, el entusiasmo grupal silencia las dudas ("no seas aguafiestas"). El psicólogo Gary Klein inventó el <strong>Pre-mortem</strong> de 15 minutos: imagina que ya pasó un año y el proyecto fue un desastre total; ahora cada persona escribe en silencio por qué falló.
+            En el momento en que un equipo o una persona termina de perfilar un proyecto ilusionante, el optimismo colectivo tiende a silenciar dudas razonables: nadie quiere parecer el pesimista que estropea el entusiasmo. Para resolver ese punto ciego, el psicólogo cognitivo Gary Klein desarrolló el <strong>Pre-mortem</strong>, una técnica de quince minutos que aumenta drásticamente la detección temprana de riesgos reales.
           </p>
-          <CodeBlock
-            code={`// Protocolo Pre-mortem paso a paso en 15 minutos
-const protocoloPremortem = [
-  "1. Declarar premisa: 'Estamos en diciembre proximo y este proyecto fracaso estrepitosamente'",
-  "2. 5 min de escritura individual silenciosa listando causas probables",
-  "3. Poner en comun las 5 causas mas plausibles y asignar dueño preventivo hoy a cada una"
-];
-console.log(protocoloPremortem.length);`}
-            language="javascript"
-            title="protocolo_premortem_15m.js"
-            output="3"
+          <p>
+            A diferencia de preguntar en futuro hipotético &ldquo;¿qué podría salir mal?&rdquo; —que suele recibir respuestas defensivas—, el Pre-mortem parte de una premisa imaginaria en pasado: <em>&ldquo;ya pasó un año y este proyecto fracasó de forma rotunda; escribe en silencio durante cinco minutos la historia real de por qué ocurrió&rdquo;</em>. Al dar permiso explícito para imaginar el fracaso, afloran dependencias ocultas, proveedores únicos o supuestos frágiles justo cuando todavía es barato blindarlos.
+          </p>
+          <ProtocolCard
+            title="Protocolo Pre-Mortem de Gary Klein en 15 minutos"
+            subtitle="Ejecútalo justo antes de firmar presupuesto, cambiar de rumbo o lanzar un proyecto clave"
+            duration="15 min"
+            intensity="Preventivo"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "Declarar la premisa del fracaso consumado (1 min)",
+                detail: "Anuncia claramente: «Estamos dentro de 6 o 12 meses y esta iniciativa ha sido un fracaso completo. No discutimos si fallará; averiguamos por qué falló.»",
+                cue: "Hablar en tiempo pasado activa la memoria prospectiva y reduce la autocensura.",
+              },
+              {
+                label: "Escritura individual en silencio (5 min)",
+                detail: "Cada participante —o tú en solitario— redacta de 3 a 5 causas plausibles sin comentarlo aún en voz alta.",
+                cue: "La escritura silenciosa evita que el primero en hablar condicione a todos los demás.",
+              },
+              {
+                label: "Priorizar las 3–5 causas más probables e impactantes (4 min)",
+                detail: "Agrupa causas repetidas y destaca las que podrían descarrilar el proyecto o dañar clientes.",
+                cue: "Ejemplo: depender de un único proveedor de envíos en temporada alta.",
+              },
+              {
+                label: "Asignar una barrera preventiva y responsable hoy (5 min)",
+                detail: "Convierte cada riesgo prioritario en un control concreto antes de arrancar: contrato secundario, prueba en móvil o plan de marcha atrás.",
+                cue: "Sin acción preventiva fechada, el Pre-mortem se queda en anécdota.",
+              },
+            ]}
           />
-          <CodeBlock
-            code={`// Ejemplo de mitigacion temprana tras Pre-mortem
-const mitigacionEjemplo = { riesgoDetectado: "Un solo proveedor de envios colapsa en picos", accionHoy: "Dejar contrato secundario pre-aprobado antes de campaña" };
-console.log(mitigacionEjemplo.accionHoy);`}
-            language="javascript"
-            title="mitigacion_premortem.js"
+          <EditorialTemplateCard
+            title="Lienzo Pre-Mortem de 1 Página (Antes de Arrancar)"
+            category="Gestión de riesgos"
+            accentColor="indigo"
+            template={`PROYECTO / DECISIÓN: [Ej. Migración de tienda online / Lanzamiento de servicio]
+FECHA DE INICIO: [DD/MM/AAAA]   HORIZONTE IMAGINADO: [+6 meses]
+
+ESCENARIO ASUMIDO: «Estamos en [MES + 6] y este proyecto fracasó seriamente.»
+
+CAUSAS MÁS PROBABLES DEL FRACASO → CONTROL PREVENTIVO HOY:
+1. Riesgo: [Ej. Fallo de pasarela de pago en móvil durante el primer día]
+   → Prevención hoy: [Checklist de 5 compras reales en iOS/Android antes de abrir]
+   → Responsable y fecha: [Nombre / D-3]
+
+2. Riesgo: [Ej. Proveedor principal colapsa en picos de demanda]
+   → Prevención hoy: [Dejar proveedor secundario pre-aprobado antes de campaña]
+   → Responsable y fecha: [Nombre / D-7]
+
+3. Riesgo: [Ej. Falta de aviso claro a clientes actuales genera avalancha en soporte]
+   → Prevención hoy: [Correo claro 7 días antes + guía de 3 pasos + plan de rollback 5 min]
+   → Responsable y fecha: [Nombre / D-7]`}
+            usageTip="Aplícalo siempre antes de comprometer dinero o calendario; en solitario te lleva 5 minutos y ahorra semanas de incendios."
           />
-          <MistakeCard
-            title="Hacer el Pre-mortem únicamente cuando el proyecto ya está atascado a dos semanas de entregar"
-            language="bash"
-            wrongCode={`# Buscar causas de fallo en medio del incendio (post-mortem tardio)`}
-            errorText="Ya se consumió presupuesto y margen de maniobra."
-            fixedCode={`# Ejecutar 15 min de Pre-mortem justo antes de firmar presupuesto o arrancar ejecucion`}
-            explanation="Cuesta 15 minutos al principio y ahorra semanas de crisis."
+          <MythVsEvidenceCard
+            title="Hacer análisis de causas solo cuando el proyecto ya está ardiendo (post-mortem tardío)"
+            mythLabel="Error frecuente"
+            myth="«No perdamos tiempo pensando en fallos antes de empezar; ya resolveremos sobre la marcha si surge algo.»"
+            consequence="Cuando aparece el fallo en mitad de la entrega, ya consumiste presupuesto, margen de tiempo y calma para corregir."
+            evidenceLabel="Práctica recomendada"
+            evidence="Invertir 15 minutos obligatorios de Pre-mortem antes de aprobar el plan definitivo de cualquier iniciativa Tipo 1."
+            explanation="Prevenir un error en papel cuesta minutos; apagar el mismo error en producción cuesta semanas y reputación."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Aplica ahora un Pre-mortem de 5 minutos en solitario a tu proyecto más importante de este trimestre escribiendo tres motivos realistas de fallo."
+              "Aplica ahora un Pre-mortem en solitario de 5 minutos a tu proyecto principal de este trimestre escribiendo tres motivos realistas de fallo y un control preventivo para cada uno."
             ]}
-            solutionCode={`// Convertir esos tres motivos en controles semanales simples blinda tu ejecucion.`}
-            language="javascript"
-            solutionExplanation="Prevenir barato en papel vence siempre a apagar incendios."
+            solutionText={`Proyecto: Lanzar servicio de consultoría independiente.\n1. Fallo: Depender de un solo canal de captación → Control: Mantener dos canales semanales fijos.\n2. Fallo: Subestimar horas de soporte post-entrega → Control: Fijar alcance y límite de revisiones en contrato.\n3. Fallo: Quedar sin liquidez el mes 2 → Control: Cobrar 50 % al inicio y conservar colchón de 4 meses.`}
+            solutionExplanation="Traducir tres temores difusos en tres controles verificables blinda tu ejecución desde el primer día."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-08" accentColor="indigo" objective="Detectar puntos críticos de fallo anticipadamente mediante ejercicio Pre-mortem." />
 
@@ -648,45 +729,64 @@ console.log(mitigacionEjemplo.accionHoy);`}
             <Target className="w-8 h-8 text-indigo-600 shrink-0" /> 9. Matriz ponderada simple y noción clara de Valor Esperado (EV)
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando comparas opciones serias bajo incertidumbre, calcular aproximadamente el <strong>Valor Esperado (EV)</strong> —sumar cada escenario multiplicado por su probabilidad— y controlar el <strong>riesgo de ruina</strong> evita tanto la cobardía paralizante como las temeridades imprudentes.
+            Las listas simples de pros y contras engañan con facilidad porque colocan en el mismo plano cinco inconvenientes menores y una ventaja decisiva. Sustituirlas por una <strong>matriz ponderada</strong> de tres a cinco criterios con porcentaje asignado y veto previo por líneas rojas ofrece claridad inmediata sin necesidad de hojas de cálculo enrevesadas.
           </p>
-          <CodeBlock
-            code={`// Calculo sencillo de Valor Esperado (Expected Value)
-function valorEsperado(escenarios) {
-  return escenarios.reduce((acc, e) => acc + e.probabilidad * e.valorNeto, 0);
-}
-const apuesta = [
-  { probabilidad: 0.4, valorNeto: 8000 },
-  { probabilidad: 0.6, valorNeto: -2000 }
-];
-console.log("Valor Esperado (EV):", valorEsperado(apuesta));`}
-            language="javascript"
-            title="calculo_valor_esperado.js"
-            output="Valor Esperado (EV): 2000"
+          <p>
+            Cuando la decisión implica incertidumbre cuantificable, el concepto de <strong>Valor Esperado (EV)</strong> te permite ponderar cada escenario por su probabilidad estimada y evitar tanto el miedo paralizante como las apuestas ciegas. Sin embargo, el valor esperado tiene una regla de oro innegociable que antecede a cualquier cálculo: comprobar primero el <strong>riesgo de ruina</strong>. Nunca aceptes una apuesta cuyo peor escenario te quiebre, comprometa tu vivienda o te saque del juego, aunque el promedio matemático parezca tentador; conservar margen de supervivencia te permite volver a elegir mañana.
+          </p>
+          <FormulaCard
+            title="Valor Esperado (EV) + Filtro previo de Riesgo de Ruina"
+            formula="EV = (P₁ × Valor₁) + (P₂ × Valor₂) + …  |  Condición: Pérdida máx. ≤ Suelo vital"
+            variables={[
+              { symbol: "P₁, P₂", label: "Probabilidad estimada realista de cada escenario (suman 100 %)" },
+              { symbol: "Valor₁,₂", label: "Resultado neto positivo o negativo en dinero, tiempo o utilidad" },
+              { symbol: "Suelo vital", label: "Límite máximo de pérdida plenamente sobrevivible sin romper tu estabilidad" },
+            ]}
+            example={{
+              title: "Evaluar una propuesta comercial con inversión acotada",
+              inputs: ["40 % éxito: +8.000 € netos", "60 % fallo: −2.000 €", "Colchón líquido disponible: 15.000 €"],
+              calculation: "1) Filtro anti-ruina: 2.000 € ≤ 25 % del colchón (sobrevivible → pasa).\n2) EV = (0,40 × 8.000 €) + (0,60 × −2.000 €) = 3.200 € − 1.200 € = +2.000 €",
+              result: "EV = +2.000 € con pérdida acotada y sobrevivible (asimetría favorable)",
+            }}
+            takeaway="Si el peor escenario te saca del juego, rechaza de plano aunque el EV sea positivo; sobrevivir precede siempre a maximizar."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Regla de oro sobre EV: comprobar primero Riesgo de Ruina
-const filtroRuina = "Si el escenario malo (-2000 o peor) te quiebra o saca del juego, NO aceptes aunque el EV sea positivo.";
-console.log(filtroRuina);`}
-            language="javascript"
-            title="regla_riesgo_de_ruina.js"
+          <EditorialTemplateCard
+            title="Matriz Ponderada Multicriterio (con Veto por Línea Roja)"
+            category="Comparativa objetiva"
+            accentColor="indigo"
+            template={`PASO 1 — VERIFICAR LÍNEAS ROJAS:
+• Opción A: ¿Cumple todas las líneas rojas? [Sí / No → si es No, descartada]
+• Opción B: ¿Cumple todas las líneas rojas? [Sí / No]
+• Opción C: ¿Cumple todas las líneas rojas? [Sí / No]
+
+PASO 2 — PUNTUAR DEL 1 AL 10 Y MULTIPLICAR POR PESO:
+Criterio                  | Peso | Opción A (Nota × Peso) | Opción B (Nota × Peso)
+--------------------------|------|------------------------|-----------------------
+1. [Ej. Aprendizaje/Foco] | 40 % |  8 × 0,40 = 3,20       |  6 × 0,40 = 2,40
+2. [Ej. Ingreso neto]     | 35 % |  7 × 0,35 = 2,45       |  9 × 0,35 = 3,15
+3. [Ej. Conciliación]     | 25 % |  9 × 0,25 = 2,25       |  5 × 0,25 = 1,25
+--------------------------|------|------------------------|-----------------------
+NOTA TOTAL PONDERADA      | 100% |  7,90                  |  6,80`}
+            usageTip="Si al ver el resultado sientes un rechazo visceral inesperado, revisa si olvidaste incluir un criterio importante que en realidad pesa mucho para ti."
           />
-          <MistakeCard
-            title="Apreciar igual un escenario de pérdida catastrófica irreversible que un tropiezo menor recuperable"
-            language="bash"
-            wrongCode={`# Apostar ahorro de vivienda por una probabilidad del 80 % de ganar mucho`}
-            errorText="Un 20 % de ruina total en una sola jugada vital es inaceptable matemáticamente porque no hay segunda ronda."
-            fixedCode={`# Proteger suelo vital primero; asumir riesgos positivos solo en porciones donde puedas fallar y seguir`}
-            explanation="Sobrevivir para seguir jugando precede a cualquier rentabilidad promedio."
+          <MythVsEvidenceCard
+            title="Tratar una pérdida irreversible igual que un tropiezo recuperable"
+            mythLabel="Error frecuente"
+            myth="«Esta operación tiene un 80 % de probabilidades de multiplicar mi ahorro, así que pongo todo el fondo de vivienda.»"
+            consequence="Un 20 % de ruina total en una sola jugada vital es matemáticamente inaceptable porque no existe segunda ronda para recuperar."
+            evidenceLabel="Práctica recomendada"
+            evidence="Blindar primero tu suelo vital (vivienda, fondo de emergencia, salud) y buscar asimetrías donde el peor caso sea pequeño y el techo amplio."
+            explanation="El valor esperado solo funciona en tu favor cuando puedes seguir participando en la siguiente decisión."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Valora una oportunidad laboral o de inversión usando 3 escenarios (optimista, base, pesimista) verificando primero que el peor caso sea plenamente sobrevivible."
+              "Valora una oportunidad laboral, formativa o de proyecto usando tres escenarios (optimista, base y pesimista) verificando primero que el peor caso sea 100 % sobrevivible."
             ]}
-            solutionCode={`// Si el peor escenario es "perdi 500 € y 20 horas, sigo intacto" y el bueno abre puerta grande -> asimetria favorable.`}
-            language="javascript"
-            solutionExplanation="Buscar asimetrías con pérdida acotada y techo amplio."
+            solutionText={`Oportunidad: Lanzar taller online piloto.\n- Peor caso (40 %): Pierdo 300 € y 15 horas; mi estabilidad intacta (cero riesgo de ruina).\n- Caso base (40 %): Recupero inversión y valido demanda real (+1.200 €).\n- Caso optimista (20 %): Línea recurrente trimestral (+4.000 €).\nConclusión: Asimetría favorable con pérdida totalmente acotada.`}
+            solutionExplanation="Buscar apuestas con suelo protegido y techo abierto permite asumir iniciativa sin poner en peligro tu tranquilidad."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-09" accentColor="indigo" objective="Evaluar riesgos ponderando escenarios y descartando todo riesgo de ruina." />
 
@@ -695,41 +795,38 @@ console.log(filtroRuina);`}
             <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 10. Valor de la información y pequeños experimentos baratos antes de apostar fuerte
           </h2>
           <p>
-            <strong>Introducción:</strong> Antes de firmar un alquiler comercial de cinco años o dejar tu empleo sin red para probar una idea, pregúntate: "¿cómo puedo transformar esta decisión Tipo 1 gigante en un experimento reversible barato de 14 días?". Las encuestas de opinión valen poco; las pruebas reales pequeñas valen oro.
+            Antes de firmar un alquiler comercial de cinco años, invertir veinte mil euros en desarrollar una plataforma compleja o renunciar a tu empleo sin red, hazte una pregunta de alto apalancamiento: <em>&ldquo;¿cómo puedo transformar esta apuesta gigante Tipo 1 en un experimento reversible barato de catorce días?&rdquo;</em>. Un pequeño contacto con la realidad produce diez veces más información fiable que seis meses de suposiciones teóricas.
           </p>
-          <CodeBlock
-            code={`// Transformar apuesta gigante en experimento barato de 14 dias
-const ejemploExperimento = {
-  apuestaGigante: "Renunciar y gastar 20.000 EUR montando plataforma nueva 8 meses",
-  experimentoTipo2: "Probar oferta manual con 5 clientes reales este mes con pagina sencilla y 150 EUR"
-};
-console.log(ejemploExperimento.experimentoTipo2);`}
-            language="javascript"
-            title="convertir_en_experimento_barato.js"
+          <p>
+            Evalúa también el <strong>valor real de la información adicional</strong> antes de seguir investigando: pregúntate si dedicar diez horas extra a buscar datos tiene probabilidad real de cambiar tu elección final. Cuando cada prueba pequeña te aporta evidencia conductual —un cliente reservando, un equipo probando un flujo real— y no meras opiniones, reduces incertidumbre a un coste mínimo. Si dos opciones están prácticamente empatadas y más investigación no cambiará el veredicto, el mayor retorno está en decidir rápido y aprender ejecutando.
+          </p>
+          <DialogueCompareCard
+            title="De apuesta gigante a ciegas a experimento Tipo 2 de 14 días"
+            context="Tienes una idea de servicio o negocio nuevo y dudas si dejar tu trabajo actual para construirla durante ocho meses."
+            beforeLabel="Apuesta Tipo 1 sin validación real"
+            beforeText={`«Renuncio el mes que viene, gasto 20.000 € en una plataforma completa durante ocho meses y confío en que funcione porque diez amigos me dijeron que les encantaría usarla.»`}
+            afterLabel="Experimento barato con compromiso verificable"
+            afterText={`«En las próximas dos semanas creo una página simple con 150 € de presupuesto y ofrezco el servicio de forma manual a 5 clientes reales con pre-reserva. Si pagan y repiten, entonces escalo con datos.»`}
+            whyItWorks="Elimina el riesgo de ruina, sustituye cumplidos corteses por evidencia real de pago y reduce ocho meses de incertidumbre a catorce días de aprendizaje barato."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Pregunta de calibracion de informacion nueva
-const filtroInfo = "Si investigo 10 horas mas, ¿es probable que cambie de opcion? Si no, actua ya.";
-console.log(filtroInfo);`}
-            language="javascript"
-            title="valor_real_informacion.js"
-          />
-          <MistakeCard
-            title="Preguntar a amigos '¿tú comprarías mi producto?' y tomar sus cumplidos corteses como estudio de mercado"
-            language="bash"
-            wrongCode={`# "Si claro, que gran idea, yo seguro la usaria" (sin compromiso real)`}
-            errorText="Por cortesía social nadie quiere desanimarte (The Mom Test); la única prueba fiable es si invierten tiempo, dato real o reserva."
-            fixedCode={`# Probar interes real mediante pre-reserva pequeña, entrevista de hechos pasados o piloto real`}
-            explanation="Conductas pasadas y compromisos reales valen más que promesas futuras."
+          <MythVsEvidenceCard
+            title="Tomar los cumplidos corteses de amigos como validación de mercado"
+            mythLabel="Error frecuente"
+            myth="«Les pregunté a mis amigos si comprarían mi idea y todos dijeron que es genial y que seguro la usarían.»"
+            consequence="Por cortesía social casi nadie quiere desanimarte (principio de The Mom Test), llevándote a invertir meses en algo sin demanda real."
+            evidenceLabel="Práctica recomendada"
+            evidence="Medir conductas reales pasadas o compromisos concretos: pre-reservas pequeñas, pilotos manuales o entrevistas sobre cómo resuelven y pagan hoy ese problema."
+            explanation="Una sola persona pagando o reservando tiempo real vale más que cincuenta elogios gratuitos."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Toma una meta grande que te asusta probar y diseña un experimento reversible de una semana que cueste menos de 50 € o 5 horas."
+              "Toma una meta grande que te intimida probar y diseña un experimento reversible de ≤ 7 días que cueste menos de 50 € o menos de 5 horas."
             ]}
-            solutionCode={`// Probar en pequeño convierte miedo abstracto en datos reales en siete dias.`}
-            language="javascript"
-            solutionExplanation="Aprender barato y rápido es la esencia de decidir bien."
+            solutionText={`Meta grande: Ofrecer mentorías de diseño web.\nExperimento de 7 días: Publicar una propuesta concreta de 3 plazas piloto a tarifa reducida, entregar la primera sesión manual y medir si los participantes recomiendan o contratan seguimiento.`}
+            solutionExplanation="Probar en pequeño convierte un miedo abstracto en datos tangibles en una sola semana."
           />
 
           <QuickCheckQuiz
@@ -751,38 +848,58 @@ console.log(filtroInfo);`}
             <Compass className="w-8 h-8 text-indigo-600 shrink-0" /> 11. Regla 10-10-10 y marco de minimización del arrepentimiento futuro
           </h2>
           <p>
-            <strong>Introducción:</strong> El miedo a incomodidades pequeñas inmediatas ("me da vergüenza tener esta charla") suele bloquear decisiones que cambiarían positivamente los próximos cinco años. La regla <strong>10-10-10</strong> de Suzy Welch aleja el zoom emocional examinando cómo valorarás tu elección dentro de 10 minutos, 10 meses y 10 años.
+            El cerebro humano sobrevalora de forma desproporcionada el alivio o la incomodidad de los próximos diez minutos: evitamos una conversación honesta, una revisión médica o un cambio de rol necesario solo para esquivar un momento breve de tensión hoy. Al mismo tiempo, ese pequeño alivio inmediato fabrica arrepentimientos pesados que duran años.
           </p>
-          <CodeBlock
-            code={`// Evaluacion en tres horizontes temporales (Suzy Welch)
-function aplicar10_10_10(decisionValiente) {
-  return {
-    propuesta: decisionValiente,
-    en10Minutos: "Incomodidad breve o alivio tras dar el paso",
-    en10Meses: "Mucho mayor claridad y situacion encaminada",
-    en10Anos: "Orgullo de no haberme quedado paralizado por miedo corto"
-  };
-}
-console.log(aplicar10_10_10("Tener conversacion honesta sobre cambio de rol"));`}
-            language="javascript"
-            title="regla_10_10_10.js"
+          <p>
+            La <strong>regla 10-10-10</strong> de Suzy Welch corrige esta miopía emocional proyectando cualquier decisión en tres horizontes concretos: cómo te sentirás y qué consecuencias verás en <strong>10 minutos</strong>, en <strong>10 meses</strong> y en <strong>10 años</strong>. Combinada con el marco de minimización del arrepentimiento —preguntarte desde los ochenta años qué lamentarías no haber intentado con honestidad—, alinea tus decisiones de hoy con tus valores profundos.
+          </p>
+          <ScenarioCompareCard
+            title="Regla 10-10-10 aplicada a una conversación difícil o cambio de rol"
+            subtitle="Por qué tolerar diez minutos incómodos protege los próximos años"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Evitar la conversación hoy",
+                badge: "Alivio corto",
+                tone: "rose",
+                metrics: [
+                  { label: "En 10 minutos", value: "Alivio inmediato por esquivarla" },
+                  { label: "En 10 meses", value: "Misma frustración cronificada" },
+                  { label: "En 10 años", value: "Lamento por haber callado años" },
+                ],
+                summary: "Cambia diez minutos de calma superficial por años de desgaste silencioso.",
+              },
+              {
+                label: "Hablar claro con respeto hoy",
+                badge: "Claridad larga",
+                tone: "emerald",
+                metrics: [
+                  { label: "En 10 minutos", value: "Pulso alto e incomodidad breve" },
+                  { label: "En 10 meses", value: "Situación encauzada o ruta nueva" },
+                  { label: "En 10 años", value: "Orgullo de haber actuado con valor" },
+                ],
+                summary: "Invierte un trago breve de incomodidad constructiva a cambio de años de coherencia.",
+              },
+            ]}
+            takeaway="Tu versión de dentro de cinco años casi siempre agradece la valentía serena de hoy y lamenta las decisiones dictadas solo por comodidad inmediata."
           />
-          <MistakeCard
-            title="Maximizar únicamente comodidad en los próximos 10 minutos sacrificando bienestar de los próximos años"
-            language="bash"
-            wrongCode={`# Evitar revisiones medicas, conversaciones de pareja o ahorros por incomodidad breve hoy`}
-            errorText="Cambia dolor diminuto hoy por arrepentimientos gigantes en 10 años."
-            fixedCode={`# Tolerar 10 minutos de incomodidad constructiva eligiendo por el horizonte de 10 meses / 10 años`}
-            explanation="Tu versión de dentro de cinco años siempre agradece valentía serena hoy."
+          <MythVsEvidenceCard
+            title="Maximizar únicamente la comodidad de los próximos 10 minutos"
+            mythLabel="Error frecuente"
+            myth="«Hoy no tengo ganas de pasar un mal rato hablando claro o revisando mis cuentas; ya lo haré otro mes.»"
+            consequence="Permite que el sesgo del presente hipoteque tu salud, tus finanzas y tus relaciones más valiosas."
+            evidenceLabel="Práctica recomendada"
+            evidence="Aceptar de forma deliberada 10 minutos de incomodidad útil eligiendo desde el horizonte de 10 meses y 10 años."
+            explanation="Alejar el zoom temporal devuelve proporción a las emociones momentáneas."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Pasa una conversación difícil que estás posponiendo por el filtro 10-10-10 en tres líneas."
+              "Pasa una conversación o decisión importante que llevas semanas posponiendo por el filtro 10-10-10 en exactamente tres líneas."
             ]}
-            solutionCode={`// Ver que en 10 meses agradeceras haber hablado claro disuelve la pereza de los primeros 10 minutos.`}
-            language="javascript"
-            solutionExplanation="El horizonte temporal largo alinea decisiones con tus valores profundos."
+            solutionText={`Decisión: Solicitar cambio de equipo o conversación honesta sobre condiciones.\n- 10 minutos: Tensión breve y alivio inmediato al decirlo con respeto.\n- 10 meses: O bien condiciones mejoradas, o claridad total para avanzar hacia otro puesto.\n- 10 años: Satisfacción de haber cuidado mi trayectoria con criterio propio.`}
+            solutionExplanation="Ver escrito el horizonte de diez meses suele disolver la parálisis de los primeros diez minutos."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-11" accentColor="indigo" objective="Equilibrar incomodidad inmediata frente a beneficios duraderos con perspectiva temporal." />
 
@@ -791,7 +908,10 @@ console.log(aplicar10_10_10("Tener conversacion honesta sobre cambio de rol"));`
             <Layers className="w-8 h-8 text-indigo-600 shrink-0" /> 12. Decidir en equipo evitando pensamiento de grupo (voto anónimo y disenso)
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando un equipo empieza debatiendo en voz alta con el director hablando primero, los demás adaptan automáticamente sus opiniones para no contradecirle (<strong>pensamiento de grupo</strong>). Estructurar tres minutos de estimación independiente en silencio antes de hablar salva la inteligencia colectiva.
+            Un grupo de profesionales brillantes puede producir peores decisiones que una sola persona si la reunión está mal diseñada. Cuando el directivo o la voz más segura abre la conversación declarando su preferencia, el resto del equipo se ancla y suaviza sus dudas para preservar armonía (<strong>pensamiento de grupo</strong>). Así se aprueban proyectos llenos de grietas que todo el mundo intuía en silencio.
+          </p>
+          <p>
+            Tres mecánicas sencillas protegen la inteligencia colectiva sin caer en reuniones eternas: recoger <strong>votos o estimaciones escritas en privado</strong> durante tres minutos antes de abrir el micrófono, asignar de forma rotativa un <strong>Abogado del Diablo</strong> legitimado para señalar defectos reales del plan favorito y nombrar un <strong>Dueño Único (DRI)</strong> que escucha de verdad y decide con claridad bajo la norma de <em>disentir durante el debate y comprometerse tras la decisión</em>.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -809,32 +929,33 @@ console.log(aplicar10_10_10("Tener conversacion honesta sobre cambio de rol"));`
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Principio 'Disagree and Commit' (disentir con respeto y comprometerse)
-const acuerdoEquipo = {
-  duranteDebate: "Exponer objeciones reales con datos sin autocensura",
-  trasDecisionFinal: "Apoyar plenamente la ejecucion elegida sin sabotearla por 'ya lo dije yo'"
-};
-console.log(acuerdoEquipo.trasDecisionFinal);`}
-            language="javascript"
-            title="disenso_y_compromiso.js"
+          <DialogueCompareCard
+            title="Conducir una decisión en equipo: jerarquía que silencia vs. disenso limpio"
+            context="Un equipo de seis personas debe elegir arquitectura y fecha de lanzamiento de un producto nuevo."
+            beforeLabel="Reunión dominada por el primero en hablar"
+            beforeText={`Líder: «Yo veo clarísimo que debemos elegir la opción A y lanzar el día 15, ¿todos de acuerdo?»\nEquipo (en silencio incómodo): «Sí, claro, suena bien…» (nadie menciona los dos riesgos graves).`}
+            afterLabel="Voto escrito previo + disenso respetuoso + DRI"
+            afterText={`Líder: «Antes de que yo opine, dediquemos 3 minutos a escribir en privado nuestra opción, fecha realista y el mayor riesgo de A. Hoy Laura hace de Abogado del Diablo. Escuchamos a todos y cierro la decisión final explicando el porqué.»`}
+            whyItWorks="Elimina el anclaje jerárquico, saca a la luz objeciones valiosas sin ataques personales y deja una decisión clara respaldada por todo el equipo."
+            accentColor="indigo"
           />
-          <MistakeCard
-            title="Buscar consenso absoluto del 100 % en todo llevando al equipo al inmovilismo o a soluciones tibias"
-            language="bash"
-            wrongCode={`# Cambiar cuatro veces un plan para contentar cada preferencia menor de ocho personas`}
-            errorText="Produce Frankenstein estratégicos lentos donde nadie tiene propiedad real."
-            fixedCode={`# Escuchar todas las voces criticas -> que el responsable (DRI) decida claro y explicar por que`}
-            explanation="La gente acepta mucho mejor no salirse con la suya si sabe que fue escuchada en serio."
+          <MythVsEvidenceCard
+            title="Exigir consenso unánime del 100 % en cada decisión grupal"
+            mythLabel="Error frecuente"
+            myth="«Retocamos el plan cuatro veces para contentar hasta la última preferencia menor de ocho personas.»"
+            consequence="Genera soluciones híbridas incoherentes, alarga semanas la ejecución y diluye la responsabilidad cuando algo falla."
+            evidenceLabel="Práctica recomendada"
+            evidence="Garantizar voz real a todas las objeciones críticas antes de decidir y dejar que un responsable único (DRI) elija explicando sus razones con transparencia."
+            explanation="Las personas aceptan con madurez una decisión distinta a su favorita cuando comprueban que sus argumentos fueron escuchados en serio."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "En la próxima votación o estimación de tiempos del equipo, pide que cada uno escriba su número en privado en el chat y lo envíen todos a la cuenta de tres."
+              "En la próxima estimación de tiempos o votación de tu equipo, pide que cada persona escriba su cifra en privado en el chat y la envíen todos simultáneamente a la cuenta de tres."
             ]}
-            solutionCode={`// Evita que la primera cifra alta o baja ancle a todo el grupo restante.`}
-            language="javascript"
-            solutionExplanation="Un truco de 30 segundos que multiplica independencia de juicio."
+            solutionText={`Mecánica '3-2-1 enviar': En 30 segundos afloran rangos honestos (por ejemplo de 2 a 6 semanas) que permiten conversar sobre los riesgos ocultos detrás de la estimación más larga.`}
+            solutionExplanation="Un ajuste de medio minuto multiplica la independencia de juicio de toda la reunión."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-12" accentColor="indigo" objective="Recoger criterio independiente grupal evitando conformismo o parálisis por consenso." />
 
@@ -843,37 +964,51 @@ console.log(acuerdoEquipo.trasDecisionFinal);`}
             <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> 13. Diario de decisiones: cómo calibrar tu juicio seis meses después
           </h2>
           <p>
-            <strong>Introducción:</strong> Nuestra memoria edita el pasado sin que lo notemos ("yo ya sabía que iba a pasar esto", cuando en su día dudábamos muchísimo). Llevar un breve <strong>Diario de Decisiones</strong> para las 5–10 elecciones más importantes del año permite auditar objetivamente dónde aciertas y dónde te engañas.
+            Nuestra memoria no es una cámara de vídeo sino un editor creativo que reescribe el pasado para hacernos quedar coherentes: cuando algo sale mal afirmamos &ldquo;yo ya sabía que esto iba a fallar&rdquo;, y cuando sale bien olvidamos las dudas enormes que teníamos aquel día (<strong>sesgo retrospectivo</strong>). Sin un registro fechado previo al desenlace, resulta casi imposible mejorar la precisión de tu juicio.
           </p>
-          <CodeBlock
-            code={`// Plantilla de 5 campos para decisiones importantes (toma 4 minutos)
-const entradaDiarioDecision = {
-  fechaYContexto: "2026-12-07 | Cansado pero sin prisa extrema",
-  decisionTomada: "Rechazar cliente grande incompatible con margen y foco actual",
-  alternativasConsideradas: ["Aceptar con tarifa actual", "Subcontratar todo"],
-  probabilidadExitoEstimada: "75 % de mantener caja sana en 6 meses",
-  revisionAgendada: "2027-06-07"
-};
-console.log(entradaDiarioDecision.revisionAgendada);`}
-            language="javascript"
-            title="plantilla_diario_decisiones.js"
+          <p>
+            Un <strong>Diario de Decisiones</strong> ligero no se usa para trivialidades: basta registrar las 5 a 10 decisiones más relevantes del año en cinco minutos exactos justo cuando las tomas —contexto físico, decisión elegida, alternativas descartadas, probabilidad estimada de éxito y una cita en calendario a seis meses—. Anotar explícitamente tu grado de confianza en porcentaje convierte el aprendizaje en un hábito medible: si tus predicciones del 90 % solo se cumplen la mitad de las veces, descubres un sesgo de exceso de confianza fácil de corregir. Releer tus propias palabras medio año después revela con nitidez dónde sobreestimas tus probabilidades y dónde tus criterios aciertan.
+          </p>
+          <EditorialTemplateCard
+            title="Ficha de Diario de Decisiones (5 Campos en 4 Minutos)"
+            category="Calibración a 6 meses"
+            accentColor="indigo"
+            template={`FECHA: [DD/MM/AAAA]   TIPO: [Tipo 1 / Tipo 2 relevante]
+1. CONTEXTO Y ESTADO FÍSICO (HALT):
+   [Ej. Descansado tras dormir 7,5 h, sin prisa extrema ni enfado]
+
+2. DECISIÓN TOMADA:
+   [Ej. Rechazar cliente grande incompatible con margen y foco actual]
+
+3. ALTERNATIVAS DESCARTADAS (≥ 2):
+   - [Ej. Aceptar con tarifa rebajada]
+   - [Ej. Subcontratar toda la ejecución asumiendo riesgo de calidad]
+
+4. QUÉ ESPERO QUE OCURRA Y PROBABILIDAD ESTIMADA:
+   [Ej. 75 % de mantener caja sana y captar 2 clientes mejor alineados en 6 meses]
+
+5. AUDITORÍA AGENDADA PARA: [FECHA + 6 MESES]
+   • Resultado real observado: [Rellenar dentro de 6 meses]
+   • ¿Falló el proceso o fue varianza? [Rellenar dentro de 6 meses]`}
+            usageTip="Anota la entrada siempre ANTES de conocer el resultado y añade un recordatorio automático en tu calendario a 180 días."
           />
-          <MistakeCard
-            title="Registrar solo decisiones después de conocer si salieron bien o mal"
-            language="bash"
-            wrongCode={`# Escribir explicaciones a posteriori (sesgo retrospectivo: 'estaba cantado')`}
-            errorText="Impide calibrar si tus estimaciones iniciales de probabilidad eran realistas."
-            fixedCode={`# Escribir en el momento exacto de decidir antes de saber el desenlace + agendar revision a 6 meses`}
-            explanation="Medir tus predicciones previas es el único gimnasio real del buen juicio."
+          <MythVsEvidenceCard
+            title="Analizar por qué decidiste algo únicamente después de conocer el resultado"
+            mythLabel="Error frecuente"
+            myth="«No hace falta apuntar nada; cuando pasen seis meses ya me acordaré de por qué tomé esa decisión.»"
+            consequence="El sesgo retrospectivo borra tus dudas reales y te impide comprobar si tus estimaciones de riesgo son sistemáticamente optimistas o pesimistas."
+            evidenceLabel="Práctica recomendada"
+            evidence="Escribir cinco líneas fechadas en el instante exacto de decidir y contrastarlas seis meses después contra los hechos reales."
+            explanation="Medir tus predicciones previas es el único gimnasio objetivo para afinar el buen juicio."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Registra hoy tu decisión más importante de este mes usando los 5 campos anteriores y ponte un recordatorio en el calendario dentro de 6 meses."
+              "Registra hoy tu decisión más importante de este mes usando los 5 campos anteriores y crea ahora mismo el recordatorio en tu calendario para revisarla dentro de 6 meses."
             ]}
-            solutionCode={`// Al leer tus propias palabras seis meses despues aprenderas un mundo sobre tus puntos fuertes y sesgos recurrentes.`}
-            language="javascript"
-            solutionExplanation="Sin retroalimentación escrita es muy difícil mejorar el criterio."
+            solutionText={`Entrada de hoy guardada en mi cuaderno o carpeta 'Decisiones 2026'.\nRecordatorio en calendario: «Auditar decisión de [tema] — leer ficha original de 5 líneas antes de opinar.»`}
+            solutionExplanation="Sin retroalimentación escrita y fechada, acumulamos años de experiencia sin mejorar necesariamente la calibración."
           />
           <ChapterCompleteButton guideSlug="arquitectura-decisiones" chapterId="dec-13" accentColor="indigo" objective="Calibrar precisión de juicio mediante registro fechado y revisión diferida." />
 
@@ -882,36 +1017,58 @@ console.log(entradaDiarioDecision.revisionAgendada);`}
             <Activity className="w-8 h-8 text-indigo-600 shrink-0" /> 14. Cuándo confiar en intuición experta y cuándo exigir checklist analítico
           </h2>
           <p>
-            <strong>Introducción:</strong> La batalla estéril entre "decidir con el corazón" vs "todo en hoja de cálculo" ignora lo que Daniel Kahneman y Gary Klein descubrieron trabajando juntos: la intuición brilla cuando tienes <strong>entorno predecible + años de práctica + feedback inmediato</strong>; fuera de ese dominio, un checklist simple de cinco puntos suele superar hasta a expertos confiados.
+            El debate simplista entre &ldquo;hacer caso a tu instinto&rdquo; y &ldquo;meterlo todo en una hoja de cálculo&rdquo; ignora una conclusión célebre a la que llegaron juntos Daniel Kahneman y Gary Klein tras años de debate científico. La intuición humana no es magia: es reconocimiento rápido de patrones aprendido mediante experiencia repetida.
           </p>
-          <CodeBlock
-            code={`// Selector honesto entre intuicion y checklist
-function confiarEnIntuicion(esEntornoPredecible, tienesExperienciaRealConFeedback) {
-  return esEntornoPredecible && tienesExperienciaRealConFeedback
-    ? "Intuicion experta fiable (contrastar rapido igualmente si es Tipo 1)"
-    : "PELIGRO DE SESGO: aplicar criterios ponderados y checklist objetivo";
-}
-console.log(confiarEnIntuicion(false, true));`}
-            language="javascript"
-            title="intuicion_vs_checklist.js"
-            output="PELIGRO DE SESGO: aplicar criterios ponderados y checklist objetivo"
+          <p>
+            Por eso la intuición experta es extraordinariamente fiable cuando coinciden dos condiciones: un <strong>entorno con regularidades estables</strong> y <strong>años de práctica con retroalimentación rápida e inequívoca</strong> (como un bombero veterano leyendo humo, un médico en urgencias comunes o un ajedrecista). En cambio, en entornos impredecibles, inversiones nuevas, contrataciones breves o proyectos inéditos, la &ldquo;corazonada&rdquo; suele ser sesgo disfrazado y un simple checklist estructurado de cinco puntos supera incluso a expertos muy seguros de sí mismos.
+          </p>
+          <ScenarioCompareCard
+            title="Mapa de Kahneman y Klein: cuándo sirve la intuición y cuándo manda el checklist"
+            subtitle="Elige la herramienta adecuada según la previsibilidad del entorno"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Intuición experta fiable",
+                badge: "Entorno regular",
+                tone: "emerald",
+                metrics: [
+                  { label: "Reglas del entorno", value: "Estables y repetidas" },
+                  { label: "Feedback histórico", value: "Rápido e inequívoco" },
+                  { label: "Ejemplos reales", value: "Oficio técnico, emergencias, ajedrez" },
+                ],
+                summary: "Tu patrón entrenado detecta señales sutiles en segundos; aun así contrasta si es Tipo 1.",
+              },
+              {
+                label: "Checklist y rúbrica obligatorios",
+                badge: "Entorno incierto",
+                tone: "indigo",
+                metrics: [
+                  { label: "Reglas del entorno", value: "Volátiles o poco repetidas" },
+                  { label: "Feedback histórico", value: "Lento, ruidoso o escaso" },
+                  { label: "Ejemplos reales", value: "Entrevistas, bolsa, socios, lanzamientos" },
+                ],
+                summary: "Usa criterios ponderados, mismas preguntas para todos y verificación paso a paso.",
+              },
+            ]}
+            takeaway="Igual que los pilotos con veinte años de vuelo usan checklist antes de despegar, la humildad operativa previene errores tontos bajo cansancio."
           />
-          <MistakeCard
-            title="Confiar en 'corazonadas' al contratar gente, invertir dinero nuevo o elegir socios sin métricas"
-            language="bash"
-            wrongCode={`# "Me dio muy buena vibra en los primeros 3 minutos de entrevista, contratado sin pruebas"`}
-            errorText="La primera impresión social predice carisma conversacional, no desempeño real tras seis meses."
-            fixedCode={`# Usar rubrica estructurada con las mismas preguntas clave y prueba practica para todos`}
-            explanation="Los checklists liberan espacio mental y eliminan olvidos absurdos."
+          <MythVsEvidenceCard
+            title="Confiar en «buenas vibras» en entrevistas breves o elecciones de socios"
+            mythLabel="Error frecuente"
+            myth="«En los primeros tres minutos de charla me transmitió mucha confianza; contratado sin prueba práctica ni referencias.»"
+            consequence="La primera impresión social mide afinidad conversacional y similitud contigo, no desempeño real ni fiabilidad tras seis meses."
+            evidenceLabel="Práctica recomendada"
+            evidence="Aplicar una rúbrica estructurada con las mismas preguntas clave, una prueba práctica acotada y verificación real de referencias para todos los candidatos."
+            explanation="Los checklists no sustituyen tu criterio humano: protegen tu criterio contra olvidos, prisas y sesgo de simpatía."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Crea un mini-checklist de 5 puntos irrenunciables para una decisión que repites varias veces al año (contratar proveedor, lanzar cambio técnico, revisar contrato)."
+              "Redacta un mini-checklist de 5 puntos irrenunciables para una decisión que repites varias veces al año (contratar proveedor, publicar cambio importante o revisar contrato)."
             ]}
-            solutionCode={`// Igual que los pilotos de aviacion usan checklist antes de despegar aunque lleven 20 años volando, evita fallos tontos bajo cansancio.`}
-            language="javascript"
-            solutionExplanation="Humbleza operativa + checklist = consistencia alta."
+            solutionText={`Mini-checklist antes de contratar un proveedor externo:\n1. Alcance y entregables escritos sin ambigüedades.\n2. Dos referencias verificadas de clientes similares.\n3. Plazos con hitos intermedios visibles.\n4. Propiedad intelectual y cláusula de salida claras.\n5. Pago vinculado a entrega verificada, nunca 100 % por adelantado.`}
+            solutionExplanation="Un checklist breve reutilizable ahorra errores repetitivos sin añadir burocracia pesada."
           />
 
           <QuickCheckQuiz
@@ -933,36 +1090,41 @@ console.log(confiarEnIntuicion(false, true));`}
             <ArrowRight className="w-8 h-8 text-indigo-600 shrink-0" /> 15. Tu sistema personal anual para decidir rápido lo menor y despacio lo clave
           </h2>
           <p>
-            <strong>Introducción:</strong> Decidir bien no consiste en vivir paralizado analizando menús del mediodía; consiste en automatizar y acelerar el 90 % de decisiones triviales o reversibles para ahorrar toda tu energía lúcida para las cinco decisiones Tipo 1 que de verdad definen tu año.
+            Una buena arquitectura de decisiones no consiste en vivir analizando menús ni rellenando matrices para comprar café. Consiste exactamente en lo contrario: automatizar y acelerar el 90 % de las decisiones triviales y reversibles para conservar intacta tu energía mental para las cinco o seis decisiones Tipo 1 que de verdad moldean tu año.
           </p>
-          <CodeBlock
-            code={`// Sistema integral en 4 reglas memorizables todo el año
-const sistemaDecisiones = {
-  triviales: "Regla satisficing (< 3 min)",
-  tipo2_reversibles: "Decidir rapido al 70% de datos y probar",
-  tipo1_criticas: "Criterios previos -> >=3 opciones -> Pre-mortem -> 2do orden -> Diario",
-  higienePersonal: "Nunca decidir temas Tipo 1 con sueño atrasado, ira o hambre extrema (HALT)"
-};
-console.log(sistemaDecisiones.higienePersonal);`}
-            language="javascript"
-            title="sistema_completo_decisiones.js"
+          <p>
+            El broche de seguridad que protege todo el sistema es la higiene fisiológica antes de confirmar compromisos serios, resumida en la regla <strong>HALT</strong>: nunca cierres una decisión irreversible cuando tienes <strong>Hambre</strong>, <strong>Enfado (Anger)</strong>, <strong>Soledad/presión aislada</strong> o <strong>Cansancio (Tired)</strong>. Dormir una noche completa sobre una decisión Tipo 1 y revisarla por la mañana descansado mejora drásticamente la calidad de tu criterio sin costarte un solo euro.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="decisiones-higiene-halt"
+            title="Guardián HALT y Sistema en 4 Reglas antes de confirmar una decisión Tipo 1"
+            subtitle="Pasa esta verificación final antes de firmar, aceptar o enviar una respuesta difícil"
+            accentColor="indigo"
+            items={[
+              { id: "halt-1", label: "Higiene HALT verificada: sin hambre, ira alta ni cansancio extremo", detail: "Si son más de las 21:00 o estás alterado, pospón la confirmación hasta mañana descansado.", tag: "HALT" },
+              { id: "halt-2", label: "Clasificación clara: trivial (< 3 min), Tipo 2 (70 % datos) o Tipo 1 (protocolo)", detail: "Asegura velocidad proporcional al coste real de revertir la decisión.", tag: "Tipo 1/2" },
+              { id: "halt-3", label: "Mínimo 3 opciones reales evaluadas contra criterios y líneas rojas en frío", detail: "Confirma que escapaste de falsos dilemas binarios y no moviste tus límites en caliente.", tag: "Criterios" },
+              { id: "halt-4", label: "Pre-mortem, segundo orden y filtro anti-ruina revisados", detail: "El peor escenario es sobrevivible y los riesgos principales tienen control preventivo.", tag: "Riesgo" },
+              { id: "halt-5", label: "Una noche de sueño encima + entrada de 5 líneas en el Diario de Decisiones", detail: "Agenda la revisión a 6 meses para calibrar tu juicio con hechos reales.", tag: "Diario" },
+            ]}
           />
-          <MistakeCard
-            title="Tomar decisiones de vida o laborales importantes tarde por la noche agotado o recién enfadado"
-            language="bash"
-            wrongCode={`# Decidir a las 23:30 con estres alto mandar carta de renuncia o firmar compra impulsiva`}
-            errorText="El agotamiento y la activación emocional desploman el pensamiento de segundo orden."
-            fixedCode={`# Regla HALT: si tienes Hambre, Enfado (Anger), Soledad o Cansancio (Tired), posponer decisiones Tipo 1 hasta mañana descansado`}
-            explanation="Dormir encima de una decisión seria casi siempre mejora el criterio al despertar."
+          <MythVsEvidenceCard
+            title="Firmar compromisos importantes agotado a última hora de la noche o enfadado"
+            mythLabel="Error frecuente"
+            myth="«A las 23:30, furioso tras una mala jornada, escribo la carta de renuncia o confirmo una compra impulsiva cara.»"
+            consequence="El agotamiento y la activación emocional apagan el pensamiento de segundo orden y multiplican decisiones impulsivas difíciles de deshacer."
+            evidenceLabel="Práctica recomendada"
+            evidence="Imponer la regla inamovible de dormir una noche completa antes de enviar o firmar cualquier decisión Tipo 1."
+            explanation="Ninguna decisión realmente buena desaparece por dormir ocho horas y revisarla con la cabeza despejada a las 09:00."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Adopta la regla de 'mañana por la mañana descansado' para toda decisión Tipo 1 antes de confirmarla y empieza hoy tu Diario de Decisiones."
+              "Adopta desde hoy la regla personal de «mañana por la mañana descansado» para toda decisión Tipo 1 y abre el documento o cuaderno donde guardarás tu Diario de Decisiones este año."
             ]}
-            solutionCode={`// Un proceso claro da serenidad incluso en años llenos de incertidumbre externa.`}
-            language="javascript"
-            solutionExplanation="Mejores decisiones repetidas construyen una trayectoria mucho más tranquila y sólida."
+            solutionText={`Regla personal instalada:\n- Trivialidades → < 3 min.\n- Tipo 2 → decidir hoy al 70 % con revisión en 3 semanas.\n- Tipo 1 → filtro HALT + noche de sueño + 5 líneas en Diario de Decisiones.`}
+            solutionExplanation="Tener un proceso claro aporta serenidad operativa incluso en años llenos de incertidumbre externa."
           />
 
           <QuickCheckQuiz
@@ -981,124 +1143,137 @@ console.log(sistemaDecisiones.higienePersonal);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 6 Modelos y Calculadoras de Toma de Decisiones
+            <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 6 Modelos y Plantillas de Toma de Decisiones
           </h2>
           <p className="text-slate-600 mb-8">
-            Herramientas en JavaScript y JSON para clasificar puertas Tipo 1/2, puntuar matrices ponderadas, calcular valor esperado vigilando riesgo de ruina y mantener un diario calibrado.
+            Hojas de trabajo y modelos copiables para clasificar puertas Tipo 1/2, mantener un diario calibrado a seis meses, puntuar matrices ponderadas con veto, ejecutar Pre-mortem, evaluar Valor Esperado y aplicar el guardián HALT.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Clasificador Tipo 1 vs Tipo 2 con presupuesto de tiempo</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function enrutarDecision(facilDeRevertirEn30Dias, perdidaMaxAsumible) {
-  if (facilDeRevertirEn30Dias && perdidaMaxAsumible) {
-    return { tipo: "Puerta Tipo 2", presupuesto: "Max 45 min", umbralDatos: "70 % y medir" };
-  }
-  return { tipo: "Puerta Tipo 1", presupuesto: "Varios dias", umbralDatos: "Criterios previos + Pre-mortem + segunda opinion" };
-}
-console.log(enrutarDecision(true, true));`}
-              language="javascript"
-              title="proyecto_1_enrutador_puertas.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Enrutador de Puertas Tipo 1 vs. Tipo 2 con Presupuesto de Tiempo"
+            category="Nivel: Principiante • Clasificación"
+            accentColor="indigo"
+            template={`DECISIÓN A EVALUAR: [Describe en una línea]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de Diario de Decisiones (Calibración a 6 meses)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "fecha": "2026-12-07",
-  "estadoHALT": "Descansado y sereno tras dormir 7.5h",
-  "decision": "Cambiar tarifa de servicios y acotar entregas semanales",
-  "alternativas": ["Mantener precios", "Subir 25 % manteniendo alcance", "Subir 15 % con bono anual"],
-  "riesgoPrincipalPreMortem": "Baja temporal de leads en enero -> mitigado con colchon 4 meses",
-  "fechaAuditoria": "2027-06-07"
-}`}
-              language="json"
-              title="proyecto_2_diario_decisiones.json"
-            />
-          </div>
+1. ¿Se puede revertir en ≤ 30 días sin daño serio?           [Sí / No]
+2. ¿La pérdida máxima posible es plenamente asumible hoy?    [Sí / No]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Calculadora ponderada multicriterio (con veto por línea roja)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function puntuarOpcion(cumpleLineasRojas, pesos, notas1a10) {
-  if (!cumpleLineasRojas) return { aprobada: false, notaFinal: 0, motivo: "Vetada por linea roja" };
-  const total = pesos.reduce((sum, w, i) => sum + w * notas1a10[i], 0);
-  return { aprobada: true, notaFinal: Number(total.toFixed(2)) };
-}
-console.log(puntuarOpcion(true, [0.4, 0.35, 0.25], [8, 7, 9]));`}
-              language="javascript"
-              title="proyecto_3_matriz_ponderada.js"
-            />
-          </div>
+RUTA ASIGNADA:
+• Ambas SÍ → PUERTA TIPO 2 (Reversible)
+  - Presupuesto de análisis: ≤ 45 minutos.
+  - Umbral de acción: ~70 % de datos y medir en 2–3 semanas.
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha JSON de Análisis Pre-mortem de 15 Minutos</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "proyecto": "Migracion tienda online en Q1",
-  "hipotesisFracaso": "En junio perdimos pedidos y soporte colapso",
-  "causasTop3": ["No probar pasarela de pago en movil", "Sin aviso previo a clientes habituales", "Sin rollback rapido"],
-  "controlesHoy": ["Checklist de pago real previo", "Correo aviso 7 dias antes", "Plan rollback de 5 min"]
-}`}
-              language="json"
-              title="proyecto_4_premortem_ficha.json"
-            />
-          </div>
+• Alguna NO → PUERTA TIPO 1 (Irreversible / Crítica)
+  - Presupuesto de análisis: Varios días + 1 noche de descanso.
+  - Protocolo: Líneas rojas en frío → ≥ 3 opciones → Pre-mortem → Segunda opinión → Diario.`}
+            usageTip="Aplica este filtro en 60 segundos cada vez que te sientas atascado; descubrirás que la mayoría de bloqueos eran puertas Tipo 2."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Evaluador de Valor Esperado + filtro anti-ruina</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function evaluarApuesta(probExito, ganancia, perdida, patrimonioLiquido) {
-  const superaLimiteRuina = perdida > patrimonioLiquido * 0.25;
-  if (superaLimiteRuina) return "RECHAZAR: exceso de riesgo sobre tu colchon vital";
-  const ev = Math.round(probExito * ganancia - (1 - probExito) * perdida);
-  return { ev, recomendable: ev > 0 };
-}
-console.log(evaluarApuesta(0.55, 6000, 1500, 12000));`}
-              language="javascript"
-              title="proyecto_5_ev_y_ruina.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Plantilla de Diario de Decisiones (Calibración a 6 Meses)"
+            category="Nivel: Principiante • Calibración"
+            accentColor="indigo"
+            template={`FECHA: [DD/MM/AAAA]
+ESTADO HALT: [Ej. Descansado y sereno tras dormir 7,5 h]
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Guardián HALT previo a confirmar cualquier decisión Tipo 1</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function permisoConfirmar(hambre, enfadoAlto, agotado, duermoEncimaUnaNoche) {
-  if (hambre || enfadoAlto || agotado || !duermoEncimaUnaNoche) {
-    return "POSPONER hasta mañana tras descansar y comer tranquilo";
-  }
-  return "Luz verde para revisar criterios y firmar";
-}
-console.log(permisoConfirmar(false, true, false, false));`}
-              language="javascript"
-              title="proyecto_6_guardian_halt.js"
-            />
-          </div>
+DECISIÓN TOMADA:
+[Ej. Actualizar tarifas de servicios y acotar entregas semanales]
+
+ALTERNATIVAS CONSIDERADAS (≥ 3):
+1. [Mantener precios actuales]
+2. [Subir 25 % manteniendo alcance]
+3. [Subir 15 % con paquete anual cerrado]
+
+RIESGO PRINCIPAL (PRE-MORTEM) Y MITIGACIÓN:
+[Ej. Baja temporal de consultas en enero → mitigado con colchón de 4 meses]
+
+EXPECTATIVA Y PROBABILIDAD: [Ej. 75 % de mantener o subir facturación neta]
+FECHA DE AUDITORÍA (+6 MESES): [DD/MM/AAAA]`}
+            usageTip="Guarda todas tus fichas en una sola carpeta o cuaderno numerado; releer diez entradas al año afina tu criterio más que cualquier teoría."
+          />
+
+          <EditorialTemplateCard
+            title="3. Matriz Ponderada Multicriterio (con Veto por Línea Roja)"
+            category="Nivel: Intermedio • Evaluación"
+            accentColor="indigo"
+            template={`LÍNEAS ROJAS (veto inmediato si falla):
+- [Línea roja 1: __________________________________]
+- [Línea roja 2: __________________________________]
+
+CRITERIOS Y PESOS (total = 100 %):
+1. [Criterio 1] → Peso: [40 %]
+2. [Criterio 2] → Peso: [35 %]
+3. [Criterio 3] → Peso: [25 %]
+
+PUNTUACIÓN (escala 1–10):
+• Opción A: (Nota1 × 0,40) + (Nota2 × 0,35) + (Nota3 × 0,25) = [Total A]
+• Opción B: (Nota1 × 0,40) + (Nota2 × 0,35) + (Nota3 × 0,25) = [Total B]
+• Opción C: (Nota1 × 0,40) + (Nota2 × 0,35) + (Nota3 × 0,25) = [Total C]
+
+GANADORA Y REVISIÓN: [Opción con mayor nota que cumplió todas las líneas rojas]`}
+            usageTip="Redacta siempre los pesos antes de empezar a puntuar para no inclinar los porcentajes hacia tu opción preferida."
+          />
+
+          <EditorialTemplateCard
+            title="4. Lienzo de Análisis Pre-Mortem de 15 Minutos"
+            category="Nivel: Intermedio • Prevención"
+            accentColor="indigo"
+            template={`PROYECTO: [Ej. Migración de tienda online en Q1]
+HIPÓTESIS DE FRACASO (+6 MESES): «En junio perdimos pedidos y soporte colapsó.»
+
+TOP 3 CAUSAS MÁS PROBABLES:
+1. [Ej. No probar pasarela de pago en móvil real antes del lanzamiento]
+2. [Ej. Falta de aviso previo claro a clientes habituales]
+3. [Ej. Ausencia de plan de vuelta atrás rápido si falla algo crítico]
+
+CONTROLES PREVENTIVOS INSTALADOS HOY:
+1. [Checklist de compra real en móvil previo al cambio]
+2. [Correo claro de aviso 7 días antes con guía rápida]
+3. [Plan de reversión probado de ≤ 5 minutos]`}
+            usageTip="Úsalo tanto en equipo (con 5 minutos de escritura silenciosa) como en decisiones personales importantes."
+          />
+
+          <EditorialTemplateCard
+            title="5. Evaluador de Valor Esperado + Filtro Anti-Ruina"
+            category="Nivel: Intermedio • Riesgo"
+            accentColor="indigo"
+            template={`APUESTA U OPORTUNIDAD: [Ej. Inversión en equipo / campaña / proyecto]
+
+PASO 1 — FILTRO ANTI-RUINA (obligatorio antes de calcular EV):
+• Patrimonio líquido / colchón disponible: [Ej. 12.000 €]
+• Pérdida máxima en el peor escenario:     [Ej. 1.500 €]
+• ¿La pérdida supera el 25 % de tu colchón o compromete gastos vitales?
+  → Si es SÍ: RECHAZAR O REDUCIR TAMAÑO (no pasar al Paso 2).
+
+PASO 2 — CÁLCULO DE VALOR ESPERADO (EV):
+• Escenario positivo: [55 %] × [+6.000 €] = [+3.300 €]
+• Escenario negativo: [45 %] × [−1.500 €] = [−675 €]
+• EV NETO = +3.300 € − 675 € = +2.625 € (favorable y sobrevivible)`}
+            usageTip="Sé conservador con la probabilidad de éxito y realista con el peor escenario; así tus estimaciones resistirán sorpresas."
+          />
+
+          <EditorialTemplateCard
+            title="6. Guardián HALT previo a Confirmar Decisiones Tipo 1"
+            category="Nivel: Intermedio-Avanzado • Higiene"
+            accentColor="indigo"
+            template={`VERIFICACIÓN ANTES DE FIRMAR, ENVIAR O COMPROMETERME:
+
+[ ] H (Hambre / desgaste físico): ¿He comido y estoy físicamente estable?
+[ ] A (Anger / enfado o euforia): ¿Estoy decidiendo en calma y no en caliente?
+[ ] L (Lonely / aislamiento):     ¿He contrastado al menos con una perspectiva externa?
+[ ] T (Tired / cansancio):        ¿He dormido una noche completa sobre esta decisión?
+
+REGLA BINARIA:
+• Si falla cualquiera de las cuatro → POSPONER hasta mañana por la mañana descansado.
+• Si pasan las cuatro → Revisar criterios en frío y confirmar con tranquilidad.`}
+            usageTip="Imprime o guarda esta ficha en tu teléfono: evitará la gran mayoría de decisiones impulsivas de las que uno se arrepiente al día siguiente."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> Glosario de Arquitectura de Decisiones (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="indigo" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">

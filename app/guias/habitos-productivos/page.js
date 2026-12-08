@@ -7,9 +7,14 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -93,11 +98,11 @@ const levels = [
 
 const glossaryTerms = [
   { term: "Sistema vs Meta", definition: "La meta es el resultado puntual deseado; el sistema es el proceso diario repetible que hace probable alcanzarlo.", example: "Meta: leer 20 libros; Sistema: leer 10 min al desayuno" },
-  { term: "Bucle del Hábito", definition: "Ciclo automático compuesto por Señal disparadora, Antojo/Impulso, Respuesta conductual y Recompensa.", example: "Aburrimiento -> abrir redes -> estímulo rápido" },
+  { term: "Bucle del Hábito", definition: "Ciclo automático compuesto por Señal disparadora, Antojo/Impulso, Respuesta conductual y Recompensa.", example: "Aburrimiento → abrir redes → estímulo rápido" },
   { term: "Fricción Conductual", definition: "Esfuerzo de pasos, tiempo o distancia necesario para iniciar o detener una conducta.", example: "Dejar zapatillas junto a la puerta reduce fricción" },
   { term: "Regla de los 2 Minutos", definition: "Reducir el inicio de cualquier hábito nuevo a una acción de máximo dos minutos para vencer la inercia inicial.", example: "'Abrir el documento y escribir 3 líneas'" },
   { term: "Intención de Implementación", definition: "Compromiso previo explícito con formato 'Cuando ocurra X situación, haré Y conducta en lugar Z'.", example: "Lunes a las 08:00, 20 min en escritorio" },
-  { term: "Apilamiento de Hábitos", definition: "Conectar una conducta nueva inmediatamente después de un hábito ya automático en tu rutina.", example: "Tras servirme café -> reviso mis 3 prioridades" },
+  { term: "Apilamiento de Hábitos", definition: "Conectar una conducta nueva inmediatamente después de un hábito ya automático en tu rutina.", example: "Tras servirme café → reviso mis 3 prioridades" },
   { term: "Residuo de Atención", definition: "Fragmento mental que queda enganchado a la tarea anterior cuando saltas rápido a otra o miras chats.", example: "Tarda minutos en recuperar concentración profunda" },
   { term: "Trabajo Profundo", definition: "Bloque de tiempo ininterrumpido sin notificaciones dedicado a tareas cognitivamente exigentes.", example: "60 minutos sin correo creando una propuesta" },
   { term: "Procrastinación Emocional", definition: "Aplazar una tarea importante no por falta de tiempo, sino para evitar ansiedad, aburrimiento o miedo a fallar.", example: "Ordenar cajones en vez de mandar presupuesto" },
@@ -132,7 +137,7 @@ export default function HabitosProductivosGuidePage() {
     "author": { "@type": "Organization", "name": "AldiaDeTodo" },
     "publisher": { "@type": "Organization", "name": "AldiaDeTodo", "logo": { "@type": "ImageObject", "url": "https://aldiadetodo.com/favicon.ico" } },
     "datePublished": "2026-05-13",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-07",
     "mainEntityOfPage": "https://aldiadetodo.com/guias/habitos-productivos"
   };
 
@@ -186,7 +191,7 @@ export default function HabitosProductivosGuidePage() {
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-3">
               <div className="text-slate-400">Práctica</div>
-              <div className="font-black text-white text-base">6 Scripts + Revisión</div>
+              <div className="font-black text-white text-base">6 Plantillas + Revisión</div>
             </div>
           </div>
         </div>
@@ -224,7 +229,7 @@ export default function HabitosProductivosGuidePage() {
             ))}
           </div>
           <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-bold">
-            <a href="#proyectos" className="text-slate-800 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Plantillas y Scripts</a>
+            <a href="#proyectos" className="text-slate-800 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Plantillas y Hojas</a>
             <span className="text-slate-300">•</span>
             <a href="#glosario" className="text-slate-800 hover:underline flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Glosario (18 términos)</a>
             <span className="text-slate-300">•</span>
@@ -239,41 +244,58 @@ export default function HabitosProductivosGuidePage() {
             <Target className="w-8 h-8 text-slate-700 shrink-0" /> 1. Por qué la motivación falla: sistemas frente a fuerza de voluntad
           </h2>
           <p>
-            <strong>Introducción:</strong> La motivación sube después de ver un vídeo inspirador y cae en picado tras dormir mal o tener un mal martes en el trabajo. Confiar un cambio anual únicamente en "echarle ganas" fracasa siempre cuando baja la energía. Un <strong>sistema</strong> hace que la acción deseada ocurra por defecto con mínimo esfuerzo de decisión.
+            La motivación es un combustible emocional excelente para empezar un domingo por la tarde después de leer un libro inspirador, pero pésimo para sostener conductas un martes lluvioso con seis horas de sueño y tres problemas en la oficina. Cuando un cambio personal depende de &ldquo;tener ganas&rdquo; cada día, el resultado queda a merced de tu cansancio, tu hambre y tu estado de ánimo.
           </p>
-          <CodeBlock
-            code={`// Diferencia estructural entre depender del animo vs sistema
-const enfoque = {
-  fuerzaVoluntad: "Decidir cada tarde con cansancio si te pones a estudiar",
-  sistemaEstable: "A las 18:30 al llegar, libro abierto ya en mesa y movil en otra habitacion"
-};
-console.log(enfoque.sistemaEstable);`}
-            language="javascript"
-            title="sistema_vs_voluntad.js"
+          <p>
+            Las metas sirven para elegir dirección —&ldquo;correr 10 kilómetros&rdquo; o &ldquo;leer veinte libros&rdquo;—, pero únicamente los <strong>sistemas</strong> producen progreso real semana tras semana. Además, las metas crean una trampa paradójica: quien alcanza una meta sin sistema suele volver a sus costumbres anteriores en dos meses. Un sistema bien armado elimina el debate interno repetitivo: define de antemano hora, lugar, material preparado y versión mínima para que ejecutar el hábito sea más fácil que inventar una excusa.
+          </p>
+          <ScenarioCompareCard
+            title="Depender de fuerza de voluntad frente a operar con un sistema"
+            subtitle="Por qué el diseño previo supera siempre al esfuerzo heroico improvisado"
+            accentColor="slate"
+            scenarios={[
+              {
+                label: "Enfoque basado en motivación",
+                badge: "Frágil",
+                tone: "rose",
+                metrics: [
+                  { label: "Decisión diaria", value: "Negociar cansado a las 19:00" },
+                  { label: "Entorno", value: "Material guardado, móvil a mano" },
+                  { label: "Duración habitual", value: "7 – 14 días" },
+                ],
+                summary: "Agota tu autocontrol en decisiones triviales y colapsa en cuanto llega una semana laboral complicada.",
+              },
+              {
+                label: "Sistema cotidiano estable",
+                badge: "Duradero",
+                tone: "emerald",
+                metrics: [
+                  { label: "Decisión diaria", value: "Ya decidida (martes, jueves, sábado)" },
+                  { label: "Entorno", value: "Libro o ropa lista a la vista" },
+                  { label: "Duración habitual", value: "Meses y años" },
+                ],
+                summary: "Reduce la fricción inicial a casi cero y mantiene la conducta rodando incluso cuando el entusiasmo baja.",
+              },
+            ]}
+            takeaway="No te falta carácter: te sobran micro-decisiones diarias antes de empezar lo que te importa."
           />
-          <CodeBlock
-            code={`// Metas orientan, sistemas producen resultados diarios
-const ejemploSistema = { meta: "correr 10 km", sistemaSemanal: "salir martes, jueves y sabado 25 min sin negociar" };
-console.log(ejemploSistema.sistemaSemanal);`}
-            language="javascript"
-            title="meta_vs_sistema_semanal.js"
-          />
-          <MistakeCard
-            title="Creer que las personas constantes tienen superpoderes morales"
-            language="bash"
-            wrongCode={`# "Yo no tengo disciplina genetica, soy un caso perdido"`}
-            errorText="La psicología conductual muestra que quienes cumplen más hábitos simplemente diseñan entornos con menos tentaciones a la vista."
-            fixedCode={`# Ajustar pistas visibles y fricciones fisicas en tu casa y escritorio`}
-            explanation="Cambia el entorno y cambiará tu conducta sin batallas agotadoras."
+          <MythVsEvidenceCard
+            title="Creer que la constancia depende de superpoderes genéticos de disciplina"
+            mythLabel="Mito frecuente"
+            myth="«Las personas constantes tienen una fuerza de voluntad sobrehumana; yo no tengo disciplina, soy un caso perdido.»"
+            consequence="Lleva a rendirse rápido y a interpretar cada fallo de diseño como un defecto moral personal."
+            evidenceLabel="Evidencia conductual"
+            evidence="Los estudios de autocontrol en vida real muestran que quienes sostienen más hábitos no resisten más tentaciones, sino que estructuran su entorno para exponerse a menos tentaciones."
+            explanation="Cambiar las pistas visibles en tu mesa y en tu teléfono cambia tu conducta diaria sin librar batallas mentales agotadoras."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Elige una meta que abandonaste el año pasado y descríbela ahora únicamente como una acción repetible de 3 veces por semana."
+              "Elige una meta que abandonaste el año pasado y tradúcela ahora en un sistema semanal repetible de exactamente 3 bloques concretos (día, momento y acción física)."
             ]}
-            solutionCode={`// Meta: "Aprender ingles" -> Sistema: "10 min de audio en el trayecto matinal lunes a viernes".`}
-            language="javascript"
-            solutionExplanation="Hacer el hábito concreto elimina la niebla mental diaria."
+            solutionText={`Meta antigua: «Mejorar mi nivel de inglés este año.»\nSistema semanal nuevo: «Lunes, miércoles y viernes de 08:15 a 08:30 escuchar un episodio breve de audio durante el trayecto al trabajo y anotar 3 expresiones en una libreta.»`}
+            solutionExplanation="Pasar de un deseo abstracto a una cita física concreta elimina la niebla mental que bloquea la acción."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-01" accentColor="slate" objective="Sustituir fuerza de voluntad puntual por sistemas cotidianos estables." />
 
@@ -282,44 +304,57 @@ console.log(ejemploSistema.sistemaSemanal);`}
             <Activity className="w-8 h-8 text-slate-700 shrink-0" /> 2. El bucle del hábito: señal, antojo, respuesta y recompensa inmediata
           </h2>
           <p>
-            <strong>Introducción:</strong> Todo hábito —útil o perjudicial— corre sobre un circuito neurológico de cuatro fases: <strong>señal</strong> que dispara la atención, <strong>antojo</strong> de cambiar de estado, <strong>respuesta</strong> física/mental y <strong>recompensa</strong> inmediata que enseña al cerebro a repetirlo la próxima vez.
+            Todo hábito —tanto salir a caminar después de comer como abrir redes sociales cada vez que te atascas con un correo— opera sobre el mismo circuito de cuatro piezas: una <strong>señal</strong> que capta tu atención, un <strong>antojo</strong> de cambiar de estado interno, una <strong>respuesta</strong> concreta y una <strong>recompensa</strong> que indica al cerebro que merece la pena repetir la secuencia mañana.
           </p>
-          <CodeBlock
-            code={`// Despiece practico de un habito productivo
-const bucleSano = {
-  1_senal: "Terminar la comida y aclarar taza",
-  2_antojo: "Despejar pesadez de sobremesa",
-  3_respuesta: "Caminar 12 minutos por la manzana",
-  4_recompensa: "Mente mas despejada + marcar check en calendario de pared"
-};
-console.log(Object.keys(bucleSano).length);`}
-            language="javascript"
-            title="bucle_4_fases.js"
-            output="4"
+          <p>
+            Aquí aparece el gran obstáculo de los hábitos saludables y productivos: sus premios mayores (forma física, ahorro, dominio de un idioma) llegan meses o años después, mientras que los malos hábitos ofrecen alivio instantáneo en tres segundos. Para cerrar esa brecha temporal necesitas diseñar una pequeña <strong>recompensa inmediata</strong> alineada con tu meta —marcar un check visible, disfrutar un buen café tras el bloque o escuchar tu podcast favorito solo mientras caminas—.
+          </p>
+          <ProtocolCard
+            title="Anatomía práctica del bucle en 4 fases"
+            subtitle="Usa estos cuatro pasos para construir un hábito útil o diagnosticar uno que te sabotea"
+            duration="5 min diseño"
+            intensity="Arquitectura"
+            accentColor="slate"
+            steps={[
+              {
+                label: "1. Señal clara e inconfundible",
+                detail: "Define el disparador físico exacto: terminar el café, cerrar el portátil o ver las zapatillas junto a la puerta.",
+                cue: "Sin señal externa visible, el hábito depende de tu memoria agotada.",
+              },
+              {
+                label: "2. Antojo o cambio de estado buscado",
+                detail: "Asocia la acción a un alivio atractivo: despejar la pesadez de sobremesa, bajar tensión o sentir control de la mañana.",
+                cue: "Emparejar la actividad con algo que disfrutas (música o audio exclusivo) eleva el deseo.",
+              },
+              {
+                label: "3. Respuesta de mínima resistencia",
+                detail: "Asegura que la acción principal pueda iniciarse en menos de dos minutos sin preparativos engorrosos.",
+                cue: "Ejemplo: caminar 12 minutos por la manzana en lugar de planear una ruta de 90 minutos.",
+              },
+              {
+                label: "4. Recompensa inmediata coherente",
+                detail: "Cierra el circuito con una señal positiva al terminar: tachar la casilla en papel, ducha tibia o pausa sin culpa.",
+                cue: "El cerebro repite lo que termina en sensación satisfactoria, no lo que termina en reproche.",
+              },
+            ]}
           />
-          <CodeBlock
-            code={`// Por que fallan los habitos saludables sin recompensa cercana
-const reglaRecompensa = "Si el premio tarda 6 meses (salud/ahorro), añade satisfaccion visible hoy al acabar";
-console.log(reglaRecompensa);`}
-            language="javascript"
-            title="puente_recompensa_inmediata.js"
-          />
-          <MistakeCard
-            title="Premiar un hábito sano con lo contrario de tu objetivo (ej. atracón tras 20 min de bici)"
-            language="bash"
-            wrongCode={`# Caminar 15 min -> comer bollo grande "porque me lo merezco"`}
-            errorText="Anula la coherencia de identidad y el balance buscado."
-            fixedCode={`# Recompensas alineadas: cafe tranquilo bueno, ducha tibia, podcast favorito solo al entrenar`}
-            explanation="La mejor recompensa refuerza la identidad que estás construyendo."
+          <MythVsEvidenceCard
+            title="Premiar un hábito sano con una recompensa que contradice tu objetivo"
+            mythLabel="Error frecuente"
+            myth="«Caminé 20 minutos, así que ahora me merezco comer tres bollos o pasar dos horas extra en el sofá con el móvil.»"
+            consequence="Anula el beneficio físico o mental del hábito y crea una relación de castigo-premio que impide consolidar una identidad coherente."
+            evidenceLabel="Práctica recomendada"
+            evidence="Elegir recompensas inmediatas alineadas con el estilo de vida que construyes: una infusión o café de calidad, música reservada para entrenar o registrar tu avance visible."
+            explanation="La recompensa más estable refuerza la identidad que deseas mantener, no la sabotea."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Desmonta en las 4 fases un hábito automático que repites cada tarde sin darte cuenta."
+              "Desmonta en las cuatro fases (señal, antojo, respuesta y recompensa) un hábito automático que repites cada tarde sin proponértelo."
             ]}
-            solutionCode={`// Señal: aburrimiento a las 16:00 -> Respuesta: abrir noticias -> Recompensa: distraccion rapida 20 min.`}
-            language="javascript"
-            solutionExplanation="Ver las 4 piezas te permite cambiar la respuesta manteniendo el descanso."
+            solutionText={`Señal: Bajón de energía a las 16:00 tras responder correos.\nAntojo: Descansar la vista y cambiar de estímulo.\nRespuesta actual: Abrir noticias y redes durante 25 minutos.\nRespuesta sustituta: Levantarme a beber un vaso de agua y estirar 4 minutos mirando por la ventana.\nRecompensa: Vuelvo despejado sin culpa ni fatiga visual.`}
+            solutionExplanation="Ver las cuatro piezas por separado te permite conservar el descanso real cambiando únicamente la respuesta improductiva."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-02" accentColor="slate" objective="Identificar señal, impulso, acción y recompensa de cualquier hábito." />
 
@@ -328,7 +363,10 @@ console.log(reglaRecompensa);`}
             <Compass className="w-8 h-8 text-slate-700 shrink-0" /> 3. Diseño del entorno y fricción: hacer obvio lo útil e incómodo lo inútil
           </h2>
           <p>
-            <strong>Introducción:</strong> Tu entorno diseña silenciosamente tus elecciones mucho antes de que pienses conscientemente en ellas. Reducir en solo 20 segundos la fricción de un buen hábito (dejar la guitarra fuera de su funda en un soporte) dispara su uso semanal; añadir 20 segundos de fricción a un distractor lo apaga casi sin esfuerzo.
+            Tu habitación, tu cocina y tu escritorio toman decisiones por ti mucho antes de que intervenga el pensamiento consciente. El principio conocido como la <strong>regla de los 20 segundos</strong> muestra un patrón consistente: si empezar una conducta útil requiere más de un paso previo (sacar la guitarra de una funda en el armario, buscar el libro en otra sala), tu cerebro cansado elegirá la alternativa más cómoda al alcance de la mano.
+          </p>
+          <p>
+            La misma palanca funciona a la inversa contra tus peores distractores. Dejar el cargador del móvil fuera del dormitorio, cerrar sesión en redes sociales en el ordenador o retirar snacks de la encimera añade esos veinte segundos de fricción silenciosa que apagan impulsos automáticos antes de que secuestren tu atención. Un <em>reset nocturno de dos minutos</em> dejando la mesa lista para tu primera tarea del día siguiente multiplica el cumplimiento sin esfuerzo extra.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -346,43 +384,36 @@ console.log(reglaRecompensa);`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Regla de los 20 segundos (Shawn Achor)
-function probabilidadExito(pasosPreviosParaEmpezar) {
-  return pasosPrevios <= 1 ? "Alta adherencia automatica" : "Riesgo alto de pereza";
-}
-console.log(probabilidadExito(1));`}
-            language="javascript"
-            title="regla_20_segundos_fricion.js"
-            output="Alta adherencia automatica"
+          <InteractiveChecklistCard
+            storageKey="habitos-auditoria-entorno"
+            title="Auditoría física de fricción y reset nocturno (2 minutos)"
+            subtitle="Aplica estos ajustes físicos hoy para que tu entorno trabaje a tu favor toda la semana"
+            accentColor="slate"
+            items={[
+              { id: "env-1", label: "Cargador del móvil movido fuera del dormitorio o lejos de la cama", detail: "Usa un despertador básico para evitar iniciar y terminar el día mirando notificaciones.", tag: "Descanso" },
+              { id: "env-2", label: "Herramienta de tu hábito principal visible y lista en ≤ 1 paso", detail: "Libro sobre la mesa, botella llena junto al teclado o ropa deportiva preparada la noche antes.", tag: "Baja fricción" },
+              { id: "env-3", label: "Notificaciones no humanas desactivadas en móvil y escritorio", detail: "Conserva solo llamadas y avisos críticos; elimina badges rojos y alertas de noticias.", tag: "Alta fricción" },
+              { id: "env-4", label: "Sesión cerrada en redes sociales dentro del navegador laboral", detail: "Tener que introducir contraseña corta el 80 % de las aperturas por reflejo automático.", tag: "Barrera 20 s" },
+              { id: "env-5", label: "Reset nocturno de 2 minutos en el escritorio al cerrar el día", detail: "Deja abierta solo la libreta o el documento con el que arrancarás mañana por la mañana.", tag: "Reset" },
+            ]}
           />
-          <CodeBlock
-            code={`// Preparar la escena la noche anterior
-const resetNocturno2Min = [
-  "Dejar mesa limpia con unica libreta o archivo del primer bloque de mañana",
-  "Llenar botella o preparar taza junto a cafetera",
-  "Dejar ropa lista si entrenas temprano"
-];
-console.log("Pasos de reset nocturno:", resetNocturno2Min.length);`}
-            language="javascript"
-            title="reset_entorno_nocturno.js"
-          />
-          <MistakeCard
-            title="Confiar en que vas a ignorar un plato de galletas o un móvil encendido al lado del codo"
-            language="bash"
-            wrongCode={`# Tener notificaciones sonando y WhatsApp web abierto mientras redactas algo complejo`}
-            errorText="Gastas energía mental continua resistiendo la tentación aunque no hagas clic."
-            fixedCode={`# Sacar fisicamente la distraccion de tu campo visual y auditivo`}
-            explanation="Fuera de la vista significa fuera del gasto continuo de autocontrol."
+          <MythVsEvidenceCard
+            title="Confiar en que vas a ignorar un teléfono encendido junto al codo"
+            mythLabel="Error frecuente"
+            myth="«Tengo el móvil boca arriba con WhatsApp Web en una esquina, pero yo sé controlarme y no lo miro.»"
+            consequence="La simple presencia visual del dispositivo consume capacidad cognitiva continua y activa vigilancia pasiva aunque no toques la pantalla."
+            evidenceLabel="Práctica recomendada"
+            evidence="Retirar físicamente el teléfono a otra habitación o dentro de un cajón cerrado durante bloques de foco y cerrar pestañas de mensajería."
+            explanation="Fuera de tu campo visual y auditivo significa cero gasto continuo de autocontrol."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Aplica hoy una mejora física de fricción de menos de 2 minutos en tu escritorio o mesita de noche."
+              "Ejecuta hoy mismo un cambio físico de fricción que te tome menos de 2 minutos en tu dormitorio o en tu mesa de trabajo."
             ]}
-            solutionCode={`// Mover el cargador del telefono a un enchufe fuera del dormitorio es el cambio con mayor retorno inmediato.`}
-            language="javascript"
-            solutionExplanation="Mejora la mañana y el descanso desde el primer día."
+            solutionText={`Cambio de mayor retorno inmediato: Mover el cargador del móvil a un enchufe del salón y colocar un libro en papel en la mesita de noche.\nEfecto directo: Elimina el scroll nocturno y recupera 20 minutos de lectura serena desde el primer día.`}
+            solutionExplanation="Un ajuste físico hecho una sola vez trabaja en silencio cada noche sin pedirte disciplina extra."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-03" accentColor="slate" objective="Optimizar tu entorno físico bajando fricción al hábito útil y subiéndola al distractor." />
 
@@ -391,43 +422,38 @@ console.log("Pasos de reset nocturno:", resetNocturno2Min.length);`}
             <Clock className="w-8 h-8 text-slate-700 shrink-0" /> 4. La regla de los 2 minutos: escalar hacia abajo para empezar siempre
           </h2>
           <p>
-            <strong>Introducción:</strong> El obstáculo casi nunca está en la hora de ejercicio o lectura; está en cruzar el umbral inicial de cero a uno. Reducir el inicio a dos minutos ("ponerse las zapatillas y salir a la acera" o "leer una página") vuelve imposible decir "hoy no tengo tiempo".
+            Cuando miras con honestidad por qué llevas semanas sin empezar un proyecto, el muro casi nunca es la hora completa de trabajo: es el paso de cero a uno. Ante un objetivo formulado como &ldquo;escribir el informe completo&rdquo; o &ldquo;entrenar una hora intensa&rdquo;, un cerebro cansado percibe amenaza y pospone el inicio indefinidamente.
           </p>
-          <CodeBlock
-            code={`// Escala de entrada en 2 minutos para cualquier meta grande
-const entradaDosMinutos = {
-  escribirLibro: "abrir documento y redactar 2 frases",
-  estudiarIdioma: "repasar 5 tarjetas de vocabulario",
-  correr5k: "ponerse zapatillas y bajar al portal",
-  ordenarCasa: "recoger solo lo que cabe encima de la mesa"
-};
-console.log(entradaDosMinutos.escribirLibro);`}
-            language="javascript"
-            title="regla_dos_minutos.js"
+          <p>
+            La <strong>regla de los 2 minutos</strong> resuelve este bloqueo reduciendo el umbral de entrada a una acción casi ridícula por pequeña: abrir el documento y redactar tres frases, repasar cinco tarjetas de idioma, ponerse las zapatillas y bajar al portal o recoger solo lo que hay sobre la mesa. Una vez cruzado ese umbral desaparece la resistencia psicológica más fuerte y la propia inercia del movimiento suele llevarte más lejos. Primero estandarizas el hecho de presentarte cada día; únicamente cuando el hábito ya es automático optimizas su duración o intensidad.
+          </p>
+          <DialogueCompareCard
+            title="Escalar hacia abajo: ambición paralizante frente a puerta de 2 minutos"
+            context="Llegas cansado a las 19:30 después de una jornada densa y te toca avanzar en tu hábito de lectura o escritura."
+            beforeLabel="Mentalidad todo-o-nada"
+            beforeText={`«Si no tengo una hora entera despejada para escribir 1.500 palabras en condiciones, no tiene sentido sentarme. Mejor lo dejo para el sábado por la mañana.»`}
+            afterLabel="Regla de los 2 minutos"
+            afterText={`«Mi único compromiso hoy es abrir el archivo, escribir tres frases sin editar y cerrar si sigo agotado. Dos minutos caben en cualquier martes.»`}
+            whyItWorks="Rompe la inercia inicial sin activar resistencia emocional; en la mayoría de los días, una vez cruzados los dos minutos, continúas diez o quince minutos más sin esfuerzo."
+            accentColor="slate"
           />
-          <CodeBlock
-            code={`// Principio de consistencia antes de optimizacion
-const ordenCorrecto = "1. Estandarizar el presentarse cada dia -> 2. Luego optimizar duracion o intensidad";
-console.log(ordenCorrecto);`}
-            language="javascript"
-            title="estandarizar_luego_optimizar.js"
-          />
-          <MistakeCard
-            title="Pensar que hacer solo 5 minutos 'no cuenta para nada' y entonces hacer cero"
-            language="bash"
-            wrongCode={`# "Como no tengo 1 hora libre para ir al gimnasio, mejor me quedo en el sofa"`}
-            errorText="La mentalidad todo-o-nada destruye más hábitos que la falta real de horario."
-            fixedCode={`# 10 flexiones + sentadillas en casa en 4 minutos mantienen viva la continuidad`}
-            explanation="No optimices un hábito que todavía no logras hacer regular."
+          <MythVsEvidenceCard
+            title="Pensar que una sesión de 3 a 5 minutos «no cuenta para nada»"
+            mythLabel="Error frecuente"
+            myth="«Como hoy solo tengo 10 minutos libres y no puedo ir una hora al gimnasio, mejor me quedo en el sofá.»"
+            consequence="El perfeccionismo todo-o-nada convierte un día apretado en una semana en blanco y destruye la continuidad del hábito."
+            evidenceLabel="Práctica recomendada"
+            evidence="Hacer diez flexiones, veinte sentadillas o tres minutos de movilidad en casa para mantener vivo el voto de identidad y proteger la frecuencia semanal."
+            explanation="No se puede optimizar un hábito que todavía no existe de forma regular; primero asegura presencia, después volumen."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Traduce tu hábito más costoso ahora mismo a una versión literal que tome 120 segundos empezar y pruébala hoy."
+              "Traduce el hábito que más te cuesta arrancar ahora mismo a una versión literal que dure ≤ 120 segundos y ejecútala hoy mismo."
             ]}
-            solutionCode={`// Ejemplo: "Ordenar las finanzas" -> "Abrir app bancaria y anotar solo el saldo de hoy".`}
-            language="javascript"
-            solutionExplanation="Una vez arrancado los primeros 2 minutos, el impulso suele llevarte más lejos."
+            solutionText={`Hábito grande: «Ordenar por completo mis finanzas personales.»\nPuerta de 2 minutos: «Abrir la hoja mensual y anotar únicamente el saldo actual de la cuenta y los gastos de hoy.»`}
+            solutionExplanation="Hacer la entrada tan ligera que resulte imposible rechazarla convierte la constancia en algo natural."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-04" accentColor="slate" objective="Eliminar la resistencia inicial escalando cada hábito a un arranque de 2 minutos." />
 
@@ -436,39 +462,46 @@ console.log(ordenCorrecto);`}
             <Layers className="w-8 h-8 text-slate-700 shrink-0" /> 5. Apilamiento de hábitos e intenciones de implementación con hora y lugar
           </h2>
           <p>
-            <strong>Introducción:</strong> Decir "esta semana leeré más" no tiene disparador físico. Decir <strong>"después de apagar la cafetera, leeré 10 minutos sentado en el sillón verde"</strong> ata el hábito nuevo a una neurona que ya dispara cada mañana sin esfuerzo.
+            Decir &ldquo;esta semana voy a meditar o estudiar más&rdquo; falla por una razón simple: tu cerebro no recibe ninguna pista sobre cuándo ni dónde ejecutar esa intención. Las investigaciones sobre <strong>intenciones de implementación</strong> (Peter Gollwitzer) demuestran que especificar explícitamente momento, ubicación y acción concreta multiplica las tasas de cumplimiento real frente a propósitos genéricos.
           </p>
-          <CodeBlock
-            code={`function crearApilamiento(habitoActualSolido, habitoNuevoBreve, ubicacion) {
-  return \`Despues de [\${habitoActualSolido}], hare [\${habitoNuevoBreve}] en [\${ubicacion}].\`;
-}
-console.log(crearApilamiento("cepillarme los dientes por la noche", "dejar lista la ropa de mañana", "el dormitorio"));`}
-            language="javascript"
-            title="formula_apilamiento.js"
+          <p>
+            Una forma todavía más fiable consiste en el <strong>apilamiento de hábitos</strong>: conectar una conducta nueva inmediatamente después de una rutina que ya haces en piloto automático todos los días (apagar la cafetera, cepillarte los dientes, cerrar la tapa del ordenador al acabar la jornada). En lugar de inventar un hueco nuevo en la agenda, aprovechas las vías neuronales ya consolidadas como locomotora para el nuevo hábito.
+          </p>
+          <EditorialTemplateCard
+            title="Fórmula de Apilamiento e Intención de Implementación"
+            category="Diseño de disparadores"
+            accentColor="slate"
+            template={`FÓRMULA 1 — APILAMIENTO SOBRE ANCLA AUTOMÁTICA:
+«Inmediatamente después de [HÁBITO QUE YA CUMPLO EL 95 % DE LOS DÍAS],
+haré [ACCIÓN NUEVA DE 2–10 MINUTOS] en [LUGAR EXACTO].»
+
+Ejemplos probados:
+• Después de servir el café matinal → escribiré mis 1–3 prioridades del día en la libreta de la cocina.
+• Después de cerrar la tapa del portátil a las 18:00 → prepararé la ropa deportiva junto a la puerta.
+• Después de cepillarme los dientes por la noche → leeré 5 páginas en papel antes de apagar la luz.
+
+FÓRMULA 2 — INTENCIÓN CON DÍA, HORA Y LUGAR:
+«Los [DÍAS] a las [HORA] haré [CONDUCTA ESPECÍFICA] durante [MINUTOS] en [ESPACIO].»
+• Ejemplo: «Lunes, miércoles y viernes a las 19:00 estudiaré 25 minutos del curso en el escritorio sin móvil.»`}
+            usageTip="Elige solo anclas inamovibles (despertar, comer, cepillar dientes, terminar turno); nunca apiles un hábito nuevo detrás de otro que aún no dominas."
           />
-          <CodeBlock
-            code={`// Intencion de implementacion anti-vacio
-const intencionClara = { cuando: "lunes, miercoles y viernes a las 19:00", donde: "escritorio del estudio", que: "30 min de curso" };
-console.log(intencionClara.cuando);`}
-            language="javascript"
-            title="intencion_implementacion.js"
-          />
-          <MistakeCard
-            title="Encadenar un hábito nuevo detrás de un ancla que tú mismo haces a horas aleatorias"
-            language="bash"
-            wrongCode={`# "Despues de meditar 20 min (que casi nunca hago), estudiare ingles"`}
-            errorText="Si falla el primer escalón débil, se cae todo el tren."
-            fixedCode={`# Anclarlo a rutinas inamovibles: despertar, cafe, comida, cepillar dientes, cerrar ordenador`}
-            explanation="Usa solo anclas de cumplimiento del 95 % para sujetar hábitos jóvenes."
+          <MythVsEvidenceCard
+            title="Encadenar un hábito joven detrás de un ancla inestable"
+            mythLabel="Error frecuente"
+            myth="«Después de hacer 30 minutos de yoga al amanecer (que apenas cumplo dos veces al mes), escribiré mi diario y estudiaré alemán.»"
+            consequence="En cuanto falla el primer eslabón débil, se derrumba la cadena completa y sientes que arruinaste todo el día."
+            evidenceLabel="Práctica recomendada"
+            evidence="Enganchar cada hábito nuevo a gestos cotidianos con cumplimiento ≥ 95 % (ducha, comida, llegada a casa, cierre de jornada)."
+            explanation="Un ancla sólida absorbe las variaciones del día y mantiene el disparador activo incluso en semanas con horarios cambiantes."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Escribe dos fórmulas de apilamiento usando anclas cotidianas que hayas cumplido todos los días de la última semana."
+              "Redacta dos fórmulas de apilamiento usando únicamente anclas que hayas cumplido los siete días de la última semana."
             ]}
-            solutionCode={`// "Despues de cerrar la tapa del portatil a las 18:00, anotare las 3 tareas de mañana en papel."`}
-            language="javascript"
-            solutionExplanation="Marca un cierre psicológico nítido entre trabajo y descanso."
+            solutionText={`1. Después de cerrar el ordenador al terminar mi jornada laboral, anotaré en un post-it la prioridad número uno de mañana.\n2. Después de fregar los platos de la cena, dejaré la botella de agua llena junto al escritorio.`}
+            solutionExplanation="Ese cierre breve crea una frontera psicológica limpia entre trabajo y descanso, y despeja el arranque de la mañana siguiente."
           />
 
           <QuickCheckQuiz
@@ -490,45 +523,47 @@ console.log(intencionClara.cuando);`}
             <Target className="w-8 h-8 text-slate-700 shrink-0" /> 6. Priorización realista: regla 1–3 tareas clave frente a listas infinitas
           </h2>
           <p>
-            <strong>Introducción:</strong> Confundir estar ocupado tachando 20 recados pequeños con avanzar en lo que cambia tu semana es la trampa productiva número uno. La regla <strong>1–3</strong> obliga a elegir antes de empezar: 1 resultado grande imprescindible y máximo 2 tareas medianas complementarias.
+            Pasar el día tachando veinte recados pequeños mientras el único entregable que cambia tu mes sigue intacto a las seis de la tarde es la trampa productiva más frecuente. Las listas interminables con dieciocho pendientes no te organizan: te saturan visualmente y empujan al cerebro a refugiar su ansiedad en tareas fáciles de poco impacto para sentir el alivio rápido de tachar algo.
           </p>
-          <CodeBlock
-            code={`// Estructura diaria 1-3 que cabe en un post-it
-const planDia = {
-  1_imprescindible: "Terminar borrador presupuesto cliente X",
-  2_importantes: ["Revisar factura pendiente", "Preparar guion reunion jueves"],
-  bonusSiSobraTiempo: "Limpiar bandeja de correo"
-};
-console.log("Prioridad numero 1:", planDia["1_imprescindible"]);`}
-            language="javascript"
-            title="regla_1_3_diaria.js"
+          <p>
+            La <strong>regla 1–3</strong> impone un límite físico honesto antes de empezar la jornada: exactamente <strong>una prioridad crítica</strong> que define si el día valió la pena y un máximo de <strong>dos tareas medianas</strong> complementarias. Acotar el horizonte visual a tres líneas elimina la fatiga de elección entre veinte opciones y garantiza que tu mejor energía se invierta en entregables con impacto real. Todo lo demás vive en una lista secundaria guardada fuera de tu vista hasta que la prioridad número uno haya avanzado de forma tangible.
+          </p>
+          <EditorialTemplateCard
+            title="Tarjeta Diaria 1–3 (Cabe en un Post-it)"
+            category="Priorización matinal"
+            accentColor="slate"
+            template={`FECHA: [DD/MM/AAAA]
+
+[ 1 ] PRIORIDAD IMPRESCINDIBLE (bloque protegido antes del correo):
+→ [Ej. Terminar el borrador completo de la propuesta para el cliente X]
+
+[ 2 ] TAREA IMPORTANTE A:
+→ [Ej. Revisar factura pendiente y confirmar cobro]
+
+[ 3 ] TAREA IMPORTANTE B:
+→ [Ej. Preparar guion de 5 puntos para la reunión del jueves]
+
+--- BANCO SECUNDARIO (solo si sobra margen tras cerrar el bloque 1) ---
+• Responder mensajes no urgentes / archivar documentos / recados menores`}
+            usageTip="Escríbela la tarde anterior en cinco líneas; al empezar la mañana solo miras el punto [1] durante los primeros 45–60 minutos."
           />
-          <CodeBlock
-            code={`// Regla de presupuesto temporal realista
-function verificarSobrecarga(numTareasGrandesHoy) {
-  return numTareasGrandesHoy <= 1 ? "Realista para ejecutar bien" : "Riesgo de dejar todo a medias";
-}
-console.log(verificarSobrecarga(1));`}
-            language="javascript"
-            title="filtro_sobrecarga_diaria.js"
-            output="Realista para ejecutar bien"
-          />
-          <MistakeCard
-            title="Arrancar la mañana abriendo el correo y dejando que otros dicten tus prioridades del día"
-            language="bash"
-            wrongCode={`# 09:00 abrir email -> pasar 2 horas resolviendo urgencias ajenas de baja importancia`}
-            errorText="Dejas tu tarea importante para las 17:00 cuando tienes el cerebro agotado."
-            fixedCode={`# Dedicar tus primeros 45-60 min a avanzar TU prioridad numero 1 antes de revisar mensajes`}
-            explanation="Salvo puestos de soporte en vivo, casi ningún correo necesita respuesta a las 09:01."
+          <MythVsEvidenceCard
+            title="Arrancar la mañana abriendo el correo y dejando que terceros dicten tu agenda"
+            mythLabel="Error frecuente"
+            myth="«A las 09:00 abro la bandeja de entrada para ponerme al día y paso dos horas respondiendo peticiones ajenas antes de tocar lo mío.»"
+            consequence="Llegas a tu proyecto clave a media tarde con fatiga de decisión y la sensación constante de trabajar mucho sin avanzar."
+            evidenceLabel="Práctica recomendada"
+            evidence="Dedicar los primeros 45–60 minutos de la jornada a tu prioridad número uno antes de revisar bandejas o chats, salvo en puestos de atención en vivo."
+            explanation="Casi ningún correo requiere respuesta instantánea a las 09:01, pero proteger esa primera hora transforma toda tu semana."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Toma tu lista actual de pendientes, escribe tus 1–3 prioridades de mañana en papel aparte y esconde el resto hasta acabar la número uno."
+              "Toma tu lista actual de pendientes, selecciona tu prioridad 1 y máximo 2 tareas secundarias para mañana en una hoja aparte y guarda el resto fuera de tu campo visual."
             ]}
-            solutionCode={`// Acotar el campo visual a solo 3 elementos baja ansiedad y eleva tasa de cierre real.`}
-            language="javascript"
-            solutionExplanation="Lista corta equivale a cierre real."
+            solutionText={`Prioridad 1: Redactar las secciones 1 a 3 del informe trimestral (09:00–10:30).\nSecundaria A: Confirmar fechas con proveedor.\nSecundaria B: Actualizar calendario de entregas.\nResultado: Reducir el campo visual a tres líneas baja la ansiedad y dispara la tasa real de cierre.`}
+            solutionExplanation="Una lista corta y ejecutable produce cierre real; una lista infinita solo produce culpa al atardecer."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-06" accentColor="slate" objective="Filtrar tu agenda diaria eligiendo 1 prioridad clave y 2 secundarias." />
 
@@ -537,7 +572,10 @@ console.log(verificarSobrecarga(1));`}
             <Sparkles className="w-8 h-8 text-slate-700 shrink-0" /> 7. Gestión de energía y cronotipo: alinear tareas difíciles con tu pico
           </h2>
           <p>
-            <strong>Introducción:</strong> Dos horas de trabajo mental exigente a las 10:00 con mente fresca rinden como cinco horas arrastrándote a las 19:00. Gestionar únicamente minutos en el reloj ignora tu energía cognitiva real.
+            No todas las horas del reloj rinden igual. Noventa minutos de análisis, escritura o resolución de problemas durante tu pico biológico de alerta suelen producir mejor trabajo que cuatro horas arrastrándote al final de la tarde. La gestión del tiempo clásica falla cuando coloca tareas mecánicas en las mejores horas del día y deja el trabajo creativo para el momento de menor lucidez.
+          </p>
+          <p>
+            Cada persona tiene un <strong>cronotipo</strong> propio: algunos piensan con mayor nitidez entre las 08:00 y las 11:30, mientras que otros alcanzan su mejor tramo a media tarde. Antes de buscar trucos complejos, protege los tres cimientos biológicos que sostienen toda productividad sostenible —dormir entre 7 y 8 horas reales, caminar 20–30 minutos con luz natural y descansar lejos de pantallas cada 60–90 minutos— y alinea tu tarea exigente con tu franja más despejada.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -555,41 +593,53 @@ console.log(verificarSobrecarga(1));`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Ajuste practico entre carga cognitiva y franja del dia
-function asignarFranja(requiereAltaConcentracion) {
-  return requiereAltaConcentracion
-    ? "Bloquear en tu franja pico de maxima energia (90 min protegidos)"
-    : "Mover a tu franja valle de rutina administrativa";
-}
-console.log(asignarFranja(true));`}
-            language="javascript"
-            title="alinear_energia_tarea.js"
+          <ScenarioCompareCard
+            title="Misma jornada de 8 horas: desalineada vs. alineada a tu pico cognitivo"
+            subtitle="Reordenar el cuándo suele aportar más rendimiento que añadir horas extra"
+            accentColor="slate"
+            scenarios={[
+              {
+                label: "Agenda desalineada (reactiva)",
+                badge: "Desgaste",
+                tone: "rose",
+                metrics: [
+                  { label: "09:00 – 11:30 (Pico)", value: "40 correos y administración" },
+                  { label: "14:30 – 16:00 (Valle)", value: "Reuniones densas sin foco" },
+                  { label: "17:30 – 19:30 (Fatiga)", value: "Intentar informe estratégico" },
+                ],
+                summary: "Desperdicia tu mejor combustible cerebral en rutina mecánica y alarga la jornada con errores evitables.",
+              },
+              {
+                label: "Agenda alineada al cronotipo",
+                badge: "Eficiente",
+                tone: "emerald",
+                metrics: [
+                  { label: "09:00 – 10:30 (Pico)", value: "Bloque protegido prioridad 1" },
+                  { label: "11:30 y 15:00 (Valle)", value: "Lotes de correo y recados" },
+                  { label: "16:30 – 18:00 (Repunte)", value: "Colaboración y cierre limpio" },
+                ],
+                summary: "Cierra lo importante a mediodía, reduce el estrés vespertino y preserva energía real para tu vida personal.",
+              },
+            ]}
+            takeaway="Bloquea tu pico cognitivo en el calendario igual que una cita con un cliente importante: lo que no proteges lo ocupan urgencias ajenas."
           />
-          <CodeBlock
-            code={`// Tres cimientos energeticos antes de cualquier truco productivo
-const basesEnergia = ["dormir 7-8h reales", "caminar 20-30 min al aire libre", "pausas breves lejos de pantalla cada 60-90 min"];
-console.log(basesEnergia.length);`}
-            language="javascript"
-            title="cimientos_energia_diaria.js"
-            output="3"
-          />
-          <MistakeCard
-            title="Llenar tus horas de mayor lucidez haciendo administración rutinaria y dejar lo creativo para el final"
-            language="bash"
-            wrongCode={`# Responder 40 emails faciles de 09:00 a 11:30 y empezar informe estrategico a las 17:30`}
-            errorText="Desperdicias tu mejor combustible cerebral en tareas mecánicas."
-            fixedCode={`# Invertir orden: bloque profundo 09:00-10:30 -> lote de correos 11:30`}
-            explanation="Proteger tu pico cognitivo duplica tu rendimiento sin trabajar más horas."
+          <MythVsEvidenceCard
+            title="Forzar madrugones extremos recortando horas de sueño"
+            mythLabel="Error frecuente"
+            myth="«Para ser productivo tengo que levantarme a las 05:00 aunque me acueste a medianoche.»"
+            consequence="El déficit acumulado de sueño reduce memoria de trabajo, creatividad y control de impulsos, anulando cualquier hora ganada al reloj."
+            evidenceLabel="Práctica recomendada"
+            evidence="Respetar tus 7–8 horas reales de descanso y proteger tus mejores 90–120 minutos naturales según tu propio horario biológico."
+            explanation="La calidad de tus horas despiertas depende directamente de la calidad de tu descanso nocturno."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Observa durante 3 días a qué hora piensas con mayor claridad y bloquea ahí tu tarea más exigente en calendario."
+              "Observa durante tres días en qué franja piensas con mayor claridad y reserva ese tramo en tu calendario bajo el título «Ocupado — Bloque de Enfoque»."
             ]}
-            solutionCode={`// Bloque marcado como 'Ocupado - Enfoque' evita que reuniones improvisadas te roben esa franja.`}
-            language="javascript"
-            solutionExplanation="Lo que no está protegido en calendario suele ser capturado por otros."
+            solutionText={`Registro de 3 días: Mi mayor lucidez ocurre de 09:30 a 11:30; de 14:30 a 16:00 baja mucho mi precisión.\nAjuste: Bloque recurrente de lunes a viernes 09:30–11:00 reservado para creación y análisis; correos y llamadas administrativas movidas a las 14:45.`}
+            solutionExplanation="Proteger tu mejor franja duplica la calidad del trabajo sin añadir una sola hora extra al día."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-07" accentColor="slate" objective="Ubicar tareas de alta exigencia en tu franja biológica más despejada." />
 
@@ -598,48 +648,74 @@ console.log(basesEnergia.length);`}
             <Clock className="w-8 h-8 text-slate-700 shrink-0" /> 8. Bloques de trabajo profundo frente a multitarea fragmentada
           </h2>
           <p>
-            <strong>Introducción:</strong> El cerebro humano no ejecuta dos tareas cognitivas complejas en paralelo: cambia rápidamente de una a otra pagando en cada salto un peaje de <strong>residuo de atención</strong>. Un bloque limpio de 50 minutos sin avisos supera a tres horas interrumpidas cada seis minutos.
+            Lo que llamamos &ldquo;multitarea&rdquo; en tareas cognitivas complejas es en realidad un cambio rápido y costoso de contexto. La investigadora Sophie Leroy demostró que, cada vez que saltas de un informe para contestar un chat de treinta segundos, parte de tu atención queda pegada al mensaje anterior —fenómeno llamado <strong>residuo de atención</strong>—, obligando al cerebro a reconstruir el hilo mental una y otra vez.
           </p>
-          <CodeBlock
-            code={`// Configuracion limpia de bloque de foco (50/10)
-const bloqueProfundo = {
-  duracionMin: 50,
-  descansoRealMin: 10, // sin pantalla: agua, estirar, mirar lejos
-  pestanasAbiertas: "solo las necesarias para esta unica tarea",
-  notificaciones: "silenciadas por completo"
-};
-console.log(bloqueProfundo.duracionMin + " min foco limpio");`}
-            language="javascript"
-            title="protocolo_bloque_50_10.js"
-            output="50 min foco limpio"
+          <p>
+            Por eso un solo bloque limpio de cincuenta minutos sin notificaciones, con una única ventana abierta y un descanso físico real de diez minutos al terminar, suele producir más trabajo sólido que tres horas salpicadas de avisos. Incluso mirar el teléfono veinte segundos durante una pausa breve reactiva el circuito de alerta y empeora el rendimiento del siguiente bloque. Agrupar la comunicación en dos o tres ventanas fijas al día te permite seguir siendo puntual y colaborador sin triturar tu concentración.
+          </p>
+          <ProtocolCard
+            title="Protocolo de Bloque de Trabajo Profundo (50 / 10)"
+            subtitle="Estructura limpia para concentrarte sin residuo de atención en tu tarea más exigente"
+            duration="60 min ciclo"
+            intensity="Foco limpio"
+            accentColor="slate"
+            steps={[
+              {
+                label: "Definir un entregable observable (2 min antes)",
+                detail: "Escribe exactamente qué quedará terminado al sonar el temporizador: «borrador de 600 palabras» o «revisión completa de 3 hojas».",
+                cue: "Los objetivos vagos («avanzar proyecto») invitan a abrir pestañas irrelevantes.",
+              },
+              {
+                label: "Blindar el entorno digital y físico",
+                detail: "Cierra correo y mensajería, deja abiertas solo las pestañas imprescindibles y coloca el móvil en modo avión fuera de tu mesa.",
+                cue: "Si necesitas buscar un dato en internet, anótalo en papel y búscalo al final del bloque.",
+              },
+              {
+                label: "Ejecutar 50 minutos sin saltos de contexto",
+                detail: "Mantente en una única línea de trabajo; cuando surja una idea ajena, apúntala en una hoja auxiliar sin cambiar de ventana.",
+                cue: "Anotar la distracción en papel calma al cerebro sin romper el flujo.",
+              },
+              {
+                label: "Descanso real de 10 minutos sin pantalla",
+                detail: "Levántate, bebe agua, estira espalda y mira a un punto lejano por la ventana; evita revisar redes durante la pausa.",
+                cue: "Mirar el móvil en la pausa satura el mismo circuito visual que acabas de esforzar.",
+              },
+            ]}
           />
-          <CodeBlock
-            code={`// Medicion realista del coste de interrupciones
-function minutosUtiles(horasTeoricas, interrupcionesPorHora) {
-  const penalizacionTotal = interrupcionesPorHora * horasTeoricas * 8;
-  return Math.max(0, horasTeoricas * 60 - penalizacionTotal);
-}
-console.log("Minutos reales tras 4 avisos/hora en 2h:", minutosUtiles(2, 4));`}
-            language="javascript"
-            title="coste_multitarea.js"
-            output="Minutos reales tras 4 avisos/hora en 2h: 56"
+          <FormulaCard
+            title="Coste real del cambio de contexto y las interrupciones"
+            formula="Minutos útiles = (Horas × 60) − (Interrupciones/h × Horas × 8 min)"
+            variables={[
+              { symbol: "Horas", label: "Duración teórica dedicada a una tarea compleja" },
+              { symbol: "Interrupciones/h", label: "Número de avisos, chats o cambios de pestaña por hora" },
+              { symbol: "8 min", label: "Peaje medio conservador entre distracción y recuperación del hilo" },
+            ]}
+            example={{
+              title: "Bloque de 2 horas con 4 interrupciones por hora",
+              inputs: ["Duración: 2 horas (120 min)", "Avisos: 4 por hora (8 en total)", "Peaje por salto: 8 min"],
+              calculation: "120 min − (4 × 2 × 8 min) = 120 − 64 = 56 minutos útiles reales",
+              result: "Solo 56 min efectivos de 120 min (pierdes el 53 % del bloque)",
+            }}
+            takeaway="Eliminar apenas 3 o 4 interrupciones por hora duplica tu rendimiento efectivo sin alargar la jornada."
+            accentColor="slate"
           />
-          <MistakeCard
-            title="Creer que contestar rápido chats mientras redactas te hace más ágil"
-            language="bash"
-            wrongCode={`# Ventana de Slack/WhatsApp abierta en esquina derecha parpadeando todo el dia`}
-            errorText="Cada parpadeo visual rompe el modelo mental que acababas de cargar en tu cabeza."
-            fixedCode={`# Agrupar comunicacion en 3 ventanas fijas del dia (ej. 11:00, 14:00, 17:30)`}
-            explanation="Responder por lotes conserva tu concentración intacta y sigue siendo puntual."
+          <MythVsEvidenceCard
+            title="Creer que responder chats al segundo mientras trabajas te vuelve más ágil"
+            mythLabel="Error frecuente"
+            myth="«Mantengo Slack y WhatsApp parpadeando en una esquina para demostrar disponibilidad constante.»"
+            consequence="Cada parpadeo rompe el modelo mental en curso, eleva errores tontos y duplica el tiempo necesario para cerrar entregas serias."
+            evidenceLabel="Práctica recomendada"
+            evidence="Agrupar mensajería y correo en tres ventanas claras (por ejemplo 11:00, 14:00 y 17:30) y avisar al equipo cuándo estás en bloque de concentración."
+            explanation="Responder en lotes ordenados te mantiene igual de fiable para tus colegas mientras proteges la calidad de tu trabajo."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Ejecuta hoy un solo bloque de 45–50 minutos con móvil en otra habitación y pestañas irrelevantes cerradas."
+              "Ejecuta hoy un único bloque cronometrado de 45–50 minutos con el teléfono en otra habitación y todas las pestañas no relacionadas cerradas."
             ]}
-            solutionCode={`// Cronometrar 50 minutos con objetivo concreto al inicio cambia tu percepcion de cuanto avanzas en un rato.`}
-            language="javascript"
-            solutionExplanation="Una sola sesión limpia al día ya transforma tu semana laboral."
+            solutionText={`Preparación: Objetivo escrito en papel + móvil en la cocina + temporizador a 50 minutos.\nObservación: La mayoría de personas se sorprende al comprobar que en un solo bloque limpio avanza tanto como en media mañana interrumpida.`}
+            solutionExplanation="Una sola sesión de trabajo profundo al día transforma la sensación de control de toda tu semana laboral."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-08" accentColor="slate" objective="Eliminar multitarea agrupando avisos y protegiendo bloques de enfoque." />
 
@@ -648,43 +724,38 @@ console.log("Minutos reales tras 4 avisos/hora en 2h:", minutosUtiles(2, 4));`}
             <ShieldCheck className="w-8 h-8 text-slate-700 shrink-0" /> 9. Por qué procrastinamos: regulación emocional, no simple pereza
           </h2>
           <p>
-            <strong>Introducción:</strong> La investigación psicológica (Pychyl, Sirois) demuestra que procrastinar no es un fallo de gestión del tiempo: es evitar una emoción incómoda asociada a la tarea (miedo al juicio, aburrimiento, ambigüedad sobre cómo empezar). Castigarte con culpa empeora la emoción negativa y alimenta más evasión.
+            Las investigaciones de Timothy Pychyl y Fuschia Sirois muestran una realidad liberadora: procrastinar rara vez es un problema de organización o de pereza moral, sino una estrategia fallida de <strong>regulación emocional a corto plazo</strong>. Aplazamos un informe, una llamada o un trámite porque esa tarea despierta aburrimiento, ambigüedad sobre cómo empezar o miedo silencioso a que nuestro resultado sea juzgado como mediocre.
           </p>
-          <CodeBlock
-            code={`// Diagnostico en 30 segundos cuando te pillas aplazando algo
-function diagnosticoProcrastinacion(motivoEmocional) {
-  if (motivoEmocional === "ambiguedad") return "Partir en primer paso fisico minusculo (ej. crear indice de 4 lineas)";
-  if (motivoEmocional === "miedo_critica") return "Escribir primer borrador 'feo' deliberadamente sin editar";
-  return "Poner temporizador 10 min con permiso de parar si quieres al sonar";
-}
-console.log(diagnosticoProcrastinacion("miedo_critica"));`}
-            language="javascript"
-            title="desbloquear_procrastinacion.js"
-            output="Escribir primer borrador 'feo' deliberadamente sin editar"
+          <p>
+            El cerebro busca alivio inmediato escapando hacia tareas agradables o triviales (ordenar carpetas, mirar vídeos, limpiar el correo). Insultarte por ello empeora el malestar interno y dispara aún más deseo de evasión. La salida eficaz combina autocompasión práctica —nombrar la emoción sin dramatizar— con dos herramientas concretas: dividir la tarea ambigua en el primer paso físico diminuto y redactar un <strong>borrador deliberadamente imperfecto</strong> separando crear de corregir.
+          </p>
+          <DialogueCompareCard
+            title="Desbloquear la procrastinación: culpa paralizante frente a borrador imperfecto"
+            context="Llevas tres días evitando empezar una presentación clave porque temes que no quede a la altura."
+            beforeLabel="Autocrítica que alimenta la evasión"
+            beforeText={`«Soy un vago inútil, otra vez perdí la mañana mirando vídeos en lugar de trabajar. Tiene que quedar impecable a la primera, pero ahora ya estoy demasiado bloqueado para empezar.»`}
+            afterLabel="Diagnóstico emocional + borrador feo de 10 min"
+            afterText={`«Noto inseguridad porque quiero que salga perfecto a la primera. Voy a poner 10 minutos en el reloj para escribir un índice sucio y feo sin corregir una sola coma; editar vendrá en un segundo bloque.»`}
+            whyItWorks="Quita la presión de la perfección simultánea, baja la alarma emocional y permite entrar en movimiento; una vez existe un borrador imperfecto, corregirlo cuesta una fracción del esfuerzo."
+            accentColor="slate"
           />
-          <CodeBlock
-            code={`// Separar crear de corregir
-const reglaBorradorFeo = "Primero vuelca ideas sucias en 15 min; corregir y pulir se hace en un segundo bloque";
-console.log(reglaBorradorFeo);`}
-            language="javascript"
-            title="borrador_feo_sin_juicio.js"
-          />
-          <MistakeCard
-            title="Insultarte a ti mismo ('soy un vago inútil') esperando que la culpa te haga trabajar"
-            language="bash"
-            wrongCode={`# Pasarse la tarde sintiendo culpa mientras miras videos en lugar de avanzar`}
-            errorText="La culpa sube el estrés interno y empuja al cerebro a buscar todavía más alivio rápido en distracciones."
-            fixedCode={`# Autocompasion practica: "Esto me da pereza/inseguridad; voy a hacer solo 5 minutos de borrador"`}
-            explanation="Estudios muestran que perdonarse un bloqueo inicial reduce significativamente la procrastinación futura."
+          <MythVsEvidenceCard
+            title="Usar la culpa y el autocastigo como motor para ponerse a trabajar"
+            mythLabel="Error frecuente"
+            myth="«Si soy duro conmigo mismo y me siento culpable por aplazar, por fin reaccionaré y me pondré serio.»"
+            consequence="La culpa incrementa el estrés emocional —precisamente el detonante que empujó a evitar la tarea—, atrapándote en un círculo vicioso de más distracción."
+            evidenceLabel="Evidencia psicológica"
+            evidence="Reconocer el bloqueo sin insultarte, perdonar el retraso anterior y comprometerte a 10 minutos de primer borrador con permiso explícito de parar al sonar el aviso."
+            explanation="Estudios universitarios demuestran que quienes se perdonan haber procrastinado un examen aplazan significativamente menos en el siguiente."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Toma esa tarea que llevas días esquivando, nombra qué emoción genera (duda, miedo, tedio) y aplica la regla de 10 minutos de borrador sin corregir."
+              "Toma la tarea que llevas más días esquivando, nombra en una palabra qué emoción te dispara (ambigüedad, tedio o miedo a fallar) y haz exactamente 10 minutos de borrador sucio sin editar."
             ]}
-            solutionCode={`// Al terminar esos 10 minutos suele desaparecer el bloqueo porque la tarea real era menos feroz que imaginarla.`}
-            language="javascript"
-            solutionExplanation="El movimiento despeja el miedo mucho mejor que pensar más."
+            solutionText={`Tarea evitada: Enviar presupuesto a un cliente exigente.\nEmoción detectada: Miedo a equivocarme en el precio o recibir un no.\nAcción de 10 min: Escribir en un documento vacío los 4 conceptos del trabajo y una horquilla aproximada sin redactar aún el correo final.`}
+            solutionExplanation="El movimiento concreto desinfla el miedo mucho mejor que seguir dándole vueltas en abstracto."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-09" accentColor="slate" objective="Vencer bloqueos atacando ambigüedad y perfeccionismo en vez de usar culpa." />
 
@@ -693,43 +764,46 @@ console.log(reglaBorradorFeo);`}
             <BookOpen className="w-8 h-8 text-slate-700 shrink-0" /> 10. Registro mínimo viable sin caer en obsesión de aplicaciones complejas
           </h2>
           <p>
-            <strong>Introducción:</strong> Pasar tres días diseñando bases de datos de colores para registrar hábitos es procrastinación disfrazada de productividad. Una simple cuadrícula de papel en la pared o tres columnas en una nota basta para dar retroalimentación visual inmediata.
+            Dedicar todo un fin de semana a construir un panel multicolor con fórmulas, etiquetas y dieciséis hábitos simultáneos es una forma sofisticada de procrastinar. Un buen registro funciona como un andamio ligero mientras construyes un hábito nuevo, no como un trabajo administrativo nocturno que te quita diez minutos cada día.
           </p>
-          <CodeBlock
-            code={`// Registro minimo diario de maximo 3 habitos activos
-const trackerSimple = {
-  habito1: "Moverme 20 min",
-  habito2: "Primer bloque profundo antes de mirar chat",
-  habito3: "Leer 5 paginas sin pantalla antes dormir"
-};
-console.log("Habitos seguidos simultaneamente:", Object.keys(trackerSimple).length);`}
-            language="javascript"
-            title="tracker_maximo_3_habitos.js"
-            output="Habitos seguidos simultaneamente: 3"
+          <p>
+            Una cuadrícula mínima de papel pegada junto al escritorio o tres filas en una nota sencilla bastan para ofrecer retroalimentación visual inmediata y reforzar tu identidad con cada casilla marcada. Ver cinco o seis marcas seguidas en tu campo visual aporta una pequeña dosis de satisfacción inmediata que sustituye la recompensa lejana del hábito. Limita el seguimiento activo a un máximo de <strong>dos o tres hábitos en construcción</strong>; cuando uno ya se ejecuta sin pensar durante un par de meses, sácalo del registro para dejar espacio limpio.
+          </p>
+          <EditorialTemplateCard
+            title="Tracker Visual de 7 Días (Máximo 3 Hábitos Activos)"
+            category="Seguimiento ligero"
+            accentColor="slate"
+            template={`SEMANA DEL: [DD/MM] AL [DD/MM]
+Leyenda: [X] Cumplido   [M] Versión mínima (2–5 min)   [—] Fallo aislado (retomar mañana)
+
+HÁBITO ACTIVO                               | L | M | X | J | V | S | D | Total
+--------------------------------------------|---|---|---|---|---|---|---|------
+1. Movimiento 20 min (mín: 5 min movilidad) |   |   |   |   |   |   |   |  /7
+2. Bloque profundo 50 min antes del correo  |   |   |   |   |   |   |   |  /5
+3. Lectura 10 min en papel sin pantalla     |   |   |   |   |   |   |   |  /7
+
+NOTA DE AJUSTE DEL VIERNES:
+• ¿Qué fricción apareció? → [___________________________________________]
+• ¿Qué cambio mínimo haré la próxima semana? → [________________________]`}
+            usageTip="Imprímelo o cópialo en una tarjeta de papel junto al café; marcar con bolígrafo a la vista refuerza el circuito sin depender de batería ni apps."
           />
-          <CodeBlock
-            code={`// Regla de Goodhart aplicada a habitos
-const trampaMedicion = "Cuando el numero pasa a ser el fin (rachas artificiales), dejas de cuidar la calidad real";
-console.log(trampaMedicion);`}
-            language="javascript"
-            title="cuidado_trampa_metricas.js"
-          />
-          <MistakeCard
-            title="Registrar 14 hábitos diarios en una app que exige 15 clics antes de acostarte"
-            language="bash"
-            wrongCode={`# Lista de check de 14 items cada noche -> abandono completo en 9 dias`}
-            errorText="El sistema de registro pesa más que los propios hábitos."
-            fixedCode={`# Seguir solo 2 o 3 habitos en construccion activa; cuando sean automaticos salen de la lista`}
-            explanation="El registro es un andamio temporal para construir, no una cárcel eterna."
+          <MythVsEvidenceCard
+            title="Rastrear 14 hábitos diarios en una app compleja o obsesionarse con rachas artificiales"
+            mythLabel="Error frecuente"
+            myth="«Cada noche paso 15 minutos marcando 14 casillas en el teléfono; si pierdo una racha perfecta siento que todo se arruinó.»"
+            consequence="El sistema de registro pesa más que los hábitos mismos y la ley de Goodhart distorsiona el objetivo: haces cosas mecánicas solo por salvar el número."
+            evidenceLabel="Práctica recomendada"
+            evidence="Seguir ≤ 3 hábitos en formación real, celebrar una tasa de cumplimiento sostenible (por ejemplo 80 % mensual) y retirar del tracker los hábitos ya automáticos."
+            explanation="El registro es una herramienta temporal al servicio de tu bienestar, nunca un examen diario del que dependa tu ánimo."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Dibuja en media hoja o tarjeta una cuadrícula mensual sencilla con tus 2 únicos hábitos clave de este mes."
+              "Dibuja en media hoja o tarjeta una cuadrícula sencilla para esta semana con tus 2 únicos hábitos prioritarios y colócala en un lugar visible."
             ]}
-            solutionCode={`// Ver una fila de cruces verdes en papel junto al cafe refuerza mucho sin depender de bateria ni apps.`}
-            language="javascript"
-            solutionExplanation="Menos fricción visual, mayor seguimiento real."
+            solutionText={`Tarjeta semanal en mi escritorio:\n1. Bloque 50 min prioridad 1 (L–V).\n2. Caminar 20 min sin móvil (L–D).\nRegla: Marcar la casilla justo al terminar cada bloque, nunca al día siguiente.`}
+            solutionExplanation="Menos fricción visual y menos elementos activos se traducen en seguimiento real durante meses."
           />
 
           <QuickCheckQuiz
@@ -751,36 +825,38 @@ console.log(trampaMedicion);`}
             <ArrowRight className="w-8 h-8 text-slate-700 shrink-0" /> 11. La regla de &apos;nunca fallar dos veces seguidas&apos; tras un mal día
           </h2>
           <p>
-            <strong>Introducción:</strong> Todos enfermamos, viajamos o tenemos emergencias familiares. Lo que destruye hábitos no es el primer tropiezo, sino el segundo: la voz que dice "como ayer ya rompí la semana, da igual hasta el próximo mes".
+            Nadie tiene un año perfecto: llegan resfriados, viajes imprevistos, noches sin dormir y emergencias familiares. En el estudio longitudinal de Phillippa Lally sobre formación de hábitos, omitir una sola ocasión no tuvo ningún impacto negativo relevante en la consolidación a largo plazo. Lo que realmente destruye un hábito no es el primer fallo, sino el efecto dominó del segundo día.
           </p>
-          <CodeBlock
-            code={`// Logica binaria de recuperacion rapida
-function accionRecuperacion(falloAyer) {
-  return falloAyer
-    ? "PRIORIDAD MAXIMA HOY: hacer version minima de 2 minutos para cortar racha negativa"
-    : "Seguir ritmo normal del sistema";
-}
-console.log(accionRecuperacion(true));`}
-            language="javascript"
-            title="nunca_fallar_dos_veces.js"
-            output="PRIORIDAD MAXIMA HOY: hacer version minima de 2 minutos para cortar racha negativa"
+          <p>
+            La regla de <strong>nunca fallar dos veces seguidas</strong> convierte la recuperación rápida en tu verdadera métrica de consistencia. Si ayer no pudiste entrenar, leer o hacer tu bloque profundo, hoy tu prioridad no es compensar con el doble de esfuerzo, sino reenganchar con una versión mínima limpia de dos o cinco minutos para impedir que la pausa aislada se transforme en un nuevo hábito de abandono. Mantener esa promesa sencilla durante doce meses produce resultados extraordinarios sin rigidez agotadora.
+          </p>
+          <DialogueCompareCard
+            title="Qué decirte al día siguiente de romper tu rutina"
+            context="Ayer tuviste una jornada imprevista de doce horas y te saltaste por completo tu hábito de ejercicio y lectura."
+            beforeLabel="Efecto dominó o castigo compensatorio"
+            beforeText={`«Ya rompí la racha de esta semana; o me mato hoy haciendo el doble de tiempo para compensar, o ya vuelvo a empezar bien el lunes que viene.»`}
+            afterLabel="Regla de nunca fallar dos veces"
+            afterText={`«Un día en blanco no borra nada. Hoy no pago intereses por ayer: hago mi versión mínima de 8 minutos en casa para mantener el hilo encendido y mañana retomo el ritmo normal.»`}
+            whyItWorks="Evita tanto la lesión y el hastío del sobreesfuerzo compensatorio como el abandono de dos semanas por perfeccionismo."
+            accentColor="slate"
           />
-          <MistakeCard
-            title="Intentar castigarte recuperando el doble tras faltar un día ('ayer no corrí, hoy hago el doble')"
-            language="bash"
-            wrongCode={`# Duplicar duracion e intensidad tras dia de agotamiento -> lesion o hastio`}
-            errorText="El castigo compensatorio asocia sufrimiento con retomar el hábito."
-            fixedCode={`# Volver al tamaño normal o minimo hoy sin intentar pagar intereses por ayer`}
-            explanation="Volver suave y puntual reconstruye constancia verdadera."
+          <MythVsEvidenceCard
+            title="Castigarte recuperando el doble tras un día fallado"
+            mythLabel="Error frecuente"
+            myth="«Como ayer no salí a correr 30 minutos, hoy me obligo a correr 60 aunque esté agotado.»"
+            consequence="Asocia dolor, fatiga extrema o riesgo de lesión al gesto de retomar el hábito, provocando que la próxima vez tardes mucho más en volver."
+            evidenceLabel="Práctica recomendada"
+            evidence="Volver al tamaño normal —o a la versión mínima— sin intentar pagar deudas del día anterior."
+            explanation="Un mes con 24 de 30 días cumplidos produce prácticamente el mismo resultado anual que un 30/30, con una fracción del estrés."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Adopta desde hoy el compromiso de volver en menos de 48 horas con versión mínima cada vez que un imprevisto rompa tu rutina."
+              "Escribe tu protocolo personal de retorno en ≤ 48 horas para el hábito que más te importa, definiendo exactamente qué acción breve harás al día siguiente de un fallo."
             ]}
-            solutionCode={`// Un mes de 24/30 dias cumplidos logra casi el mismo efecto a largo plazo que 30/30 sin estresarte.`}
-            language="javascript"
-            solutionExplanation="La continuidad real admite días imperfectos."
+            solutionText={`Hábito: Estudio de idioma 20 min diarios.\nProtocolo tras un día en blanco: Al día siguiente, sin culpa, abrir la app o libreta durante exactamente 3 minutos tras el desayuno para cerrar la brecha y volver al ritmo habitual.`}
+            solutionExplanation="La consistencia real no es ausencia de fallos, sino velocidad y amabilidad al retomar."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-11" accentColor="slate" objective="Recuperar cualquier interrupción en el siguiente intento sin culpabilidad." />
 
@@ -789,7 +865,10 @@ console.log(accionRecuperacion(true));`}
             <Layers className="w-8 h-8 text-slate-700 shrink-0" /> 12. Hábitos elásticos: versión mínima para semanas caóticas o viajes
           </h2>
           <p>
-            <strong>Introducción:</strong> Un hábito rígido de "45 minutos exactos en el gimnasio a las 07:00" se rompe en cualquier semana atípica. Un <strong>hábito elástico</strong> tiene tres marchas: mínima para días imposibles, media para días normales y alta para días despejados.
+            Un hábito rígido —&ldquo;cuarenta y cinco minutos exactos en el gimnasio a las siete de la mañana&rdquo;— funciona únicamente durante las semanas tranquilas del año, que suelen ser menos de la mitad. En cuanto llega un viaje de trabajo, un pico de entregas o un hijo enfermo, el molde rígido se rompe y el hábito desaparece hasta el mes siguiente.
+          </p>
+          <p>
+            Diseñar <strong>hábitos elásticos</strong> consiste en preparar tres marchas predefinidas para la misma conducta: una marcha <strong>mínima</strong> para días caóticos, una marcha <strong>estándar</strong> para jornadas normales y una marcha <strong>alta</strong> para días despejados. Esta elasticidad elimina la culpa en semanas de viaje o picos laborales y protege la continuidad psicológica sin sacrificar ambición en los días con energía alta. Así nunca negocias si haces o no haces el hábito; únicamente eliges qué marcha encaja con tu energía y agenda reales de hoy.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -808,33 +887,47 @@ console.log(accionRecuperacion(true));`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`function seleccionarMarcha(energia1a5, tiempoDisponibleMin) {
-  if (energia1a5 <= 2 || tiempoDisponibleMin < 15) return "Activar VERSION MINIMA y contar como dia cumplido";
-  if (energia1a5 >= 4 && tiempoDisponibleMin >= 45) return "Activar VERSION ALTA";
-  return "Activar VERSION ESTANDAR";
-}
-console.log(seleccionarMarcha(2, 10));`}
-            language="javascript"
-            title="habito_elastico_3_marchas.js"
-            output="Activar VERSION MINIMA y contar como dia cumplido"
+          <ProtocolCard
+            title="Selector rápido de marcha elástica en 15 segundos"
+            subtitle="Elige tu escalón según tu energía real (1–5) y el hueco disponible hoy, sin culpa"
+            duration="15 s"
+            intensity="Adaptable"
+            accentColor="slate"
+            steps={[
+              {
+                label: "Energía ≤ 2/5 o tiempo disponible < 15 min → Marcha Mínima",
+                detail: "Activa el escalón de mantenimiento (2–10 minutos) y márcalo con orgullo como día cumplido en tu registro.",
+                cue: "Mantener el hilo vivo en un día difícil vale más que brillar en un día fácil.",
+              },
+              {
+                label: "Energía 3/5 y jornada normal → Marcha Estándar",
+                detail: "Ejecuta tu bloque habitual sostenible (20–35 minutos) sin buscar récords innecesarios.",
+                cue: "La marcha estándar es el motor silencioso que genera el 80 % de tus resultados anuales.",
+              },
+              {
+                label: "Energía ≥ 4/5 y margen ≥ 45 min → Marcha Alta",
+                detail: "Aprovecha el impulso natural para extender sesión, tomar notas o profundizar un nivel extra.",
+                cue: "Acelerar solo cuando el cuerpo y la agenda acompañan evita lesiones y agotamiento.",
+              },
+            ]}
           />
-          <MistakeCard
-            title="Sentir vergüenza de activar la marcha mínima cuando tuviste 12 horas de guardia o viaje"
-            language="bash"
-            wrongCode={`# Despreciar 10 minutos de caminata en hotel porque en casa hacias 45 minutos`}
-            errorText="Rompe la continuidad mental entre viajes y rutinas."
-            fixedCode={`# Ajustar la marcha a la semana real celebrando haber mantenido el hilo encendido`}
-            explanation="Flexibilidad inteligente vence siempre a rigidez frágil."
+          <MythVsEvidenceCard
+            title="Menospreciar la versión mínima durante viajes o semanas de guardia"
+            mythLabel="Error frecuente"
+            myth="«Diez minutos de caminata o estiramientos en la habitación del hotel son una tontería comparados con mi rutina normal.»"
+            consequence="Corta el puente mental entre tu semana atípica y tu vuelta a casa, haciendo mucho más difícil retomar la rutina después del viaje."
+            evidenceLabel="Práctica recomendada"
+            evidence="Valorar la marcha mínima como una victoria estratégica que protege la continuidad psicológica del hábito todo el año."
+            explanation="Un sistema flexible se dobla ante el viento sin romperse; un sistema rígido se quiebra al primer imprevisto."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Define las 3 marchas (mínima, estándar, alta) para tu hábito principal de salud o estudio."
+              "Define por escrito las tres marchas (mínima, estándar y alta) para tu hábito prioritario de salud, estudio o trabajo creativo."
             ]}
-            solutionCode={`// Tener escrita la marcha minima impide improvisar excusas en dias malos.`}
-            language="javascript"
-            solutionExplanation="Los sistemas flexibles sobreviven años enteros."
+            solutionText={`Hábito: Escritura de artículos técnicos.\n- Mínima (día caótico): 5 minutos anotando 3 viñetas del siguiente apartado.\n- Estándar (día normal): 35 minutos redactando una sección completa.\n- Alta (día despejado): 60 minutos de redacción + revisión final.`}
+            solutionExplanation="Tener la marcha mínima decidida de antemano impide que el cansancio improvise excusas."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-12" accentColor="slate" objective="Diseñar hábitos en tres niveles adaptables a picos de trabajo o viajes." />
 
@@ -843,36 +936,38 @@ console.log(seleccionarMarcha(2, 10));`}
             <ShieldCheck className="w-8 h-8 text-slate-700 shrink-0" /> 13. Cómo desmontar malos hábitos subiendo fricción y cambiando señales
           </h2>
           <p>
-            <strong>Introducción:</strong> Eliminar un hábito improductivo dejando un hueco vacío rara vez funciona porque la señal original (estrés, cansancio, aburrimiento) sigue apareciendo. Hay que hacer tres movimientos: ocultar la señal, multiplicar la fricción y sustituir la respuesta por algo sano equivalente.
+            Intentar eliminar un hábito perjudicial dejando un vacío en su lugar casi siempre fracasa al tercer o cuarto día, porque la señal original —estrés al salir del trabajo, cansancio visual o aburrimiento a las diez de la noche— sigue presentándose puntualmente. Si quitas el comportamiento pero dejas la necesidad de alivio sin alternativa, el cerebro volverá al camino conocido por inercia.
           </p>
-          <CodeBlock
-            code={`// Inversion de las 4 palancas para cortar un habito no deseado
-const protocoloDesmontaje = {
-  1_invisible: "Sacar snack o consola de la vista habitual",
-  2_pocoAtractivo: "Nombrar en frio el cansancio posterior real",
-  3_altaFriccion: "Desloguear cuentas, limites de tiempo con PIN que guarde un amigo",
-  4_sustitutoSano: "Cambiar scroll nocturno por infusion + libro ligero o audio tranquilo"
-};
-console.log(protocoloDesmontaje["4_sustitutoSano"]);`}
-            language="javascript"
-            title="desmontar_habito_negativo.js"
+          <p>
+            Para desmontar un mal hábito con eficacia conviene invertir las palancas del bucle en tres movimientos coordinados: <strong>ocultar la señal</strong> que lo dispara, <strong>multiplicar la fricción</strong> física o digital para ejecutarlo y <strong>preparar un sustituto agradable de baja energía</strong> que cubra la misma necesidad de desconexión sin dejar resaca mental al día siguiente.
+          </p>
+          <DialogueCompareCard
+            title="Desmontar el scroll nocturno: prohibición vacía frente a fricción + sustituto"
+            context="Cada noche a las 22:30 te sientas agotado en el sofá y terminas perdiendo 75 minutos saltando entre vídeos cortos."
+            beforeLabel="Prohibición en seco sin reemplazo"
+            beforeText={`«A partir de hoy prohíbo tocar el teléfono después de las 22:00. Me quedo sentado mirando la pared intentando aguantar con fuerza de voluntad.»`}
+            afterLabel="Invertir fricción + sustituto agradable listo"
+            afterText={`«A las 21:45 dejo el móvil cargando en el pasillo en escala de grises y tengo preparada en la mesa una infusión caliente junto a una novela ligera o un programa de radio tranquilo.»`}
+            whyItWorks="No intenta borrar un circuito viejo a la fuerza: bloquea el acceso automático y ofrece al cerebro cansado un alivio real y placentero que sí respeta tu sueño."
+            accentColor="slate"
           />
-          <MistakeCard
-            title="Intentar dejar un mal hábito nocturno únicamente prohibiéndotelo sin poner reemplazo"
-            language="bash"
-            wrongCode={`# "Desde hoy a las 22:00 prohíbo tocar el movil" (quedandote mirando el techo aburrido)`}
-            errorText="El aburrimiento vacío empuja de vuelta al antiguo hábito al tercer día."
-            fixedCode={`# Tener listo un sustituto agradable de baja energia (revista, audio, novela, charla tranquila)`}
-            explanation="No se borra un circuito viejo de golpe; se sobrescribe con una alternativa mejor."
+          <MythVsEvidenceCard
+            title="Confiar en la pura prohibición sin preparar un sustituto de baja energía"
+            mythLabel="Error frecuente"
+            myth="«Voy a dejar el picoteo nocturno o las redes simplemente prometiéndome no hacerlo más.»"
+            consequence="El aburrimiento y el agotamiento de última hora derrotan rápidamente la promesa abstracta y disparan recaídas seguidas de frustración."
+            evidenceLabel="Práctica recomendada"
+            evidence="Sacar el distractor de la vista, añadir pasos extra (desloguear, poner límite con código o guardar lejos) y tener a mano una alternativa apetecible que exija cero esfuerzo."
+            explanation="Los circuitos habituales rara vez se borran de golpe; se sobrescriben con una respuesta mejor ante la misma señal."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Elige un hábito que te roba tiempo nocturno, identifica su señal real (estrés/aburrimiento) y prepara su sustituto concreto esta tarde."
+              "Elige un hábito que te robe tiempo o descanso por la noche, identifica qué señal real lo dispara (estrés, soledad, cansancio) y deja preparado su sustituto físico esta misma tarde."
             ]}
-            solutionCode={`// Ejemplo: cambiar scroll en sofa por radio/podcast + te mientras preparas algo o lees papel.`}
-            language="javascript"
-            solutionExplanation="Hacer fácil el sustituto reduce recaídas casi sin esfuerzo."
+            solutionText={`Hábito a desmontar: Mirar redes en la cama de 23:00 a 00:15.\nSeñal real: Necesidad de desconectar tras un día denso.\nFricción: Cargador en el salón + apps movidas fuera de la pantalla principal.\nSustituto listo: Lector electrónico en modo cálido o revista en papel sobre la almohada.`}
+            solutionExplanation="Hacer más cómoda la alternativa sana que el antiguo distractor reduce las recaídas sin esfuerzo heroico."
           />
           <ChapterCompleteButton guideSlug="habitos-productivos" chapterId="hab-13" accentColor="slate" objective="Desactivar hábitos distractores aumentando fricción y sustituyendo respuestas." />
 
@@ -881,37 +976,41 @@ console.log(protocoloDesmontaje["4_sustitutoSano"]);`}
             <BookOpen className="w-8 h-8 text-slate-700 shrink-0" /> 14. Revisión semanal de 15 minutos para recalibrar antes de saturarte
           </h2>
           <p>
-            <strong>Introducción:</strong> Sin pausa semanal de mantenimiento, las listas de tareas acumulan basura obsoleta y sientes que nunca terminas nada. Quince minutos cada viernes por la tarde o domingo devuelven control total sobre la semana entrante.
+            Incluso el mejor sistema personal acumula polvo en cinco días laborables: notas sueltas en el móvil, correos a medio contestar, tareas que ya perdieron sentido y compromisos de calendario que se amontonan para el lunes. Sin un ritual breve de mantenimiento, llegas a la semana siguiente con sensación constante de retraso y apagas fuegos desde el primer minuto.
           </p>
-          <CodeBlock
-            code={`// Guion cerrado de 15 minutos los viernes a las 17:00
-const revisionSemanal = [
-  "Min 1-4: Vaciar papeles, capturas y bandeja de entrada pendiente",
-  "Min 5-8: Reconocer 2 victorias reales cerradas esta semana",
-  "Min 9-12: Detectar donde fallo friccion (que tarea se atoro y por que)",
-  "Min 13-15: Elegir las 3 prioridades mayores de la semana proxima"
-];
-console.log("Bloques revision:", revisionSemanal.length);`}
-            language="javascript"
-            title="revision_semanal_15_min.js"
-            output="Bloques revision: 4"
+          <p>
+            Una <strong>revisión semanal de 15 minutos</strong> cada viernes a última hora o domingo por la tarde devuelve orden y paz mental de golpe. Además, dejar cerrados los compromisos abiertos antes del fin de semana desactiva el efecto Zeigarnik —esa tendencia mental a repasar tareas inconclusas durante el descanso—. En lugar de convertirla en un juicio sobre lo que quedó sin tachar, empiezas siempre reconociendo dos avances reales de la semana, podas sin piedad tareas caducadas, detectas una sola fricción a corregir y eliges las tres prioridades grandes de la semana entrante.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="habitos-revision-semanal"
+            title="Guion interactivo de Revisión Semanal (15 minutos)"
+            subtitle="Ejecuta estos 5 pasos cada viernes al cerrar tu jornada para empezar el lunes despejado"
+            accentColor="slate"
+            items={[
+              { id: "rev-1", label: "Min 1–3: Vaciar capturas sueltas (notas, papeles, descargas y bandeja)", detail: "Reúne todo en un único sitio y elimina o delega de inmediato lo que ya no requiere tu acción.", tag: "3 min" },
+              { id: "rev-2", label: "Min 4–6: Anotar 2 victorias reales cerradas esta semana", detail: "Reconocer progreso tangible mantiene el ritual agradable y evita el sesgo de mirar solo lo pendiente.", tag: "3 min" },
+              { id: "rev-3", label: "Min 7–9: Podar sin culpa tareas caducadas o de bajo impacto", detail: "Si una tarea lleva 3 semanas moviéndose sin consecuencias, bórrala o pásala a una lista 'Algún día'.", tag: "3 min" },
+              { id: "rev-4", label: "Min 10–12: Diagnosticar 1 cuello de botella y su ajuste de fricción", detail: "Ejemplo: «El martes perdí foco por el chat → la próxima semana silencio avisos de 09:00 a 11:00.»", tag: "3 min" },
+              { id: "rev-5", label: "Min 13–15: Elegir las 3 prioridades grandes de la semana próxima y bloquear sus huecos", detail: "Dejar definido el bloque principal del lunes te regala un fin de semana mentalmente libre.", tag: "3 min" },
+            ]}
           />
-          <MistakeCard
-            title="Hacer la revisión semanal solo para lamentar lo que no hiciste"
-            language="bash"
-            wrongCode={`# Mirar la lista solo para tachar lo incumplido y añadir 20 cosas nuevas`}
-            errorText="Convierte el ritual de control en un momento desagradable que terminarás evitando."
-            fixedCode={`# Empezar siempre anotando lo si logrado y podar sin piedad tareas caducadas`}
-            explanation="Limpiar objetivos que ya no importan libera tanta paz como completarlos."
+          <MythVsEvidenceCard
+            title="Convertir la revisión semanal en un inventario de culpas"
+            mythLabel="Error frecuente"
+            myth="«Reviso la semana solo para señalar todo lo que no alcancé a hacer y añadir veinte obligaciones más a la lista.»"
+            consequence="El cerebro asocia el cierre semanal con malestar y en pocas semanas empiezas a saltarte la revisión."
+            evidenceLabel="Práctica recomendada"
+            evidence="Abrir siempre celebrando avances concretos, recortar compromisos irreales y limitar la semana entrante a tres objetivos principales."
+            explanation="Soltar tareas que ya no importan genera tanta claridad y alivio como completarlas."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Agenda un bloque recurrente de 15 minutos todos los viernes a última hora bajo el nombre 'Cierre y Claridad'."
+              "Crea ahora mismo un evento recurrente de 15 minutos todos los viernes a última hora titulado «Cierre y Claridad Semanal»."
             ]}
-            solutionCode={`// Cerrar la semana el viernes te regala un fin de semana mentalmente mucho mas libre.`}
-            language="javascript"
-            solutionExplanation="La mente deja de repasar pendientes si sabe que quedaron ordenados."
+            solutionText={`Cita recurrente: Viernes 17:15 – 17:30.\nBeneficio psicológico: Cerrar los cabos sueltos el viernes evita que el cerebro siga repasando pendientes durante el sábado y el domingo (efecto Zeigarnik).`}
+            solutionExplanation="Cuando tu mente sabe que todo quedó anotado y priorizado para el lunes, te permite descansar de verdad."
           />
 
           <QuickCheckQuiz
@@ -933,37 +1032,58 @@ console.log("Bloques revision:", revisionSemanal.length);`}
             <ArrowRight className="w-8 h-8 text-slate-700 shrink-0" /> 15. Tu sistema anual sostenible sin perfeccionismo ni agotamiento
           </h2>
           <p>
-            <strong>Introducción:</strong> La productividad real existe para liberar tiempo y tranquilidad para tu salud, relaciones y proyectos significativos —no para convertirte en un autómata estresado que optimiza hasta cómo lava los platos. Menos hábitos mejor elegidos superan siempre a agendas hiperoptimizadas.
+            La productividad tiene sentido únicamente como medio para vivir con más calma, cuidar tu salud, disfrutar a tu gente y avanzar en proyectos que merezcan la pena. Cuando la obsesión por optimizar cada minuto te genera culpa al descansar o al leer una novela por puro placer, el sistema dejó de servirte y pasó a gobernar tu ánimo (<strong>productividad tóxica</strong>).
           </p>
-          <CodeBlock
-            code={`// Principio de construccion trimestral por bloques (1 habito cada 6 semanas)
-const hojaRutaAnual = {
-  q1: "Consolidar sueño estable + lectura 10 min",
-  q2: "Consolidar bloque profundo matinal 50 min",
-  q3: "Consolidar rutina de movimiento 3 dias/semana",
-  q4: "Pulir revision semanal y limites de desconexion"
-};
-console.log(Object.keys(hojaRutaAnual).length + " trimestres sostenibles");`}
-            language="javascript"
-            title="sistema_trimestral_anual.js"
-            output="4 trimestres sostenibles"
+          <p>
+            La estrategia más sólida a lo largo de doce meses es la <strong>construcción secuencial por trimestres</strong>: elegir uno —o como máximo dos— hábitos clave cada seis a doce semanas, dejar que se vuelvan automáticos con fricción baja y solo entonces añadir el siguiente pilar. Respetar los tiempos reales de consolidación que observó la ciencia conductual (una mediana cercana a dos meses por hábito) reduce drásticamente el abandono. Al cerrar el año habrás consolidado cuatro transformaciones reales y estables, sin haberte quemado en febrero intentando cambiar diez áreas de golpe.
+          </p>
+          <ScenarioCompareCard
+            title="Revolución masiva de enero vs. construcción secuencial por trimestres"
+            subtitle="Por qué avanzar de uno en uno produce cuatro veces más resultados al final del año"
+            accentColor="slate"
+            scenarios={[
+              {
+                label: "Plan sobrecargado (enero)",
+                badge: "Abandono rápido",
+                tone: "rose",
+                metrics: [
+                  { label: "Hábitos simultáneos", value: "6 – 10 a la vez" },
+                  { label: "Carga de decisión", value: "Extrema cada día" },
+                  { label: "Hábitos vivos en diciembre", value: "0 – 1" },
+                ],
+                summary: "Agota la energía de cambio en tres semanas y deja una falsa sensación de incapacidad personal.",
+              },
+              {
+                label: "Hoja de ruta trimestral (Q1–Q4)",
+                badge: "Sostenible",
+                tone: "emerald",
+                metrics: [
+                  { label: "Hábitos simultáneos", value: "1 cada 6–12 semanas" },
+                  { label: "Carga de decisión", value: "Baja y predecible" },
+                  { label: "Hábitos vivos en diciembre", value: "4 pilares sólidos" },
+                ],
+                summary: "Q1 sueño y lectura → Q2 bloque profundo 50 min → Q3 fuerza 3 días/sem → Q4 revisión semanal y desconexión.",
+              },
+            ]}
+            takeaway="Un sistema maduro sabe acelerar con foco cuando importa y apagar el trabajo con tranquilidad cuando toca descansar."
           />
-          <MistakeCard
-            title="Medir tu valor humano por cuántas casillas marcaste hoy"
-            language="bash"
-            wrongCode={`# Sentir angustia en vacaciones o enfermedad por no cumplir metricas diarias`}
-            errorText="La productividad tóxica daña exactamente el bienestar para el que querías organizarte."
-            fixedCode={`# Recordar que el descanso y los dias lentos forman parte integral del rendimiento sano`}
-            explanation="Un sistema bueno sabe acelerar cuando hace falta y parar con paz al terminar."
+          <MythVsEvidenceCard
+            title="Medir tu valor personal por cuántas casillas tachaste hoy"
+            mythLabel="Error frecuente"
+            myth="«Si en vacaciones o durante una gripe no cumplo mis métricas productivas, siento angustia y que perdí el día.»"
+            consequence="Alimenta el agotamiento crónico y vacía de disfrute el tiempo libre que supuestamente estabas ganando con tus hábitos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Integrar el descanso sin pantallas, las tardes lentas y la recuperación física como componentes obligatorios del rendimiento sostenible."
+            explanation="Igual que el músculo crece durante el reposo y no durante la serie intensa, la claridad mental necesita pausas limpias sin culpa."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Define qué único hábito vas a consolidar estas próximas 6 semanas antes de añadir el siguiente."
+              "Define qué único hábito pilar vas a consolidar durante las próximas 6 semanas antes de incorporar ningún otro, y anota tu horario diario de desconexión protegida."
             ]}
-            solutionCode={`// Un habito nuevo bien consolidado cada trimestre suma cuatro pilares enormes al final del año.`}
-            language="javascript"
-            solutionExplanation="Despacio y con continuidad llega mucho más lejos que deprisa en enero."
+            solutionText={`Pilar de las próximas 6 semanas: Bloque profundo de 50 minutos a las 09:00 antes de abrir correo.\nLímite de descanso protegido: Cierre del portátil a las 18:30 sin revisar mensajes laborales hasta el día siguiente.`}
+            solutionExplanation="Despacio, con continuidad y descansando bien, se llega muchísimo más lejos que corriendo sin aliento en enero."
           />
 
           <QuickCheckQuiz
@@ -982,121 +1102,128 @@ console.log(Object.keys(hojaRutaAnual).length + " trimestres sostenibles");`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-slate-700 shrink-0" /> 6 Plantillas y Scripts de Sistemas Productivos
+            <Wrench className="w-8 h-8 text-slate-700 shrink-0" /> 6 Plantillas y Hojas de Sistemas Productivos
           </h2>
           <p className="text-slate-600 mb-8">
-            Utilidades en JavaScript y JSON para diseñar hábitos apilados, definir tus 3 marchas elásticas, calcular prioridades 1–3 y ejecutar tu revisión de viernes.
+            Plantillas copiables listas para usar en tu libreta o app de notas: apilamiento con entrada de 2 minutos, hábito elástico en 3 marchas, tarjeta diaria 1–3, auditoría de fricción, tracker de 7 días y guion de revisión semanal.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Constructor de apilamiento y versión de 2 minutos</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function definirHabito(anclaDiaria, version2Min, lugar) {
-  return {
-    regla: \`Despues de [\${anclaDiaria}], hare [\${version2Min}] en [\${lugar}]\`,
-    objetivoInicial: "Presentarse todos los dias sin negociar duracion larga"
-  };
-}
-console.log(definirHabito("servir cafe matinal", "abrir texto y escribir 3 lineas", "la mesa del salon"));`}
-              language="javascript"
-              title="proyecto_1_apilamiento_habitos.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Hoja de Apilamiento y Arranque de 2 Minutos"
+            category="Nivel: Principiante • Arranque"
+            accentColor="slate"
+            template={`HÁBITO QUE QUIERO CONSOLIDAR (próximas 6 semanas):
+[Ej. Escribir / Leer / Estudiar idioma / Entrenar]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de Hábito Elástico en 3 Niveles</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "habito": "Entrenamiento y movilidad",
-  "minimo_diaCaotico": "8 minutos estiramientos y sentadillas en casa",
-  "estandar_diaNormal": "35 minutos rutina completa de fuerza",
-  "alto_diaDespejado": "50 minutos fuerza + 20 minutos caminata"
-}`}
-              language="json"
-              title="proyecto_2_habito_elastico.json"
-            />
-          </div>
+• ANCLA AUTOMÁTICA (cumplimiento ≥ 95 %): [Ej. Servirme el café matinal]
+• PUERTA DE ENTRADA (≤ 2 minutos): [Ej. Abrir el documento y redactar 3 líneas]
+• LUGAR EXACTO: [Ej. Mesa despejada del salón, móvil en otra habitación]
+• RECOMPENSA INMEDIATA: [Ej. Marcar casilla verde y disfrutar el café tranquilo]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Selector diario 1–3 para limitar sobrecarga matinal</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function validarPlanDiario(prioridadesPrincipales, tareasSecundarias) {
-  if (prioridadesPrincipales.length > 1) return "Recortar: elige exactamente UNA prioridad critica hoy";
-  if (tareasSecundarias.length > 2) return "Mover extras al banco semanal (maximo 2 secundarias)";
-  return "Plan diario equilibrado y ejecutable";
-}
-console.log(validarPlanDiario(["Cerrar reporte Q4"], ["Responder cliente", "Revisar factura"]));`}
-              language="javascript"
-              title="proyecto_3_validador_1_3.js"
-            />
-          </div>
+FRASE DE COMPROMISO:
+«Inmediatamente después de [ANCLA], haré [PUERTA DE 2 MIN] en [LUGAR].»`}
+            usageTip="Pega esta frase en un lugar visible durante las primeras dos semanas hasta que el disparador actúe solo."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Auditor JSON de fricción del entorno</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "habitoDeseado": { "pasosParaEmpezar": 1, "visibleEnCasa": true },
-  "distractorNocturno": { "enOtraHabitacion": true, "sesionCerrada": true },
-  "resultadoEsperado": "La opcion util gana por comodidad fisica"
-}`}
-              language="json"
-              title="proyecto_4_auditor_fricion.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Plantilla de Hábito Elástico en 3 Marchas"
+            category="Nivel: Principiante • Elasticidad"
+            accentColor="slate"
+            template={`HÁBITO: [Ej. Entrenamiento físico y movilidad]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Detector de alerta ante doble fallo consecutivo</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function revisarRacha(cumplioAnteayer, cumplioAyer) {
-  if (!cumplioAyer && !cumplioAnteayer) return "ALERTA: activar version de 2 minutos YA para reiniciar";
-  if (!cumplioAyer) return "Un fallo suelto: retomar hoy normal para no fallar dos veces";
-  return "Ritmo estable";
-}
-console.log(revisarRacha(true, false));`}
-              language="javascript"
-              title="proyecto_5_detector_doble_fallo.js"
-            />
-          </div>
+1. MARCHA MÍNIMA (día caótico, viaje o energía ≤ 2/5):
+   → [Ej. 8 minutos de movilidad y sentadillas en casa — cuenta como cumplido]
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Resumen automático de Revisión Semanal de viernes</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function cerrarSemana(logros, bloqueoPrincipal, ajusteFriccion, top3Siguiente) {
-  return {
-    celebrado: logros,
-    aprendizaje: \`Ante [\${bloqueoPrincipal}], ajustare: [\${ajusteFriccion}]\`,
-    focoLunes: top3Siguiente[0]
-  };
-}
-console.log(cerrarSemana(["4 dias foco 50m"], "chat abierto martes", "silenciar avisos 9-11", ["Entregar fase 2"]));`}
-              language="javascript"
-              title="proyecto_6_revision_semanal.js"
-            />
-          </div>
+2. MARCHA ESTÁNDAR (día normal, energía 3/5):
+   → [Ej. 35 minutos de rutina completa de fuerza]
+
+3. MARCHA ALTA (día despejado, energía ≥ 4/5):
+   → [Ej. 50 minutos de fuerza + 20 minutos de caminata al aire libre]
+
+REGLA: Nunca discuto si lo hago; solo elijo la marcha que cabe hoy.`}
+            usageTip="Ten las tres marchas definidas antes de que empiece una semana complicada o un viaje."
+          />
+
+          <EditorialTemplateCard
+            title="3. Tarjeta Diaria 1–3 (Filtro Anti-Sobrecarga Matinal)"
+            category="Nivel: Intermedio • Priorización"
+            accentColor="slate"
+            template={`PLAN DIARIO — FECHA: [DD/MM/AAAA]
+
+★ PRIORIDAD CRÍTICA (máximo 1 — ejecutar en pico cognitivo):
+  [ ] [Ej. Cerrar borrador del reporte Q4 antes de revisar correo]
+
+• TAREAS SECUNDARIAS (máximo 2):
+  [ ] [Ej. Responder propuesta de cliente]
+  [ ] [Ej. Revisar factura mensual]
+
+• VENTANAS DE CORREO Y CHAT: [11:30] y [16:30]
+• HORA DE CIERRE DEL DÍA: [18:30]`}
+            usageTip="Si intentas escribir dos prioridades críticas, recorta una al banco semanal: proteger una sola prioridad eleva drásticamente tus cierres."
+          />
+
+          <EditorialTemplateCard
+            title="4. Auditoría de Fricción del Entorno (Casa y Escritorio)"
+            category="Nivel: Intermedio • Entorno"
+            accentColor="slate"
+            template={`HÁBITO ÚTIL A FACILITAR (objetivo: ≤ 1 paso para empezar):
+- Hábito: [Ej. Leer 15 min antes de dormir]
+- Fricción actual que lo frena: [Ej. Libro en otra sala, luz incómoda]
+- Ajuste físico hoy: [Ej. Libro abierto sobre la almohada + lámpara cálida lista]
+
+DISTRACTOR A FRENAR (objetivo: ≥ 20 segundos de barrera):
+- Distractor: [Ej. Scroll nocturno en redes sociales]
+- Señal que lo activa: [Ej. Móvil junto a la mano al sentarme cansado]
+- Ajuste físico hoy: [Ej. Cargador en el pasillo + sesión cerrada + escala de grises]
+- Sustituto agradable listo: [Ej. Infusión + novela o radio tranquila]`}
+            usageTip="Revisa esta hoja una vez al mes; cada mejora física ahorra cientos de micro-decisiones futuras."
+          />
+
+          <EditorialTemplateCard
+            title="5. Tracker de 7 Días con Alerta de Doble Fallo"
+            category="Nivel: Intermedio • Continuidad"
+            accentColor="slate"
+            template={`SEMANA: [__/__] — REGLA DE ORO: NUNCA FALLAR DOS DÍAS SEGUIDOS
+
+Hábito 1: [_______________________]  L[ ] M[ ] X[ ] J[ ] V[ ] S[ ] D[ ]
+Hábito 2: [_______________________]  L[ ] M[ ] X[ ] J[ ] V[ ] S[ ] D[ ]
+
+SEMÁFORO DE RECUPERACIÓN:
+• Cumplí ayer → Seguir marcha normal hoy.
+• Fallé ayer (1 día) → ALERTA SUAVE: prioridad hoy hacer versión de 2 minutos.
+• Fallé 2 días seguidos → Revisar tamaño del hábito (hacerlo más pequeño) o cambiar de ancla.`}
+            usageTip="Si acumulas tres fallos seguidos en el mismo hábito, no te culpes: el hábito es demasiado grande o está en mala franja horaria."
+          />
+
+          <EditorialTemplateCard
+            title="6. Guion de Revisión Semanal de Viernes (15 Minutos)"
+            category="Nivel: Intermedio-Avanzado • Calibración"
+            accentColor="slate"
+            template={`CIERRE SEMANAL — VIERNES [DD/MM/AAAA]
+
+1. DOS VICTORIAS REALES QUE CELEBRAR ESTA SEMANA:
+   - [Ej. 4 mañanas con bloque profundo de 50 min antes del correo]
+   - [Ej. Entregada fase 1 sin trabajar el fin de semana]
+
+2. PRINCIPAL BLOQUEO O FRICCIÓN DETECTADA:
+   - Qué falló: [Ej. Chat abierto el martes robó 2 horas de foco]
+   - Ajuste concreto para el lunes: [Ej. Silenciar avisos de 09:00 a 11:00]
+
+3. TAREAS PODADAS (eliminadas o pospuestas sin culpa):
+   - [Ej. Informe interno redundante]
+
+4. TOP 3 PRIORIDADES DE LA PRÓXIMA SEMANA:
+   1) [________________________________________]
+   2) [________________________________________]
+   3) [________________________________________]`}
+            usageTip="Completa esta ficha en 15 minutos antes de cerrar el ordenador el viernes y guarda el historial para ver tu evolución trimestral."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-slate-700 shrink-0" /> Glosario de Hábitos y Sistemas (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="slate" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1140,7 +1267,7 @@ console.log(cerrarSemana(["4 dias foco 50m"], "chat abierto martes", "silenciar 
           </section>
         </article>
 
-        <AuthorBox datePublished="2026-05-13" dateReviewed="2026-12-06" />
+        <AuthorBox datePublished="2026-05-13" dateReviewed="2026-12-07" />
         <RelatedGuides currentSlug="habitos-productivos" category="crecimiento" />
       </main>
     </div>

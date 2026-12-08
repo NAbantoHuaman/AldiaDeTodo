@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import DialogueCompareCard from '@/components/guias/DialogueCompareCard';
+import InteractiveChecklistCard from '@/components/guias/InteractiveChecklistCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -132,7 +136,7 @@ export default function ComunicacionEfectivaGuidePage() {
     "author": { "@type": "Organization", "name": "AldiaDeTodo" },
     "publisher": { "@type": "Organization", "name": "AldiaDeTodo", "logo": { "@type": "ImageObject", "url": "https://aldiadetodo.com/favicon.ico" } },
     "datePublished": "2026-03-26",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-07",
     "mainEntityOfPage": "https://aldiadetodo.com/guias/comunicacion-efectiva"
   };
 
@@ -186,7 +190,7 @@ export default function ComunicacionEfectivaGuidePage() {
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl p-3">
               <div className="text-slate-400">Práctica</div>
-              <div className="font-black text-white text-base">6 Plantillas JS/JSON</div>
+              <div className="font-black text-white text-base">6 Guiones Copiables</div>
             </div>
           </div>
         </div>
@@ -224,7 +228,7 @@ export default function ComunicacionEfectivaGuidePage() {
             ))}
           </div>
           <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-bold">
-            <a href="#proyectos" className="text-indigo-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Guiones y Validadores</a>
+            <a href="#proyectos" className="text-indigo-700 hover:underline flex items-center gap-1"><Wrench className="w-3.5 h-3.5" /> 6 Guiones y Plantillas</a>
             <span className="text-slate-300">•</span>
             <a href="#glosario" className="text-indigo-700 hover:underline flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> Glosario (18 términos)</a>
             <span className="text-slate-300">•</span>
@@ -239,43 +243,38 @@ export default function ComunicacionEfectivaGuidePage() {
             <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 1. Seguridad psicológica: por qué nadie escucha si se siente atacado
           </h2>
           <p>
-            <strong>Introducción:</strong> Antes de elegir palabras brillantes o argumentos lógicos, el interlocutor evalúa inconscientemente si la conversación es segura o hostil. Cuando alguien percibe tono acusatorio o sarcasmo, cierra la escucha y prepara su defensa en menos de medio segundo.
+            Antes de evaluar la calidad de tus argumentos, tu interlocutor responde a una pregunta silenciosa en menos de un segundo: ¿esta conversación busca resolver un problema compartido o señalarme como culpable? Cuando el tono suena acusatorio, irónico o apresurado, el cerebro de la otra persona entra en modo defensivo → deja de procesar tus datos y dedica toda su memoria a buscar excusas o contraataques.
           </p>
-          <CodeBlock
-            code={`// Regla de oro antes de conversaciones importantes
-const climaConversacion = {
-  siHayAmenaza: "el otro escucha para defenderse, no para entender",
-  siHaySeguridad: "baja la guardia y acepta explorar soluciones reales",
-  comoCrearSeguridad: ["dejar claro el proposito comun", "evitar juicios de caracter", "tono calmado"]
-};
-console.log(climaConversacion.comoCrearSeguridad.length);`}
-            language="javascript"
-            title="seguridad_psicologica.js"
-            output="3"
+          <p>
+            Construir <strong>seguridad psicológica</strong> no significa suavizar verdades incómodas ni evitar hablar de errores, sino separar con claridad el problema de la identidad de quien tienes delante. Una apertura eficaz declara primero el objetivo común, describe hechos acotados en lugar de etiquetas de carácter y mantiene un ritmo vocal estable. Cuando la otra persona percibe respeto hacia su dignidad y claridad en el propósito, baja las defensas y colabora para encontrar una salida realista.
+          </p>
+          <DialogueCompareCard
+            title="Encuadre de apertura en una conversación delicada"
+            context="Un compañero ha entregado tarde dos informes seguidos y necesitáis reajustar la coordinación antes del cierre del viernes."
+            beforeLabel="Apertura amenazante (activa defensas)"
+            beforeText={`"Oye, tenemos que hablar. Es que tú nunca contestas a tiempo y siempre nos dejas colgados a última hora. Así es imposible trabajar con seriedad."`}
+            afterLabel="Encuadre de propósito común (crea seguridad)"
+            afterText={`"Quiero que ambos salgamos tranquilos esta semana y lleguemos al viernes sin prisas. En las dos últimas entregas el archivo llegó después del cierre; revisemos dónde se atascó el proceso para evitarlo."`}
+            whyItWorks="Declarar primero el objetivo compartido ('llegar al viernes sin prisas') elimina la sensación de emboscada. Sustituir 'nunca/siempre' por 'las dos últimas entregas' mantiene el foco en un hecho verificable y corregible."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Frase de encuadre mutuo para bajar tension al inicio
-const encuadrePositivo = "Quiero que ambos salgamos tranquilos de este tema y cumplamos el plazo sin sorpresas.";
-console.log(encuadrePositivo);`}
-            language="javascript"
-            title="encuadre_proposito_comun.js"
-          />
-          <MistakeCard
-            title="Abrir una conversación delicada con reproches globales ('Tú siempre...' / 'Nunca haces...')"
-            language="bash"
-            wrongCode={`# "Es que tu nunca contestas a tiempo y siempre nos dejas colgados"`}
-            errorText="Las palabras absolutas ('siempre', 'nunca') activan defensividad instantánea y desvían el debate a probar excepciones."
-            fixedCode={`# "En las ultimas dos entregas recibimos el archivo despues del cierre; veamos como ajustarlo"`}
-            explanation="Hablar de hechos acotados y recientes mantiene la conversación en terreno constructivo."
+          <MythVsEvidenceCard
+            title="Abrir una conversación difícil con reproches globales ('siempre' / 'nunca')"
+            myth={`"Si exagero un poco diciendo 'tú siempre te olvidas de todo', entenderá la gravedad del problema más rápido."`}
+            consequence="Los absolutos ('siempre', 'nunca', 'jamás') desvían el diálogo de inmediato: tu interlocutor buscará una sola excepción para desmontarte en lugar de hablar del fallo real."
+            evidence="Acotar la observación a fecha, frecuencia exacta y resultado concreto ('en los dos envíos de esta semana el anexo faltaba') mantiene la conversación en terreno verificable."
+            explanation="El cerebro procesa las etiquetas globales como un ataque personal, pero puede aceptar hechos acotados sin sentir amenazada su autoestima."
+            source="Amy Edmondson — The Fearless Organization (seguridad psicológica en equipos)"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Reescribe un reproche común que hayas pensado esta semana eliminando 'siempre' y 'nunca' y abriendo con un propósito compartido."
+              "Escribe un reproche que hayas pensado esta semana en casa o en el trabajo y elimínale cualquier absoluto ('siempre', 'nunca', 'todo').",
+              "Redacta una frase de apertura de 2 líneas que combine propósito compartido + hecho concreto reciente."
             ]}
-            solutionCode={`// Ejemplo: "Para no quedarnos sin margen el viernes, necesitamos acordar hoy a las 16:00 quien revisa el borrador."`}
-            language="javascript"
-            solutionExplanation="Cambia ataque personal por coordinación práctica."
+            solutionText={`Reproche original: "Nunca me avisas cuando cambias la prioridad y siempre me arruinas la tarde."\n\nApertura con seguridad psicológica: "Quiero que saquemos adelante las dos entregas sin quedarnos hasta tarde. Ayer el cambio de prioridad llegó a las 17:30 y me dejó sin margen; acordemos una hora límite para reordenar el día."`}
+            solutionExplanation="Cambiar un ataque personal por una propuesta de coordinación práctica reduce la fricción desde la primera frase."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-01" accentColor="indigo" objective="Establecer un marco de seguridad antes de tratar asuntos delicados." />
 
@@ -284,7 +283,10 @@ console.log(encuadrePositivo);`}
             <Users className="w-8 h-8 text-indigo-600 shrink-0" /> 2. Escucha activa real: los cinco niveles de atención en una charla
           </h2>
           <p>
-            <strong>Introducción:</strong> Casi todos creemos escuchar bien, pero normalmente operamos en Nivel 2 o 3: oímos palabras sueltas mientras pensamos qué historia propia contaremos a continuación. Escuchar de verdad transforma conversaciones tensas en acuerdos rápidos.
+            La mayoría de las personas sobreestima su capacidad de escucha porque confunde estar callado con comprender de verdad. En la práctica cotidiana operamos casi siempre en Nivel 2 o Nivel 3: asentimos con la cabeza mientras miramos notificaciones de reojo o redactamos mentalmente nuestra réplica antes de que el otro acabe su frase. Esa escucha superficial alarga las reuniones, multiplica los malentendidos y obliga a repetir la misma conversación tres veces.
+          </p>
+          <p>
+            Alcanzar el <strong>Nivel 5 (escucha empática)</strong> exige una decisión física y cognitiva muy concreta: retirar distracciones visuales, tolerar un segundo entero de silencio al final del turno ajeno y confirmar mediante <strong>parafraseo de verificación</strong> antes de opinar. Cuando alguien comprueba que has entendido tanto sus hechos como la preocupación que hay debajo, se muestra mucho más abierto a escuchar tu perspectiva a continuación.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
@@ -292,51 +294,58 @@ console.log(encuadrePositivo);`}
                 <tr>
                   <th className="p-3.5">Nivel</th>
                   <th className="p-3.5">Nombre</th>
-                  <th className="p-3.5">Qué Ocurre en la Práctica</th>
+                  <th className="p-3.5">Qué ocurre en la práctica</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">1–2</td><td className="p-3.5">Ignorar o Fingir</td><td className="p-3.5">Asientes mirando el móvil o pensando en tu lista mental</td></tr>
-                <tr><td className="p-3.5 font-bold">3</td><td className="p-3.5">Escucha Selectiva</td><td className="p-3.5">Solo cazas datos para preparar tu contraargumento</td></tr>
-                <tr><td className="p-3.5 font-bold">4</td><td className="p-3.5">Escucha Atenta</td><td className="p-3.5">Comprendes el contenido literal de las palabras</td></tr>
-                <tr><td className="p-3.5 font-bold">5</td><td className="p-3.5">Escucha Empática</td><td className="p-3.5">Captas hechos + preocupación subyacente y verificas con paráfrasis</td></tr>
+                <tr><td className="p-3.5 font-bold">1–2</td><td className="p-3.5">Ignorar o fingir</td><td className="p-3.5">Asientes mirando el móvil o repasando tu lista mental de tareas pendientes</td></tr>
+                <tr><td className="p-3.5 font-bold">3</td><td className="p-3.5">Escucha selectiva</td><td className="p-3.5">Cazas únicamente palabras sueltas para preparar tu contraargumento</td></tr>
+                <tr><td className="p-3.5 font-bold">4</td><td className="p-3.5">Escucha atenta</td><td className="p-3.5">Comprendes el contenido literal de las palabras, aunque sin leer el contexto emocional</td></tr>
+                <tr><td className="p-3.5 font-bold">5</td><td className="p-3.5">Escucha empática</td><td className="p-3.5">Captas hechos + preocupación subyacente y verificas con paráfrasis antes de responder</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Regla de tres pasos para llegar a Nivel 5 en reuniones
-const checklistEscuchaNivel5 = [
-  "1. Retirar distracciones visuales (pantalla girada o telefono guardado)",
-  "2. Dejar terminar y esperar 1 segundo completo antes de hablar",
-  "3. Parafrasear: 'Entonces tu prioridad principal aqui es X, ¿correcto?'"
-];
-console.log(checklistEscuchaNivel5[2]);`}
-            language="javascript"
-            title="escucha_nivel_5.js"
+          <ProtocolCard
+            title="Protocolo de Escucha Nivel 5 en reuniones y charlas clave"
+            subtitle="Tres hábitos breves que eliminan la interrupción ansiosa y confirman alineación real"
+            duration="Durante cada turno"
+            intensity="Atención plena"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "Despejar el campo visual antes de empezar",
+                detail: "Gira la pantalla del portátil o deja el teléfono boca abajo fuera de alcance para que tu atención no se fragmente con avisos.",
+                cue: "Si te surge una idea mientras el otro habla, anota 2 palabras en papel en vez de interrumpir."
+              },
+              {
+                label: "Aplicar la pausa de 1 segundo al cierre del otro",
+                detail: "Espera un segundo completo después de que la otra persona termine su frase antes de responder.",
+                cue: "Muchos datos esenciales salen justo cuando el interlocutor nota que no le cortas."
+              },
+              {
+                label: "Confirmar con parafraseo de verificación",
+                detail: "Resume en una sola oración lo esencial que entendiste y pregunta si captaste bien su prioridad.",
+                cue: "Usa: 'Si te sigo bien, tu prioridad principal aquí es X y te preocupa Y, ¿correcto?'"
+              }
+            ]}
+            note="Aplicar la regla del 70/30 en entrevistas o conflictos (escuchar ~70 % del tiempo y hablar ~30 %) te da información que nunca obtendrías hablando primero."
           />
-          <CodeBlock
-            code={`// Antidoto contra la interrupcion ansiosa
-const trucoLibreta = "Si se te ocurre una respuesta brillante mientras el otro habla, anota 2 palabras en papel y sigue escuchando";
-console.log("Truco aplicado:", trucoLibreta.slice(0, 20));`}
-            language="javascript"
-            title="antidoto_interrumpir.js"
-          />
-          <MistakeCard
-            title="Robar el protagonismo contando una anécdota más grande ('A mí me pasó lo mismo pero peor')"
-            language="bash"
-            wrongCode={`# Amigo: "Tuve un dia horrible en el hospital" -> Tu: "Uy, espera que te cuente lo mio de hace un mes..."`}
-            errorText="Aunque busques empatizar mostrando que viviste algo parecido, desvía el foco hacia ti cuando la persona aún estaba desahogándose."
-            fixedCode={`# "Que duro debio ser, ¿como te encuentras ahora?" (dejar al otro cerrar antes de opinar)`}
-            explanation="Acompañar primero en el tema del otro valida mucho más que igualar anécdotas."
+          <MythVsEvidenceCard
+            title="Robar el protagonismo con una anécdota más grande ('A mí me pasó lo mismo pero peor')"
+            myth={`Amigo: "Tuve un día horrible en urgencias con mi padre."\nRespuesta habitual: "Uy, espera que te cuente lo que pasé yo el mes pasado..."`}
+            consequence="Aunque busques empatizar mostrando que viviste algo parecido, desvías el foco hacia ti justo cuando la otra persona todavía estaba desahogándose."
+            evidence={`Acompaña primero en su terreno: "Qué duro debió ser, ¿cómo está tu padre ahora y cómo te encuentras tú?"`}
+            explanation="Dejar que la otra persona cierre su relato antes de aportar tu experiencia valida mucho más que igualar o superar su historia."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "En tu próxima reunión o conversación importante, usa un parafraseo de verificación literal antes de proponer tu solución."
+              "En tu próxima reunión o conversación importante, ten papel a mano para anotar palabras clave en lugar de interrumpir.",
+              "Antes de proponer tu solución, utiliza un parafraseo de verificación literal y espera la confirmación del otro."
             ]}
-            solutionCode={`// "Antes de avanzar, quiero confirmar si entendi bien: te preocupa el coste de mantenimiento, ¿verdad?"`}
-            language="javascript"
-            solutionExplanation="Confirmar entendimiento ahorra malentendidos costosos días después."
+            solutionText={`Ejemplo en entorno laboral:\n"Antes de proponer un ajuste, quiero confirmar si entendí bien: te preocupa que cambiar de proveedor duplique el tiempo de soporte durante el primer mes, ¿verdad?"`}
+            solutionExplanation="Confirmar el entendimiento en 10 segundos ahorra días enteros de trabajo en la dirección equivocada."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-02" accentColor="indigo" objective="Practicar escucha atenta y confirmación por paráfrasis antes de rebatir." />
 
@@ -345,45 +354,38 @@ console.log("Truco aplicado:", trucoLibreta.slice(0, 20));`}
             <Target className="w-8 h-8 text-indigo-600 shrink-0" /> 3. Claridad del mensaje: empezar por la conclusión (pirámide invertida)
           </h2>
           <p>
-            <strong>Introducción:</strong> El error clásico al explicar un problema laboral es narrar cronológicamente todo desde el lunes pasado hasta llegar al punto final cinco minutos después. Para entonces, tu interlocutor ya desconectó. La <strong>pirámide invertida</strong> (método BLUF / Minto) da primero la decisión o petición y después los motivos clave.
+            El error más común al informar un problema laboral es contar la historia en orden cronológico: cómo empezó el lunes, con quién hablaste el martes y qué archivo abriste el miércoles, dejando la petición final para el minuto cinco. Mientras narras esos antecedentes, quien te escucha no sabe para qué debe prestar atención y su memoria de trabajo se satura mucho antes de llegar a la conclusión.
           </p>
-          <CodeBlock
-            code={`// Estructura BLUF (Bottom Line Up Front) en 3 bloques
-const mensajeClaro = {
-  1_conclusionOPeticion: "Necesitamos ampliar 48h la entrega del modulo de pagos.",
-  2_razonPrincipal: "La API del proveedor devolvio errores de firma en pruebas de hoy.",
-  3_siguientePaso: "Con tu OK confirmo al cliente nueva fecha: jueves 14:00."
-};
-console.log(mensajeClaro["1_conclusionOPeticion"]);`}
-            language="javascript"
-            title="piramide_invertida_bluf.js"
+          <p>
+            La <strong>pirámide invertida</strong> —también conocida como método <strong>BLUF</strong> (<em>Bottom Line Up Front</em>) o Principio de la Pirámide de Barbara Minto— invierte el orden: colocas primero la decisión, recomendación o petición exacta, y después la respaldas con <strong>≤ 3 argumentos clave</strong> y el siguiente paso concreto. Cuando tu interlocutor conoce primero el destino, procesa el contexto con el doble de atención y decide en una fracción del tiempo.
+          </p>
+          <DialogueCompareCard
+            title="Explicar un retraso técnico a dirección o a un cliente"
+            context="Una incidencia con la pasarela de pagos impide entregar hoy y necesitas mover la fecha 48 horas."
+            beforeLabel="Relato cronológico (entierra la petición)"
+            beforeText={`"Bueno, el lunes empezamos integrando las pruebas del módulo, pero el martes el proveedor cambió la documentación y estuvimos revisando logs toda la tarde. Hoy por la mañana seguimos viendo errores en la firma digital, así que no sé cómo lo ves, pero igual tendríamos que mirar la fecha..."`}
+            afterLabel="Pirámide invertida / BLUF (conclusión primero)"
+            afterText={`"Necesitamos ampliar 48 horas la entrega del módulo de pagos (nueva fecha propuesta: jueves a las 14:00).\n\nMotivo principal: la pasarela devolvió hoy errores de firma tras su actualización y estamos validando el parche con su soporte.\n\nSiguiente paso: con tu visto bueno, confirmo hoy mismo al cliente el nuevo horario sin afectar el resto del calendario."`}
+            whyItWorks="La primera oración aclara qué necesitas y para cuándo. Las dos frases siguientes dan causa y plan de acción sin hacer adivinar al receptor si estás informando, pidiendo permiso o escalando una crisis."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Regla de sintesis de 3 puntos maximo
-function comprobarClaridad(numArgumentos) {
-  return numArgumentos <= 3 ? "Memoria limpia: se recuerda facil" : "Recortar a los 3 argumentos mas fuertes";
-}
-console.log(comprobarClaridad(3));`}
-            language="javascript"
-            title="regla_tres_argumentos.js"
-            output="Memoria limpia: se recuerda facil"
-          />
-          <MistakeCard
-            title="Ocultar tu petición en el último párrafo esperando que el otro la adivine"
-            language="bash"
-            wrongCode={`# Cuatro parrafos de antecedentes historicos sin decir hasta el final si pides aprobacion, informacion o solo avisas`}
-            errorText="Satura la memoria de trabajo de quien escucha o lee."
-            fixedCode={`# Primera frase: "¿Puedes aprobar este presupuesto de 400 € hoy antes de las 17:00?" + 3 viñetas de respaldo`}
-            explanation="Cuando dices qué necesitas al principio, la gente entiende el contexto con mucho mayor interés."
+          <MythVsEvidenceCard
+            title="Ocultar tu petición en el último párrafo esperando que el otro la deduzca"
+            myth="Cuatro párrafos de antecedentes históricos para 'preparar el terreno' antes de mencionar si necesitas aprobación, presupuesto o solo estás avisando."
+            consequence="Quien lee desde el móvil abandona en el segundo párrafo o responde a un detalle secundario pasando por alto tu solicitud principal."
+            evidence={`Primera frase directa: "¿Puedes aprobar este presupuesto de 400 € hoy antes de las 17:00?" seguida de un máximo de 3 viñetas con comparativa y riesgo.`}
+            explanation="Limitar el respaldo a 3 argumentos fuertes respeta la capacidad de memoria a corto plazo y transmite dominio del asunto."
+            source="Barbara Minto — The Pyramid Principle"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Toma un informe o correo largo de tu semana pasada y reescribe las dos primeras líneas usando pirámide invertida (petición + por qué)."
+              "Elige un correo largo o informe que hayas enviado la semana pasada.",
+              "Reescribe sus dos primeras líneas en formato pirámide invertida: petición o conclusión principal + causa clave + siguiente paso."
             ]}
-            solutionCode={`// "Resumen: recomendamos migrar plan X (ahorro 22 % anual) tras comparar las 3 alternativas adjuntas."`}
-            language="javascript"
-            solutionExplanation="Respetar el tiempo ajeno multiplica tu influencia profesional."
+            solutionText={`Versión reescrita:\n"Recomendamos migrar al plan anual del proveedor X esta semana para ahorrar un 22 % (1.440 €/año) manteniendo el mismo nivel de soporte.\nAdjunto la comparativa de las 3 alternativas; si no hay objeciones antes del miércoles a las 13:00, tramito el cambio."`}
+            solutionExplanation="Respetar el tiempo de quien lee eleva tu credibilidad profesional más rápido que cualquier presentación recargada."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-03" accentColor="indigo" objective="Estructurar mensajes de arriba abajo colocando la conclusión al principio." />
 
@@ -392,41 +394,57 @@ console.log(comprobarClaridad(3));`}
             <Activity className="w-8 h-8 text-indigo-600 shrink-0" /> 4. Lenguaje no verbal, postura abierta, tono de voz y pausas estratégicas
           </h2>
           <p>
-            <strong>Introducción:</strong> No necesitas estudiar microexpresiones teatrales para comunicar bien. Tres ajustes sencillos proyectan serenidad real: postura erguida no rígida, manos visibles en gestos naturales y velocidad de habla moderada con pausas limpias al cerrar ideas.
+            No hace falta memorizar manuales teatrales de microexpresiones para comunicar con presencia. Tu credibilidad al hablar depende sobre todo de la coherencia entre lo que dices y tres variables sencillas de calibrar: postura erguida sin rigidez, manos visibles que acompañan ideas con naturalidad y un ritmo vocal controlado. Cuando el nerviosismo acelera tus palabras, el oyente percibe inseguridad aunque tus datos sean impecables.
           </p>
-          <CodeBlock
-            code={`const ajustesVocalesReales = {
-  velocidad: "bajar un 10% el ritmo al explicar cifras o decisiones clave",
-  entonacionFinal: "cerrar afirmaciones bajando ligeramente el tono (evita sonar como duda continua)",
-  pausas: "1 segundo de silencio tras punto clave sustituye el 'ehhh'"
-};
-console.log(ajustesVocalesReales.pausas);`}
-            language="javascript"
-            title="control_voz_y_pausas.js"
+          <p>
+            El ajuste con mayor retorno inmediato es dominar la <strong>pausa estratégica</strong> y el cierre de frase. Muchas personas elevan la entonación al final de cada afirmación como si estuvieran haciendo una pregunta, lo que resta firmeza a sus propuestas; además, rellenan cada hueco con muletillas ("eh", "este", "o sea"). Bajar un 10 % la velocidad al presentar cifras, cerrar las afirmaciones con entonación descendente y sostener un segundo real de silencio convierte un discurso apresurado en una intervención serena y fácil de seguir.
+          </p>
+          <ProtocolCard
+            title="Calibración de voz, pausas y presencia física"
+            subtitle="Cuatro ajustes discretos aplicables en videollamadas, reuniones y conversaciones uno a uno"
+            duration="2 min de preparación"
+            intensity="Práctica en voz alta"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "Reducir un 10 % la velocidad en datos clave",
+                detail: "Habla a ritmo conversacional normal en el contexto y frena ligeramente justo antes de enunciar cifras, fechas o decisiones.",
+                cue: "Una ligera bajada de velocidad indica al oyente que preste atención especial."
+              },
+              {
+                label: "Cerrar las afirmaciones hacia abajo",
+                detail: "Evita terminar frases afirmativas con curva ascendente (como pregunta); apoya el punto final con tono firme y tranquilo.",
+                cue: "Prueba decir 'El presupuesto cierra el jueves.' bajando ligeramente el tono en 'jueves'."
+              },
+              {
+                label: "Sustituir muletillas por 1 segundo de silencio",
+                detail: "Cuando busques la siguiente palabra, cierra la boca un segundo y toma aire por la nariz en lugar de alargar un 'ehhh'.",
+                cue: "Para ti parece largo; para quien escucha suena reflexivo y seguro."
+              },
+              {
+                label: "Contacto visual natural (60–70 % del tiempo)",
+                detail: "Mira de forma relajada a tu interlocutor —o directamente a la lente de la cámara al resumir tu punto central— sin fijar la vista de forma tensa.",
+                cue: "Acompaña con postura abierta, hombros sueltos y manos visibles sobre la mesa."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Contacto visual comodo en videollamadas y presencial
-const reglaMirada = "Mirar ~60-70% del tiempo al interlocutor (en camara al exponer punto clave), sin fijar mirada intimidante";
-console.log(reglaMirada);`}
-            language="javascript"
-            title="regla_contacto_visual.js"
-          />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Leer gestos aislados ('cruzó los brazos = está mintiendo o enfadado')"
-            language="bash"
-            wrongCode={`# Ver brazos cruzados en sala fria -> asumir rechazo oculto`}
-            errorText="El mito popular de detectar mentiras por un solo gesto carece de rigor; mucha gente cruza los brazos por comodidad o frío."
-            fixedCode={`# Observar coherencia global entre tono, contexto y palabras, y preguntar si hay dudas`}
-            explanation="Ante duda en lo no verbal, siempre verifica verbalmente con amabilidad."
+            myth="Interpretar un único gesto corporal como prueba definitiva de rechazo, deshonestidad o enfado oculto durante una reunión."
+            consequence="Reaccionas a la defensiva ante señales falsas —como alguien que simplemente tiene frío o está cómodo en esa postura— y estropeas el clima."
+            evidence="Observa la coherencia global entre contexto, palabras y tono; si percibes incomodidad, verifica verbalmente con naturalidad ('¿ves algún punto flojo en este planteamiento?')."
+            explanation="La investigación en comunicación no verbal confirma que ningún gesto aislado detecta mentiras de forma fiable; el contexto y la verificación directa siempre prevalecen."
+            source="Albert Mehrabian (contexto real del estudio) y psicología experimental del comportamiento no verbal"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Graba 45 segundos explicando un proyecto tuyo reemplazando cualquier muletilla por un segundo real de silencio entre frases."
+              "Graba una nota de voz de 45 segundos explicando tu trabajo o un proyecto actual.",
+              "Escúchala marcando cuántas muletillas dijiste y repite la grabación reemplazando cada relleno por 1 segundo completo de silencio."
             ]}
-            solutionCode={`// Al escucharte comprobaras que una pausa de 1 segundo suena segura y clara, nunca incomoda.`}
-            language="javascript"
-            solutionExplanation="El silencio breve da peso a tus palabras y aire a quien escucha."
+            solutionText={`Comprobación al escuchar la segunda toma:\nNotarás que el silencio de 1 segundo entre frases no resulta incómodo en absoluto; al contrario, hace que tu voz suene más grave, clara y fácil de entender.`}
+            solutionExplanation="La pausa breve da aire al oyente para digerir cada idea y elimina la sensación de prisa."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-04" accentColor="indigo" objective="Proyectar calma y claridad usando pausas limpias y entonación firme." />
 
@@ -435,47 +453,37 @@ console.log(reglaMirada);`}
             <HelpCircle className="w-8 h-8 text-indigo-600 shrink-0" /> 5. Preguntas abiertas frente a preguntas defensivas que cierran el diálogo
           </h2>
           <p>
-            <strong>Introducción:</strong> La calidad de las respuestas que recibes depende casi enteramente de cómo formulas la pregunta. Las preguntas con "¿Por qué no...?" suelen sonar a interrogatorio fiscal y generan excusas; las preguntas con "¿Qué?" y "¿Cómo?" invitan a pensar soluciones.
+            La calidad de la información que obtienes en una conversación depende casi por completo de cómo formulas tus preguntas. Cuando arrancas con un "¿Por qué no hiciste...?" o "¿Por qué tardaste tanto?", aunque tu intención sea entender qué pasó, el tono suena a interrogatorio fiscal → la otra persona se concentra en justificar su pasado en lugar de resolver el futuro.
           </p>
-          <CodeBlock
-            code={`// Transformacion practica de preguntas defensivas a constructivas
-const reencuadrePreguntas = {
-  cerradaODefensiva: "¿Por que entregaste tan tarde otra vez?",
-  abiertaConstructiva: "¿Que parte del proceso nos bloqueo esta semana y como la desatascamos antes del proximo martes?"
-};
-console.log(reencuadrePreguntas.abiertaConstructiva);`}
-            language="javascript"
-            title="reencuadre_preguntas_abiertas.js"
+          <p>
+            Cambiar el pronombre inicial hacia <strong>"¿Qué?"</strong> y <strong>"¿Cómo?"</strong> redirige la atención hacia el problema operativo y abre colaboración real. Preguntas como "¿Qué parte del proceso nos bloqueó esta semana?" o "¿Cuál sería el escenario mínimo aceptable para el martes?" revelan restricciones ocultas que jamás habrían salido en un interrogatorio cerrado de sí o no.
+          </p>
+          <DialogueCompareCard
+            title="Reencuadrar un interrogatorio defensivo en una exploración útil"
+            context="Un entregable clave se retrasó y necesitas averiguar la causa raíz para que no vuelva a suceder."
+            beforeLabel="Pregunta defensiva / trampa"
+            beforeText={`"¿Por qué entregaste esto tan tarde otra vez? ¿No crees que habría sido mucho mejor avisar ayer y usar mi plantilla?"`}
+            afterLabel="Pregunta abierta exploratoria"
+            afterText={`"¿Qué parte del proceso nos bloqueó esta semana y qué información nos faltaría para dejar la siguiente entrega resuelta antes del martes?"`}
+            whyItWorks="La primera versión juzga y empuja una respuesta obligada ('sí, tienes razón'). La segunda invita a diagnosticar el cuello de botella real y corresponsabiliza la solución."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Cuatro inicios de pregunta que abren colaboracion
-const iniciosUtiles = [
-  "¿Que te parece mas riesgoso de...",
-  "¿Como ves avanzar si hacemos...",
-  "¿Que informacion te falta para...",
-  "¿Cual seria el escenario minimo aceptable?"
-];
-console.log(iniciosUtiles.length);`}
-            language="javascript"
-            title="cuatro_preguntas_clave.js"
-            output="4"
-          />
-          <MistakeCard
-            title="Lanzar preguntas múltiples encadenadas o 'preguntas trampa' disfrazadas de consejo"
-            language="bash"
-            wrongCode={`# "¿No crees que seria mucho mejor usar mi plantilla y de paso acabar hoy?"`}
-            errorText="No pregunta realmente; impone una respuesta obligada y genera recelo."
-            fixedCode={`# "¿Prefieres adaptar esta plantilla o partir de la tuya para llegar al jueves?"`}
-            explanation="Preguntar con honestidad abre alternativas mejores que quizás no habías visto."
+          <MythVsEvidenceCard
+            title="Lanzar preguntas encadenadas o 'preguntas trampa' disfrazadas de consejo"
+            myth={`"¿No te parece que sería más lógico usar mi esquema, recortar la introducción y enviarlo hoy mismo?"`}
+            consequence="Tu interlocutor nota que no estás preguntando con curiosidad genuina, sino imponiendo tu opinión bajo un signo de interrogación, lo que genera recelo."
+            evidence={`Formula una pregunta honesta con opciones reales: "¿Prefieres adaptar esta plantilla o partir de la tuya para llegar al jueves?"`}
+            explanation="Cuando preguntas una sola cosa a la vez y escuchas la respuesta sin empujar, descubres riesgos y alternativas mejores que no habías contemplado."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Prepara 3 preguntas abiertas con '¿Qué?' o '¿Cómo?' para tu próxima conversación con un cliente, familiar o compañero."
+              "Prepara 3 preguntas abiertas iniciadas con '¿Qué?' o '¿Cómo?' para tu próxima reunión con un cliente, compañero o familiar.",
+              "Asegúrate de formular una sola pregunta por turno y sostener el silencio mientras la otra persona piensa."
             ]}
-            solutionCode={`// Ejemplo: "¿Que es lo mas importante para ti que quede cerrado antes de fin de mes?"`}
-            language="javascript"
-            solutionExplanation="Descubres prioridades reales en lugar de adivinarlas."
+            solutionText={`Banco de 4 inicios útiles para llevar a cualquier charla:\n1. "¿Qué te parece más riesgoso de esta propuesta?"\n2. "¿Cómo ves avanzar si dividimos la entrega en dos fases?"\n3. "¿Qué información te falta ahora mismo para poder decidir?"\n4. "¿Cuál sería el resultado mínimo aceptable antes de fin de mes?"`}
+            solutionExplanation="Descubrir prioridades y objeciones reales desde el minuto uno evita trabajar sobre suposiciones."
           />
 
           <QuickCheckQuiz
@@ -497,43 +505,38 @@ console.log(iniciosUtiles.length);`}
             <Compass className="w-8 h-8 text-indigo-600 shrink-0" /> 6. Comunicación No Violenta (CNV): Observación, Sentimiento, Necesidad, Petición
           </h2>
           <p>
-            <strong>Introducción:</strong> La CNV de Marshall Rosenberg no consiste en hablar cursi ni evitar conflictos, sino en expresar molestias reales sin mezclar hechos objetivos con etiquetas morales hacia la otra persona.
+            La <strong>Comunicación No Violenta (CNV)</strong> desarrollada por Marshall Rosenberg suele malinterpretarse como un estilo blando o artificial para evitar conflictos. En realidad es todo lo contrario: un método riguroso para expresar molestias legítimas con claridad total, separando los hechos objetivos de las interpretaciones morales sobre la otra persona.
           </p>
-          <CodeBlock
-            code={`// Formula OFNR en lenguaje cotidiano normal
-const ejemploCnv = {
-  observacion: "Cuando quedamos a las 10:00 y la llamada empieza a las 10:20 sin aviso,",
-  sentimiento: "me siento agobiado porque se me solapa con la cita siguiente;",
-  necesidad: "necesito previsibilidad para organizar la mañana.",
-  peticion: "¿Podrias avisarme por mensaje 15 min antes si ves que te vas a retrasar?"
-};
-console.log(Object.values(ejemploCnv).join(" "));`}
-            language="javascript"
-            title="cnv_ofnr_natural.js"
+          <p>
+            Su estructura <strong>OFNR</strong> consta de cuatro piezas en lenguaje completamente cotidiano: <strong>Observación</strong> (lo que captaría una cámara sin adjetivos), <strong>Sentimiento</strong> (tu estado interno real, no un diagnóstico del otro), <strong>Necesidad</strong> (qué valor o condición práctica está en juego) y <strong>Petición</strong> (una acción concreta, realizable ahora y expresada en afirmativo —qué sí hacer, no solo qué dejar de hacer). Una petición auténtica admite negociación; cuando no toleras un "no", deja de ser petición y se convierte en exigencia.
+          </p>
+          <DialogueCompareCard
+            title="Transformar un reproche en una petición CNV natural"
+            context="Las reuniones con un socio suelen empezar 20 minutos tarde sin previo aviso y eso te descoloca la mañana."
+            beforeLabel="Acusación con juicio disfrazado"
+            beforeText={`"Siento que no te importa mi tiempo y eres súper desconsiderado. Siempre haces lo mismo y me pones de los nervios."`}
+            afterLabel="CNV natural (OFNR en tono cotidiano)"
+            afterText={`"Cuando quedamos a las 10:00 y la llamada arranca a las 10:20 sin aviso, me agobio porque se me solapa con la cita siguiente y necesito previsibilidad para organizar la mañana. ¿Podrías avisarme por mensaje 15 minutos antes si ves que te retrasas?"`}
+            whyItWorks="Describe el horario exacto sin insultar al otro, explica el impacto real en tu agenda y cierra con una petición afirmativa fácil de cumplir o renegociar."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Regla para que una peticion sea real y no exigencia
-const peticionVsExigencia = "Peticion concreta, realizable ahora y en afirmativo (decir QUE si hacer, no solo QUE dejar de hacer)";
-console.log(peticionVsExigencia);`}
-            language="javascript"
-            title="peticion_concreta.js"
-          />
-          <MistakeCard
-            title="Disfrazar un juicio como sentimiento ('Siento que eres un egoísta')"
-            language="bash"
-            wrongCode={`# "Me haces sentir que no te importo nada y eres descuidado"`}
-            errorText="Usar 'siento que...' seguido de un insulto o diagnóstico es acusación encubierta, no sentimiento."
-            fixedCode={`# "Cuando no recibi respuesta en 3 dias me senti preocupado porque necesito coordinar el envio"`}
-            explanation="Sentimientos reales (preocupado, frustrado, tranquilo) describen tu estado sin etiquetar el carácter del otro."
+          <MythVsEvidenceCard
+            title="Disfrazar un juicio como sentimiento ('Siento que eres egoísta')"
+            myth={`"Me haces sentir que no te importo nada y siento que pasas de todo."`}
+            consequence="Cuando después de 'siento que...' viene un diagnóstico o acusación, la otra persona oye un ataque encubierto y responde defendiéndose."
+            evidence={`Nombra una emoción auténtica vinculada a un hecho verificable: "Cuando pasan tres días sin respuesta me preocupo porque necesito coordinar el envío con el proveedor."`}
+            explanation="Sentimientos reales (preocupado, frustrado, saturado, tranquilo) describen tu estado sin atribuir malas intenciones al interlocutor."
+            source="Marshall Rosenberg — Comunicación No Violenta: un lenguaje de vida"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Redacta una situación doméstica o laboral incómoda siguiendo los 4 pasos de OFNR en un tono completamente natural."
+              "Elige una fricción doméstica o laboral que lleves semanas arrastrando.",
+              "Redáctala en 3 frases naturales siguiendo OFNR: Hecho observable + cómo te afecta + petición concreta en afirmativo."
             ]}
-            solutionCode={`// Practicar version breve: Hecho concreto + como te afecta + que peticion concreta propones.`}
-            language="javascript"
-            solutionExplanation="Una petición específica tiene el triple de probabilidades de cumplirse."
+            solutionText={`Ejemplo aplicado en casa:\n"Cuando se quedan mensajes de la comunidad sin responder hasta el domingo por la noche (Observación), me siento saturado porque necesito cerrar trámites antes del lunes (Sentimiento + Necesidad). ¿Podemos revisarlos juntos el viernes a las 19:00 durante 15 minutos? (Petición)"`}
+            solutionExplanation="Una petición específica con hora y acción tiene el triple de probabilidades de convertirse en acuerdo real."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-06" accentColor="indigo" objective="Expresar desacuerdos con hechos observables y peticiones accionables (CNV)." />
 
@@ -542,58 +545,53 @@ console.log(peticionVsExigencia);`}
             <Layers className="w-8 h-8 text-indigo-600 shrink-0" /> 7. Feedback efectivo con el modelo SBI (Situación, Comportamiento, Impacto)
           </h2>
           <p>
-            <strong>Introducción:</strong> Dar feedback vago ("hazlo mejor", "tienes mala actitud") ofende sin enseñar nada útil. El modelo <strong>SBI</strong> del Center for Creative Leadership describe cuándo pasó, qué conducta concreta se vio y qué impacto tuvo.
+            Dar retroalimentación vaga ("tienes que esforzarte más", "no estuviste profesional") hiere el orgullo sin ofrecer ninguna pista práctica sobre qué cambiar mañana. El <strong>modelo SBI</strong> del Center for Creative Leadership resuelve este problema anclando la conversación en tres hechos claros: la <strong>Situación</strong> exacta (cuándo y dónde ocurrió), el <strong>Comportamiento</strong> observable (qué dijo o hizo la persona, sin adivinar intenciones) y el <strong>Impacto</strong> real que produjo en el equipo, el proyecto o el cliente.
+          </p>
+          <p>
+            El SBI funciona igual de bien para corregir que para reconocer. Como regla de higiene relacional, entrega el <strong>reconocimiento en público</strong> (específico, no un genérico "buen trabajo") y la <strong>corrección en privado</strong> dentro de las <strong>≤ 48 horas</strong> siguientes al episodio, mientras los hechos siguen frescos y aún es sencillo ajustar el rumbo sin acumular resentimiento hasta una evaluación anual.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
                   <th className="p-3.5">Elemento SBI</th>
-                  <th className="p-3.5">Ejemplo Poco Útil</th>
-                  <th className="p-3.5">Ejemplo SBI Bien Aplicado</th>
+                  <th className="p-3.5">Ejemplo poco útil</th>
+                  <th className="p-3.5">Ejemplo SBI bien aplicado</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Situación</td><td className="p-3.5">"Últimamente en el trabajo..."</td><td className="p-3.5">"En la demo de hoy a las 11:00 con el cliente..."</td></tr>
-                <tr><td className="p-3.5 font-bold">Comportamiento</td><td className="p-3.5">"...fuiste poco profesional"</td><td className="p-3.5">"...interrumpiste dos veces mientras explicaba costes"</td></tr>
-                <tr><td className="p-3.5 font-bold">Impacto</td><td className="p-3.5">"...y todo salió mal"</td><td className="p-3.5">"...y perdimos el hilo de la cifra final; acordemos señal para turnarnos"</td></tr>
+                <tr><td className="p-3.5 font-bold">Situación</td><td className="p-3.5">&quot;Últimamente en el trabajo...&quot;</td><td className="p-3.5">&quot;En la demo de hoy a las 11:00 con el cliente...&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Comportamiento</td><td className="p-3.5">&quot;...fuiste poco profesional&quot;</td><td className="p-3.5">&quot;...interrumpiste dos veces mientras explicaba costes&quot;</td></tr>
+                <tr><td className="p-3.5 font-bold">Impacto</td><td className="p-3.5">&quot;...y todo salió mal&quot;</td><td className="p-3.5">&quot;...y el cliente perdió el hilo de la cifra final; acordemos señal para turnarnos&quot;</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`function construirFeedbackSBI(situacion, comportamiento, impacto) {
-  return \`En \${situacion}, note que \${comportamiento}. El impacto fue que \${impacto}.\`;
-}
-console.log(construirFeedbackSBI("la reunion de producto", "resumiste las 3 opciones en una tabla clara", "decidimos en 10 minutos sin dudas"));`}
-            language="javascript"
-            title="constructor_feedback_sbi.js"
+          <DialogueCompareCard
+            title="Dar feedback correctivo sin destruir la confianza"
+            context="Un miembro de tu equipo interrumpió dos veces durante una presentación importante con un cliente."
+            beforeLabel="Técnica del 'sándwich falso' + ataque vago"
+            beforeText={`"Oye, eres un crack y todo lo haces genial, pero hoy en la reunión estuviste fatal y muy poco profesional cortándome todo el rato. En fin, ¡sigue así campeón!"`}
+            afterLabel="Feedback SBI directo, privado y orientado a acuerdo"
+            afterText={`"En la demo de hoy a las 11:00 (Situación), entraste dos veces mientras presentaba el desglose de costes (Comportamiento). El impacto fue que el cliente se confundió con el precio final y tuvimos que repetir la explicación (Impacto). ¿Cómo acordamos una señal rápida para la próxima llamada y turnarnos con fluidez?"`}
+            whyItWorks="Elimina elogios falsos que generan cinismo, apunta a una conducta concreta modificable y cierra invitando a la otra persona a codiseñar el ajuste."
+            accentColor="indigo"
           />
-          <CodeBlock
-            code={`// Momento correcto para corregir vs felicitar
-const privacidadFeedback = {
-  reconocimiento: "en publico (especifico, usando SBI positivo)",
-  correccion: "en privado y en menos de 48h desde el hecho"
-};
-console.log(privacidadFeedback.correccion);`}
-            language="javascript"
-            title="regla_privacidad_feedback.js"
-          />
-          <MistakeCard
-            title="Usar la técnica del 'sándwich falso' (elogio vacío + crítica + elogio falso)"
-            language="bash"
-            wrongCode={`# "Eres genial, todo maravilloso, aunque esto es un desastre, sigue asi campeon"`}
-            errorText="La gente detecta al instante el truco y desconfía tanto del elogio como de la crítica."
-            fixedCode={`# Dar reconocimiento sincero aparte cuando toca, y feedback correctivo directo pero respetuoso con SBI`}
-            explanation="La claridad directa y amable respeta la inteligencia del destinatario."
+          <MythVsEvidenceCard
+            title="Usar el 'sándwich de feedback' (elogio vacío + crítica + elogio forzado)"
+            myth="Envolver cada corrección entre dos cumplidos automáticos para suavizar el golpe."
+            consequence="El receptor detecta el truco a la segunda vez, desconfía incluso de tus elogios sinceros y espera el 'pero' con tensión cada vez que le felicitas."
+            evidence="Separa los momentos: da reconocimiento genuino y específico con SBI positivo cuando corresponda, y entrega feedback correctivo en privado, directo y respetuoso."
+            explanation="La franqueza amable sin rodeos artificiales demuestra respeto por la madurez de tu interlocutor."
+            source="Center for Creative Leadership — Situation-Behavior-Impact (SBI) Feedback Model"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Envía hoy un feedback positivo con formato SBI a un compañero detallando exactamente qué acción suya ayudó al proyecto."
+              "Envía hoy mismo un feedback positivo en formato SBI a un compañero o colaborador detallando exactamente qué conducta suya ayudó al resultado."
             ]}
-            solutionCode={`// "En el cierre del martes, documentaste los bordes de error en el ticket y me ahorraste 2 horas de pruebas."`}
-            language="javascript"
-            solutionExplanation="El reconocimiento específico multiplica exactamente las conductas que quieres volver a ver."
+            solutionText={`Ejemplo de SBI positivo:\n"En el cierre del martes (Situación), dejaste documentados los tres casos borde en la tarjeta antes de salir (Comportamiento). Eso me ahorró dos horas de pruebas hoy por la mañana y pudimos publicar a tiempo (Impacto). Muchas gracias."`}
+            solutionExplanation="El reconocimiento específico indica con precisión qué comportamientos conviene repetir."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-07" accentColor="indigo" objective="Dar feedback constructivo o positivo usando hechos concretos e impacto (SBI)." />
 
@@ -602,42 +600,85 @@ console.log(privacidadFeedback.correccion);`}
             <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 8. Asertividad práctica: decir no y fijar límites sin agresividad ni culpa
           </h2>
           <p>
-            <strong>Introducción:</strong> Decir que sí a todo por quedar bien te lleva al agotamiento y al incumplimiento silencioso. Decir no de forma asertiva protege tanto tu energía como la fiabilidad real de tus compromisos.
+            Decir que sí a todo por evitar una incomodidad de diez segundos acaba produciendo sobrecarga crónica, incumplimientos silenciosos y resentimiento acumulado. La <strong>asertividad</strong> protege tanto tu energía como la fiabilidad real de tu palabra: cuando la gente sabe que solo aceptas compromisos que puedes cumplir, cada "sí" tuyo gana un peso enorme.
           </p>
-          <CodeBlock
-            code={`// Banco de 3 fórmulas breves de 'No' asertivo
-const formulasDeNo = {
-  conAlternativa: "No llego a tenerlo el jueves, pero puedo entregartelo el lunes a mediodia.",
-  porPrioridad: "Para asumir esto esta semana necesitariamos posponer la tarea Y; ¿cual priorizamos?",
-  limiteSimple: "Agradezco que cuentes conmigo, pero ahora mismo tengo el calendario completo y no puedo sumarlo."
-};
-console.log(formulasDeNo.porPrioridad);`}
-            language="javascript"
-            title="formulas_no_asertivo.js"
+          <p>
+            Fijar un límite sano no exige levantar la voz ni dar un informe detallado de tu vida privada. Las mejores negativas caben en una o dos frases claras: o muestran el coste de oportunidad ("puedo tomar esto hoy si aplazamos la tarea B al jueves"), o acotan el alcance ("puedo revisar el resumen 20 minutos mañana, aunque no redactar el informe completo"), o expresan capacidad real sin excusas. Si la otra persona insiste, aplica la técnica del <strong>disco rayado calmado</strong>: valida su urgencia y repite tu límite con la misma serenidad.
+          </p>
+          <ScenarioCompareCard
+            title="Tres respuestas ante una petición urgente fuera de alcance"
+            subtitle="Misma situación: a las 17:30 del martes te piden añadir un informe extra para mañana a primera hora"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Respuesta pasiva",
+                badge: "Cede por culpa",
+                tone: "amber",
+                metrics: [
+                  { label: "Frase típica", value: "Vale, veo cómo saco hueco..." },
+                  { label: "Coste oculto", value: "Horas extra + rencor" },
+                  { label: "Calidad entrega", value: "Baja por fatiga" }
+                ],
+                summary: "Evita la tensión de 10 segundos pero educa al entorno a creer que tu tiempo siempre es elástico."
+              },
+              {
+                label: "Respuesta agresiva",
+                badge: "Rompe vínculo",
+                tone: "rose",
+                metrics: [
+                  { label: "Frase típica", value: "¡Siempre igual, búscate otro!" },
+                  { label: "Coste oculto", value: "Conflicto + mala fama" },
+                  { label: "Colaboración", value: "Bloqueada" }
+                ],
+                summary: "Protege el calendario a costa de dañar la confianza y desviar la atención hacia tus formas."
+              },
+              {
+                label: "Respuesta asertiva",
+                badge: "Recomendada",
+                tone: "emerald",
+                metrics: [
+                  { label: "Frase típica", value: "Si entra hoy, B pasa al jueves" },
+                  { label: "Claridad", value: "Alta y serena" },
+                  { label: "Relación", value: "Respeto mutuo" }
+                ],
+                summary: "Hace visible el coste real de oportunidad y traslada la decisión de prioridad sin hostilidad."
+              }
+            ]}
+            takeaway="Ser asertivo no te vuelve menos colaborativo; te convierte en alguien predecible y confiable."
           />
-          <CodeBlock
-            code={`// Tecnica del disco rayado calmado ante insistencia
-const discoRayado = "Entiendo que sea urgente para ti, y como te comentaba, hoy no puedo hacerlo; podemos revisarlo mañana a las 10:00.";
-console.log(discoRayado.length);`}
-            language="javascript"
-            title="tecnica_disco_rayado.js"
+          <EditorialTemplateCard
+            title="Banco de 3 fórmulas breves de 'No' asertivo + disco rayado"
+            category="Guiones de bolsillo"
+            accentColor="indigo"
+            template={`1. NO POR PRIORIDAD (ideal para jefes o clientes):
+"Puedo asumir [nueva petición] hoy si movemos [entregable B] al [día/hora]. Dime cuál prefieres que priorice."
+
+2. NO CON ALTERNATIVA ACOTADA (ideal para compañeros):
+"No llego a preparar el documento completo para el jueves, pero puedo dedicarte 25 minutos mañana a las 11:00 para revisar tu esquema."
+
+3. LÍMITE SIMPLE SIN EXCUSAS (ideal para compromisos opcionales):
+"Agradezco mucho que cuentes conmigo, pero esta semana tengo la agenda completa y no puedo sumarlo."
+
+4. DISCO RAYADO CALMADO (si la otra persona insiste):
+"Entiendo que para ti es urgente y, como te comentaba, hoy no puedo hacerlo; podemos revisarlo mañana a las 10:00."`}
+            usageTip="Evita rellenar el silencio después de decir tu límite: cuanto más justificas, más puntos de debate ofreces."
           />
-          <MistakeCard
-            title="Inventar excusas largas o justificaciones detalladas al poner un límite sano"
-            language="bash"
-            wrongCode={`# "Es que justo mi primo viene y tengo dentista y el trafico y..."`}
-            errorText="Cuantas más excusas inventas, más puntos de debate ofreces para que te rebatas y presionen."
-            fixedCode={`# Respuesta breve, amable y firme sin sobreexplicar tu vida privada`}
-            explanation="Un 'no puedo asumirlo esta semana' cortés es completo por sí solo."
+          <MythVsEvidenceCard
+            title="Inventar excusas largas o justificaciones detalladas al poner un límite"
+            myth={`"Es que justo viene mi primo, tengo dentista, el tráfico está fatal y además el lunes..."`}
+            consequence="Cada excusa es un hilo del que la otra persona puede tirar para ofrecerte un parche ('te recojo yo', 'hazlo después del dentista') y presionarte de nuevo."
+            evidence="Entrega una respuesta breve, cordial y cerrada basada en tu capacidad real sin sobreexplicar tu vida privada."
+            explanation="Un 'no puedo asumirlo esta semana' dicho con amabilidad es una respuesta completa por sí sola."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Elige una petición reciente que aceptaste a regañadientes y redacta cómo la responderías hoy con una de las 3 fórmulas."
+              "Recuerda una petición reciente que aceptaste a regañadientes sabiendo que no tenías margen.",
+              "Redacta cómo la responderías hoy usando una de las 3 fórmulas asertivas del banco anterior."
             ]}
-            solutionCode={`// "Puedo apoyarte con 30 minutos de revision mañana a las 12:00, aunque no puedo redactar el documento completo."`}
-            language="javascript"
-            solutionExplanation="Ofrecer ayuda acotada mantiene buena relación sin quemarte."
+            solutionText={`Ejemplo práctico:\n"Me encantaría echarte una mano, pero esta semana tengo dos cierres comprometidos y no puedo redactar la propuesta entera. Sí puedo revisar tu borrador el jueves a las 12:00 durante 20 minutos si te sirve."`}
+            solutionExplanation="Ofrecer ayuda delimitada cuida la relación sin hipotecar tu descanso ni tus compromisos previos."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-08" accentColor="indigo" objective="Poner límites realistas de tiempo y alcance con serenidad y sin excusas." />
 
@@ -646,44 +687,80 @@ console.log(discoRayado.length);`}
             <Target className="w-8 h-8 text-indigo-600 shrink-0" /> 9. Negociación basada en intereses (Método Harvard) y concepto BATNA
           </h2>
           <p>
-            <strong>Introducción:</strong> Negociar no es un combate donde si uno gana el otro pierde. El modelo clásico de Harvard (Fisher y Ury) separa a la persona del problema y explora los intereses reales detrás de las posturas rígidas para ampliar el pastel antes de repartirlo.
+            Mucha gente aborda una negociación como un pulso de suma cero donde cada euro o cada hora que gana uno la pierde el otro. El modelo clásico del <strong>Programa de Negociación de Harvard</strong> (Roger Fisher y William Ury) demuestra que casi todas las negociaciones laborales y cotidianas mejoran cuando separas a la persona del problema y miras más allá de las posiciones declaradas para descubrir los <strong>intereses reales</strong> de ambas partes.
           </p>
-          <CodeBlock
-            code={`// Preparacion minima de 4 puntos antes de cualquier negociacion
-const fichaNegociacion = {
-  miInteresReal: "estabilidad de ingresos o flexibilidad de horario",
-  interesDelOtro: "previsibilidad de entregas y margen limpio",
-  batnaPropia: "mi mejor opcion realista si no cerramos hoy este acuerdo",
-  criterioObjetivo: "tarifas publicas del sector o costes verificables"
-};
-console.log(Object.keys(fichaNegociacion).length);`}
-            language="javascript"
-            title="ficha_negociacion_harvard.js"
-            output="4"
+          <p>
+            Antes de sentarte a negociar un salario, un alquiler, una tarifa o un plazo, necesitas dos anclas claras: <strong>criterios objetivos</strong> (tarifas de mercado, presupuestos comparables, métricas verificables) y tu <strong>BATNA</strong> (Mejor Alternativa a un Acuerdo Negociado), es decir, qué harás en la práctica si no hay trato. Tu serenidad en la sala no viene de fingir dureza, sino de conocer exactamente tu punto ideal, tu límite mínimo aceptable y tu alternativa externa.
+          </p>
+          <ScenarioCompareCard
+            title="Regateo por posiciones rígidas vs. Negociación basada en intereses"
+            subtitle="Ejemplo: un cliente solicita un 25 % de descuento sobre tu presupuesto de proyecto"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Regateo por posiciones",
+                badge: "Suma cero",
+                tone: "rose",
+                metrics: [
+                  { label: "Dinámica", value: "Tira y afloja en precio" },
+                  { label: "Riesgo principal", value: "Ceder margen sin contrapartida" },
+                  { label: "Clima final", value: "Desgaste y desconfianza" }
+                ],
+                summary: "Si bajas el precio sin tocar el alcance, transmites que tu tarifa original estaba inflada."
+              },
+              {
+                label: "Método Harvard (intereses)",
+                badge: "Amplía opciones",
+                tone: "emerald",
+                metrics: [
+                  { label: "Pregunta clave", value: "¿Restricción de caja o de alcance?" },
+                  { label: "Intercambio", value: "Menos alcance o pago anticipado" },
+                  { label: "Respaldo", value: "BATNA + tarifas de referencia" }
+                ],
+                summary: "Proteges tu valor por hora mientras ayudas al cliente a encajar el proyecto en su presupuesto real."
+              }
+            ]}
+            takeaway="Nunca concedas una rebaja unilateral; toda concesión de precio debe ir acompañada de un ajuste en alcance, plazo o forma de pago."
           />
-          <CodeBlock
-            code={`// Pregunta clave para pasar de posicion rigida a interes real
-const preguntaOro = "Si pudieramos cumplir tu objetivo principal sin usar exactamente esa condicion, ¿como seria?";
-console.log(preguntaOro);`}
-            language="javascript"
-            title="desbloquear_posiciones.js"
+          <EditorialTemplateCard
+            title="Ficha rápida de preparación antes de negociar (Método Harvard)"
+            category="Preparación previa"
+            accentColor="indigo"
+            template={`1. MI INTERÉS REAL (qué necesito lograr de fondo):
+   Ej.: Estabilidad de ingresos o flexibilidad horaria los viernes.
+
+2. INTERÉS PROBABLE DE LA OTRA PARTE (qué le preocupa):
+   Ej.: Previsibilidad en fechas de entrega y no superar su techo presupuestario.
+
+3. CRITERIOS OBJETIVOS (datos externos verificables):
+   Ej.: Bandas salariales públicas del sector, costes reales de proveedor, histórico de resultados.
+
+4. RANGO Y BATNA:
+   - Objetivo ideal: [cifra o condición óptima]
+   - Punto mínimo aceptable (línea roja): [límite por debajo del cual no compensa]
+   - Mi BATNA real si no cerramos acuerdo: [otra oferta, otro cliente o plan B concreto]
+
+5. PREGUNTA PARA DESBLOQUEAR POSICIONES:
+   "Si pudiéramos cumplir tu objetivo principal sin usar exactamente esa condición, ¿cómo sería?"`}
+            usageTip="Dedica 10 minutos a completar estos 5 bloques por escrito antes de cualquier conversación de precio, salario o condiciones."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Sentarse a negociar precio, sueldo o plazos sin tener calculado tu BATNA"
-            language="bash"
-            wrongCode={`# Improvisar sin saber cual es tu limite inferior real ni que haras si dicen no`}
-            errorText="Sin alternativa definida acabas cediendo por miedo en la sala o aceptando condiciones inviables."
-            fixedCode={`# Anotar antes: punto ideal, punto aceptable y linea roja + alternativa externa`}
-            explanation="Tu tranquilidad al negociar nace de saber exactamente qué harás si no hay trato."
+            myth="Improvisar en la reunión 'viendo cómo va la charla' sin definir de antemano tu línea roja ni tu plan alternativo."
+            consequence="Cuando aparece presión o silencio incómodo, acabas cediendo por miedo y aceptando condiciones inviables de las que te arrepientes semanas después."
+            evidence="Lleva anotados tu objetivo ideal, tu mínimo aceptable, tus concesiones intercambiables y tu alternativa real si no hay acuerdo."
+            explanation="Conocer tu BATNA elimina la desesperación y te permite decir no con calma si la oferta cae por debajo de lo razonable."
+            source="Roger Fisher & William Ury — Getting to Yes (Harvard Negotiation Project)"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Antes de tu próxima negociación (alquiler, proveedor, tarifa o turno), rellena las 4 claves de la ficha en una nota."
+              "Elige tu próxima negociación real (renovación de alquiler, tarifa con cliente, reparto de turnos o subida salarial).",
+              "Rellena los 5 puntos de la ficha Harvard identificando al menos dos concesiones que para ti cuestan poco pero aportan mucho valor al otro."
             ]}
-            solutionCode={`// Ejemplo: Si cliente pide rebaja 25 %, explorar recorte de alcance o plazo de pago mas corto a cambio.`}
-            language="javascript"
-            solutionExplanation="Nunca concedas precio unilateralmente sin pedir ajuste de alcance, volumen o plazo a cambio."
+            solutionText={`Ejemplo de intercambio de valor:\nSi el cliente pide pagar un 15 % menos, en vez de regalar el descuento puedes proponer: mantener la tarifa reduciendo una ronda de revisiones, o aplicar un 8 % de ajuste a cambio de pago 100 % por adelantado y contrato trimestral.`}
+            solutionExplanation="Intercambiar variables asimétricas (plazo, volumen, rapidez, alcance) crea acuerdos donde ambas partes ganan."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-09" accentColor="indigo" objective="Preparar negociaciones identificando intereses mutuos, criterios objetivos y BATNA." />
 
@@ -692,42 +769,64 @@ console.log(preguntaOro);`}
             <MessageSquare className="w-8 h-8 text-indigo-600 shrink-0" /> 10. Conversaciones difíciles y desescalada cuando suben las defensas
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando aparece un tono elevado o reproche directo, responder rápido a la misma intensidad dispara una espiral donde nadie recuerda ya el tema inicial. Desescalar significa enfriar el clima sin renunciar a tu criterio.
+            Cuando en medio de una llamada o reunión alguien sube el volumen, suelta un comentario sarcástico o lanza un reproche directo, el reflejo biológico es responder al mismo nivel en menos de dos segundos. Esa simetría emocional dispara una espiral donde cada turno se vuelve más duro que el anterior y a los cinco minutos nadie recuerda ya cuál era el problema original.
           </p>
-          <CodeBlock
-            code={`// Secuencia de 3 pasos para desescalar una tension en directo
-const desescalada = [
-  "1. Bajar un punto el volumen y hablar mas lento que el otro",
-  "2. Reconocer la emocion valida sin ceder en el abuso: 'Veo que esto te frustra mucho'",
-  "3. Pactar foco o pausa: 'Si bajamos un momento el tono lo revisamos, o paramos 20 min'"
-];
-console.log(desescalada[0]);`}
-            language="javascript"
-            title="desescalada_tres_pasos.js"
+          <p>
+            <strong>Desescalar</strong> consiste en enfriar la temperatura emocional sin ceder tu postura ni tolerar faltas de respeto. Bajar deliberadamente un punto el volumen de tu voz, reconocer la emoción visible del otro sin darle la razón en un ataque y pactar foco o pausa breve recupera el control de la sala. Y ante el sarcasmo, la respuesta más eficaz es devolver la frase al plano literal y técnico con absoluta calma, quitándole el combustible al juego irónico.
+          </p>
+          <ProtocolCard
+            title="Protocolo de desescalada en 3 pasos en directo"
+            subtitle="Cómo frenar una discusión acalorada y devolverla al terreno de las soluciones"
+            duration="60–90 segundos"
+            intensity="Alta tensión"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "Romper la simetría vocal bajando volumen y ritmo",
+                detail: "En lugar de igualar el volumen alto, baja ligeramente el tono, respira hondo y habla un poco más despacio que tu interlocutor.",
+                cue: "Por reflejo de co-regulación, bajar tu ritmo obliga al otro a bajar el suyo para escucharte."
+              },
+              {
+                label: "Reconocer la emoción sin validar el abuso",
+                detail: "Nombra lo que ves con serenidad: 'Veo que este retraso te frustra mucho y entiendo que el plazo te preocupa'.",
+                cue: "Validar la emoción del otro no significa aceptar gritos ni asumir culpas que no son tuyas."
+              },
+              {
+                label: "Pactar foco técnico o pausa acotada",
+                detail: "Si el tono se estabiliza, reconduce: 'Veamos qué ajustamos hoy'. Si continúa el ataque, frena: 'Prefiero parar 20 minutos y retomarlo centrados en el proyecto'."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Respuesta ante comentario sarcastico o ataque personal
-const anteSarcasmo = "No termino de captar el punto tecnico; ¿te refieres al plazo o al diseño del informe?";
-console.log(anteSarcasmo);`}
-            language="javascript"
-            title="neutralizar_sarcasmo.js"
+          <EditorialTemplateCard
+            title="Frases de rescate ante sarcasmo, interrupciones o correos en caliente"
+            category="Desescalada"
+            accentColor="indigo"
+            template={`ANTE SARCASMO O IRONÍA EN REUNIÓN:
+"No termino de captar el punto técnico detrás de ese comentario; ¿te refieres al plazo de entrega o al alcance del informe?"
+
+PARA FRENAR ATAQUES PERSONALES EN DIRECTO:
+"Hagamos una pausa de 5 minutos y retomamos centrados en opciones concretas para sacar esto adelante."
+
+PARA DESACTIVAR UN CORREO LARGO LLENO DE REPROCHES:
+"Gracias por escribir tu punto de vista. Como hay varios matices importantes, prefiero verlo 10 minutos mañana por voz a las 10:00 para alinearnos bien."`}
+            usageTip="El texto escrito carece de tono vocal y amplifica la hostilidad percibida: pasa siempre a voz o reunión breve cuando un hilo supere dos intercambios tensos."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Contestar correos largos cargados de reproches intentando ganar punto por punto en caliente"
-            language="bash"
-            wrongCode={`# Responder 8 parrafos rebatiendo cada frase a las 22:30`}
-            errorText="El texto escrito sin tono vocal amplifica la hostilidad y deja huella permanente."
-            fixedCode={`# Pasar a llamada breve tras esperar a enfriarse: "Prefiero verlo 10 min mañana por voz para alinearnos"`}
-            explanation="Los conflictos de fondo se resuelven muchísimo mejor hablando tranquilo que en hilos eternos."
+            myth="Escribir una respuesta de ocho párrafos a las 22:30 rebatiendo cada frase con citas y copias ocultas a superiores."
+            consequence="El texto escrito deja huella permanente, dispara la escalada y convierte un desacuerdo resoluble en un conflicto político."
+            evidence="Deja enfriar el impulso, responde en dos líneas reconociendo la recepción y propón una llamada breve de 10 minutos al día siguiente."
+            explanation="La voz humana y el ritmo calmado resuelven en diez minutos lo que un hilo de correos empeora durante semanas."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Memoriza tu frase de freno elegante para cortar una reunión donde la conversación empieza a girar hacia ataques personales."
+              "Elige y memoriza una única frase de freno elegante para usar la próxima vez que una conversación derive hacia ataques personales o sarcasmo.",
+              "Ensáyala dos veces en voz alta con tono pausado para que salga con naturalidad bajo presión."
             ]}
-            solutionCode={`// Ejemplo: "Hagamos una pausa de 5 minutos y retomamos centrados en soluciones para el proyecto."`}
-            language="javascript"
-            solutionExplanation="Frenar a tiempo evita daños difíciles de reparar."
+            solutionText={`Frase de freno recomendada:\n"Valoro que resolvamos esto bien; si te parece, bajamos un momento el ritmo para revisar los hechos concretos, o hacemos una pausa de 15 minutos y lo retomamos con calma."`}
+            solutionExplanation="Tener la frase preparada en frío evita quedar bloqueado o responder con agresividad en caliente."
           />
 
           <QuickCheckQuiz
@@ -749,36 +848,52 @@ console.log(anteSarcasmo);`}
             <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> 11. Comunicación escrita asíncrona: correos y chats que se entienden a la primera
           </h2>
           <p>
-            <strong>Introducción:</strong> En equipos remotos o híbridos, gran parte del estrés laboral viene de mensajes ambiguos que generan cinco rondas de preguntas ("¿para cuándo era esto?", "¿qué archivo es el bueno?"). Un mensaje asíncrono completo ahorra horas a todos.
+            En equipos híbridos y remotos, buena parte de la fatiga diaria no proviene del trabajo en sí, sino de mensajes incompletos que disparan cinco rondas de aclaraciones ("¿qué archivo es el definitivo?", "¿para cuándo lo necesitas?", "¿tengo que aprobarlo yo o solo informas?"). Dominar la <strong>comunicación asíncrona</strong> significa asumir la responsabilidad de entregar en un solo bloque todo lo que el receptor necesita para decidir o actuar sin interrupciones.
           </p>
-          <CodeBlock
-            code={`// Estructura completa de mensaje asincrono sin idas y vueltas
-const plantillaCorreo = {
-  asunto: "[ACCION] Revision propuesta cliente ACME — antes del jueves 12:00",
-  linea1: "Objetivo claro + fecha limite exacta",
-  cuerpo: "3 viñetas con contexto clave + enlace directo al documento",
-  cierre: "Que ocurre si no hay cambios antes de la hora limite"
-};
-console.log(plantillaCorreo.asunto);`}
-            language="javascript"
-            title="correo_asincrono_perfecto.js"
+          <p>
+            Un correo o mensaje de chat autosuficiente incluye cuatro elementos limpios: asunto o apertura etiquetada (<code>[ACCIÓN]</code>, <code>[DECISIÓN]</code> o <code>[INFO]</code>), petición principal con fecha y hora exacta en la primera línea, contexto resumido en <strong>≤ 3 viñetas</strong> con el enlace directo al documento y una <strong>regla por defecto</strong> ("si no recibo ajustes antes del jueves a las 12:00, avanzo con la opción B") que impide que los proyectos queden congelados por silencio.
+          </p>
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th className="p-3.5">Canal</th>
+                  <th className="p-3.5">Cuándo elegirlo</th>
+                  <th className="p-3.5">Regla de higiene</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr><td className="p-3.5 font-bold">Chat (Slack / Teams)</td><td className="p-3.5">Consultas breves, coordinación del día o bloqueos rápidos</td><td className="p-3.5">Saludo + petición + contexto + plazo en un único mensaje</td></tr>
+                <tr><td className="p-3.5 font-bold">Correo electrónico</td><td className="p-3.5">Decisiones formales, acuerdos externos o resúmenes con anexos</td><td className="p-3.5">Asunto con etiqueta, conclusión arriba y ≤ 3 viñetas</td></tr>
+                <tr><td className="p-3.5 font-bold">Llamada / Voz (10 min)</td><td className="p-3.5">Malentendidos, temas delicados o debates con ≥ 3 idas y vueltas</td><td className="p-3.5">Cerrar siempre resumiendo el acuerdo por escrito en 3 líneas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <DialogueCompareCard
+            title="Principio 'No Hello': respeto por el foco en chats de trabajo"
+            context="Necesitas que Laura revise y apruebe un texto antes de las 16:00 de hoy."
+            beforeLabel="Mensaje fragmentado (interrumpe 3 veces)"
+            beforeText={`10:02 — "Hola Laura"\n(silencio 15 minutos mientras Laura para lo que hacía)\n10:18 — "¿Tienes un minuto?"\n10:25 — "Es para ver si me puedes aprobar un texto que tenemos que mandar hoy"`}
+            afterLabel="Mensaje asíncrono completo en un solo bloque"
+            afterText={`"¡Hola Laura! ¿Puedes confirmarme hoy antes de las 16:00 si aprobamos el texto de la campaña (enlace adjunto) para programarlo?\n• Cambiamos el titular y añadimos la fecha límite.\n• Si no ves ajustes antes de las 16:00, lo dejo listo para envío."`}
+            whyItWorks="Es igual de cordial que el saludo suelto, pero permite a Laura priorizar, revisar el enlace cuando le venga bien y responder en una sola interacción."
+            accentColor="indigo"
           />
-          <MistakeCard
-            title="Enviar en chat corporativo solo 'Hola' y esperar a que te contesten para contar el motivo"
-            language="bash"
-            wrongCode={`# Mensaje 10:02: "Hola Laura" ... (silencio 15 min) ... Mensaje 10:18: "¿Tienes un minuto?"`}
-            errorText="Interrumpe dos o tres veces a tu compañera sin darle contexto alguno para priorizar."
-            fixedCode={`# "¡Hola Laura! ¿Puedes confirmarme hoy antes de las 16:00 si aprobamos el texto adjunto para enviarlo?"`}
-            explanation="Un solo bloque cortés y completo respeta el foco ajeno (principio 'No Hello')."
+          <MythVsEvidenceCard
+            title="Enviar en chat solo 'Hola' y esperar respuesta antes de explicar el motivo"
+            myth="Creer que escribir el saludo y la pregunta en el mismo mensaje resulta seco o maleducado."
+            consequence="Obligas a tu compañera a interrumpir su concentración varias veces sin darle información para saber si es urgente o puede esperar dos horas."
+            evidence="Combina un saludo cálido con la petición exacta, el enlace y el plazo dentro del mismo bloque."
+            explanation="En trabajo digital, ahorrar tiempo y contexto al otro es la forma más práctica de cortesía."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Aplica formato `[ACCIÓN] + fecha límite + viñetas` en los tres próximos correos de trabajo que envíes hoy."
+              "Aplica el formato [ACCIÓN / DECISIÓN] + primera línea con plazo + máximo 3 viñetas + cierre por defecto en los próximos tres correos que envíes hoy."
             ]}
-            solutionCode={`// Las listas con viñetas se leen tres veces mas rapido en movil que muros de 12 lineas seguidas.`}
-            language="javascript"
-            solutionExplanation="Facilitar la lectura aumenta drásticamente tu tasa de respuesta."
+            solutionText={`Asunto: [DECISIÓN] Aprobar proveedor de impresión — antes de jueves 13:00\n\nHola equipo:\nPropongo aprobar al proveedor B (1.200 €) para cerrar la tirada antes del lunes.\n• Proveedor A: 1.900 €, entrega en 7 días.\n• Proveedor B: 1.200 €, prueba de color incluida, entrega en 4 días.\n• Enlace a presupuestos comparados: [enlace].\n\nSi no recibo cambios antes del jueves a las 13:00, confirmo con el proveedor B.`}
+            solutionExplanation="Las listas cortas con cierre por defecto se leen tres veces más rápido en móvil y duplican la tasa de respuesta a tiempo."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-11" accentColor="indigo" objective="Redactar mensajes asíncronos autosuficientes que eviten rondas innecesarias." />
 
@@ -787,35 +902,65 @@ console.log(plantillaCorreo.asunto);`}
             <Users className="w-8 h-8 text-indigo-600 shrink-0" /> 12. Reuniones breves con propósito: agenda mínima y registro de acuerdos
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchas reuniones fracasan antes de empezar porque son solo "charlas de actualización" que cabrían en cuatro líneas escritas. Una buena reunión solo se convoca para decidir, destrabar o alinear, y termina cinco minutos antes resumiendo dueño y fecha.
+            Gran parte de las reuniones fracasan antes de empezar porque se convocan para leer en voz alta actualizaciones de estado que cabrían en cinco líneas escritas. Una reunión síncrona es un recurso caro —juntar a cinco personas una hora consume cinco horas de trabajo— y solo se justifica para tomar decisiones complejas, destrabar conflictos o alinear un proyecto nuevo.
           </p>
-          <CodeBlock
-            code={`// Filtro previo y cierre de 3 minutos en toda reunion
-const checklistReunion = {
-  antes: "¿Se puede resolver con mensaje o audio de 2 min? Si si, cancelar llamada.",
-  durante: "Agenda de maximo 3 puntos + decision por cada uno",
-  ultimos3Min: "Leer en voz alta: Quien hace Que y Para Cuando"
-};
-console.log(checklistReunion.ultimos3Min);`}
-            language="javascript"
-            title="checklist_reunion_util.js"
+          <p>
+            La diferencia entre una llamada dispersa y una reunión productiva está en los dos extremos: enviar una <strong>agenda mínima de ≤ 3 puntos</strong> antes de la cita y reservar los <strong>últimos 5 minutos</strong> para leer en voz alta cada <strong>acuerdo accionable</strong> con nombre propio y fecha exacta. Quien se encarga de resumir esos tres acuerdos al final suele convertirse en referencia de claridad dentro de cualquier equipo.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="comunicacion-reunion-acuerdos"
+            title="Auditoría rápida de reunión útil (antes, durante y cierre)"
+            subtitle="Marca cada punto antes de convocar o cerrar tu próxima llamada de equipo"
+            accentColor="indigo"
+            items={[
+              {
+                id: "filtro-asincrono",
+                label: "Comprobar si puede resolverse con un mensaje escrito o audio de 2 minutos",
+                detail: "Si solo es para informar avances sin debate, cancela la llamada y envía un resumen asíncrono.",
+                tag: "Antes"
+              },
+              {
+                id: "agenda-3-puntos",
+                label: "Definir agenda escrita con máximo 3 puntos de decisión",
+                detail: "Envía el objetivo y cualquier documento previo con al menos 2 horas de antelación.",
+                tag: "Antes"
+              },
+              {
+                id: "invitados-minimos",
+                label: "Invitar solo a quienes deciden o aportan información clave",
+                detail: "El resto puede recibir el acta breve al terminar sin perder 45 minutos de foco.",
+                tag: "Antes"
+              },
+              {
+                id: "estacionamiento-temas",
+                label: "Aparcar temas fuera de agenda para proteger el horario",
+                detail: "Anota desvíos interesantes en un bloque aparte en lugar de alargar la llamada.",
+                tag: "Durante"
+              },
+              {
+                id: "cierre-dueno-fecha",
+                label: "Reservar los últimos 5 minutos para Quién / Qué / Cuándo",
+                detail: "Lee los acuerdos en voz alta y publícalos en el chat compartido al colgar.",
+                tag: "Cierre"
+              }
+            ]}
           />
-          <MistakeCard
-            title="Terminar una hora de llamada diciendo 'bueno, entonces vamos viendo' sin asignar responsables"
-            language="bash"
-            wrongCode={`# "Genial equipo, quedamos todos en revisarlo esta semana"`}
-            errorText="'Todos' significa 'nadie'; la semana siguiente el problema sigue exactamente igual."
-            fixedCode={`# "Carlos sube costes el miercoles 11:00; Marta revisa el jueves 13:00. ¿Todos de acuerdo?"`}
-            explanation="Cinco minutos de cierre explícito salvan el valor de toda la hora."
+          <MythVsEvidenceCard
+            title="Terminar una hora de llamada diciendo 'bueno, entonces vamos viendo'"
+            myth={`"Genial equipo, muy buena charla, quedamos todos en revisarlo esta semana."`}
+            consequence="Cuando el responsable es 'todos', en la práctica no es nadie: la semana siguiente el problema sigue intacto y hay que convocar otra reunión igual."
+            evidence={`Cierra con nombres y fechas verificables: "Carlos sube costes el miércoles a las 11:00; Marta revisa el jueves a las 13:00. ¿Todos conformes?"`}
+            explanation="Tres minutos de cierre explícito salvan el valor completo de toda la reunión."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "En tu próxima reunión, ofrece cerrar escribiendo tú en el chat tres líneas con: Acuerdos / Responsable / Fecha."
+              "En tu próxima reunión de equipo o con un cliente, ofrécete a escribir en el chat durante los últimos 3 minutos el resumen de acuerdos.",
+              "Utiliza exactamente tres columnas o campos: Acción concreta / Responsable único / Fecha y hora límite."
             ]}
-            solutionCode={`// Quien resume acuerdos claros al final suele ganar liderazgo natural en cualquier equipo.`}
-            language="javascript"
-            solutionExplanation="Aclarar el cierre evita trabajo duplicado."
+            solutionText={`Acta mínima pegada en el chat al cerrar:\n• Actualizar tabla de tarifas → Carlos → Miércoles 11:00\n• Validar borrador legal → Marta → Jueves 13:00\n• Enviar propuesta final al cliente → Lucía → Viernes 10:00`}
+            solutionExplanation="Hacer visibles los acuerdos al momento elimina trabajo duplicado y malentendidos posteriores."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-12" accentColor="indigo" objective="Convertir reuniones dispersas en decisiones claras con responsable y fecha." />
 
@@ -824,51 +969,66 @@ console.log(checklistReunion.ultimos3Min);`}
             <Compass className="w-8 h-8 text-indigo-600 shrink-0" /> 13. Hablar en público y presentaciones sin bloqueo ni lectura robótica
           </h2>
           <p>
-            <strong>Introducción:</strong> Tener un poco de adrenalina antes de exponer es normal hasta en ponentes experimentados. La diferencia está en prepararte por bloques lógicos en lugar de recitar párrafos memorizados, y diseñar diapositivas con una idea visual por pantalla, no párrafos diminutos.
+            Sentir adrenalina antes de hablar frente a un grupo es una respuesta fisiológica normal que experimentan incluso ponentes con décadas de escenario. El bloqueo no suele aparecer por falta de conocimiento, sino por intentar memorizar un guion palabra por palabra: en cuanto olvidas un conector, toda la cadena se cae y te quedas en blanco.
+          </p>
+          <p>
+            La alternativa sólida es estructurar tu intervención en <strong>tres bloques lógicos</strong>: una apertura de 45 segundos que plantee un problema real o dato relevante, un centro con <strong>≤ 3 ideas pilar</strong> apoyadas en un ejemplo concreto cada una, y un cierre de 30 segundos que repita la tesis y marque el paso siguiente. Diseña cada diapositiva como apoyo visual —un titular claro y una cifra o esquema limpio— para que el público te escuche a ti en lugar de pelearse con párrafos diminutos en pantalla.
           </p>
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-100 text-slate-800 font-bold">
                 <tr>
-                  <th className="p-3.5">Tramo de la Charla</th>
+                  <th className="p-3.5">Tramo de la charla</th>
                   <th className="p-3.5">Objetivo</th>
-                  <th className="p-3.5">Regla Práctica</th>
+                  <th className="p-3.5">Regla práctica</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                <tr><td className="p-3.5 font-bold">Apertura (45 s)</td><td className="p-3.5">Captar relevancia real</td><td className="p-3.5">Empezar con problema concreto o dato sorprendente</td></tr>
-                <tr><td className="p-3.5 font-bold">Centro (3 Pilares)</td><td className="p-3.5">Entregar argumentos claros</td><td className="p-3.5">Máximo 3 bloques con 1 ejemplo cotidiano cada uno</td></tr>
-                <tr><td className="p-3.5 font-bold">Cierre (30 s)</td><td className="p-3.5">Acción memorable</td><td className="p-3.5">Repetir la idea principal + petición o paso final</td></tr>
+                <tr><td className="p-3.5 font-bold">Apertura (45 s)</td><td className="p-3.5">Captar relevancia real</td><td className="p-3.5">Empezar con problema concreto, pregunta directa o dato verificable</td></tr>
+                <tr><td className="p-3.5 font-bold">Centro (3 pilares)</td><td className="p-3.5">Entregar argumentos claros</td><td className="p-3.5">Máximo 3 bloques con 1 ejemplo cotidiano cada uno</td></tr>
+                <tr><td className="p-3.5 font-bold">Cierre (30 s)</td><td className="p-3.5">Acción memorable</td><td className="p-3.5">Repetir la idea principal + petición o siguiente paso concreto</td></tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Antidoto al bloqueo en directo
-const siMeQuedoEnBlanco = [
-  "1. No pedir perdon nervioso; beber un sorbo de agua (da 3 segundos naturales)",
-  "2. Resumir lo ultimo dicho: 'Recapitulando este primer punto...'",
-  "3. Mirar palabra clave de tarjeta y seguir con tranquilidad"
-];
-console.log(siMeQuedoEnBlanco[0]);`}
-            language="javascript"
-            title="rescate_en_presentacion.js"
+          <ProtocolCard
+            title="Protocolo de rescate si te quedas en blanco en directo"
+            subtitle="Tres movimientos naturales que te devuelven el hilo sin perder aplomo frente a la sala"
+            duration="5–8 segundos"
+            intensity="En vivo"
+            accentColor="indigo"
+            steps={[
+              {
+                label: "No pedir disculpas nerviosas; hacer una pausa física natural",
+                detail: "Bebe un sorbo de agua o respira despacio mirando al público. Eso te regala 3 segundos completos que la audiencia percibe como calma.",
+                cue: "Decir 'ay, perdón, me he bloqueado' llama la atención sobre algo que nadie había notado."
+              },
+              {
+                label: "Recapitular la última idea dicha",
+                detail: "Usa una frase puente: 'Recapitulando este punto...' o 'Lo esencial de lo que acabamos de ver es...'.",
+                cue: "Repetir el final del bloque anterior suele reactivar automáticamente la transición al siguiente."
+              },
+              {
+                label: "Mirar tu tarjeta de 4 palabras clave y continuar",
+                detail: "Consulta brevemente tu esquema de pilares (nunca un texto entero) y avanza con tranquilidad hacia el siguiente ejemplo."
+              }
+            ]}
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Llenar diapositivas con 90 palabras y leerlas de espaldas al público"
-            language="bash"
-            wrongCode={`# Diapositiva muro de texto leida palabra por palabra mientras das la espalda`}
-            errorText="El público lee más rápido de lo que hablas; si pones texto completo, dejan de escucharte a los 5 segundos."
-            fixedCode={`# 1 titular claro + 1 grafico o cifra grande por diapositiva; tu voz aporta la explicacion`}
-            explanation="La pantalla apoya visualmente; nunca compite contra lo que estás explicando."
+            myth="Escribir todo tu discurso en las diapositivas 'por si me olvido de algo' y leerlo en voz alta mirando la proyección."
+            consequence="El público lee el doble de rápido de lo que hablas; a los cinco segundos ya terminó la diapositiva y dejó de escucharte."
+            evidence="Coloca 1 titular con la conclusión y 1 gráfico o dato limpio por diapositiva; deja las notas de respaldo en tu tarjeta de ponente."
+            explanation="La pantalla refuerza visualmente tus puntos; nunca debe competir contra tu voz."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Prepara el guion de tarjeta de una charla de 3 minutos anotando únicamente apertura literal + 3 palabras clave + frase final."
+              "Prepara una tarjeta de guion para una charla de 3 minutos anotando únicamente: primera frase literal + 3 palabras clave de pilares + frase final.",
+              "Ensáyala de pie en voz alta dos veces cronometrando el tiempo sin leer párrafos completos."
             ]}
-            solutionCode={`// Ensayar en voz alta de pie dos veces fija transiciones mucho mejor que releer en silencio diez veces.`}
-            language="javascript"
-            solutionExplanation="El ensayo en voz alta detecta frases trabadas al instante."
+            solutionText={`Ejemplo de tarjeta de 3 minutos:\n• Apertura literal: "El año pasado perdimos 14 horas al mes en reuniones sin cierre escrito."\n• Pilares: 1) Filtro asíncrono — 2) Agenda de 3 puntos — 3) Acta de 5 min.\n• Cierre literal: "Esta semana probad el acta de 3 líneas en vuestra próxima llamada y medid cuánto tiempo ahorráis."`}
+            solutionExplanation="Ensayar en voz alta de pie detecta al instante frases largas donde te quedas sin aire."
           />
           <ChapterCompleteButton guideSlug="comunicacion-efectiva" chapterId="com-13" accentColor="indigo" objective="Estructurar presentaciones memorables por pilares con control ante bloqueos." />
 
@@ -877,37 +1037,57 @@ console.log(siMeQuedoEnBlanco[0]);`}
             <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" /> 14. Persuasión ética frente a manipulación y presión social sutil
           </h2>
           <p>
-            <strong>Introducción:</strong> Convencer honestamente ayuda a que buenas ideas salgan adelante; manipular explota prisa artificial, culpa o miedo para extraer un sí forzado. Conocer las palancas de persuasión (Cialdini: reciprocidad, prueba social, coherencia, autoridad real, escasez) sirve tanto para comunicar mejor como para protegerte de presiones comerciales.
+            Persuadir honestamente permite que buenas ideas consigan recursos, que un equipo adopte una mejora útil o que un cliente comprenda el valor real de tu servicio. Manipular, en cambio, explota prisa inventada, culpa o información sesgada para arrancar un sí del que la otra persona se arrepentirá mañana. Conocer las palancas clásicas descritas por Robert Cialdini —reciprocidad, prueba social, coherencia, autoridad verificable y escasez real— cumple una doble función: comunicar con más claridad y detectar enseguida cuando alguien intenta presionarte.
           </p>
-          <CodeBlock
-            code={`// Escudo critico ante urgencia manipulada
-function evaluarPresionExterna(exigeDecisionInmediata, ocultaCondicionesPorEscrito) {
-  if (exigeDecisionInmediata || ocultaCondicionesPorEscrito) {
-    return "ALERTA: pedir 24h por escrito antes de aceptar nada";
-  }
-  return "Propuesta transparente: evaluar con datos objetivos";
-}
-console.log(evaluarPresionExterna(true, false));`}
-            language="javascript"
-            title="escudo_antimanipulacion.js"
-            output="ALERTA: pedir 24h por escrito antes de aceptar nada"
+          <p>
+            Una de las herramientas más respetadas en persuasión madura es el <strong>Steelmanning</strong> combinado con transparencia sobre riesgos. En lugar de caricaturizar las dudas de tu interlocutor o fingir que tu propuesta carece de desventajas, expones con fidelidad la objeción más fuerte que podría tener y muestras cómo planeas mitigar los costes reales. Esa honestidad proactiva desarma resistencias y construye una confianza difícil de romper.
+          </p>
+          <ScenarioCompareCard
+            title="Persuasión ética transparente vs. Manipulación por presión"
+            subtitle="Cómo evaluar una propuesta propia o defenderte de una oferta comercial agresiva"
+            accentColor="indigo"
+            scenarios={[
+              {
+                label: "Presión manipuladora",
+                badge: "Señal de alerta",
+                tone: "rose",
+                metrics: [
+                  { label: "Plazo", value: "Exige firmar 'ahora mismo'" },
+                  { label: "Riesgos", value: "Ocultados o minimizados" },
+                  { label: "Condiciones", value: "Solo de palabra, sin escrito" }
+                ],
+                summary: "Regla de escudo: si te impiden consultar 24 horas o leer las condiciones por escrito, la respuesta segura es no."
+              },
+              {
+                label: "Persuasión ética",
+                badge: "Confianza duradera",
+                tone: "emerald",
+                metrics: [
+                  { label: "Plazo", value: "Real y verificable" },
+                  { label: "Riesgos", value: "Expuestos + plan de mitigación" },
+                  { label: "Pruebas", value: "Casos concretos + Steelmanning" }
+                ],
+                summary: "Ayuda a la otra persona a tomar una decisión informada que seguirá considerando buena seis meses después."
+              }
+            ]}
+            takeaway="La persuasión legítima resiste el paso de 24 horas de reflexión; la manipulación depende de que no pienses con calma."
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Prometer resultados garantizados o esconder desventajas conocidas al defender una propuesta"
-            language="bash"
-            wrongCode={`# "Este cambio no tiene ningun riesgo ni coste oculto, confia en mi"`}
-            errorText="Ocultar riesgos evidentes destruye toda tu credibilidad en cuanto aparece el primer tropiezo."
-            fixedCode={`# Mencionar proactivamente el limite principal + como planeas mitigarlo (tecnica Steelmanning)`}
-            explanation="Reconocer limitaciones reales con transparencia genera altísima confianza ejecutiva."
+            myth={`"Este cambio no tiene ningún riesgo, ningún coste de adaptación ni ningún fallo posible; confía en mí."`}
+            consequence="Al aparecer el primer tropiezo lógico de implantación, pierdes toda tu credibilidad porque prometiste perfección irreal."
+            evidence="Incluye un apartado breve de 'Riesgos conocidos y cómo los mitigamos' junto a tus pruebas reales."
+            explanation="Reconocer limitaciones con transparencia transmite rigor ejecutivo y te diferencia inmediatamente de vendedores poco serios."
+            source="Robert Cialdini — Influence: The Psychology of Persuasion"
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "En tu próxima recomendación profesional, añade explícitamente un breve apartado de 'Riesgos conocidos y cómo los mitigamos'."
+              "En tu próxima recomendación laboral o propuesta comercial, añade explícitamente un bloque de 3 líneas titulado 'Limitaciones conocidas y plan de mitigación'."
             ]}
-            solutionCode={`// Ejemplo: "El cambio toma 2 dias de curva inicial, pero lo haremos fuera de pico de ventas el martes."`}
-            language="javascript"
-            solutionExplanation="Adelantarse a las objeciones reales desarma resistencias de forma ética."
+            solutionText={`Ejemplo práctico:\n"Limitación conocida: migrar la herramienta implicará 2 días de curva de aprendizaje para el equipo de soporte.\nMitigación: realizaremos el cambio un martes fuera de pico de ventas, con guía rápida en vídeo de 4 minutos y soporte dedicado durante 48 horas."`}
+            solutionExplanation="Adelantarte con honestidad a las objeciones más probables genera confianza inmediata y acelera la aprobación."
           />
 
           <QuickCheckQuiz
@@ -929,36 +1109,58 @@ console.log(evaluarPresionExterna(true, false));`}
             <ArrowRight className="w-8 h-8 text-indigo-600 shrink-0" /> 15. Plan práctico de 30 días para comunicar con serenidad y precisión
           </h2>
           <p>
-            <strong>Introducción:</strong> Comunicar mejor no se aprende leyendo teoría una noche; se consolida practicando una sola micro-habilidad por semana en conversaciones reales del día a día.
+            Comunicar mejor no se aprende leyendo teoría una sola noche, sino instalando una micro-habilidad por semana dentro de tus conversaciones reales. Intentar vigilar simultáneamente postura, pausas, preguntas abiertas, SBI y BATNA durante la misma llamada provoca sobrecarga mental y te hace sonar rígido.
           </p>
-          <CodeBlock
-            code={`// Plan escalonado de 4 semanas en conversaciones reales
-const planComunicacion30Dias = {
-  semana1: "Escucha Nivel 5: cero interrupciones + 1 parafraseo de confirmacion al dia",
-  semana2: "Claridad escrita y oral: aplicar piramide invertida en correos clave",
-  semana3: "Feedback y limites: 2 reconocimientos SBI + 1 limite asertivo sin excusas",
-  semana4: "Desescalada y acuerdos: cerrar toda reunion con Quien / Que / Cuando"
-};
-console.log(planComunicacion30Dias.semana1);`}
-            language="javascript"
-            title="plan_comunicacion_30_dias.js"
+          <p>
+            El plan siguiente divide el entrenamiento en cuatro bloques progresivos de siete días. Cada semana enfocas tu atención en un único hábito observable y dedicas cinco minutos el domingo a revisar qué conversación salió más fluida gracias a ese ajuste. Al final del mes, las mejoras se habrán integrado sin necesidad de mirar notas.
+          </p>
+          <InteractiveChecklistCard
+            storageKey="comunicacion-plan-30-dias"
+            title="Plan práctico de 30 días en conversaciones reales"
+            subtitle="Avanza semana a semana marcando cada hábito cuando lo hayas ensayado en situaciones cotidianas"
+            accentColor="indigo"
+            items={[
+              {
+                id: "sem1-escucha",
+                label: "Semana 1 — Escucha Nivel 5 sin interrumpir",
+                detail: "Retira pantallas en tus charlas clave, espera 1 segundo tras cada turno y aplica al menos 1 parafraseo de verificación al día.",
+                tag: "Semana 1"
+              },
+              {
+                id: "sem2-bluf",
+                label: "Semana 2 — Pirámide invertida y mensajes asíncronos completos",
+                detail: "Reescribe la primera frase de tus correos importantes colocando petición + plazo + máximo 3 viñetas (cero 'Hola' sueltos).",
+                tag: "Semana 2"
+              },
+              {
+                id: "sem3-sbi-limites",
+                label: "Semana 3 — Feedback SBI y límites asertivos sin excusas",
+                detail: "Entrega 2 reconocimientos específicos con SBI y practica al menos 1 límite claro usando prioridad o alternativa acotada.",
+                tag: "Semana 3"
+              },
+              {
+                id: "sem4-desescalada-actas",
+                label: "Semana 4 — Reuniones con cierre y desescalada serena",
+                detail: "Cierra cada reunión que conduzcas con Quién / Qué / Cuándo y aplica preguntas con '¿Qué?' o '¿Cómo?' ante cualquier desacuerdo.",
+                tag: "Semana 4"
+              }
+            ]}
           />
-          <MistakeCard
+          <MythVsEvidenceCard
             title="Intentar vigilar postura, pausas, preguntas, SBI y BATNA todos a la vez desde mañana"
-            language="bash"
-            wrongCode={`# Sobrecarga cognitiva intentando seguir diez checklists mientras alguien te habla`}
-            errorText="Si te observas demasiado a ti mismo durante la charla, dejas de escuchar de verdad al otro."
-            fixedCode={`# Elegir UN unico foco semanal hasta volverlo automatico`}
-            explanation="Una habilidad entrenada por semana construye fluidez auténtica."
+            myth="Llevar diez reglas mentales activas durante una misma reunión para 'comunicar perfecto desde el día uno'."
+            consequence="Al observarte demasiado a ti mismo, pierdes presencia real y dejas de escuchar lo que te está diciendo la otra persona."
+            evidence="Elige un único foco semanal hasta volverlo automático y pasa al siguiente solo cuando ya te salga con naturalidad."
+            explanation="Una habilidad entrenada deliberadamente por semana construye fluidez auténtica y sostenible."
           />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Elige cuál de los cuatro focos semanales vas a aplicar primero durante los próximos 7 días."
+              "Elige hoy tu foco de la Semana 1 y anota en tu calendario un recordatorio de 5 minutos para el domingo donde evalúes una conversación concreta."
             ]}
-            solutionCode={`// Empezar por escucha sin interrumpir y mensajes escritos claros produce mejoras visibles en menos de una semana.`}
-            language="javascript"
-            solutionExplanation="Menos fricción diaria significa más energía y mejores relaciones."
+            solutionText={`Nota de revisión del domingo:\n• Conversación elegida: revisión semanal del miércoles.\n• Qué funcionó: parafrasear la objeción antes de responder redujo la tensión en 2 minutos.\n• Qué ajustar la próxima semana: aplicar pirámide invertida al correo de seguimiento.`}
+            solutionExplanation="Pequeñas revisiones semanales consolidan el progreso sin esfuerzo teatral."
           />
 
           <QuickCheckQuiz
@@ -977,120 +1179,141 @@ console.log(planComunicacion30Dias.semana1);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 6 Guiones y Validadores de Comunicación Efectiva
+            <Wrench className="w-8 h-8 text-indigo-600 shrink-0" /> 6 Guiones y Plantillas de Comunicación Efectiva
           </h2>
           <p className="text-slate-600 mb-8">
-            Plantillas reutilizables en JavaScript y JSON para redactar feedback SBI, preparar negociaciones, auditar correos asíncronos y cerrar reuniones con precisión.
+            Hojas de trabajo y guiones listos para copiar y adaptar en tus conversaciones difíciles, correos asíncronos, sesiones de feedback, negociaciones y reuniones semanales.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Generador rápido de mensajes CNV (OFNR)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function redactarCnv(hechoObjetivo, comoMeSiento, necesidadMia, peticionConcreta) {
-  return \`Cuando \${hechoObjetivo}, me siento \${comoMeSiento} porque necesito \${necesidadMia}. ¿Podrias \${peticionConcreta}?\`;
-}
-console.log(redactarCnv("cambia el alcance el viernes a las 17:00", "agobiado", "previsibilidad", "avisarme el miercoles por la tarde"));`}
-              language="javascript"
-              title="proyecto_1_generador_cnv.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Guion CNV (OFNR) para conversaciones incómodas"
+            category="Nivel: Principiante"
+            accentColor="indigo"
+            template={`PROPÓSITO COMÚN (opcional para abrir con seguridad):
+"Quiero que encontremos una forma cómoda de trabajar en [proyecto/tema] sin roces innecesarios."
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Plantilla JSON de correo asíncrono autosuficiente</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "asunto": "[DECISION] Aprobar presupuesto campaña — antes de jueves 13:00",
-  "conclusionInicial": "Propongo aprobar opcion B (1.200 €) por menor coste por lead.",
-  "contexto3Puntos": ["Opcion A: 1.900 €", "Opcion B: 1.200 € con pruebas incluidas", "Riesgo: requiere firma mañana"],
-  "cierrePorDefecto": "Si no recibo ajustes antes del jueves 13:00, confirmo opcion B."
-}`}
-              language="json"
-              title="proyecto_2_correo_asincrono.json"
-            />
-          </div>
+OBSERVACIÓN (hecho concreto, sin 'siempre/nunca'):
+"Cuando [describe el hecho observable con fecha u horario exacto]..."
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Validador de feedback SBI sin juicios personales</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function auditarFeedback(texto) {
-  const tieneEtiquetasGlobales = /\\b(siempre|nunca|inutil|vago|egoista)\\b/i.test(texto);
-  return { listoParaDecir: !tieneEtiquetasGlobales, alerta: tieneEtiquetasGlobales ? "Cambiar por hecho concreto" : "Tono objetivo OK" };
-}
-console.log(auditarFeedback("En la demo de hoy omitiste la cifra de margen y el cliente quedo con dudas"));`}
-              language="javascript"
-              title="proyecto_3_validador_sbi.js"
-            />
-          </div>
+SENTIMIENTO + NECESIDAD:
+"...me siento [preocupado / saturado / frustrado] porque necesito [previsibilidad / claridad / margen de revisión]."
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha JSON de preparación para negociación Harvard</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "objetivoIdeal": "Renovacion anual con tarifa +15 %",
-  "puntoMinimoAceptable": "Tarifa +8 % o tarifa igual con 20 % menos alcance mensual",
-  "batna": "Dos clientes en pipeline para cubrir esa franja horaria",
-  "concesionesIntercambiables": ["Entrega prioritaria 48h", "Reporte quincenal"]
-}`}
-              language="json"
-              title="proyecto_4_ficha_negociacion.json"
-            />
-          </div>
+PETICIÓN CONCRETA (afirmativa y negociable):
+"¿Podrías [acción específica y realizable] a partir de [cuándo]? ¿Cómo lo ves tú?"`}
+            usageTip="Léele el borrador en voz alta antes de hablar para comprobar que suena natural y cercano a tu forma habitual de expresarte."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Filtro previo: ¿hace falta convocar esta reunión?</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function evaluarReunion(requiereDebateComplejo, tieneAgendaEscrita, duracionMin) {
-  if (!requiereDebateComplejo) return "CANCELAR: enviar resumen asincrono de 4 lineas";
-  if (!tieneAgendaEscrita) return "POSPONER hasta definir 1-3 puntos de decision";
-  return \`CONVOCAR (\${Math.min(45, duracionMin)} min) reservando 5 min finales para responsables\`;
-}
-console.log(evaluarReunion(false, true, 60));`}
-              language="javascript"
-              title="proyecto_5_filtro_reunion.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Plantilla de correo asíncrono autosuficiente"
+            category="Nivel: Principiante"
+            accentColor="indigo"
+            template={`ASUNTO: [DECISIÓN / ACCIÓN] [Tema claro] — antes del [día y hora]
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Selector de límite asertivo según tipo de petición</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function responderPeticionUrgente(esTuPrioridad, cargaActualSaturada) {
-  if (esTuPrioridad && cargaActualSaturada) {
-    return "Puedo tomarlo hoy si aplazamos la tarea B al jueves; ¿confirmamos el cambio?";
-  }
-  if (!esTuPrioridad && cargaActualSaturada) {
-    return "Esta semana tengo cubierta mi capacidad; podria revisarlo el proximo lunes.";
-  }
-  return "Lo agendo con fecha y hora clara de entrega.";
-}
-console.log(responderPeticionUrgente(true, true));`}
-              language="javascript"
-              title="proyecto_6_limites_asertivos.js"
-            />
-          </div>
+Hola [Nombre]:
+
+[CONCLUSIÓN O PETICIÓN EN LA PRIMERA LÍNEA]
+Propongo [acción concreta / aprobar opción B por X €] para [objetivo principal].
+
+CONTEXTO CLAVE (máximo 3 viñetas):
+• Opción A: [coste, plazo o ventaja principal].
+• Opción B (recomendada): [coste, plazo y motivo clave].
+• Documento de respaldo: [enlace directo].
+
+CIERRE POR DEFECTO:
+Si no recibo ajustes antes del [día a las HH:MM], avanzo con la opción B para mantener el calendario.
+
+Un saludo,
+[Tu nombre]`}
+            usageTip="El cierre por defecto evita bloqueos innecesarios cuando alguien olvida confirmar una decisión menor."
+          />
+
+          <EditorialTemplateCard
+            title="3. Hoja de feedback SBI (positivo y correctivo sin juicios)"
+            category="Nivel: Intermedio"
+            accentColor="indigo"
+            template={`CHEQUEO PREVIO (eliminar palabras prohibidas):
+¿Hay algún 'siempre', 'nunca', 'vago', 'desastre' o juicio de personalidad? → Si aparece, sustituir por hecho observable.
+
+ESTRUCTURA SBI:
+• Situación (cuándo y dónde): "En [reunión / entrega / llamada] del [día y hora]..."
+• Comportamiento (qué hizo o dijo): "...noté que [conducta concreta observable]."
+• Impacto (efecto real en proyecto/equipo/cliente): "El impacto fue que [consecuencia verificable]."
+
+CIERRE SEGÚN TIPO:
+• Si es reconocimiento: "Gracias por hacerlo así; marcó una diferencia real en el resultado."
+• Si es corrección (en privado y ≤ 48 h): "¿Cómo lo viste tú y qué podemos ajustar para la próxima vez?"`}
+            usageTip="Equilibra tu cultura de equipo dando al menos tres reconocimientos SBI específicos por cada corrección."
+          />
+
+          <EditorialTemplateCard
+            title="4. Ficha de preparación para negociación Harvard"
+            category="Nivel: Intermedio"
+            accentColor="indigo"
+            template={`TEMA A NEGOCIAR: [Salario / Tarifa / Alquiler / Plazo]
+
+1. INTERESES EN JUEGO
+• Lo que más importa para mí: [ej. margen estable, horario flexible, continuidad]
+• Lo que más importa para la otra parte: [ej. reducir riesgo, cumplir presupuesto, rapidez]
+
+2. REFERENCIAS OBJETIVAS
+• Datos de mercado / tarifas comparables / métricas logradas: [listar 2–3 pruebas]
+
+3. RANGOS Y BATNA
+• Objetivo ideal: [propuesta inicial ambiciosa pero defendible]
+• Punto mínimo aceptable: [límite inferior]
+• Mi BATNA (qué haré si no hay acuerdo): [alternativa real concreta]
+
+4. CONCESIONES INTERCAMBIABLES (dar solo si recibo algo a cambio)
+• Puedo ofrecer: [ej. entrega en 48 h, informe quincenal, compromiso trimestral]
+• A cambio pediría: [ej. pago anticipado, recorte de alcance, tarifa íntegra]`}
+            usageTip="Revisa tu BATNA justo antes de entrar a la sala: reduce los nervios y evita concesiones impulsivas."
+          />
+
+          <EditorialTemplateCard
+            title="5. Filtro previo de reuniones y acta mínima de cierre"
+            category="Nivel: Intermedio"
+            accentColor="indigo"
+            template={`FILTRO ANTES DE CONVOCAR:
+1. ¿Requiere debate complejo o decisión entre varias personas?
+   → No: cancelar reunión y enviar resumen escrito de 4 líneas.
+2. ¿Tiene agenda escrita de ≤ 3 puntos y duración ≤ 45 minutos?
+   → No: definir agenda antes de enviar la invitación.
+
+ACTA MÍNIMA DE CIERRE (copiar en el chat en los últimos 3 minutos):
+Reunión: [Nombre] — [Fecha]
+Decisiones cerradas:
+1. [Decisión tomada]
+2. [Decisión tomada]
+
+Próximos pasos (Quién / Qué / Cuándo):
+• [Responsable 1] → [Acción exacta] → [Fecha y hora]
+• [Responsable 2] → [Acción exacta] → [Fecha y hora]`}
+            usageTip="Si una reunión recurrente lleva dos semanas sin decisiones nuevas, pásala a formato escrito quincenal."
+          />
+
+          <EditorialTemplateCard
+            title="6. Matriz de límites asertivos ante peticiones urgentes"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="indigo"
+            template={`CASO A — ES TU PRIORIDAD, PERO TU AGENDA ESTÁ SATURADA:
+"Puedo tomar esto hoy si aplazamos [tarea B] al [jueves por la mañana]. ¿Confirmamos ese intercambio?"
+
+CASO B — NO ES TU PRIORIDAD Y ESTÁS AL LÍMITE DE CAPACIDAD:
+"Esta semana tengo la capacidad cubierta con [entregable comprometido]. Podría revisarlo a partir del próximo lunes o ayudarte 15 minutos mañana a orientarlo."
+
+CASO C — PETICIÓN FUERA DE HORARIO NO CRÍTICA:
+"Recibido. Lo anoto como primer punto para mañana a las 09:00 y te confirmo avance antes del mediodía."
+
+CASO D — INSISTENCIA REPETIDA (DISCO RAYADO):
+"Comprendo que necesitas sacarlo pronto y, como te comentaba, hoy no puedo asumirlo; mañana a las 10:00 sí tengo hueco."`}
+            usageTip="Guarda estas cuatro respuestas en tus notas rápidas para no ceder por inercia cuando lleguen urgencias al final del día."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-indigo-600 shrink-0" /> Glosario de Comunicación Efectiva (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="indigo" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1134,7 +1357,7 @@ console.log(responderPeticionUrgente(true, true));`}
           </section>
         </article>
 
-        <AuthorBox datePublished="2026-03-26" dateReviewed="2026-12-06" />
+        <AuthorBox datePublished="2026-03-26" dateReviewed="2026-12-07" />
         <RelatedGuides currentSlug="comunicacion-efectiva" category="crecimiento" />
       </main>
     </div>

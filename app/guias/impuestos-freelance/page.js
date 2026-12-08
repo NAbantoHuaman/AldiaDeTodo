@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +160,7 @@ export default function GuiaImpuestosFreelance() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-05-18',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/impuestos-freelance',
   };
 
@@ -179,12 +183,12 @@ export default function GuiaImpuestosFreelance() {
             Impuestos Freelance <span className="text-orange-600">desde Cero</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8 font-medium">
-            Controla tu contabilidad independiente sin miedo a fin de trimestre: 15 capítulos sobre apartado fiscal automático, facturación nacional/exterior, gastos deducibles, divisas y 6 modelos prácticos.
+            Controla tu contabilidad independiente sin miedo a fin de trimestre: 15 capítulos sobre apartado fiscal automático, facturación nacional y exterior, gastos deducibles, divisas y 6 plantillas prácticas.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 text-xs md:text-sm text-slate-700 font-semibold">
             <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><FileText className="w-4 h-4 text-orange-600" /> 15 capítulos prácticos</span>
             <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Landmark className="w-4 h-4 text-orange-600" /> Reservas + Facturación</span>
-            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Wrench className="w-4 h-4 text-orange-600" /> 6 modelos + Glosario</span>
+            <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><Wrench className="w-4 h-4 text-orange-600" /> 6 plantillas + Glosario</span>
             <span className="flex items-center gap-2 bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-xl"><ShieldCheck className="w-4 h-4 text-orange-600" /> Actualizada 2026</span>
           </div>
         </div>
@@ -221,42 +225,68 @@ export default function GuiaImpuestosFreelance() {
             <Calculator className="w-8 h-8 text-orange-600 shrink-0" /> 1. Facturación bruta, IVA recaudado e ingreso neto real del independiente
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando envías una factura de $1,000 más un 21 % de impuesto al consumo ($1,210 totales en banco), $210 no son tuyos ni un solo segundo: eres únicamente recaudador temporal. Confundir caja total en cuenta bancaria con ingreso propio es el origen de casi todos los sustos fiscales.
+            El primer cambio mental que necesita cualquier trabajador independiente al cobrar su primera factura es dejar de confundir el saldo total que entra en el banco con dinero disponible para gastar. Cuando emites una factura por $1,000 de servicios más un 21 % de impuesto al consumo ($1,210 ingresados en tu cuenta), esos $210 nunca te han pertenecido ni un solo segundo: actúas únicamente como recaudador temporal por cuenta de la autoridad fiscal.
           </p>
-          <CodeBlock
-            code={`// Desglose honesto de 1 factura cobrada (ejemplo ilustrativo con 21% IVA y 25% reserva renta):
-const baseImponible = 1000;
-const ivaRecaudado = baseImponible * 0.21;
-const ingresoEnBanco = baseImponible + ivaRecaudado; // $1,210
-const reservaRentaSobreBase = baseImponible * 0.25;  // $250
-const disponibleReal = baseImponible - reservaRentaSobreBase; // $750
-console.log({ ingresoEnBanco, ivaRecaudado, reservaRentaSobreBase, disponibleReal });`}
-            language="javascript"
-            title="desglose_factura_real.js"
-            output="{ ingresoEnBanco: 1210, ivaRecaudado: 210, reservaRentaSobreBase: 250, disponibleReal: 750 }"
+          <p>
+            Sobre los $1,000 restantes —tu verdadera <strong>base imponible</strong>— todavía debes descontar dos capas adicionales antes de saber cuánto dinero neto te queda libre: tus gastos operativos del mes y la provisión proporcional de impuesto sobre la renta (IRPF, ISR o equivalente en tu país), que habitualmente oscila entre un 20 % y un 30 % del beneficio neto. Por eso todos tus presupuestos, análisis de rentabilidad y metas de ahorro deben calcularse siempre sobre base imponible sin IVA y considerando tu carga fiscal real.
+          </p>
+          <p>
+            Incorporar ese peso tributario desde el primer día en tu tarifa horaria es lo que evita trabajar jornadas interminables para descubrir en abril o junio que tu ingreso neto real fue un tercio inferior al previsto. Utiliza la fórmula y la calculadora inferior para visualizar el puente exacto entre lo que cobras al cliente y lo que realmente conservas.
+          </p>
+
+          <FormulaCard
+            title="Provisión inmediata de IVA e IRPF al cobrar una factura"
+            formula="Disponible Real Antes de Gastos = Base Imponible − (Base Imponible × % Reserva Renta)"
+            accentColor="orange"
+            variables={[
+              { symbol: "Base Imponible", label: "Precio neto acordado del servicio antes de impuestos indirectos" },
+              { symbol: "IVA / IGV", label: "Impuesto indirecto cobrado al cliente: se aparta al 100 % el mismo día" },
+              { symbol: "% Reserva Renta", label: "Margen conservador (20–30 %) para adelantos trimestrales y renta anual" },
+              { symbol: "Total Banco", label: "Base Imponible + IVA recaudado (nunca equivale a tu ganancia)" }
+            ]}
+            example={{
+              title: "Desglose de una factura cobrada de $1,000 + 21 % IVA",
+              inputs: ["Base imponible: $1,000", "IVA 21 %: $210", "Reserva renta 25 %: $250"],
+              calculation: "1. Total ingresado en cuenta bancaria: $1,000 + $210 = $1,210\n2. Apartado fiscal inmediato (100 % IVA + 25 % renta): $210 + $250 = $460\n3. Ingreso neto disponible antes de gastos fijos y cuota social: $1,000 − $250 = $750",
+              result: "De $1,210 cobrados en banco, $460 son impuestos y $750 quedan para negocio y sueldo"
+            }}
+            takeaway="Todo presupuesto y objetivo de ingresos freelance se calcula siempre sobre Base Imponible sin IVA."
           />
-          <CodeBlock
-            code={`// Regla mental obligatoria:
-// Todo presupuesto, analisis de rentabilidad o meta de ahorro se calcula SIEMPRE sobre Base Imponible sin IVA.`}
-            language="javascript"
-            title="pensar_sin_iva.js"
+
+          <FinanceCalculatorCard
+            mode="freelanceRate"
+            title="Calculadora de tarifa freelance ajustada a impuestos y horas no facturables"
+            subtitle="Comprueba cuánto debes facturar por hora para alcanzar tu neto objetivo tras pagar impuestos y gastos"
+            accentColor="orange"
+            defaults={{
+              targetNetAnnual: 36000,
+              annualExpenses: 4800,
+              taxPct: 28,
+              billableWeeks: 44,
+              billableHoursWeek: 25
+            }}
           />
-          <MistakeCard
-            title="Celebrar haber ingresado $3,630 en cuenta y gastarlos olvidando los $630 de IVA y la renta"
-            language="javascript"
-            wrongCode={`// Ver $3,630 en el saldo de banco -> gastar $3,200 -> en abril faltan $1,400 de impuestos`}
-            errorText="El saldo único en cuenta mezcla tu dinero con impuestos ajenos ya devengados."
-            fixedCode={`// Separar el mismo dia del cobro el 100 % del IVA + 25 % de renta hacia Subcuenta Fiscal`}
-            explanation="El dinero que apartas al instante deja de tentarte en el gasto diario."
+
+          <MythVsEvidenceCard
+            title="Confundir el saldo total bancario con beneficio propio"
+            mythLabel="Mito o error frecuente"
+            myth="Celebrar que entraron $3,630 en tu cuenta bancaria y gastar $3,200 durante el mes olvidando que $630 eran de IVA recaudado y otra parte corresponde a renta."
+            consequence="Al llegar el cierre del trimestre o la liquidación anual te faltan entre $1,200 y $1,800 en efectivo, obligándote a pedir aplazamientos con intereses o endeudarte."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Transferir el mismo día del cobro el 100 % del impuesto indirecto recaudado más un 25 % de la base imponible a una subcuenta fiscal separada."
+            explanation="El dinero que sacas de tu vista el día del ingreso deja de generar una falsa sensación de riqueza y garantiza liquidez puntual en cada vencimiento."
+            source="Principios contables básicos de devengo y gestión de tesorería para autónomos."
           />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 1"
             tasks={[
-              "Toma tu última factura (o una tarifa hipotética de $1,500) y calcula exactamente cuánto dinero neto real te queda libre tras IVA local y 25 % de reserva de renta."
+              "Toma tu última factura emitida —o una tarifa de ejemplo de $1,500 de base— y desglosa exactamente cuánto corresponde a IVA local, cuánto apartar para renta (25 %) y cuánto queda disponible neto.",
+              "Ajusta la tasa fiscal en la calculadora superior para comprobar cómo sube tu tarifa mínima si pasas del 20 % al 30 % de carga impositiva."
             ]}
-            solutionCode={`// Base $1,500: apartar 100 % del impuesto indirecto + $375 para renta -> neto disponible ~$1,125 (antes de gastos/cuota social).`}
-            language="javascript"
-            solutionExplanation="Trabajar con cifras netas realistas evita ilusiones de liquidez."
+            solutionText={`Ejemplo con Base $1,500 y 21 % de IVA:\n- Total transferido por el cliente: $1,815\n- IVA apartado íntegro (100 %): $315\n- Provisión renta sobre base (25 %): $375\n- Total a mover a Subcuenta Fiscal el mismo día: $690\n- Disponible real para gastos operativos, cuota social y sueldo propio: $1,125`}
+            solutionExplanation="Razonar desde el primer día con cifras netas realistas elimina las ilusiones de liquidez y te ayuda a fijar tarifas sostenibles."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-01" accentColor="orange" objective="Separas claramente facturación bruta, impuesto indirecto y beneficio real." />
 
@@ -265,7 +295,13 @@ console.log({ ingresoEnBanco, ivaRecaudado, reservaRentaSobreBase, disponibleRea
             <Layers className="w-8 h-8 text-orange-600 shrink-0" /> 2. Los tres bloques fiscales habituales: renta, impuesto al consumo y seguridad social
           </h2>
           <p>
-            <strong>Introducción:</strong> Aunque los nombres y tipos cambian entre España, México, Colombia, EE. UU. o Argentina, casi todo profesional independiente lidia con tres obligaciones separadas: impuesto sobre sus beneficios (renta), impuesto sobre ventas (IVA/sales tax) y cotización social/salud.
+            Aunque las siglas, los formularios y los tipos impositivos cambian radicalmente entre España, México, Colombia, Argentina, Chile o Estados Unidos, casi todo trabajador independiente en cualquier jurisdicción gestiona exactamente tres bloques tributarios independientes. Confundirlos o asumir que pagar uno cubre los demás suele provocar olvidos formales que cuestan sanciones innecesarias.
+          </p>
+          <p>
+            El primer bloque es el <strong>impuesto sobre la renta</strong> (IRPF, ISR o Income Tax), un impuesto directo y generalmente progresivo que grava tu beneficio neto anual: ingresos computables menos gastos legalmente deducibles. El segundo bloque es el <strong>impuesto indirecto sobre el consumo</strong> (IVA, IGV o GST), donde liquidas la diferencia entre el impuesto cobrado a tus clientes y el pagado a tus proveedores afectos. El tercer bloque corresponde a la <strong>seguridad social o cotización previsional</strong> (RETA, IMSS, Self-Employment Tax), que cubre salud y jubilación con reglas propias.
+          </p>
+          <p>
+            Un principio clave en casi todos los países es que la obligación formal de declarar no desaparece por haber facturado cero en un trimestre concreto. Mientras tu alta fiscal siga activa, debes presentar puntualmente tus declaraciones —aunque el resultado sea cero o negativo— para evitar multas automáticas por omisión de presentación.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -280,7 +316,7 @@ console.log({ ingresoEnBanco, ivaRecaudado, reservaRentaSobreBase, disponibleRea
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">1. Renta (IRPF / ISR / Income Tax)</td>
-                  <td className="p-4 text-slate-700">Beneficio neto (Ingresos - Gastos deducibles)</td>
+                  <td className="p-4 text-slate-700">Beneficio neto (Ingresos − Gastos deducibles)</td>
                   <td className="p-4 text-slate-700">Pagos a cuenta trimestrales + regularización anual</td>
                 </tr>
                 <tr>
@@ -297,31 +333,42 @@ console.log({ ingresoEnBanco, ivaRecaudado, reservaRentaSobreBase, disponibleRea
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Mapa mental para cualquier pais:
-// Pregunta a tu asesor local exactamente 3 cosas antes de emitir tu factura #1:
-// 1. ¿Que regimen fiscal de renta y cuota social me corresponde segun mis ingresos estimados?
-// 2. ¿Mis facturas llevan impuesto indirecto (IVA/IGV) o estan exentas por exportacion/regimen?
-// 3. ¿Que fechas exactas vencen las declaraciones mensuales, trimestrales y anuales?`}
-            language="javascript"
-            title="tres_preguntas_asesor.js"
+          <EditorialTemplateCard
+            title="Las 3 preguntas exactas para hacer a tu asesor fiscal antes de la factura #1"
+            category="Alta fiscal"
+            accentColor="orange"
+            template={`GUION PARA PRIMERA CONSULTA CON CONTADOR / ASESOR LOCAL:
+1. Régimen y cotización:
+   "Con una previsión anual de $[importe estimado] en servicios de [actividad], ¿qué régimen fiscal de renta y qué tramo o modalidad de seguridad social me corresponde legalmente?"
+
+2. Impuesto al consumo y exportación:
+   "¿Mis facturas a clientes nacionales llevan [IVA/IGV] y retención? Si facturo a empresas en el extranjero, ¿qué alta previa o leyenda legal exacta debo incluir?"
+
+3. Calendario formal obligatorio:
+   "¿Cuáles son los nombres exactos de los formularios mensuales, trimestrales y anuales que debo presentar (incluso si un periodo facturo $0) y sus fechas límite oficiales?"`}
+            usageTip="Pide siempre las respuestas resumidas por correo electrónico tras la consulta; ese email se convierte en tu hoja de referencia durante todo tu primer año fiscal."
           />
-          <MistakeCard
-            title="Dar por hecho que si un año ganas poco no hace falta presentar declaraciones informativas o en cero"
-            language="bash"
-            wrongCode={`# No presentar el modelo trimestral porque "este trimestre facture 0 euros"`}
-            errorText="Muchas administraciones multan automáticamente la falta de presentación formal incluso cuando el resultado era $0 a pagar."
-            fixedCode={`# Presentar siempre en plazo cada declaracion obligatoria del calendario, incluso con saldo cero o negativo`}
-            explanation="Cumplir los plazos formales evita sanciones absurdas sin coste."
+
+          <MythVsEvidenceCard
+            title="Omitir declaraciones en trimestres sin facturación"
+            mythLabel="Mito o error frecuente"
+            myth="No presentar el modelo trimestral ni informativo porque este trimestre facturé cero euros y no hay nada que pagar."
+            consequence="Muchas administraciones tributarias aplican sanciones automáticas por falta de presentación formal incluso cuando la cuota a ingresar era exactamente $0."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Presentar puntualmente en plazo cada formulario asociado a tu alta fiscal —marcado 'sin actividad' o saldo cero cuando corresponda— hasta tramitar una baja formal."
+            explanation="Cumplir con las obligaciones formales en fecha cuesta diez minutos y te ahorra requerimientos y multas evitables."
+            source="Normativa general de obligaciones formales tributarias (AEAT / SAT / IRS)."
           />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 2"
             tasks={[
-              "Investiga hoy cómo se llaman exactamente en tu país los tres bloques anteriores (renta, consumo y cotización) y su periodicidad."
+              "Anota hoy cómo se llaman exactamente en tu país los tres bloques anteriores (renta, consumo y seguridad social) y la periodicidad de cada uno.",
+              "Confirma si existe algún régimen simplificado para el primer año o tope de ingresos que pueda aplicarte."
             ]}
-            solutionCode={`// Ejemplo España: IRPF (Mod 130) + IVA (Mod 303) + RETA | México: RESICO/PFAE ISR + IVA + IMSS.`}
-            language="javascript"
-            solutionExplanation="Identificar los nombres exactos te permite entender cualquier guía o formulario local."
+            solutionText={`Ejemplos de referencia rápida (verificar siempre normativa vigente local):\n- España: IRPF (Modelo 130 / Renta anual) + IVA (Modelo 303 / 390) + RETA por tramos.\n- México: Régimen RESICO o PFAE (ISR mensual y anual) + IVA mensual + IMSS voluntario.\n- EE. UU.: Federal/State Income Tax + Self-Employment Tax (pagos estimados trimestrales 1040-ES).`}
+            solutionExplanation="Conocer los nombres oficiales de tus impuestos locales te permite leer cualquier recordatorio del fisco o de tu asesoría con total claridad."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-02" accentColor="orange" objective="Distingues los tres bloques tributarios y sus obligaciones formales." />
 
@@ -330,41 +377,66 @@ console.log({ ingresoEnBanco, ivaRecaudado, reservaRentaSobreBase, disponibleRea
             <Landmark className="w-8 h-8 text-orange-600 shrink-0" /> 3. El sistema de tres cuentas bancarias y el apartado fiscal automático
           </h2>
           <p>
-            <strong>Introducción:</strong> La técnica más sencilla del mundo para no deber nunca dinero a Hacienda es física: no dejes los impuestos en la cuenta desde donde pagas supermercado ni tarjetas. Crea una subcuenta exclusiva para impuestos y transfiere allí el porcentaje fiscal nada más cobrar.
+            Confiar en tu fuerza de voluntad para recordar cuánto del saldo de tu cuenta corriente pertenece a Hacienda falla tarde o temprano. El método más eficaz para no deber jamás un solo euro al fisco es estructural y físico: separar el dinero en tres compartimentos bancarios diferenciados desde el mismo día en que recibes cada transferencia de cliente.
           </p>
-          <CodeBlock
-            code={`// Flujo automatico de 3 cuentas el dia que entra un cobro de $2,000 + 21% IVA ($2,420):
-const totalRecibido = 2420;
-const cuentaImpuestos = 420 + 2000 * 0.25; // $920 (IVA integro + 25% reserva renta)
-const cuentaOperativa = 2000 * 0.15;       // $300 (software, gestoria, colchon)
-const sueldoPersonal = totalRecibido - cuentaImpuestos - cuentaOperativa; // $1,200
-console.log({ cuentaImpuestos, cuentaOperativa, sueldoPersonal });`}
-            language="javascript"
-            title="flujo_tres_cuentas.js"
-            output="{ cuentaImpuestos: 920, cuentaOperativa: 300, sueldoPersonal: 1200 }"
+          <p>
+            La <strong>Cuenta 1 (Operativa de Negocio)</strong> recibe el 100 % de tus cobros y paga exclusivamente gastos afectos a tu actividad (software, gestoría, dominio, equipo), dejando un margen del 10–15 % para renovación y colchón. La <strong>Cuenta 2 (Apartado Fiscal / Tax Vault)</strong> recibe de inmediato el 100 % del IVA cobrado más un 25–30 % de la base imponible; de esa subcuenta solo sale dinero para pagar impuestos. La <strong>Cuenta 3 (Personal)</strong> recibe tu sueldo mensual fijo para vivienda, supermercado y ocio.
+          </p>
+          <p>
+            Además de eliminar el pánico trimestral, esta separación bancaria aporta un beneficio probatorio enorme: si alguna vez recibes una comprobación tributaria, tus movimientos profesionales están completamente aislados de tus compras domésticas, facilitando conciliaciones limpias en cuestión de minutos.
+          </p>
+
+          <ScenarioCompareCard
+            title="Cuenta única mezclada frente a sistema de tres cuentas"
+            subtitle="Cómo cambia tu liquidez trimestral y claridad contable sobre una factura de $2,000 + 21 % IVA ($2,420)"
+            accentColor="orange"
+            scenarios={[
+              {
+                label: "Sin hucha fiscal (cuenta única)",
+                badge: "Alto riesgo de déficit",
+                tone: "rose",
+                metrics: [
+                  { label: "Saldo visible en banco", value: "$2,420 mezclados" },
+                  { label: "Reserva fiscal apartada", value: "$0 reservados" },
+                  { label: "Llegada del trimestre", value: "Estrés y descuadre de caja" }
+                ],
+                summary: "Los gastos personales y los impuestos compiten por el mismo saldo; además pierdes deducciones válidas enterradas entre compras del súper."
+              },
+              {
+                label: "Sistema de 3 cuentas",
+                badge: "Cero sustos trimestrales",
+                tone: "emerald",
+                metrics: [
+                  { label: "Subcuenta Impuestos", value: "$920 ($420 IVA + $500 renta)" },
+                  { label: "Cuenta Operativa (15 %)", value: "$300 (gastos y colchón)" },
+                  { label: "Disponible Sueldo Personal", value: "$1,200 limpios" }
+                ],
+                summary: "Cuando vence el trimestre, el dinero ya espera completo en tu subcuenta fiscal y el extracto profesional está 100 % limpio."
+              }
+            ]}
+            takeaway="Si tu banco ofrece subcuentas o huchas digitales sin comisión, configurar el apartado fiscal lleva menos de cinco minutos."
           />
-          <CodeBlock
-            code={`// Ventaja extra de tener cuenta exclusiva de negocio:
-// Si algun dia hay revision bancaria, tus movimientos profesionales estan 100% aislados de compras del supermercado.`}
-            language="javascript"
-            title="aislamiento_bancario.js"
+
+          <MythVsEvidenceCard
+            title="Mezclar gastos familiares y profesionales en una sola tarjeta"
+            mythLabel="Mito o error frecuente"
+            myth="Cobrar a clientes y pagar el supermercado, suscripciones de ocio y software profesional desde la misma cuenta personal para 'no complicarse abriendo otra'."
+            consequence="Cada trimestre pierdes horas filtrando cientos de movimientos privados, olvidas deducir gastos legítimos y complicas enormemente cualquier revisión bancaria."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Operar con una cuenta y tarjeta dedicadas en exclusiva a tu actividad profesional, separando inmediatamente el apartado fiscal y transfiriendo un sueldo fijo a tu cuenta personal."
+            explanation="El aislamiento bancario simplifica tu contabilidad, mejora el control de márgenes y protege tu privacidad financiera ante inspecciones."
+            source="Buenas prácticas de organización contable para profesionales independientes."
           />
-          <MistakeCard
-            title="Mezclar gastos familiares, supermercado y cobros de clientes en una sola tarjeta personal"
-            language="bash"
-            wrongCode={`# Buscar entre 300 cargos de cafe y compras de casa cuales eran gastos deducibles de trabajo`}
-            errorText="Pierdes deducciones válidas por olvido y complicas enormemente la contabilidad."
-            fixedCode={`# Pagar TODOS los gastos profesionales desde la cuenta/tarjeta dedicada exclusivamente a la actividad`}
-            explanation="La separación bancaria limpia hace que tu contabilidad sea transparente y rápida."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 3"
             tasks={[
-              "Configura una subcuenta o cuenta adicional gratuita etiquetada 'Reserva Fiscal' y establece la regla de transferir allí ese mismo día cada cobro."
+              "Abre hoy una cuenta o subcuenta bancaria sin comisiones etiquetada 'Reserva Fiscal' y establece la regla de transferir allí tu porcentaje el mismo día de cada cobro.",
+              "Revisa tus suscripciones profesionales actuales (hosting, herramientas, telefonía profesional) para domiciliarlas en tu tarjeta exclusiva de negocio."
             ]}
-            solutionCode={`// Si tu banco soporta 'espacios' o 'cajas' internas sin comisiones, basta un clic al recibir transferencia.`}
-            language="javascript"
-            solutionExplanation="Ver tu colchón fiscal lleno antes de pagar el trimestre da enorme tranquilidad mental."
+            solutionText={`Regla operativa rápida al recibir un pago:\n1. Identifica el IVA recaudado → transfiere el 100 % a 'Reserva Fiscal'.\n2. Calcula el 25 % de la base imponible → transfiere también a 'Reserva Fiscal'.\n3. Deja el 15 % de la base en 'Operativa Negocio' para gastos fijos.\n4. Transfiere el resto (o tu sueldo mensual fijo) a tu 'Cuenta Personal'.`}
+            solutionExplanation="Ver tu colchón fiscal cubierto semanas antes del vencimiento trimestral elimina por completo la ansiedad al abrir el correo de tu asesoría."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-03" accentColor="orange" objective="Aislas dinero fiscal en una subcuenta dedicada desde el día de cobro." />
 
@@ -373,45 +445,55 @@ console.log({ cuentaImpuestos, cuentaOperativa, sueldoPersonal });`}
             <FileText className="w-8 h-8 text-orange-600 shrink-0" /> 4. Cómo emitir facturas legales sin errores formales que bloqueen pagos
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchas empresas rechazan y devuelven facturas por un fallo formal mínimo (falta número correlativo, razón social incompleta o identificador fiscal erróneo), retrasando tu cobro otras tres semanas. Usar una plantilla verificada o software de facturación elimina rechazos.
+            En el entorno B2B, una factura con un error formal mínimo —un número repetido, una razón social abreviada, la falta del identificador fiscal del cliente o una fecha incoherente con la serie correlativa— es devuelta automáticamente por el departamento de administración del cliente. Ese pequeño descuido puede retrasar tu cobro entre dos y cuatro semanas hasta el siguiente ciclo de pagos de la empresa.
           </p>
-          <CodeBlock
-            code={`// Campos obligatorios minimos en casi toda factura valida:
-const camposFactura = [
-  "Numero de serie correlativo unico (ej. 2026-014) y Fecha de emision",
-  "Tus datos fiscales completos: Nombre legal, ID fiscal / NIF / RFC, direccion",
-  "Datos fiscales completos del cliente (razon social + ID fiscal + direccion)",
-  "Descripcion clara del servicio prestado + Fecha de prestacion",
-  "Base imponible + Tipo e importe de IVA/Retencion (o nota legal de exencion) + Total",
-  "Metodo y cuenta bancaria de pago + Fecha de vencimiento"
-];
-console.log("Campos esenciales:", camposFactura.length);`}
-            language="javascript"
-            title="campos_factura_valida.js"
-            output="Campos esenciales: 6"
+          <p>
+            Toda factura válida sigue dos reglas estructurales estrictas: <strong>integridad de datos</strong> (tus datos fiscales completos, los del cliente, descripción inequívoca del servicio, desglose de base, impuestos y vencimiento) y <strong>numeración correlativa continua</strong>. Nunca puedes saltar números arbitrariamente ni emitir la factura 2026-015 con fecha anterior a la 2026-014.
+          </p>
+          <p>
+            Asimismo, conviene anticiparte a los sistemas de facturación electrónica obligatoria que están desplegándose o ya rigen en muchos países (como CFDI en México, facturación electrónica en Colombia/Chile/Perú o Verifactu y factura B2B en España). Emplear desde el principio un software de facturación sencillo homologado evita errores de cálculo, numeración y formato.
+          </p>
+
+          <EditorialTemplateCard
+            title="Plantilla de verificación previa: 6 campos obligatorios de toda factura válida"
+            category="Facturación sin rechazos"
+            accentColor="orange"
+            template={`CHECKLIST ANTES DE ENVIAR CADA FACTURA:
+1. Serie y número correlativo único + Fecha de emisión coherente:
+   Ejemplo: Serie 2026-014 | Fecha: 15/06/2026 (nunca anterior a la 2026-013).
+2. Tus datos fiscales completos:
+   Nombre legal completo, ID fiscal (NIF / RFC / RUT / EIN) y domicilio fiscal declarado.
+3. Datos fiscales exactos del cliente:
+   Razón social legal (no solo nombre comercial), ID fiscal y dirección de facturación.
+4. Descripción clara y fecha de prestación:
+   Concepto específico del servicio (evitar textos vagos como "servicios varios").
+5. Desglose numérico transparente:
+   Base imponible + % e importe de IVA/IGV (o mención legal exacta de exención) − Retención si aplica = Total a transferir.
+6. Condiciones y datos de cobro:
+   Cuenta bancaria completa (IBAN/SWIFT o CLABE) + fecha explícita de vencimiento (ej. "Pago a 15 días").`}
+            usageTip="Antes de emitir la primera factura a un cliente nuevo, solicita por correo su 'ficha de datos de facturación' y el correo exacto del departamento de cuentas por pagar."
           />
-          <CodeBlock
-            code={`// Regla de numeracion correlativa:
-// Nunca saltes numeros ni pongas fecha de febrero en la factura 15 si la 14 tenia fecha de marzo.`}
-            language="javascript"
-            title="regla_numeracion.js"
+
+          <MythVsEvidenceCard
+            title="Borrar o sobrescribir una factura ya enviada para corregir un fallo"
+            mythLabel="Mito o error frecuente"
+            myth="Modificar en silencio el importe o los datos de la factura 2026-008 y reenviar el PDF con el mismo número después de que el cliente ya la recibió o contabilizó."
+            consequence="Descuadras la trazabilidad entre tus libros y los del cliente ante los cruces automáticos de la autoridad fiscal, generando inconsistencias y posibles sanciones."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Emitir siempre una Factura Rectificativa o Nota de Crédito referenciando el número erróneo original y generar la nueva factura correcta con el siguiente número correlativo."
+            explanation="En contabilidad profesional los errores se corrigen sumando documentos de ajuste trazables, nunca borrando ni alterando el pasado."
+            source="Reglamentos de facturación y trazabilidad contable electrónica."
           />
-          <MistakeCard
-            title="Borrar o sobrescribir el número de una factura ya enviada para corregir un error"
-            language="bash"
-            wrongCode={`# Cambiar la factura 2026-008 por el mismo numero con otro importe despues que el cliente ya la registro`}
-            errorText="Descuadra los registros declarados entre cliente y proveedor ante la autoridad tributaria."
-            fixedCode={`# Emitir Factura Rectificativa / Nota de Credito anulando la original y generar nuevo numero correlativo`}
-            explanation="La trazabilidad contable se corrige sumando documentos rectificativos, nunca borrando el pasado."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 4"
             tasks={[
-              "Revisa tu plantilla actual de factura (o elige software sencillo compatible con facturación electrónica de tu país) comprobando los 6 campos clave."
+              "Audita hoy tu plantilla actual de factura —o el software de facturación que utilizas— comprobando uno a uno los seis bloques obligatorios.",
+              "Verifica qué requisitos de facturación electrónica obligatoria aplican actualmente o entrarán en vigor próximamente en tu país."
             ]}
-            solutionCode={`// Verifica con anticipación qué normativa de factura electrónica obligatoria aplica ya o entrará pronto en tu país (ej. Verifactu/CFDI).`}
-            language="javascript"
-            solutionExplanation="Adaptarte temprano a la facturación digital evita prisas de última hora."
+            solutionText={`Revisión rápida de tu sistema de facturación:\n- ¿Genera numeración correlativa bloqueada sin duplicados? (Sí / No)\n- ¿Permite emitir facturas rectificativas / notas de crédito con serie propia? (Sí / No)\n- ¿Exporta fácilmente el listado mensual en CSV/Excel para tu asesoría? (Sí / No)\n- ¿Cumple con el formato electrónico oficial de tu jurisdicción? (Sí / No)`}
+            solutionExplanation="Usar una herramienta ordenada desde tu primera docena de facturas te evita migraciones apresuradas cuando crezca tu cartera."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-04" accentColor="orange" objective="Emitir facturas completas, correlativas y listas para aprobación rápida." />
 
@@ -420,38 +502,50 @@ console.log("Campos esenciales:", camposFactura.length);`}
             <BookOpen className="w-8 h-8 text-orange-600 shrink-0" /> 5. Clientes nacionales frente a exportación de servicios al extranjero
           </h2>
           <p>
-            <strong>Introducción:</strong> El trabajo remoto permite facturar desde tu ciudad a empresas de EE. UU., Unión Europea o Latinoamérica. Cada caso tiene reglas distintas sobre impuestos indirectos (IVA/VAT), registros previos obligatorios (como VIES en UE o formularios W-8BEN en EE. UU.) y menciones legales en factura.
+            Trabajar en remoto te permite facturar desde tu ciudad a empresas tecnológicas en Estados Unidos, Europa o cualquier país de Latinoamérica, pero cruzar fronteras introduce reglas específicas que nunca deben improvisarse. El punto más delicado suele ser el tratamiento del impuesto indirecto (IVA/VAT) y las obligaciones censales previas antes de emitir la primera factura internacional.
           </p>
-          <CodeBlock
-            code={`// Ejemplos habituales en facturacion B2B internacional (verificar siempre con asesor local):
-// - Cliente empresa dentro UE desde pais UE -> Alta ROI/VIES previa -> Inversion del sujeto pasivo (0% IVA local)
-// - Cliente empresa fuera de tu bloque (ej. USA desde Latam/UE) -> Exportacion de servicios (generalmente 0% IVA + formulario W-8BEN si lo piden)
-// - Cliente particular (B2C) -> Reglas especificas segun umbral y tipo de servicio digital.`}
-            language="javascript"
-            title="reglas_internacionales_resumen.js"
+          <p>
+            En operaciones B2B (empresa a empresa) dentro de la Unión Europea, por ejemplo, facturar sin IVA bajo inversión del sujeto pasivo exige contar con alta previa en el registro de operadores intracomunitarios (ROI/VIES) y verificar que el VAT ID del cliente figure activo en la base oficial europea. Para exportaciones de servicios hacia empresas fuera de tu bloque fiscal —como facturar desde España o Latinoamérica a una empresa en Estados Unidos— habitualmente aplica exención de IVA por localización en destino, y las empresas estadounidenses suelen solicitar el formulario <strong>W-8BEN</strong> (o W-8BEN-E si eres sociedad) para acreditar que tributas fuera de EE. UU. sin retención estadounidense.
+          </p>
+          <p>
+            Por el contrario, cuando vendes servicios digitales o formación a consumidores particulares (B2C) en otros países, las reglas cambian sustancialmente según umbrales y regímenes especiales (como OSS en la UE). Dedicar una consulta breve con tu asesor antes de tu primer contrato exterior evita tener que asumir de tu propio bolsillo un 21 % de IVA mal aplicado meses después.
+          </p>
+
+          <EditorialTemplateCard
+            title="Protocolo y plantilla de verificación para clientes B2B internacionales"
+            category="Facturación internacional"
+            accentColor="orange"
+            template={`VERIFICACIÓN ANTES DE EMITIR TU PRIMERA FACTURA EXTERIOR:
+1. Confirmar si el cliente es empresa/profesional (B2B) o particular (B2C).
+2. Solicitar su identificador fiscal internacional (VAT ID en UE, EIN/Tax ID en EE. UU., RFC/RUT en Latam) y dirección legal completa.
+3. Si ambos estáis en la UE: comprobar validez del VAT ID en el portal oficial VIES y confirmar tu propia alta previa en ROI antes de la fecha de factura.
+4. Si facturas a empresa en EE. UU.: preparar formulario W-8BEN firmado con tu número fiscal local (evita retenciones del 30 % en origen).
+5. Incluir en el pie de la factura la mención legal exacta validada por tu asesor:
+   - Ejemplo intracomunitario UE: "Operación no sujeta / Inversión del sujeto pasivo (Reverse Charge)".
+   - Ejemplo exportación de servicios: "Exportación de servicios — Operación no sujeta a IVA por reglas de localización".`}
+            usageTip="Guarda una captura PDF fechada de la validación oficial del VAT ID o de los datos fiscales del cliente extranjero dentro de tu carpeta anual del trimestre como respaldo documental."
           />
-          <CodeBlock
-            code={`// Precaucion antes de emitir factura a empresa europea o extranjera:
-// Solicita su numero fiscal VAT/Tax ID y verifica su validez oficial antes de facturar sin impuesto indirecto.`}
-            language="javascript"
-            title="validar_tax_id_cliente.js"
+
+          <MythVsEvidenceCard
+            title="Facturar sin IVA al extranjero por suposición sin validar requisitos"
+            mythLabel="Mito o error frecuente"
+            myth="Emitir doce facturas sin IVA a un cliente europeo o extranjero porque 'leí en un foro que fuera de mi país nunca se cobra IVA', sin tramitar altas previas ni verificar si es empresa."
+            consequence="Si el cliente no era operador validado o tú no estabas dado de alta en el registro exigido, la autoridad fiscal puede reclamarte el impuesto íntegro no cobrado más intereses y sanción."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Verificar siempre la naturaleza B2B/B2C, tramitar el alta previa correspondiente (ej. ROI/VIES o equivalente) y validar con tu asesor la mención legal exacta antes de enviar la factura #1."
+            explanation="Una consulta preventiva de veinte minutos protege miles en impuestos no repercutidos y te da plantillas listas para repetir con total seguridad."
+            source="Directivas de localización de prestaciones de servicios B2B (Directiva IVA UE / normativa de exportación)."
           />
-          <MistakeCard
-            title="Facturar sin IVA a un cliente extranjero porque 'creías que no aplicaba' sin darte de alta previa o sin verificar si es empresa"
-            language="bash"
-            wrongCode={`# Emitir 12 facturas a empresa UE sin tener alta en registro intracomunitario ni validar su VAT`}
-            errorText="La autoridad fiscal puede reclamarte a ti el 21 % de IVA no cobrado más sanciones aunque ya hayas cobrado al cliente."
-            fixedCode={`# Validar altas previas y la redacción exacta de exención / inversión del sujeto pasivo con tu gestor`}
-            explanation="Una consulta de 20 minutos antes del primer cliente extranjero ahorra miles en correcciones."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 5"
             tasks={[
-              "Si planeas trabajar con empresas de EE. UU. o Europa, prepara qué formulario o registro previo necesitas (ej. W-8BEN para pagos desde EE. UU. o alta VIES en UE)."
+              "Si trabajas o planeas trabajar con clientes en EE. UU. o la UE, crea dos plantillas diferenciadas en tu software: una para cliente nacional y otra para cliente B2B exterior.",
+              "Anota qué formulario o registro previo necesitas activar en tu país antes de cobrar tu primera factura internacional."
             ]}
-            solutionCode={`// Guarda una plantilla de factura diferenciada para cliente nacional frente a cliente B2B exterior.`}
-            language="javascript"
-            solutionExplanation="Tener las dos plantillas revisadas previene errores automáticos."
+            solutionText={`Checklist rápido de preparación internacional:\n- Plantilla 1 (Nacional): Incluye impuestos indirectos locales y retención si aplica.\n- Plantilla 2 (B2B Exterior): Incluye divisa, datos SWIFT/IBAN o cuenta multidivisa, ID fiscal verificado del cliente y leyenda legal de exención/inversión del sujeto pasivo revisada por tu contador.\n- Carpeta de soporte: Copia del contrato + formulario W-8BEN o validación VIES.`}
+            solutionExplanation="Mantener plantillas pre-validadas según el tipo de cliente evita errores repetitivos cuando cierras un proyecto con prisa."
           />
 
           <QuickCheckQuiz
@@ -482,42 +576,53 @@ console.log("Campos esenciales:", camposFactura.length);`}
             <CheckCircle className="w-8 h-8 text-orange-600 shrink-0" /> 6. Gastos deducibles reales: el criterio estricto de afectación a la actividad
           </h2>
           <p>
-            <strong>Introducción:</strong> Deducir un gasto no significa que te "salga gratis"; significa que reduce tu beneficio fiscal sobre el que pagas impuestos. Para que sea legítimo, debe estar vinculado directamente a generar ingresos, tener factura completa a tu nombre fiscal y estar contabilizado correctamente.
+            Pocas ideas generan más decisiones financieras equivocadas que pensar que un gasto deducible "sale gratis porque lo descuenta Hacienda". Deducir un gasto legítimo reduce tu beneficio neto fiscal sobre el que se calcula el impuesto sobre la renta —y permite recuperar el IVA soportado cuando corresponde—, pero el 70 % u 80 % restante del desembolso sigue saliendo en efectivo de tu bolsillo.
           </p>
-          <CodeBlock
-            code={`// Ahorro real de un gasto deducible (ejemplo al 25% tipo marginal de renta):
-const gastoSoftware = 400; // Factura completa anual a tu nombre
-const impuestoAhorrado = gastoSoftware * 0.25; // $100 menos de renta + IVA deducible si aplica
-const costeNetoReal = gastoSoftware - impuestoAhorrado; // $300 reales salidos de tu bolsillo
-console.log("Coste neto tras ahorro fiscal:", costeNetoReal);`}
-            language="javascript"
-            title="ahorro_real_gasto_deducible.js"
-            output="Coste neto tras ahorro fiscal: 300"
+          <p>
+            Para que un desembolso sea deducible sin controversias, casi todas las jurisdicciones exigen tres requisitos acumulativos: <strong>afectación directa</strong> (el gasto debe estar claramente correlacionado con la obtención de tus ingresos profesionales, como software, hosting, gestoría, formación técnica o coworking), <strong>justificante formal válido</strong> (factura completa emitida a tu nombre y número fiscal, nunca un simple ticket anónimo de caja) y <strong>registro y trazabilidad</strong> (contabilizado en fecha y pagado desde tu cuenta bancaria o tarjeta de negocio).
+          </p>
+          <p>
+            Conviene recordar también la diferencia entre gasto corriente e inversión amortizable: equipos duraderos de importe relevante (un ordenador portátil de alta gama o una cámara profesional) suelen deducirse de forma gradual durante varios años según las tablas oficiales de amortización de tu país, en lugar de restarse al 100 % el día de la compra.
+          </p>
+
+          <FormulaCard
+            title="Coste neto real de un gasto deducible profesional"
+            formula="Coste Neto Real = Importe Sin IVA × (1 − Tipo Marginal de Renta)"
+            accentColor="orange"
+            variables={[
+              { symbol: "Importe Sin IVA", label: "Base imponible del software, equipo o servicio profesional" },
+              { symbol: "Tipo Marginal", label: "Porcentaje del tramo más alto de renta al que tributa tu último euro (ej. 0.25)" },
+              { symbol: "Ahorro Fiscal", label: "Impuesto sobre la renta que dejas de pagar gracias a esa deducción legítima" }
+            ]}
+            example={{
+              title: "Suscripción anual de software profesional de $400 (tipo marginal 25 %)",
+              inputs: ["Base factura software: $400", "Tipo marginal renta: 25 %", "Factura completa a tu nombre"],
+              calculation: "Ahorro estimado en renta: $400 × 0.25 = $100 (más el IVA soportado recuperable si corresponde)\nCoste real salido de tu caja: $400 − $100 = $300",
+              result: "El software te cuesta $300 netos reales (un 25 % menos, pero nunca $0)"
+            }}
+            takeaway="Solo tiene sentido comprar o adelantar gastos que realmente mejoren tu trabajo y tu productividad; nunca compres cosas inútiles para ahorrar impuestos."
           />
-          <CodeBlock
-            code={`// Tres requisitos acumulativos casi universales para cualquier deduccion:
-// 1. Correlación clara con tus ingresos (ej. dominio, Figma, coworking, asesoría).
-// 2. Justificante valido: factura completa fiscal a tu nombre (no simple ticket anonimo de caja).
-// 3. Registro contable en fecha y pago trazable por banco o tarjeta profesional.`}
-            language="javascript"
-            title="tres_requisitos_deduccion.js"
+
+          <MythVsEvidenceCard
+            title="Comprar equipo innecesario en diciembre para pagar menos impuestos"
+            mythLabel="Mito o error frecuente"
+            myth="Gastar $1,000 en gadgets o caprichos el 28 de diciembre para reducir la base imponible y pagar menos impuestos."
+            consequence="Ahorras alrededor de $250 en impuestos pero destruyes $750 netos reales de tu liquidez bancaria en algo que no necesitabas."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Adelantar antes de fin de año únicamente inversiones necesarias que ya ibas a realizar en el primer trimestre siguiente y exigir siempre factura fiscal completa a tu nombre."
+            explanation="Ningún ahorro fiscal convierte una mala compra en una buena decisión patrimonial."
+            source="Principios de planificación fiscal prudente para autónomos y profesionales."
           />
-          <MistakeCard
-            title="Comprar cosas que no necesitas en diciembre 'para pagar menos impuestos'"
-            language="javascript"
-            wrongCode={`// Gastar $1,000 innecesarios para ahorrar $250 de impuestos -> pierdes $750 netos reales`}
-            errorText="Un gasto inútil sigue destruyendo el 70–80 % en efectivo de tu bolsillo aunque sea deducible."
-            fixedCode={`// Comprar o adelantar unicamente inversiones realmente utiles que ya necesitabas en tu actividad`}
-            explanation="Ninguna deducción convierte un mal gasto en una buena decisión financiera."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 6"
             tasks={[
-              "Revisa tus suscripciones SaaS, hosting y dominios: comprueba si todas las facturas incluyen tus datos fiscales completos para poder deducirlas."
+              "Entra hoy en los paneles de facturación de tus cinco suscripciones profesionales principales (hosting, diseño, IA, correo, dominios) y verifica que tus facturas muestran tu nombre legal, dirección y número fiscal.",
+              "Calcula cuánto impuesto estás dejando sobre la mesa al año por recibos profesionales que pagaste sin pedir factura completa."
             ]}
-            solutionCode={`// Entra en el panel de facturación de tus herramientas principales y añade tu ID fiscal/dirección hoy mismo.`}
-            language="javascript"
-            solutionExplanation="Sin tus datos fiscales en el recibo, muchas administraciones rechazan la deducción."
+            solutionText={`Revisión rápida de proveedores SaaS:\n1. Abre Configuración → Facturación (Billing) en cada herramienta.\n2. Rellena exactamente tu Tax ID / NIF / RFC y dirección fiscal.\n3. Configura el reenvío automático de facturas PDF a una etiqueta 'Facturas-Gastos' en tu correo profesional.`}
+            solutionExplanation="Configurar tus datos fiscales una sola vez en tus herramientas habituales asegura deducciones válidas durante todo el año sin perseguir comprobantes."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-06" accentColor="orange" objective="Aplicas los tres requisitos reales para validar gastos deducibles legítimos." />
 
@@ -526,7 +631,13 @@ console.log("Coste neto tras ahorro fiscal:", costeNetoReal);`}
             <AlertTriangle className="w-8 h-8 text-orange-600 shrink-0" /> 7. Gastos mixtos delicados (vivienda, móvil, vehículo) sin disparar inspecciones
           </h2>
           <p>
-            <strong>Introducción:</strong> Donde más freelancers tropiezan frente a Hacienda es en los gastos de frontera: teléfono móvil único, coche particular, restaurantes y suministros del hogar. Aplicar criterios imprudentes sin respaldo documental convierte unos pocos dólares deducidos en revisiones caras.
+            Si existe un territorio donde los profesionales independientes acumulan requerimientos y liquidaciones paralelas, es el de los <strong>gastos mixtos</strong>: aquellos desembolsos que sirven al mismo tiempo para tu vida privada y tu actividad profesional. Hablamos de suministros del hogar cuando teletrabajas, tu único teléfono móvil, tu coche particular, viajes combinados o comidas en restaurantes.
+          </p>
+          <p>
+            Las administraciones tributarias aplican criterios muy estrictos en estas partidas porque son las más susceptibles de abuso. En muchos países, deducir suministros domésticos solo se admite si declaraste formalmente los metros cuadrados exclusivos de despacho en tu alta censal, y únicamente en un porcentaje reducido sobre esa proporción. En el caso de vehículos particulares y comidas, suele exigirse demostración clara de uso exclusivo profesional o desplazamiento laboral acreditable.
+          </p>
+          <p>
+            Antes de incluir un gasto fronterizo en tu contabilidad, aplícale siempre la prueba del inspector: "Si dentro de dos años me piden acreditar por escrito por qué este cargo era estrictamente necesario para facturar, ¿tengo pruebas sólidas como agenda, contrato, factura completa y lógica profesional?". Si dudas, es casi siempre más rentable descartar un micro-ahorro dudoso y conservar una contabilidad intachable.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -558,28 +669,26 @@ console.log("Coste neto tras ahorro fiscal:", costeNetoReal);`}
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Principio de prudencia ante gastos mixtos:
-// Preguntate: "Si un inspector me pide mañana demostrar por que este gasto era 100% de trabajo, ¿tengo pruebas claras (agenda, contrato, factura)?".`}
-            language="javascript"
-            title="prueba_inspector.js"
+          <MythVsEvidenceCard
+            title="Pasar cenas privadas y compras domésticas como gastos de empresa"
+            mythLabel="Mito o error frecuente"
+            myth="Incluir tickets de restaurantes en sábado cerca de tu domicilio, ropa común o compras del supermercado etiquetándolos como 'reuniones con clientes'."
+            consequence="Es uno de los patrones estadísticos que más rápido activa comprobaciones fiscales, pudiendo tumbar bloques enteros de deducciones y abrir revisiones de varios ejercicios."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Consultar el criterio exacto de tu jurisdicción por escrito con tu asesor, usar una línea móvil profesional separada si corresponde y conservar soporte claro en cualquier viaje laboral."
+            explanation="La tranquilidad de tener una contabilidad limpia y defendible compensa sobradamente cualquier pequeño descuento fiscal forzado."
+            source="Criterios administrativos de comprobación de gastos deducibles en trabajadores autónomos."
           />
-          <MistakeCard
-            title="Pasar cenas de fin de semana o compras personales del súper como 'reuniones de trabajo'"
-            language="bash"
-            wrongCode={`# Incluir 20 tickets de restaurantes en sábado cerca de tu domicilio`}
-            errorText="Es el patrón más rápido para invalidar todo el bloque de gastos y abrir revisión de varios ejercicios."
-            fixedCode={`# Mantener contabilidad escrupulosamente limpia y conservadora; dormir tranquilo vale mucho más`}
-            explanation="La paz mental de una contabilidad limpia compensa de sobra cualquier micro-ahorro dudoso."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 7"
             tasks={[
-              "Pregunta específicamente a tu asesor fiscal qué porcentaje exacto (si alguno) admite tu normativa local para teletrabajo desde casa, telefonía y dietas."
+              "Envía un correo breve a tu asesor fiscal preguntando el porcentaje exacto legal (si existe) para teletrabajo en vivienda habitual, telefonía y dietas en tu jurisdicción.",
+              "Revisa tus gastos registrados del último trimestre y marca con lupa cualquier cargo personal que debas excluir."
             ]}
-            solutionCode={`// Documenta el criterio recibido por email y aplícalo de forma uniforme todo el año.`}
-            language="javascript"
-            solutionExplanation="Seguir exactamente la norma local escrita elimina interpretaciones arriesgadas."
+            solutionText={`Criterio de aplicación uniforme:\n1. Solicita la regla local escrita por correo (por ejemplo, porcentaje exacto de suministros sobre metros afectos).\n2. Aplica exactamente esa fórmula todo el año sin inflarla.\n3. Para teléfono profesional, evalúa una segunda línea eSIM económica facturada exclusivamente al negocio: cuesta muy poco y elimina cualquier discusión sobre uso mixto.`}
+            solutionExplanation="Seguir fielmente la norma local documentada por escrito elimina interpretaciones arriesgadas y mantiene tu riesgo de inspección al mínimo."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-07" accentColor="orange" objective="Tratas gastos mixtos con rigor probatorio y prudencia conservadora." />
 
@@ -588,49 +697,64 @@ console.log("Coste neto tras ahorro fiscal:", costeNetoReal);`}
             <BookOpen className="w-8 h-8 text-orange-600 shrink-0" /> 8. Tu libro de ingresos y gastos al día en diez minutos por semana
           </h2>
           <p>
-            <strong>Introducción:</strong> Acumular noventa días de recibos arrugados convierte cada cierre trimestral en una pesadilla de tres días. Dedicar diez minutos cada viernes a subir las facturas de la semana y actualizar tu tabla mantiene tus impuestos estimados al día en tiempo real.
+            El origen del estrés trimestral no son los formularios fiscales, sino la procrastinación administrativa: dejar sin tocar noventa días de recibos, facturas dispersas en cuatro correos y cargos bancarios que ya no recuerdas a qué corresponden. Intentar reconstruir un trimestre entero la tarde anterior al vencimiento produce fatiga, errores de tecleo y deducciones perdidas.
           </p>
-          <CodeBlock
-            code={`// Esquema limpio de registro semanal (CSV o app contable):
-const registroEjemplo = {
-  fecha: "2026-12-04",
-  tipo: "INGRESO",
-  numeroDoc: "2026-042",
-  tercero: "Cliente Acme SL",
-  baseImponible: 1200.00,
-  ivaPct: 21,
-  retencionPct: 0,
-  pagadoCobradoBanco: true
-};
-console.log("Registro limpio:", registroEjemplo.numeroDoc);`}
-            language="javascript"
-            title="esquema_libro_semanal.js"
-            output="Registro limpio: 2026-042"
+          <p>
+            Sustituir esa maratón agónica por una <strong>rutina fija de diez minutos cada viernes</strong> transforma radicalmente tu contabilidad. Cuando el volumen semanal son apenas dos o tres facturas emitidas y cuatro recibos de herramientas, descargar los PDFs, renombrarlos con una convención uniforme y registrarlos en tu hoja o software contable toma menos tiempo que preparar un café.
+          </p>
+          <p>
+            Mantener tu libro de ingresos y gastos actualizado semana a semana tiene una ventaja estratégica añadida: sabes en tiempo real cuánto beneficio neto acumulado llevas en el trimestre y cuánto impuesto tendrás que liquidar, mucho antes de que cierre el mes.
+          </p>
+
+          <ProtocolCard
+            title="Rutina contable semanal de los viernes (10 minutos)"
+            subtitle="Hábito ligero para llegar al cierre de trimestre con todo listo y verificado"
+            duration="10 minutos"
+            intensity="Cada viernes 16:30"
+            accentColor="orange"
+            interactive={true}
+            steps={[
+              {
+                label: "Descargar todas las facturas de gastos de la semana",
+                detail: "Revisa tu correo profesional y los paneles de software/pasarelas donde haya habido cargos esta semana."
+              },
+              {
+                label: "Renombrar y archivar con formato ordenable",
+                detail: "Usa siempre la estructura AAAA-MM-DD_Proveedor_Importe.pdf y guárdalo en la carpeta 2026 / Q[1-4] / Recibidas (y tus emitidas en Emitidas).",
+                cue: "Empezar por AAAA-MM-DD ordena todo cronológicamente de forma automática."
+              },
+              {
+                label: "Anotar cada documento en tu libro o software contable",
+                detail: "Registra fecha, número de documento, tercero, base imponible, % IVA, % retención y si ya fue cobrado o pagado en banco."
+              },
+              {
+                label: "Confirmar el movimiento hacia tu Subcuenta Fiscal",
+                detail: "Verifica que cada ingreso recibido esa semana ya tuvo su apartado inmediato de IVA + provisión de renta."
+              }
+            ]}
+            note="Con esta rutina semanal, entregar la documentación completa a tu gestoría el día 5 del mes de cierre te llevará literalmente cinco minutos."
           />
-          <CodeBlock
-            code={`// Rutina Viernes 16:30 (10 minutos):
-// 1. Descargar facturas PDF de correo/herramientas de la semana.
-// 2. Renombrar: AAAA-MM-DD_Proveedor_Importe.pdf y guardar en carpeta Q4/Gastos.
-// 3. Registrar base + IVA en hoja/software y verificar transferencia a Subcuenta Fiscal.`}
-            language="javascript"
-            title="rutina_viernes_contable.js"
+
+          <MythVsEvidenceCard
+            title="Reunir todas las facturas la última tarde antes del plazo"
+            mythLabel="Mito o error frecuente"
+            myth="Ignorar la contabilidad durante tres meses y buscar recibos perdidos entre cuatro cuentas de correo el día 19 por la noche."
+            consequence="Olvidas deducciones válidas que ya pagaste, cometes errores al transcribir importes y quedas expuesto a caídas de última hora en portales saturados."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Ejecutar una rutina de 10 minutos cada viernes con nomenclatura uniforme y cerrar tu carpeta trimestral antes del día 5 del mes siguiente."
+            explanation="Dividir el registro contable en micro-sesiones semanales elimina el desgaste mental y garantiza precisión contable todo el año."
+            source="Metodologías de gestión administrativa ágil para microempresas y autónomos."
           />
-          <MistakeCard
-            title="Dejar todas las facturas y recibos para la última tarde antes de que venza el plazo trimestral"
-            language="bash"
-            wrongCode={`# Buscar facturas perdidas en 4 cuentas de correo el dia 19 por la noche`}
-            errorText="Olvidas deducciones válidas, cometes errores al teclear y te expones a fallos en portales saturados."
-            fixedCode={`# Cierre ligero semanal de 10 minutos + entrega a gestoria el dia 5 del mes de cierre`}
-            explanation="Dividir el trabajo en dosis semanales pequeñas elimina el estrés tributario."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 8"
             tasks={[
-              "Crea hoy la estructura anual de carpetas para tus comprobantes (ej. 2026 / Q1..Q4 / Emitidas y Recibidas)."
+              "Crea hoy en tu nube cifrada la estructura de carpetas anuales: Contabilidad / 2026 / Q1..Q4 / Emitidas, Recibidas, Bancos y Modelos.",
+              "Agenda un bloque recurrente de 10 minutos todos los viernes por la tarde con el título 'Cierre contable semanal'."
             ]}
-            solutionCode={`// Usa formato de nombre uniforme: YYYY-MM-DD_Numero_Nombre_Importe.pdf para ordenar al instante.`}
-            language="javascript"
-            solutionExplanation="Encontrar cualquier factura en dos segundos simplifica auditorías y cierres."
+            solutionText={`Estructura recomendada de carpetas:\n/Contabilidad/2026/\n  ├── Q1/ (01_Emitidas, 02_Recibidas, 03_Extractos_Pasarelas, 04_Modelos_Presentados)\n  ├── Q2/ ...\n  ├── Q3/ ...\n  ├── Q4/ ...\n  └── 00_Anual_Certificados_Retenciones/\n\nEjemplo de archivo: 2026-12-04_2026-042_ClienteAcme_1200.pdf`}
+            solutionExplanation="Encontrar cualquier factura en menos de diez segundos simplifica cierres trimestrales, consultas bancarias y cualquier revisión futura."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-08" accentColor="orange" objective="Mantienes libros contables actualizados semanalmente sin acumulación." />
 
@@ -639,41 +763,57 @@ console.log("Registro limpio:", registroEjemplo.numeroDoc);`}
             <Calculator className="w-8 h-8 text-orange-600 shrink-0" /> 9. Pagos fraccionados trimestrales y cómo evitar la trampa del primer año
           </h2>
           <p>
-            <strong>Introducción:</strong> En algunos regímenes el primer año casi no pagas retenciones o te beneficias de cuotas reducidas iniciales; luego, al año siguiente coinciden la liquidación anual pendiente más los adelantos del año nuevo. Anticipar esa curva te evita un choque fuerte de liquidez en año 2.
+            Muchos freelancers superan con facilidad su primer año fiscal, pero sufren un duro golpe de liquidez durante el segundo. Este fenómeno —conocido como el <strong>choque fiscal del año 2</strong>— ocurre porque durante los primeros meses muchos regímenes ofrecen bonificaciones, retenciones reducidas o pagos a cuenta más bajos que tu tipo efectivo anual real, especialmente si tus ingresos crecieron en el segundo semestre.
           </p>
-          <CodeBlock
-            code={`// Simulacion del "Choque del Año 2" si no reservaste renta el Año 1:
-const beneficioAno1 = 30000;
-const impuestoRealAnual = 6200;
-const pagadoEnTrimestres = 2500; // Ej. bonificacion o pagos menores al inicio
-const saldoPendienteEnRentaAnual = impuestoRealAnual - pagadoEnTrimestres;
-console.log("Sorpresa si no ahorraste reserva:", saldoPendienteEnRentaAnual);`}
-            language="javascript"
-            title="choque_ano_2.js"
-            output="Sorpresa si no ahorraste reserva: 3700"
+          <p>
+            Al llegar la campaña de declaración anual del ejercicio siguiente, descubres que los pagos trimestrales eran únicamente adelantos a cuenta y no la liquidación definitiva: debes ingresar de golpe la diferencia acumulada del año 1 exactamente en los mismos meses en que ya estás pagando adelantos mayores correspondientes al año 2.
+          </p>
+          <p>
+            La vacuna contra esta trampa combina dos hábitos muy sencillos: mantener tu provisión conservadora del 25–30 % intacta en tu Subcuenta Fiscal durante todo tu primer año completo sin tocar el sobrante aparente, y realizar cada <strong>noviembre un pre-cierre fiscal</strong> simulando tu cuota anual real antes de que termine el ejercicio el 31 de diciembre.
+          </p>
+
+          <FormulaCard
+            title="Simulación de Pre-Cierre Anual y detección del Choque del Año 2"
+            formula="Saldo Pendiente en Renta Anual = Impuesto Anual Estimado − (Pagos Trimestrales + Retenciones)"
+            accentColor="orange"
+            variables={[
+              { symbol: "Impuesto Anual", label: "Cuota real proyectada sobre tu beneficio neto acumulado del año" },
+              { symbol: "Pagos Trimestrales", label: "Suma de adelantos fraccionados ingresados en Q1, Q2, Q3 y Q4" },
+              { symbol: "Retenciones", label: "Impuesto adelantado directamente por tus clientes en factura" }
+            ]}
+            example={{
+              title: "Freelancer cuyo beneficio neto crece a $30,000 en su primer año",
+              inputs: [
+                "Beneficio neto año 1: $30,000",
+                "Cuota real anual progresiva: $6,200",
+                "Adelantado en trimestres iniciales: $2,500"
+              ],
+              calculation: "Diferencia pendiente al presentar la declaración anual:\n$6,200 cuota anual real − $2,500 pagados a cuenta = $3,700 a ingresar en la renta anual.\nSi apartaste el 25 % ($7,500), ya tienes cubiertos tanto los $2,500 adelantados como los $3,700 pendientes y aún te sobran $1,300.",
+              result: "$3,700 de choque neutralizados al 100 % gracias a tu reserva del primer año"
+            }}
+            takeaway="No gastes el saldo sobrante de tu Subcuenta Fiscal hasta haber presentado y liquidado completamente tu declaración anual del ejercicio."
           />
-          <CodeBlock
-            code={`// Como neutralizarlo:
-// Aunque pagues poco los primeros trimestres por inicio de actividad, manten tu 25% apartado en reserva hasta ver tu primera liquidacion anual completa.`}
-            language="javascript"
-            title="reserva_primer_ano.js"
+
+          <MythVsEvidenceCard
+            title="Creer que los pagos trimestrales cierran definitivamente tu renta"
+            mythLabel="Mito o error frecuente"
+            myth="Asumir que, como ya pagaste tus trimestres en abril, julio, octubre y enero, no volverás a deber nada en la declaración anual y gastar el resto de la cuenta."
+            consequence="Cuando tus ingresos suben de tramo progresivo a lo largo del año, la regularización anual exige un ajuste de miles de dólares que te pilla sin liquidez."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Tratar cada pago trimestral como un adelanto parcial y realizar una simulación anual acumulada en noviembre con tu asesor para ajustar tu reserva a tiempo."
+            explanation="Anticipar la cuota definitiva dos meses antes del cierre de año elimina cualquier sobresalto en primavera."
+            source="Mecánica de pagos fraccionados y liquidación progresiva del IRPF / ISR / Estimated Taxes."
           />
-          <MistakeCard
-            title="Creer que los pagos trimestrales son impuestos definitivos cuando en realidad son adelantos a cuenta"
-            language="javascript"
-            wrongCode={`// Gastarse el sobrante asumiendo que "ya pague mis impuestos del trimestre"`}
-            errorText="Si tu tramo progresivo anual sube al crecer tus ingresos, la declaración anual pide la diferencia."
-            fixedCode={`// Hacer una simulacion de renta estimada cada trimestre + pre-cierre en noviembre`}
-            explanation="Estimar la cuota anual acumulada te avisa con meses de antelación si necesitas subir el apartado."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 9"
             tasks={[
-              "Calcula hoy tu beneficio acumulado del año en curso y compáralo con lo que llevas pagado en retenciones/pagos a cuenta más tu saldo en Reserva Fiscal."
+              "Calcula hoy tu beneficio neto acumulado del año en curso (ingresos sin IVA menos gastos deducibles).",
+              "Comprueba si la suma de (Pagos a cuenta ya ingresados + Retenciones + Saldo actual en tu Reserva Fiscal) cubre al menos el 25–28 % de ese beneficio acumulado."
             ]}
-            solutionCode={`// Reserva Fiscal + Pagos ya ingresados debe igualar o superar tu estimación anual de renta + IVA pendiente.`}
-            language="javascript"
-            solutionExplanation="Comprobar esa igualdad cada trimestre garantiza cero sorpresas."
+            solutionText={`Test rápido de solvencia fiscal acumulada:\nBeneficio acumulado hasta hoy: $________\nReserva prudente objetivo (25 %): $________\nSuma real disponible (ya ingresado + retenciones + saldo Subcuenta Fiscal): $________\n\nSi la suma real es menor al objetivo, incrementa un 5 % tu apartado en las próximas facturas hasta nivelarlo antes de fin de año.`}
+            solutionExplanation="Verificar esta igualdad al final de cada trimestre te garantiza tranquilidad total cuando llega la declaración anual."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-09" accentColor="orange" objective="Previenes el choque fiscal del segundo año mediante simulaciones periódicas." />
 
@@ -682,41 +822,53 @@ console.log("Sorpresa si no ahorraste reserva:", saldoPendienteEnRentaAnual);`}
             <ShieldCheck className="w-8 h-8 text-orange-600 shrink-0" /> 10. Retenciones en factura y conciliación bancaria mensual exacta
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando un cliente local te practica una retención fiscal en factura (por ejemplo, te resta un 15 % sobre base para ingresarlo a Hacienda en tu nombre), ese importe es dinero tuyo adelantado a cuenta de tu renta anual: verifica cada año que tu cliente realmente lo ingresó mediante su certificado oficial.
+            En numerosos países, cuando facturas servicios profesionales a empresas locales, el cliente tiene la obligación legal de practicarte una <strong>retención de renta en factura</strong> (por ejemplo, un 15 % sobre la base imponible). Esto significa que el cliente te paga un importe menor por transferencia y deposita esa diferencia directamente ante Hacienda a tu nombre como adelanto de tu declaración anual.
           </p>
-          <CodeBlock
-            code={`// Calculo exacto de factura con IVA y Retencion de Renta (donde aplique por ley):
-const base = 1000;
-const iva = base * 0.21;        // +210
-const retencion = base * 0.15;  // -150 (el cliente lo ingresa a Hacienda por ti)
-const transferenciaReal = base + iva - retencion;
-console.log("Transferencia que debes recibir:", transferenciaReal);`}
-            language="javascript"
-            title="factura_con_retencion.js"
-            output="Transferencia que debes recibir: 1060"
+          <p>
+            Controlar esas retenciones es fundamental porque se trata de dinero tuyo ya devengado: si un cliente comete un error tipográfico en tu número fiscal o no ingresa correctamente lo retenido, puedes perder ese crédito fiscal o enfrentarte a discrepancias en tu borrador anual. Por eso conviene solicitar a cada cliente retenedor su certificado anual de retenciones en febrero o marzo y cotejarlo línea a línea con tus facturas emitidas.
+          </p>
+          <p>
+            Junto al seguimiento de retenciones, la <strong>conciliación bancaria mensual</strong> cierra el círculo del orden contable. El primer lunes de cada mes dedicas quince minutos a descargar el extracto bancario del mes anterior y confirmar que cada abono y cada cargo profesional tiene su factura asociada, sin cargos huérfanos ni cobros pendientes de reclamar.
+          </p>
+
+          <FormulaCard
+            title="Cálculo de transferencia neta en factura con IVA y retención de renta"
+            formula="Total a Transferir por Cliente = Base Imponible + IVA − Retención de Renta"
+            accentColor="orange"
+            variables={[
+              { symbol: "Base Imponible", label: "Honorarios acordados por tu servicio profesional" },
+              { symbol: "+ IVA", label: "Impuesto indirecto que sumas y liquidas trimestralmente" },
+              { symbol: "− Retención", label: "Adelanto de renta que descuenta el cliente e ingresa por ti a Hacienda" }
+            ]}
+            example={{
+              title: "Factura profesional nacional de $1,000 (21 % IVA y 15 % retención)",
+              inputs: ["Base: $1,000", "IVA (+21 %): +$210", "Retención (−15 %): −$150"],
+              calculation: "Transferencia bancaria que entra en tu cuenta: $1,000 + $210 − $150 = $1,060\nCrédito fiscal ya adelantado a tu nombre ante Hacienda: $150\nIVA pendiente de liquidar (apartar en Subcuenta Fiscal): $210",
+              result: "Recibes $1,060 en banco + $150 ya adelantados a tu renta"
+            }}
+            takeaway="Al llevar retención en factura, ya adelantaste parte de tu impuesto sobre la renta, pero el 100 % del IVA sigue debiendo apartarse intacto."
           />
-          <CodeBlock
-            code={`// Conciliacion mensual en 3 pasos (primer lunes de cada mes):
-// Comparar extracto PDF del banco contra tu hoja de Emitidas + Recibidas; todo abono/cargo debe tener documento asociado.`}
-            language="javascript"
-            title="conciliacion_mensual.js"
+
+          <MythVsEvidenceCard
+            title="Presentar tu declaración anual sin cotejar certificados de retenciones"
+            mythLabel="Mito o error frecuente"
+            myth="Confirmar el borrador automático de la administración tributaria sin verificar si todos tus clientes ingresaron realmente las retenciones descontadas en tus facturas."
+            consequence="Si un cliente omitió declarar tus retenciones o escribió mal tu identificador fiscal, acabas pagando dos veces ese impuesto o recibes un requerimiento por descuadre."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Solicitar los certificados anuales de retenciones a tus clientes en febrero/marzo, cotejarlos con tu libro de facturas emitidas y conciliar mensualmente tu extracto bancario."
+            explanation="Una comprobación metódica protege créditos fiscales que ya te fueron descontados de tu liquidez durante el año."
+            source="Procedimientos de verificación de retenciones a cuenta y conciliación contable."
           />
-          <MistakeCard
-            title="Olvidar pedir los certificados anuales de retenciones a tus clientes antes de presentar tu renta"
-            language="bash"
-            wrongCode={`# Presentar declaracion sin comprobar si todos tus clientes ingresaron tus retenciones`}
-            errorText="Si un cliente declaró mal tu NIF o no ingresó la retención, Hacienda te reclama inconsistencias o pierdes el crédito fiscal."
-            fixedCode={`# Solicitar certificado de retenciones en febrero/marzo y cotejar con datos fiscales oficiales`}
-            explanation="Revisar el borrador contra tus facturas reales evita pagar dos veces el mismo impuesto."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 10"
             tasks={[
-              "Haz una conciliación completa del último mes bancario: marca cada salida profesional confirmando que tienes su PDF guardado en carpeta."
+              "Descarga el extracto bancario del último mes completo de tu cuenta profesional y cruza cada movimiento de entrada y salida contra tu carpeta de PDFs.",
+              "Anota qué recibos faltan y descárgalos hoy mismo antes de que caduquen los enlaces en tus plataformas."
             ]}
-            solutionCode={`// Si falta un recibo de software o envío, descárgalo hoy mismo mientras recuerdas la compra.`}
-            language="javascript"
-            solutionExplanation="Conciliar un mes lleva 10 minutos; conciliar doce meses juntos lleva todo un fin de semana."
+            solutionText={`Protocolo mensual de conciliación (primer lunes de mes, 15 min):\n1. Exporta el extracto PDF/CSV del mes cerrado.\n2. Marca en verde cada ingreso que coincide con una factura emitida (detecta impagos vencidos de inmediato).\n3. Marca en verde cada gasto que ya tiene factura PDF en tu carpeta.\n4. Descarga el mismo día cualquier factura faltante (software, envíos, comisiones).`}
+            solutionExplanation="Conciliar un mes recién cerrado lleva quince minutos porque recuerdas cada movimiento; intentar conciliar doce meses juntos consume un fin de semana entero."
           />
 
           <QuickCheckQuiz
@@ -747,44 +899,58 @@ console.log("Transferencia que debes recibir:", transferenciaReal);`}
             <Layers className="w-8 h-8 text-orange-600 shrink-0" /> 11. Cuándo contratar gestoría o contador (y qué revisarle cada trimestre)
           </h2>
           <p>
-            <strong>Introducción:</strong> Delegar tus impuestos en una gestoría no significa olvidarte de ellos ni desentenderte de tus cifras: legalmente el responsable último ante Hacienda sigues siendo tú. Aprende qué preguntar al elegir asesor y qué justificantes de presentación pedirle cada trimestre.
+            Cuando empiezas facturando a dos o tres clientes nacionales en un régimen sencillo, es posible llevar tu propia contabilidad si dominas el portal tributario local. Sin embargo, en cuanto aparecen facturas internacionales, retenciones variadas, pagos multidivisa o un crecimiento sólido de ingresos, contar con un contador o gestoría especializada en profesionales digitales suele pagarse solo: un solo error evitado en IVA intracomunitario o una deducción legítima bien aplicada compensan toda la cuota anual.
           </p>
-          <CodeBlock
-            code={`// Checklist al trabajar con gestoria o contador:
-const controlGestoria = [
-  "Recibir borrador del calculo 48-72h antes del cierre del plazo",
-  "Guardar SIEMPRE el PDF oficial de presentacion con codigo seguro de verificacion (CSV)",
-  "Confirmar por escrito si aplican deducciones complejas o operaciones internacionales",
-  "Revisar anualmente tu tipo efectivo y si conviene cambiar de regimen o tramo"
-];
-console.log("Controles al asesor:", controlGestoria.length);`}
-            language="javascript"
-            title="control_gestoria.js"
-            output="Controles al asesor: 4"
+          <p>
+            El error crítico al contratar asesoría es caer en la delegación ciega. Legalmente, el contribuyente responsable ante la autoridad tributaria sigues siendo tú, nunca el despacho: si se presenta un modelo fuera de plazo o con un dato erróneo, la carta de recargo y el embargo llegan a tu cuenta. Delegar inteligentemente significa trabajar en equipo con cuatro controles sencillos cada trimestre.
+          </p>
+          <p>
+            Establece un calendario fluido: entre los días 1 y 5 tras cerrar el trimestre subes tu carpeta ordenada y conciliada; hacia los días 10 y 12 recibes el borrador de impuestos con margen suficiente para comprobar que las cifras cuadran con tus libros; y una vez presentado, archivas siempre en tu carpeta propia el justificante oficial sellado de presentación junto con el recibo bancario del cargo.
+          </p>
+
+          <EditorialTemplateCard
+            title="Protocolo de control trimestral y correo estándar para tu gestoría"
+            category="Relación con asesoría"
+            accentColor="orange"
+            template={`CORREO DE ENVÍO TRIMESTRAL (Días 1 al 5 del mes de cierre):
+Asunto: Documentación cierre Q[X] 2026 — [Tu nombre]
+
+Hola [Nombre asesor],
+Te comparto la carpeta completa y conciliada del trimestre Q[X]:
+- Facturas emitidas (del número ___ al ___)
+- Facturas de gastos recibidas + extractos mensuales de comisiones (Stripe/Wise/PayPal)
+- Extracto bancario CSV/PDF de la cuenta profesional
+
+Quedo atento al borrador de liquidación unos días antes del vencimiento para confirmar que cuadra con mis cifras y validar el saldo en mi cuenta fiscal. Una vez presentados los modelos, por favor envíame los PDFs oficiales de presentación sellados para mi archivo. ¡Muchas gracias!
+
+4 CONTROLES INDISPENSABLES A TU ASESOR:
+1. Recibir borrador 48–72 h antes del plazo límite.
+2. Archivar el PDF oficial sellado (con código de verificación) de cada declaración.
+3. Pedir confirmación escrita ante dudas de deducciones complejas o clientes exteriores.
+4. Revisar juntos en noviembre el pre-cierre anual y tu tipo impositivo efectivo.`}
+            usageTip="Las buenas gestorías valoran muchísimo a los clientes ordenados que entregan todo los primeros cinco días; recibirás respuestas más rápidas y atención prioritaria en picos fiscales."
           />
-          <CodeBlock
-            code={`// Calendario ideal de comunicacion con tu asesoria cada trimestre:
-// Dia 1-5: subes facturas emitidas/recibidas + extracto CSV
-// Dia 10-12: recibes borrador de impuestos y verificas saldo en Subcuenta Fiscal`}
-            language="javascript"
-            title="flujo_trimestral_asesoria.js"
+
+          <MythVsEvidenceCard
+            title="Delegación ciega sin revisar borradores ni guardar justificantes"
+            mythLabel="Mito o error frecuente"
+            myth="Pagar una cuota mensual a una gestoría durante años sin pedir jamás borradores previos ni archivar copias selladas de los modelos presentados."
+            consequence="Si el despacho comete un error administrativo o retrasa una presentación, puedes enterarte un año después al recibir una notificación con recargo e intereses."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Revisar el borrador trimestral antes del envío y guardar en tu propia nube cada PDF oficial de declaración presentada junto con su recibo bancario."
+            explanation="Supervisar cuatro puntos básicos lleva diez minutos al trimestre y convierte a tu asesoría en un aliado estratégico real."
+            source="Mejores prácticas de cumplimiento tributario y gobierno personal."
           />
-          <MistakeCard
-            title="Delegar a un gestor que no te envía comprobantes presentados y enterarte un año después de recargos"
-            language="bash"
-            wrongCode={`# Pagar cuota mensual sin ver nunca los modelos sellados ni borradores trimestrales`}
-            errorText="Si hay un error o retraso de presentación, las multas llegan a tu domicilio y cuenta bancaria."
-            fixedCode={`# Exigir copia digital de cada declaracion presentada dentro de tu carpeta anual`}
-            explanation="Una buena asesoría agradece clientes ordenados que revisan y archivan sus copias."
-          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 11"
             tasks={[
-              "Verifica si tienes archivados en una misma carpeta los comprobantes oficiales de presentación de tus últimas declaraciones (o pide copia hoy)."
+              "Comprueba ahora mismo si tienes archivados en tu propio dispositivo o nube los justificantes oficiales sellados de tus últimas cuatro declaraciones fiscales.",
+              "Si te falta alguno, solicítalo hoy a tu asesoría o descárgalo directamente desde tu sede electrónica con certificado digital."
             ]}
-            solutionCode={`// Guarda: Modelo presentado + Recibo bancario del cargo correspondiente.`}
-            language="javascript"
-            solutionExplanation="Tener presentación y justificante de pago juntos cierra cualquier reclamación por error."
+            solutionText={`Carpeta '04_Modelos_Presentados' por trimestre:\n- Modelo IVA presentado (PDF oficial) + Justificante de pago bancario.\n- Modelo Pago Fraccionado Renta (PDF oficial) + Justificante de pago.\n- Modelos informativos internacionales si aplican (ej. operaciones intracomunitarias).\nGuardar declaración y pago juntos cierra cualquier reclamación administrativa en segundos.`}
+            solutionExplanation="Mantener control directo de tus justificantes te protege ante cambios de asesoría o incidencias administrativas."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-11" accentColor="orange" objective="Colaboras eficazmente con asesoría manteniendo control y comprobantes." />
 
@@ -793,7 +959,13 @@ console.log("Controles al asesor:", controlGestoria.length);`}
             <Landmark className="w-8 h-8 text-orange-600 shrink-0" /> 12. Persona física o autónomo frente a sociedad mercantil: el umbral real
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchos escuchan que "si creas una empresa pagas menos impuestos", olvidando sumar el impuesto de sociedades, la tributación posterior al repartir dividendos o sueldo propio, el coste contable mercantil mensual y las reglas contra sociedades interpuestas de un solo trabajador.
+            En cuanto un freelancer comienza a facturar con regularidad, suele escuchar el consejo popular de "abre una sociedad limitada o una LLC para pagar menos impuestos". Ese consejo repetido sin números suele salir muy caro porque compara únicamente el tipo nominal del impuesto de sociedades con el tipo marginal personal, olvidando tres realidades clave: los costes fijos administrativos, la doble capa al retirar dinero a tu cuenta personal y las reglas contra sociedades interpuestas.
+          </p>
+          <p>
+            En una sociedad mercantil el dinero que entra pertenece a la empresa, no a tu bolsillo personal. Para utilizarlo en tu vida cotidiana debes sacarlo mediante nómina o dividendos —pagando de nuevo impuestos personales y cotizaciones—, además de afrontar constitución notarial, contabilidad mercantil completa, depósito de cuentas anuales y honorarios de gestoría entre $1,500 y $3,500 más caros al año.
+          </p>
+          <p>
+            Constituir una sociedad cobra verdadero sentido cuando concurren factores claros: beneficio neto anual elevado y sostenido donde planeas <strong>reinvertir una parte relevante dentro de la empresa</strong> sin retirarla a tu vida privada, incorporación de socios o inversores, contratación de equipo estable o necesidad real de limitar responsabilidad patrimonial frente a contratos de alto riesgo.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -825,29 +997,57 @@ console.log("Controles al asesor:", controlGestoria.length);`}
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Comparacion rapida antes de constituir sociedad para 1 sola persona:
-// Suma: Coste constitucion + gestoria extra ($1,500-$3,000/ano) + impuestos por sacar dinero a tu cuenta.
-// Solo cuando tu beneficio neto anual supera un umbral alto y reinviertes gran parte dentro del negocio suele compensar tras estudio fiscal real.`}
-            language="javascript"
-            title="analisis_sociedad_vs_autonomo.js"
+          <ScenarioCompareCard
+            title="Persona física / autónomo frente a sociedad unipersonal"
+            subtitle="Evaluación práctica de agilidad, costes fijos y acceso al dinero ganado"
+            accentColor="orange"
+            scenarios={[
+              {
+                label: "Persona Física / Autónomo",
+                badge: "Óptimo al iniciar y consolidar",
+                tone: "emerald",
+                metrics: [
+                  { label: "Coste administrativo", value: "Bajo y sencillo" },
+                  { label: "Liquidez personal", value: "Acceso directo tras impuestos" },
+                  { label: "Burocracia anual", value: "Libros de ingresos/gastos" }
+                ],
+                summary: "Mínima fricción operativa; conservas mayor flexibilidad cuando gastas o ahorras personalmente la mayoría de tu beneficio."
+              },
+              {
+                label: "Sociedad Mercantil (SL / SAS / LLC)",
+                badge: "Solo tras umbral y estudio real",
+                tone: "amber",
+                metrics: [
+                  { label: "Coste extra anual", value: "+$1,500 a $3,500 en gestoría" },
+                  { label: "Retirada de fondos", value: "Solo vía nómina o dividendos" },
+                  { label: "Ventaja clave", value: "Reinversión interna, socios o riesgo" }
+                ],
+                summary: "Compensa únicamente cuando el ahorro fiscal neto real (incluyendo retirada de dinero) supera con holgura los costes mercantiles."
+              }
+            ]}
+            takeaway="La forma jurídica debe acompañar al volumen y riesgo real de tu negocio, nunca al revés."
           />
-          <MistakeCard
-            title="Crear una sociedad mercantil el mes 1 gastando $2,500 en gestiones antes de validar ingresos constantes"
-            language="bash"
-            wrongCode={`# Abrir empresa compleja con 0 clientes solo para "parecer mas grande"`}
-            errorText="Afrontas costes fijos mensuales obligatorios de contabilidad e impuestos incluso los meses que no factures nada."
-            fixedCode={`# Empezar ágil como independiente; escalar estructura jurídica solo cuando las cifras lo exijan`}
-            explanation="La forma jurídica sigue al volumen y riesgo del negocio, nunca al revés."
+
+          <MythVsEvidenceCard
+            title="Constituir una sociedad compleja antes de validar ingresos constantes"
+            mythLabel="Mito o error frecuente"
+            myth="Gastar $2,500 en notaría y constitución en el mes uno 'para parecer más serio ante clientes' teniendo aún cero facturación recurrente."
+            consequence="Arrastras costes fijos mensuales obligatorios de contabilidad mercantil, impuestos societarios y cierres formales incluso en meses con cero ventas."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Operar ágilmente como profesional independiente al inicio y encargar a un fiscalista una comparativa numérica neta completa cuando tu beneficio neto se consolide en tramos altos."
+            explanation="A la inmensa mayoría de clientes B2B les importa tu fiabilidad y resultados, no las siglas detrás de tu nombre comercial."
+            source="Análisis comparativos de tributación entre autónomos y sociedades unipersonales."
           />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 12"
             tasks={[
-              "Si ya tienes ingresos crecientes, pide a un fiscalista una comparativa numérica neta entre tu régimen actual y sociedad antes de cambiar nada."
+              "Si tus beneficios netos anuales ya crecen con fuerza, pide a un asesor fiscal una tabla comparativa con dos columnas: neto final en tu bolsillo personal como autónomo frente a neto final tras nómina + dividendos + gestoría en sociedad.",
+              "Anota qué porcentaje de tu beneficio planeas dejar reinvertido dentro del negocio en los próximos 3 años."
             ]}
-            solutionCode={`// Exige ver el cálculo completo incluyendo el impuesto final por llevar el dinero a tu cuenta personal.`}
-            language="javascript"
-            solutionExplanation="Comparar solo el tipo nominal societario sin el coste de retirada lleva a engaño."
+            solutionText={`Preguntas clave para tu estudio comparativo:\n1. ¿Cuánto dinero limpio llega finalmente a mi cuenta personal en ambos escenarios?\n2. ¿Qué normativa aplica en mi país sobre retribución obligatoria a valor de mercado si soy socio único que presta servicios personales?\n3. ¿Cuál es el coste de disolver la sociedad si decido volver a trabajar por cuenta ajena en dos años?`}
+            solutionExplanation="Exigir el cálculo neto completo —incluyendo el coste de sacar el dinero a tu cuenta personal— evita dar pasos costosos basados en mitos."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-12" accentColor="orange" objective="Evalúas el salto a sociedad mercantil con cifras netas reales y costes." />
 
@@ -856,32 +1056,64 @@ console.log("Controles al asesor:", controlGestoria.length);`}
             <ShieldCheck className="w-8 h-8 text-orange-600 shrink-0" /> 13. Archivo digital ordenado de facturas ante inspecciones o auditorías
           </h2>
           <p>
-            <strong>Introducción:</strong> Recibir un requerimiento tributario rutinario para comprobar tres facturas de hace tres años es totalmente normal y no implica haber hecho nada mal, pero se convierte en un problema si el recibo ya no existe o estaba guardado en un disco dañado.
+            Recibir una notificación rutinaria de comprobación pidiendo los justificantes de tres facturas emitidas y cinco gastos deducidos hace tres años es un procedimiento habitual en cualquier sistema tributario moderno y no significa que hayas hecho nada irregular. La diferencia entre resolver ese trámite en veinte minutos o sufrir una liquidación costosa radica exclusivamente en la calidad de tu archivo documental.
           </p>
-          <CodeBlock
-            code={`// Regla 3-2-1 aplicada a tu archivo fiscal de 5-7 años:
-// 1. Carpeta local sincronizada en nube cifrada (/Contabilidad/2026/Q1..Q4)
-// 2. Copia mensual automatica en disco externo o segundo respaldo
-// 3. Guardar siempre junto al gasto deducible grande una breve evidencia de uso profesional (ej. email/contrato).`}
-            language="javascript"
-            title="archivo_fiscal_321.js"
+          <p>
+            La ley tributaria obliga a conservar facturas emitidas, recibidas, contratos y extractos bancarios durante todo el periodo de prescripción —habitualmente entre <strong>4 y 7 años</strong> según el país, y aún más en el caso de activos amortizables o inmuebles—. Confiar en tickets térmicos guardados en una carpeta física que pierden la tinta al primer verano o en un único ordenador portátil sin copias de seguridad es un riesgo totalmente innecesario.
+          </p>
+          <p>
+            Aplicar la regla informática 3-2-1 a tu archivo fiscal te blinda para toda una década: digitaliza en PDF legible el mismo día, organiza todo por año y trimestre, sincroniza una copia en nube cifrada y guarda un respaldo periódico adicional en un disco externo o segunda ubicación segura.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de archivo fiscal 3-2-1 a prueba de auditorías"
+            subtitle="Sistema sencillo para conservar tu respaldo documental durante 5 a 7 años"
+            duration="5 minutos por semana"
+            intensity="Obligatorio para tranquilidad legal"
+            accentColor="orange"
+            interactive={true}
+            steps={[
+              {
+                label: "Digitalizar y unificar todo en formato PDF legible",
+                detail: "Convierte cualquier factura física en PDF el mismo día del gasto; jamás confíes en papel térmico que se borra en pocos meses."
+              },
+              {
+                label: "Organizar con jerarquía AÑO → TRIMESTRE → TIPO",
+                detail: "Separa siempre Emitidas, Recibidas, Extractos Bancarios/Pasarelas y Modelos Oficiales Presentados con nombres que empiecen por AAAA-MM-DD."
+              },
+              {
+                label: "Adjuntar evidencia de negocio en gastos relevantes",
+                detail: "En viajes de trabajo, equipos caros o formaciones técnicas, guarda en la misma carpeta el billete, agenda o email de confirmación que demuestra afectación directa.",
+                cue: "Dos años después nadie recuerda por qué viajó a una feria; un PDF de evidencia lo prueba al instante."
+              },
+              {
+                label: "Mantener doble respaldo seguro (nube cifrada + copia local)",
+                detail: "Sincroniza automáticamente tu carpeta en nube con verificación en dos pasos y realiza una copia mensual en disco externo."
+              }
+            ]}
+            note="Verifica con una prueba cronometrada una vez al semestre que puedes localizar cualquier factura de hace dos años en menos de 15 segundos."
           />
-          <MistakeCard
-            title="Guardar tickets térmicos de papel en una caja de zapatos hasta que la tinta se borra en seis meses"
-            language="bash"
-            wrongCode={`# Confiar en recibos fisicos de papel termico que quedan completamente en blanco en un verano`}
-            errorText="Al llegar una revisión dos años después no puedes acreditar el gasto."
-            fixedCode={`# Digitalizar en PDF el mismo dia (solo si aplica a factura completa valida) y archivar en nube`}
-            explanation="El archivo digital indexado por año y trimestre sobrevive intacto toda la prescripción legal."
+
+          <MythVsEvidenceCard
+            title="Confiar en tickets de papel térmico guardados en una caja"
+            mythLabel="Mito o error frecuente"
+            myth="Guardar comprobantes físicos de papel térmico dentro de sobres o cajas de zapatos asumiendo que bastarán si alguien los pide años después."
+            consequence="La tinta térmica se desvanece por calor y luz en seis a doce meses, dejando recibos completamente en blanco que pierden todo valor probatorio ante una comprobación."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Solicitar siempre factura digital PDF completa a tu nombre (o digitalizar de inmediato cuando proceda) y respaldarla por año y trimestre en dos ubicaciones seguras."
+            explanation="Un archivo digital indexado sobrevive intacto todo el periodo legal de prescripción y permite contestar requerimientos en cuestión de minutos."
+            source="Requisitos legales de conservación documental tributaria y digitalización certificada."
           />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 13"
             tasks={[
-              "Haz una prueba real: intenta localizar una factura pagada hace ocho meses en menos de 15 segundos en tu ordenador actual."
+              "Haz una prueba real hoy: cronometra cuántos segundos tardas en localizar una factura pagada hace ocho meses en tu ordenador actual.",
+              "Comprueba si tu carpeta de contabilidad tiene al menos dos copias independientes (por ejemplo, nube cifrada más disco externo)."
             ]}
-            solutionCode={`// Si tardaste más de 30 segundos, unifica hoy todo bajo carpetas AÑO / TRIMESTRE.`}
-            language="javascript"
-            solutionExplanation="La velocidad de búsqueda refleja la calidad de tu archivo contable."
+            solutionText={`Evaluación del cronómetro:\n- ≤ 15 segundos: Tu archivo fiscal está en excelente estado.\n- 16 a 60 segundos: Unifica tus carpetas bajo la estructura AÑO/TRIMESTRE y estandariza nombres AAAA-MM-DD.\n- > 60 segundos o no aparece: Bloquea 45 minutos este fin de semana para consolidar el ejercicio actual antes del próximo trimestre.`}
+            solutionExplanation="La velocidad de búsqueda refleja directamente lo preparado que estás ante cualquier comprobación rutinaria."
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-13" accentColor="orange" objective="Proteges toda la evidencia documental durante los años legales obligatorios." />
 
@@ -890,34 +1122,66 @@ console.log("Controles al asesor:", controlGestoria.length);`}
             <Calculator className="w-8 h-8 text-orange-600 shrink-0" /> 14. Cobros en divisas extranjeras, pasarelas de pago y diferencias de cambio
           </h2>
           <p>
-            <strong>Introducción:</strong> Facturar en USD desde Europa o Latinoamérica mediante Wise, Payoneer o Stripe introduce comisiones ocultas de tipo de cambio y diferencias contables entre la fecha de factura y la fecha real de liquidación bancaria.
+            Cobrar a clientes internacionales mediante Stripe, PayPal, Wise o Payoneer simplifica enormemente la logística comercial, pero introduce dos fuentes muy frecuentes de descuadre contable: las <strong>comisiones retenidas en origen</strong> por la pasarela y las <strong>diferencias de tipo de cambio (FX)</strong> entre el día en que emites la factura y el día real en que conviertes el dinero a tu moneda fiscal local.
           </p>
-          <CodeBlock
-            code={`// Registro correcto cuando cobras $1,000 USD con $32 de comision Stripe y conversion a EUR/MXN:
-const brutoFacturaUSD = 1000;
-const comisionPasarelaUSD = 32; // Descargar factura mensual de comisiones de Stripe/Wise como gasto!
-const netoLiquidadoUSD = brutoFacturaUSD - comisionPasarelaUSD;
-console.log({ brutoFacturaUSD, comisionPasarelaUSD, netoLiquidadoUSD });`}
-            language="javascript"
-            title="contabilidad_pasarelas_fx.js"
-            output="{ brutoFacturaUSD: 1000, comisionPasarelaUSD: 32, netoLiquidadoUSD: 968 }"
+          <p>
+            El error contable más común consiste en declarar como ingreso únicamente el importe neto reducido que finalmente aterriza en tu cuenta bancaria local. Si emitiste una factura por $1,000 USD, la pasarela descontó $32 USD de comisión y transfirió $968 USD, tu libro de facturas emitidas sigue sumando $1,000 USD. Declarar $968 descuadra tus ingresos frente a las facturas enviadas a tus clientes y además oculta un gasto financiero legítimo.
+          </p>
+          <p>
+            La contabilidad correcta separa ambos planos con total transparencia: registras el ingreso bruto de la factura al tipo de cambio oficial correspondiente a la fecha de devengo (según criterio del banco central de tu país), descargas cada mes la factura oficial de comisiones de Stripe, Wise o PayPal para contabilizar esos $32 como gasto deducible, y anotas cualquier pequeña variación de cambio en el momento del cobro como diferencia positiva o negativa de cambio.
+          </p>
+
+          <ScenarioCompareCard
+            title="Declarar solo lo neto llegado al banco frente a registro bruto + comisión"
+            subtitle="Ejemplo sobre una factura internacional de $1,000 cobrada con $32 de comisión de pasarela"
+            accentColor="orange"
+            scenarios={[
+              {
+                label: "Registrar solo el neto recibido",
+                badge: "Genera descuadres",
+                tone: "rose",
+                metrics: [
+                  { label: "Factura emitida", value: "$1,000" },
+                  { label: "Ingreso declarado", value: "$968 (no coincide)" },
+                  { label: "Gasto comisión", value: "No contabilizado" }
+                ],
+                summary: "Tu libro de ventas no cuadra con el total de facturas enviadas a clientes y deja cabos sueltos ante cualquier auditoría."
+              },
+              {
+                label: "Bruto + factura de comisión aparte",
+                badge: "Trazabilidad 100 % exacta",
+                tone: "emerald",
+                metrics: [
+                  { label: "Ingreso bruto declarado", value: "$1,000 (cuadra con factura)" },
+                  { label: "Gasto financiero deducible", value: "$32 (factura pasarela)" },
+                  { label: "Beneficio neto fiscal", value: "$968 (exacto y trazable)" }
+                ],
+                summary: "El beneficio final tributable es idéntico, pero cada céntimo coincide entre factura emitida, reporte de pasarela y banco."
+              }
+            ]}
+            takeaway="Descarga el extracto mensual de comisiones de Stripe, Wise o PayPal el primer lunes de cada mes junto con tu extracto bancario."
           />
-          <MistakeCard
-            title="Contabilizar solo el importe neto convertido que llegó a tu banco ignorando la factura bruta y la comisión"
-            language="javascript"
-            wrongCode={`// Factura emitida por $1,000 -> llega al banco equivalente a $965 -> declaras ingreso $965`}
-            errorText="Generas descuadres entre tu libro de facturas emitidas y las declaraciones fiscales."
-            fixedCode={`// Declarar el ingreso por $1,000 (al tipo de cambio oficial de fecha devengo) + registrar comision/diferencia cambio aparte`}
-            explanation="Separar ingreso bruto y comisión mantiene intacta la trazabilidad entre factura y extracto."
+
+          <MythVsEvidenceCard
+            title="Ignorar las facturas mensuales de comisiones de pasarelas de pago"
+            mythLabel="Mito o error frecuente"
+            myth="Modificar retroactivamente el importe de tus registros para igualarlos a lo que transfirió PayPal o Stripe, o declarar el bruto sin descargar las facturas de comisiones."
+            consequence="En el primer caso rompes la coincidencia entre factura y libros; en el segundo acabas pagando impuestos sobre comisiones que se quedó la pasarela y nunca cobraste."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Declarar el 100 % bruto facturado al tipo de cambio oficial aplicable y descargar cada mes la factura/resumen de tarifas de la pasarela como gasto financiero deducible."
+            explanation="Separar ingreso bruto, comisión bancaria y diferencia de cambio mantiene limpia la conciliación y protege tu margen neto."
+            source="Normas de valoración contable de operaciones en moneda extranjera."
           />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 14"
             tasks={[
-              "Descarga hoy del panel de tu pasarela (Stripe/PayPal/Wise) el resumen mensual oficial de comisiones pagadas para verificar que lo contabilizas como gasto."
+              "Accede hoy a tu panel de Stripe, PayPal, Wise o Payoneer y localiza la sección de 'Documentos fiscales / Facturas mensuales de comisiones' (Tax invoices / Statements).",
+              "Comprueba cuánto pagaste en comisiones y márgenes de cambio el último trimestre para evaluar si te conviene optimizar el método de cobro."
             ]}
-            solutionCode={`// Todas las pasarelas emiten extracto o factura mensual descargable de sus tarifas cobradas.`}
-            language="javascript"
-            solutionExplanation="No deducir esas comisiones equivale a pagar impuestos por dinero que se quedó la pasarela."
+            solutionText={`Checklist multidivisa mensual:\n1. Anota en cada factura en divisa el tipo de cambio oficial del día de emisión (ej. BCE, Banxico o banco central local).\n2. Descarga cada día 1 el PDF de comisiones cobradas por tu pasarela el mes anterior.\n3. Compara comisiones totales: pasar de un 4.5 % de comisión + margen FX a transferencias locales en cuentas multidivisa (≤ 0.6 %) puede ahorrarte más de $1,500 al año por cada $40,000 facturados.`}
+            solutionExplanation="Optimizar tanto el registro contable como las comisiones de cobro internacional aumenta directamente tu beneficio neto sin trabajar una hora extra."
           />
 
           <QuickCheckQuiz
@@ -948,38 +1212,85 @@ console.log({ brutoFacturaUSD, comisionPasarelaUSD, netoLiquidadoUSD });`}
             <FileText className="w-8 h-8 text-orange-600 shrink-0" /> 15. Calendario fiscal anual y checklist completo de cierre trimestral
           </h2>
           <p>
-            <strong>Introducción:</strong> Con calendario automático en el móvil avisando 15 días antes de cada plazo, carpeta digital ordenada cada viernes y Subcuenta Fiscal cargada desde el día de cobro, la época de impuestos deja de ser un evento estresante para durar apenas treinta minutos.
+            Cuando integras todos los hábitos de esta guía —cuentas separadas, apartado fiscal el mismo día del cobro, rutina de diez minutos cada viernes y conciliación mensual—, la temporada de impuestos deja de ser una fuente de angustia para convertirse en un trámite predecible de media hora cuatro veces al año.
           </p>
-          <CodeBlock
-            code={`// Checklist de Cierre Trimestral (ejecutar los dias 3 al 7 tras fin de trimestre):
-const cierreTrimestral = [
-  "1. Verificar numeracion correlativa continua de todas las facturas emitidas",
-  "2. Confirmar descarga de todas las facturas de gastos + extractos pasarelas",
-  "3. Conciliar extracto bancario completo del trimestre sin cabos sueltos",
-  "4. Revisar saldo en Subcuenta Fiscal antes de aprobar liquidacion al asesor",
-  "5. Archivar PDFs sellados de declaracion y recibo de pago en carpeta del trimestre"
-];
-console.log("Pasos cierre:", cierreTrimestral.length);`}
-            language="javascript"
-            title="checklist_cierre_trimestral.js"
-            output="Pasos cierre: 5"
+          <p>
+            La pieza final del sistema es adelantar voluntariamente tu fecha límite personal <strong>siete días antes del vencimiento oficial</strong> de tu país. Ese colchón de una semana absorbe cualquier imprevisto real: un certificado digital caducado, una caída temporal del portal tributario, un límite diario en tu banca online o una factura de proveedor que requiera aclaración.
+          </p>
+          <p>
+            Configura una vez al año en tu calendario digital los cuatro cierres trimestrales, el pre-cierre estratégico de noviembre y la revisión de certificados de retenciones de primavera. Con el calendario automatizado y el dinero apartado de antemano, tus impuestos dejan de competir con tu energía creativa.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo interactivo de cierre fiscal trimestral"
+            subtitle="Ejecuta estos cinco pasos entre los días 3 y 7 tras finalizar cada trimestre"
+            duration="30 minutos"
+            intensity="4 veces al año"
+            accentColor="orange"
+            interactive={true}
+            steps={[
+              {
+                label: "Verificar numeración correlativa y cobros de facturas emitidas",
+                detail: "Confirma que no hay saltos de numeración, fechas incoherentes ni facturas rectificativas pendientes de vincular."
+              },
+              {
+                label: "Completar carpeta de gastos deducibles y comisiones de pasarelas",
+                detail: "Asegura que cada cargo profesional del trimestre tiene su PDF fiscal completo, incluyendo extractos de Stripe, Wise o PayPal."
+              },
+              {
+                label: "Cerrar conciliación bancaria del trimestre al 100 %",
+                detail: "Cruza los tres extractos mensuales de tu cuenta de negocio contra tus libros de ingresos y gastos sin dejar movimientos sin explicar."
+              },
+              {
+                label: "Revisar borrador y confirmar liquidez en tu Subcuenta Fiscal",
+                detail: "Comprueba que la liquidación propuesta cuadra con tus estimaciones y valida que el saldo reservado cubre el cargo con holgura.",
+                cue: "Fija siempre tu fecha personal de presentación al menos 7 días antes del límite oficial."
+              },
+              {
+                label: "Archivar los PDFs sellados y justificantes bancarios del pago",
+                detail: "Guarda cada modelo presentado junto a su recibo de abono en la subcarpeta 04_Modelos_Presentados del trimestre correspondiente."
+              }
+            ]}
+            note="En noviembre añade un sexto paso: simula el resultado anual completo antes del 31 de diciembre."
           />
-          <MistakeCard
-            title="Esperar al último día de plazo fiscal para reunir documentos y realizar pagos por banca online"
-            language="bash"
-            wrongCode={`# Entrar al portal tributario a las 22:30 del ultimo dia y descubrir limite diario en tarjeta o caida web`}
-            errorText="Un fallo técnico menor en el último minuto genera recargos automáticos por fuera de plazo."
-            fixedCode={`# Fijar tu fecha limite personal 7 dias ANTES del vencimiento oficial del pais`}
-            explanation="Ese margen de siete días absorbe errores de firma digital, fines de semana o límites bancarios."
+
+          <EditorialTemplateCard
+            title="Calendario fiscal anual maestro (personaliza con las fechas de tu país)"
+            category="Planificación anual"
+            accentColor="orange"
+            template={`CALENDARIO ANUAL DEL FREELANCER ORDENADO:
+- ENERO (Días 1–12): Cierre Q4 + resúmenes anuales informativos + revisión de tarifas del nuevo año.
+- FEBRERO / MARZO: Solicitar certificados anuales de retenciones a clientes + preparar campaña de declaración anual.
+- ABRIL (Días 1–12): Cierre Q1 + revisión del tipo efectivo proyectado del ejercicio.
+- ABRIL / JUNIO: Presentación de Declaración Anual de Renta (cotejando datos oficiales contra tus libros).
+- JULIO (Días 1–12): Cierre Q2 + auditoría rápida de suscripciones SaaS no usadas.
+- OCTUBRE (Días 1–12): Cierre Q3 + comprobación de colchón fiscal acumulado.
+- NOVIEMBRE (Semana 2): PRE-CIERRE FISCAL — simular cuota anual definitiva y valorar solo inversiones realmente necesarias antes del 31 de diciembre.
+
+RECORDATORIO FIJO EN MÓVIL: Activar alarma a T−10 días y T−7 días de cada vencimiento oficial.`}
+            usageTip="Copia estos siete hitos en tu calendario digital recurrente al inicio de cada enero para que ningún vencimiento dependa de tu memoria."
           />
+
+          <MythVsEvidenceCard
+            title="Dejar la presentación y el pago para el último día del plazo oficial"
+            mythLabel="Mito o error frecuente"
+            myth="Entrar al portal tributario a las 22:30 del último día de vencimiento para cargar datos y ordenar el pago por banca electrónica."
+            consequence="Una caída del servidor público, un certificado digital vencido o un tope diario de transferencia provocan un retraso de horas que dispara recargos automáticos."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Fijar tu fecha límite interna 7 días antes del cierre legal y dejar todo conciliado durante la primera semana tras cerrar el trimestre."
+            explanation="Siete días de margen absorben fallos técnicos, fines de semana y aclaraciones con tu asesoría sin pagar jamás un euro en recargos."
+            source="Regímenes de recargos por declaración extemporánea sin requerimiento previo."
+          />
+
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 15"
             tasks={[
-              "Añade ahora mismo a tu calendario todas las fechas límite fiscales oficiales del año próximo con una alarma previa a T-10 días."
+              "Carga hoy mismo en tu calendario digital todas las fechas límite fiscales oficiales del próximo año con alarmas automáticas a T−10 y T−7 días.",
+              "Marca también en noviembre un bloque de 30 minutos para tu pre-cierre fiscal anual."
             ]}
-            solutionCode={`// Incluye los cierres trimestrales, pre-cierre de noviembre y campaña de declaración anual.`}
-            language="javascript"
-            solutionExplanation="Externalizar los plazos en el calendario libera memoria y evita recargos."
+            solutionText={`Alarma tipo recomendada:\n- Título: "Cierre Trimestral Q[X] — Fecha límite personal (T−7)"\n- Descripción: "1) Conciliar banco 2) Descargar facturas Stripe/Wise 3) Enviar carpeta a gestoría 4) Confirmar saldo Subcuenta Fiscal 5) Guardar PDFs sellados."`}
+            solutionExplanation="Externalizar todas tus fechas críticas en el calendario libera carga mental y convierte el cumplimiento fiscal en un hábito automático."
           />
 
           <QuickCheckQuiz
@@ -996,117 +1307,112 @@ console.log("Pasos cierre:", cierreTrimestral.length);`}
           />
           <ChapterCompleteButton guideSlug="impuestos-freelance" chapterId="imp-15" accentColor="orange" objective="Operas un calendario anual ordenado con cierres trimestrales tranquilos." />
 
-          {/* PROYECTOS */}
+          {/* PROYECTOS / PLANTILLAS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-orange-600 shrink-0" /> 6 Modelos Prácticos de Control Fiscal Freelance
+            <Wrench className="w-8 h-8 text-orange-600 shrink-0" /> 6 Modelos y Checklists Prácticos de Control Fiscal Freelance
           </h2>
           <p className="text-slate-600 mb-8">
-            Calculadoras y esquemas en JavaScript y JSON para estimar reservas, desglosar facturas, controlar pasarelas y cerrar trimestres en orden.
+            Seis plantillas copiables para aplicar de inmediato en tu actividad: reparto automático a tres cuentas, liquidación trimestral de IVA, cálculo de coste neto deducible, validación de facturas, simulador de pre-cierre y auditoría trimestral con tu gestoría.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Desglosador automático de cada cobro a 3 cuentas</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function desglosarCobro(base, tasaIva = 0.21, reservaRenta = 0.25) {
-  const iva = base * tasaIva;
-  const renta = base * reservaRenta;
-  return { totalFactura: base + iva, apartadoFiscal: iva + renta, netoAntesGastos: base - renta };
-}
-console.log(desglosarCobro(1500));`}
-              language="javascript"
-              title="proyecto_1_desglose_tres_cuentas.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Hoja de desglose inmediato de cada cobro a 3 cuentas"
+            category="Nivel: Principiante"
+            accentColor="orange"
+            template={`DESGLOSE EL DÍA DE COBRO — FACTURA Nº: [2026-___]
+- Base imponible facturada: $1,500 (ejemplo)
+- IVA / Impuesto indirecto cobrado (21 %): +$315
+- Total recibido en cuenta bancaria: $1,815
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Calculador de IVA trimestral a liquidar (repercutido vs soportado)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`const ivaCobradoClientes = 1890;
-const ivaPagadoGastosAfectos = 240;
-console.log("Liquidacion trimestral IVA:", ivaCobradoClientes - ivaPagadoGastosAfectos);`}
-              language="javascript"
-              title="proyecto_2_iva_trimestral.js"
-            />
-          </div>
+MOVIMIENTOS INMEDIATOS:
+1. Subcuenta Fiscal (100 % IVA + 25 % provisión renta): $315 + $375 = $690 → TRANSFERIR HOY
+2. Cuenta Operativa Negocio (15 % de base): $225 → QUEDA PARA SOFTWARE Y COLCHÓN
+3. Disponible para Sueldo Propio (60 % de base): $900 → ACUMULAR PARA TRANSFERENCIA DÍA 1`}
+            usageTip="Ajusta el porcentaje de provisión de renta al tramo real que te confirme tu asesor al finalizar tu primer año fiscal."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Calculadora de coste neto real tras deducción fiscal</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function costeRealGasto(importeSinIva, tipoMarginalRenta) {
-  return Math.round(importeSinIva * (1 - tipoMarginalRenta));
-}
-console.log("Laptop deducible $1,600 con marginal 30% -> coste real:", costeRealGasto(1600, 0.30));`}
-              language="javascript"
-              title="proyecto_3_coste_neto_deducible.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Cuadro de estimación trimestral de IVA a liquidar"
+            category="Nivel: Principiante"
+            accentColor="orange"
+            template={`CONTROL DE IVA / IGV — TRIMESTRE Q[X] 2026
+1. IVA repercutido (cobrado en tus facturas emitidas del trimestre): $1,890
+2. IVA soportado deducible (pagado en facturas completas de gastos afectos): $240
+3. LIQUIDACIÓN ESTIMADA A INGRESAR (1 − 2): $1,650
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Plantilla JSON de validación previa de factura emitida</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "numeroCorrelativoSinSaltos": true,
-  "datosFiscalesPropiosYCliente": true,
-  "ivaYRetencionVerificados": true,
-  "fechaVencimientoExplicita": true,
-  "pdfGuardadoEnCarpetaTrimestre": true
-}`}
-              language="json"
-              title="proyecto_4_validacion_factura.json"
-            />
-          </div>
+VERIFICACIÓN DE LIQUIDEZ:
+- Saldo reservado para IVA en Subcuenta Fiscal: $________ (debe ser ≥ línea 3)
+- Nota: Si el resultado es negativo, habitualmente queda a compensar en trimestres siguientes según tu normativa local.`}
+            usageTip="Actualiza la línea 1 y la línea 2 cada viernes en tu libro contable; así sabrás con exactitud el importe de liquidación semanas antes de cerrar el trimestre."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Simulador de pre-cierre fiscal anual (noviembre)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`const ingresosAnuales = 44000, gastosDeducibles = 6500, cuotaAnualEstimadaPct = 0.22;
-const beneficioNeto = ingresosAnuales - gastosDeducibles;
-const impuestoEstimado = Math.round(beneficioNeto * cuotaAnualEstimadaPct);
-const yaAdelantado = 5900;
-console.log("Diferencia estimada para cierre anual:", impuestoEstimado - yaAdelantado);`}
-              language="javascript"
-              title="proyecto_5_precierre_noviembre.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Evaluador de coste neto real antes de aprobar un gasto deducible"
+            category="Nivel: Intermedio"
+            accentColor="orange"
+            template={`FILTRO DE COMPRA PROFESIONAL — CONCEPTO: [Ej. Portátil nuevo]
+- Precio sin IVA: $1,600
+- ¿Es estrictamente necesario para facturar o ahorrar tiempo real? (Sí / No)
+- ¿Se deduce de una vez o se amortiza en varios años según ley local? (Directo / Amortizable en ___ años)
+- Tipo marginal estimado de renta: 30 %
+- Ahorro fiscal estimado total: $1,600 × 0.30 = $480
+- COSTE REAL SALIDO DE TU BOLSILLO: $1,600 − $480 = $1,120
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Checklist JSON de auditoría trimestral con gestoría</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "conciliacionBancaria100pct": true,
-  "facturasPasarelasDescargadas": true,
-  "borradorRevisadoAntesDelDia15": true,
-  "saldoEnSubcuentaFiscalSuficiente": true,
-  "justificantesSelladosArchivados": true
-}`}
-              language="json"
-              title="proyecto_6_cierre_gestoria.json"
-            />
-          </div>
+DECISIÓN: Aprobar únicamente si el equipo vale claramente esos $1,120 netos para tu productividad.`}
+            usageTip="Aplica este filtro en noviembre y diciembre para evitar compras impulsivas justificadas por el falso mito de 'me lo desgravo'."
+          />
+
+          <EditorialTemplateCard
+            title="4. Checklist de validación previa antes de enviar cualquier factura"
+            category="Nivel: Intermedio"
+            accentColor="orange"
+            template={`CONTROL PRE-ENVÍO DE FACTURA — Nº [2026-___]
+[ ] Número correlativo continuo sin saltos y fecha ≥ factura anterior.
+[ ] Mis datos fiscales completos (nombre legal, ID fiscal, dirección).
+[ ] Datos fiscales completos del cliente (razón social, ID fiscal, dirección).
+[ ] Base imponible, tipo de IVA/IGV y retención (o leyenda legal de exención exterior) verificados.
+[ ] Cuenta bancaria correcta y fecha explícita de vencimiento incluidas.
+[ ] Copia PDF archivada en /2026/Q[X]/01_Emitidas y anotada en el libro de ingresos.`}
+            usageTip="Dedicar treinta segundos a este control elimina el 95 % de facturas devueltas por los departamentos administrativos de tus clientes."
+          />
+
+          <EditorialTemplateCard
+            title="5. Plantilla de Pre-Cierre Fiscal Anual (Noviembre)"
+            category="Nivel: Intermedio"
+            accentColor="orange"
+            template={`SIMULACIÓN DE PRE-CIERRE ANUAL — FECHA: Noviembre 2026
+1. Ingresos brutos acumulados + previsión diciembre (sin IVA): $44,000
+2. Gastos deducibles documentados + previsión diciembre: $6,500
+3. Beneficio neto fiscal proyectado (1 − 2): $37,500
+4. Cuota anual estimada de renta (ej. 22 % efectivo orientativo): $8,250
+5. Suma ya adelantada (pagos trimestrales + retenciones): $5,900
+6. DIFERENCIA ESTIMADA PARA DECLARACIÓN ANUAL (4 − 5): $2,350
+
+ACCIÓN ANTES DEL 31 DE DICIEMBRE:
+- Verificar que la Subcuenta Fiscal tenga al menos $2,350 + IVA pendiente de Q4.
+- Revisar con asesor si conviene alguna aportación legal incentivada o compra imprescindible ya planificada.`}
+            usageTip="Revisa este cuadro en la segunda semana de noviembre junto a tu contador para evitar sorpresas en la campaña de declaración anual."
+          />
+
+          <EditorialTemplateCard
+            title="6. Checklist de auditoría y cierre trimestral con gestoría"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="orange"
+            template={`AUDITORÍA DE CIERRE CON ASESORÍA — TRIMESTRE Q[X]
+[ ] Conciliación bancaria del trimestre completada al 100 % sin movimientos huérfanos.
+[ ] Facturas mensuales de comisiones de Stripe, Wise o PayPal descargadas y enviadas.
+[ ] Documentación entregada a la gestoría antes del día 5 del mes de cierre.
+[ ] Borrador oficial revisado y aprobado al menos 48–72 h antes del vencimiento (día ≤ 13).
+[ ] Saldo suficiente verificado en la Subcuenta Fiscal antes del cargo domiciliado.
+[ ] PDFs oficiales sellados de presentación + recibo bancario archivados en la nube y respaldo local.`}
+            usageTip="No des por cerrado un trimestre hasta marcar la última casilla: tener cada modelo sellado en tu propia carpeta te blinda ante cualquier incidencia futura."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-orange-600 shrink-0" /> Glosario de Impuestos Freelance (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="orange" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1149,7 +1455,7 @@ console.log("Diferencia estimada para cierre anual:", impuestoEstimado - yaAdela
             </div>
           </section>
 
-          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="impuestos-freelance" />
 
           <div className="bg-orange-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

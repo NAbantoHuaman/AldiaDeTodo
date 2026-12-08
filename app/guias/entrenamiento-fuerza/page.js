@@ -7,9 +7,12 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import RoutineTimerCard from '@/components/guias/RoutineTimerCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +159,7 @@ export default function GuiaEntrenamientoFuerza() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-06',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/entrenamiento-fuerza',
   };
 
@@ -221,83 +224,136 @@ export default function GuiaEntrenamientoFuerza() {
             <Heart className="w-8 h-8 text-teal-600 shrink-0" /> 1. Por qué el músculo es un órgano metabólico protector a cualquier edad
           </h2>
           <p>
-            <strong>Introducción:</strong> El tejido muscular es el principal almacén de glucógeno del cuerpo y un órgano endocrino que libera mioquinas beneficiosas cada vez que entrena contra resistencia. Mantener masa muscular activa mejora postura, metabolismo basal y estabilidad articular desde los 20 hasta los 80 años.
+            Durante décadas se pensó que levantar pesas era un pasatiempo reservado a deportistas de competición o a quienes buscaban volumen estético. Hoy la fisiología clínica demuestra lo contrario: el músculo esquelético actúa como un órgano endocrino y metabólico decisivo. Cada vez que contraes fibras musculares contra una resistencia externa, el tejido libera mensajeros bioquímicos llamados <strong>mioquinas</strong>, que reducen la inflamación crónica de bajo grado, mejoran la sensibilidad a la insulina y envían señales protectoras al cerebro, el hígado y el sistema cardiovascular.
           </p>
-          <CodeBlock
-            code={`// Beneficios sistemicos medibles del entrenamiento de fuerza regular (2-3 dias/semana):
-const beneficiosClinicos = [
-  "Mayor captacion de glucosa sin depender de dosis altas de insulina",
-  "Estimulo directo de mineralizacion osea (prevencion osteopenia/osteoporosis)",
-  "Proteccion de rodillas, hombros y espalda baja frente a trabajos de oficina",
-  "Preservacion de tasa metabolica y fuerza util diaria al envejecer"
-];
-console.log("Beneficios principales:", beneficiosClinicos.length);`}
-            language="javascript"
-            title="beneficios_clinicos_fuerza.js"
-            output="Beneficios principales: 4"
+          <p>
+            Además de actuar como el mayor depósito de glucógeno del organismo, la masa muscular funciona como un amortiguador mecánico para tus huesos y articulaciones. Cuando aplicas carga progresiva sobre piernas, caderas y columna, las células óseas reciben el estímulo directo que necesitan para mineralizarse y frenar la pérdida de densidad ósea con el paso de los años. A la vez, unos glúteos, dorsales y cuádriceps fuertes descargan la presión cotidiana que sufren rodillas y espalda baja tras largas jornadas sentado frente a una pantalla.
+          </p>
+          <p>
+            Lo más alentador es que no necesitas vivir en el gimnasio para cosechar estos beneficios. La Organización Mundial de la Salud y el Colegio Americano de Medicina del Deporte coinciden en que <strong>dos sesiones semanales de 40 minutos</strong>, sostenidas con constancia durante 50 semanas, suman 100 entrenamientos al año: una dosis suficiente para transformar tu composición corporal, tu postura y tu reserva funcional desde los 20 hasta pasados los 75 años.
+          </p>
+
+          <ProtocolCard
+            title="Regla de las 100 sesiones al año: cómo construir tu base mínima"
+            subtitle="Cuatro beneficios medibles que aparecen cuando sostienes 2–3 días semanales de fuerza"
+            duration="40–45 min por sesión"
+            intensity="Constancia sostenible"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Mejor manejo de la glucosa en sangre",
+                detail: "El músculo activo capta glucosa circulante con menor demanda de insulina, estabilizando energía tras las comidas.",
+                cue: "Incluso 2 sesiones bien ejecutadas a la semana mejoran marcadores glucémicos en 8–12 semanas."
+              },
+              {
+                label: "Estímulo directo de densidad ósea",
+                detail: "La tracción del tendón sobre el hueso durante sentadillas, remos y empujes frena la pérdida mineral asociada a la edad.",
+                cue: "La carga progresiva supera ampliamente al caminar plano para fortalecer fémur y columna."
+              },
+              {
+                label: "Blindaje articular para trabajos de oficina",
+                detail: "Fortalecer espalda alta, glúteos y abdomen profundo alivia sobrecargas crónicas en cuello, hombros y zona lumbar."
+              },
+              {
+                label: "Reserva metabólica y autonomía funcional",
+                detail: "Conservar masa muscular preserva tu gasto energético basal y mantiene intactos gestos diarios como subir escaleras o cargar compras."
+              }
+            ]}
+            note="Piensa en el entrenamiento de fuerza como una cita fija de salud preventiva: cumplir 2 días el 90 % de las semanas rinde mucho más que entrenar 6 días durante tres semanas y abandonar."
           />
-          <CodeBlock
-            code={`// Regla de constancia minima:
-// Dos entrenos semanales de 40 min sostenidos 50 semanas suman 100 sesiones al ano: suficiente para transformar tu fisico y salud.`}
-            language="javascript"
-            title="cien_sesiones_al_ano.js"
+
+          <MythVsEvidenceCard
+            title="Solo cardio largo y dieta restrictiva para 'bajar de peso'"
+            mythLabel="Error frecuente"
+            myth="Recortar calorías de forma agresiva y hacer una hora diaria de cinta o bicicleta estática sin tocar pesas para ver bajar rápido el número en la báscula."
+            consequence="Sin señal mecánica de fuerza, una parte relevante del peso perdido proviene de masa muscular valiosa, dejando sensación de fatiga, menor gasto basal y mayor facilidad de rebote."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Combinar 2–3 sesiones semanales de entrenamiento de fuerza con caminatas diarias y un aporte suficiente de proteína para que el cuerpo conserve el músculo y pierda principalmente grasa."
+            explanation="El estímulo contra resistencia le envía al organismo la señal biológica inequívoca de que necesita conservar su tejido muscular incluso durante un déficit calórico moderado."
+            source="ACSM Position Stand on Progression Models in Resistance Training & OMS (2020)."
           />
-          <MistakeCard
-            title="Hacer únicamente cardio ligero para 'bajar peso' perdiendo masa muscular junto con grasa"
-            language="javascript"
-            wrongCode={`// Dieta restrictiva + 1h diaria de cinta sin pesas -> cuerpo debil y metabolismo mas lento`}
-            errorText="Sin estímulo de fuerza, el cuerpo sacrifica músculo valioso durante déficits calóricos."
-            fixedCode={`// Combinar entrenamiento de fuerza 2-3 dias + caminata diaria + proteina adecuada`}
-            explanation="La fuerza le envía al cuerpo la señal inequívoca de conservar músculo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Elige dos o tres días fijos no consecutivos de tu semana (ej. lunes, miércoles y viernes) reservando 45 minutos en calendario para tu salud muscular."
+              "Elige dos o tres días fijos no consecutivos de tu semana (por ejemplo, lunes, miércoles y viernes) y bloquea 45 minutos en tu calendario como una cita fija de salud.",
+              "Define un horario realista de respaldo (por ejemplo, sábado por la mañana) por si un compromiso laboral desplaza una de tus sesiones."
             ]}
-            solutionCode={`// Tratar la sesión de fuerza como una cita médica inamovible garantiza continuidad los primeros dos meses.`}
-            language="javascript"
-            solutionExplanation="La regularidad horaria quita decisiones diarias."
+            solutionText={`Ejemplo de agenda realista:\n• Días principales: lunes y jueves a las 18:30 (45 minutos totales).\n• Tercer día opcional o respaldo: sábado a las 10:00.\n• Regla de oro: nunca fallar dos sesiones seguidas.`}
+            solutionExplanation="Fijar día y hora elimina la fricción de decidir cada tarde si te apetece entrenar, que es la causa principal de abandono durante los dos primeros meses."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-01" accentColor="teal" objective="Comprendes el rol protector endocrino, óseo y metabólico del músculo." />
 
           {/* CAP 2 */}
           <h2 id="tension-mecanica-hipertrofia" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Flame className="w-8 h-8 text-teal-600 shrink-0" /> 2. Tensión mecánica e hipertrofia real frente a solo 'quemar calorías'
+            <Flame className="w-8 h-8 text-teal-600 shrink-0" /> 2. Tensión mecánica e hipertrofia real frente a solo &apos;quemar calorías&apos;
           </h2>
           <p>
-            <strong>Introducción:</strong> Confundir fatiga cardiovascular ("salí sudando y sin aire tras hacer 50 burpees") con estímulo real de fuerza es el error número uno en principiantes. El músculo crece y se fortalece por <strong>tensión mecánica</strong>: fibras trabajando cerca del esfuerzo con control y recorrido completo, no por saltos agotadores sin descanso.
+            Uno de los malentendidos más costosos al empezar es juzgar la calidad de una sesión por el sudor acumulado o las pulsaciones del reloj inteligente. Acabar sin aire tras un circuito frenético de saltos con mancuernas muy ligeras te deja agotado a nivel cardiovascular, pero genera muy poca adaptación muscular. Para que tus fibras se vuelvan más fuertes y grandes necesitan <strong>tensión mecánica</strong>: soportar una carga desafiante mientras se estiran y se contraen de forma controlada a lo largo de un recorrido amplio.
           </p>
-          <CodeBlock
-            code={`// Comparativa entre circuito cardio agotador vs sesion real de fuerza:
-const circuitoFatiga = { descanso: "10 seg", carga: "Muy ligera", motivoParada: "Falta de aire", estimuloFuerza: "Bajo" };
-const sesionFuerza   = { descanso: "120 seg", carga: "Desafiante (6-12 reps)", motivoParada: "Tencion muscular cercana RIR 2", estimuloFuerza: "Muy Alto" };
-console.log(sesionFuerza);`}
-            language="javascript"
-            title="fuerza_vs_circuito_cardio.js"
+          <p>
+            Cuando la carga es suficientemente exigente —por ejemplo, un peso con el que puedes completar entre 6 y 15 repeticiones buenas antes de acercarte a tu límite técnico— tu sistema nervioso recluta las fibras musculares de umbral alto, que son las que mayor potencial de crecimiento y fuerza poseen. En las últimas repeticiones de esa serie la velocidad se reduce de manera natural aunque intentes empujar con firmeza: ahí es exactamente donde ocurre el estímulo real de hipertrofia, no en el jadear por falta de descanso.
+          </p>
+          <p>
+            La calidad de cada repetición multiplica ese estímulo sin necesidad de cargas peligrosas. Controlar la <strong>fase excéntrica</strong> (la bajada del peso) durante 2 a 3 segundos, hacer una breve pausa sin rebotar en el punto de mayor estiramiento y subir con intención firme coloca toda la tensión en el músculo objetivo mientras protege cápsulas articulares y tendones.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-4 font-bold">Variable de la sesión</th>
+                  <th className="p-4 font-bold">Circuito cardio agotador</th>
+                  <th className="p-4 font-bold">Sesión real de fuerza e hipertrofia</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Carga utilizada</td>
+                  <td className="p-4 text-slate-700">Muy ligera para aguantar saltos o tiempos largos</td>
+                  <td className="p-4 text-teal-800 font-semibold">Desafiante y medible (rango 6–15 repeticiones)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Motivo por el que paras</td>
+                  <td className="p-4 text-slate-700">Falta de aire, pulso disparado o reloj a cero</td>
+                  <td className="p-4 text-teal-800 font-semibold">Tensión muscular local cercana a RIR 1–3</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Descanso entre series</td>
+                  <td className="p-4 text-slate-700">10–20 segundos (fatiga acumulada)</td>
+                  <td className="p-4 text-teal-800 font-semibold">90–180 segundos para recuperar fuerza útil</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Resultado a 6 meses</td>
+                  <td className="p-4 text-slate-700">Mejora puntual de aguante, poco cambio muscular</td>
+                  <td className="p-4 text-teal-800 font-semibold">Más fuerza, tono real y estructura articular sólida</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <MythVsEvidenceCard
+            title="Mover pesas rápido con balanceo para terminar antes la serie"
+            mythLabel="Error frecuente"
+            myth="Dejar caer la barra o las mancuernas por gravedad, rebotar abajo y usar un tirón de espalda baja para levantar más kilos en menos segundos."
+            consequence="Desperdicias la fase excéntrica —donde el músculo genera más tensión útil— y transfieres el impacto brusco a tendones, hombros y discos lumbares."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Aplicar un tempo limpio: bajar en 2–3 segundos controlados sintiendo el estiramiento, frenar suave en el fondo sin rebote y subir con empuje firme y controlado."
+            explanation="Diez repeticiones controladas con recorrido completo reclutan más fibras y estimulan mucha más hipertrofia que quince repeticiones aceleradas con inercia."
+            source="Schoenfeld et al. — Efecto de la duración de repetición y control excéntrico en hipertrofia."
           />
-          <CodeBlock
-            code={`// Clave mecanica de cada repeticion:
-// Bajada controlada de 2-3 segundos sintiendo estiramiento muscular -> pausa breve -> subida firme sin rebotes bruscos.`}
-            language="javascript"
-            title="control_excentrico_tempo.js"
-          />
-          <MistakeCard
-            title="Mover pesas rápido con impulso de espalda para terminar antes la serie sin controlar la bajada"
-            language="bash"
-            wrongCode={`# Dejar caer la barra o mancuerna por gravedad y rebotar abajo`}
-            errorText="Desperdicias la fase excéntrica (donde más se estimula el tejido) y sobrecargas articulaciones en el rebote."
-            fixedCode={`# Bajar en 2-3 segundos controlados, frenar suave abajo y empujar limpio`}
-            explanation="Hacer diez repeticiones controladas estimula mucho más que quince con balanceo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "En tu próxima sesión, aplica un ritmo controlado de dos segundos al bajar en tus ejercicios principales (flexiones, sentadillas o remos)."
+              "En tu próxima sesión, cuenta mentalmente «mil uno, mil dos» durante la bajada de cada repetición en tus tres ejercicios principales (por ejemplo, sentadilla, flexiones o remo).",
+              "Compara cómo se siente el músculo objetivo con un peso ligeramente menor pero sin rebotes frente a mover una carga más pesada con prisa."
             ]}
-            solutionCode={`// Notarás de inmediato cómo el músculo objetivo trabaja mucho más con menos peso necesario.`}
-            language="javascript"
-            solutionExplanation="Controlar la excéntrica protege tendones y mejora conexión muscular."
+            solutionText={`Ritmo de referencia fácil de recordar (tempo 3-1-1):\n• 2 a 3 segundos al bajar controlando el peso.\n• Pausa breve de medio a un segundo en el punto de mayor estiramiento.\n• Subida firme y fluida en 1 segundo sin tirones ni hiperextensiones.`}
+            solutionExplanation="Dominar la bajada reduce la necesidad de usar cargas desproporcionadas, enseña el recorrido exacto a tu sistema nervioso y fortalece los tendones de manera segura."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-02" accentColor="teal" objective="Generas tensión mecánica real controlando rangos y bajadas sin rebotes." />
 
@@ -306,7 +362,13 @@ console.log(sesionFuerza);`}
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 3. Los cinco patrones básicos: empuje, tracción, rodilla, bisagra y core
           </h2>
           <p>
-            <strong>Introducción:</strong> No existen cientos de ejercicios distintos mágicos: todo entrenamiento equilibrado de cuerpo completo cubre cinco patrones humanos naturales para no crear descompensaciones posturales (como hacer solo pecho olvidando la espalda).
+            Cuando entras a un gimnasio o miras rutinas en redes sociales parece que existen cientos de ejercicios secretos que debes memorizar. En realidad, el cuerpo humano se organiza alrededor de <strong>cinco patrones motores fundamentales</strong>. Cubrirlos de forma equilibrada cada semana garantiza que trabajas todos los grandes grupos musculares, optimizas tu tiempo y previenes descompensaciones posturales entre la parte delantera y la trasera del cuerpo.
+          </p>
+          <p>
+            Un principio sencillo de higiene articular consiste en mantener al menos una proporción 1:1 —e incluso ligeramente favorable a la espalda— entre <strong>empuje y tracción</strong>. Quienes trabajan frente a un ordenador ya pasan muchas horas con el pecho acortado y los hombros adelantados; añadir diez series de press de pecho sin equilibrarlas con remos y jalones agrava esa postura. De forma paralela, en el tren inferior conviene combinar ejercicios dominantes de rodilla (como sentadillas o zancadas) con ejercicios de bisagra de cadera (como peso muerto rumano o puente de glúteo) para proteger rodillas e isquiotibiales.
+          </p>
+          <p>
+            El quinto patrón, el <strong>core anti-movimiento</strong>, no busca hacer cientos de encogimientos rápidos del cuello, sino enseñar a tu faja abdominal a resistir fuerzas que intentan arquear o rotar tu columna bajo carga. Planchas limpias, planchas laterales y paseos del granjero con mancuernas construyen un torso estable que transfiere fuerza a todos los demás levantamientos.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -320,51 +382,54 @@ console.log(sesionFuerza);`}
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">1. Empuje (H / V)</td>
+                  <td className="p-4 font-bold text-slate-900">1. Empuje (Horizontal / Vertical)</td>
                   <td className="p-4 text-slate-700">Pecho, hombros, tríceps</td>
                   <td className="p-4 text-slate-700">Flexiones inclinadas, press mancuernas, press militar</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">2. Tracción (H / V)</td>
+                  <td className="p-4 font-bold text-slate-900">2. Tracción (Horizontal / Vertical)</td>
                   <td className="p-4 text-slate-700">Espalda alta, dorsal, bíceps</td>
                   <td className="p-4 text-slate-700">Remo mancuerna/polea, jalón al pecho, dominada asistida</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">3. Dominante rodilla</td>
+                  <td className="p-4 font-bold text-slate-900">3. Dominante de rodilla</td>
                   <td className="p-4 text-slate-700">Cuádriceps, glúteos</td>
-                  <td className="p-4 text-slate-700">Sentadilla Goblet, prensa piernas, zancada atrás</td>
+                  <td className="p-4 text-slate-700">Sentadilla Goblet, prensa de piernas, zancada atrás</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">4. Bisagra cadera + 5. Core</td>
-                  <td className="p-4 text-slate-700">Isquios, glúteo, faja abdominal</td>
-                  <td className="p-4 text-slate-700">Peso muerto rumano, puente glúteo, plancha, paseo granjero</td>
+                  <td className="p-4 font-bold text-slate-900">4. Bisagra de cadera</td>
+                  <td className="p-4 text-slate-700">Isquiotibiales, glúteo mayor, erectores</td>
+                  <td className="p-4 text-slate-700">Peso muerto rumano, puente de glúteo, hip thrust</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">5. Core y transporte de carga</td>
+                  <td className="p-4 text-slate-700">Abdomen profundo, oblicuos, agarre</td>
+                  <td className="p-4 text-slate-700">Plancha frontal/lateral, Dead Bug, paseo del granjero</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla postural de equilibrio tren superior:
-// Por cada serie de Empuje (pecho/hombro frontal), haz al menos 1 serie igual o mayor de Traccion (espalda/hombro posterior).`}
-            language="javascript"
-            title="equilibrio_empuje_traccion.js"
+          <MythVsEvidenceCard
+            title="Entrenar solo los músculos del espejo (pecho, bíceps y abdominales)"
+            mythLabel="Error frecuente"
+            myth="Acumular 12 series semanales de pecho y brazos mientras la espalda alta, los glúteos y la cadena posterior de piernas reciben cero trabajo directo."
+            consequence="Tira de los hombros hacia delante empeorando la postura cervical, limita la salud del manguito rotador y deja descompensaciones claras alrededor de rodillas y zona lumbar."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Cubrir de manera equilibrada los cinco patrones cada semana y asegurar al menos una serie de tracción (remo o jalón) por cada serie de empuje."
+            explanation="Una espalda superior fuerte y unos glúteos activos estabilizan hombros y pelvis, permitiéndote empujar más peso con seguridad y mantener una postura cómoda fuera del gimnasio."
+            source="Principios de programación equilibrada NSCA (National Strength and Conditioning Association)."
           />
-          <MistakeCard
-            title="Entrenar todos los días pecho, bíceps y abdominales ignorando espalda y cadena posterior de piernas"
-            language="javascript"
-            wrongCode={`// 12 series pecho/biceps a la semana vs 0 series de remo ni bisagra de cadera`}
-            errorText="Tira de los hombros hacia delante empeorando postura cervical y deja descompensación en rodillas."
-            fixedCode={`// Cubrir equilibradamente los 5 patrones en cada semana de entrenamiento`}
-            explanation="Una espalda y glúteos fuertes mantienen hombros sanos y columna protegida."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Asigna un ejercicio cómodo y seguro para cada uno de los cinco patrones según el material disponible donde entrenas."
+              "Asigna hoy un ejercicio cómodo, indoloro y adecuado a tu material actual para cada uno de los cinco patrones motores.",
+              "Comprueba que tus series semanales de tracción igualan o superan ligeramente a las de empuje."
             ]}
-            solutionCode={`// Ejemplo casa con mancuernas: 1) Flexiones/Press, 2) Remo 1 mano, 3) Sentadilla Goblet, 4) Peso muerto rumano, 5) Plancha/Farmer carry.`}
-            language="javascript"
-            solutionExplanation="Con cinco ejercicios dominas el 90 % de los objetivos de fuerza."
+            solutionText={`Ejemplo listo para entrenar en casa con mancuernas:\n1. Empuje: flexiones inclinadas o press con mancuernas en banco/suelo.\n2. Tracción: remo a una mano apoyado en banco o silla firme.\n3. Rodilla: sentadilla Goblet sujetando una mancuerna al pecho.\n4. Bisagra: peso muerto rumano con mancuernas controlando espalda neutra.\n5. Core: plancha frontal o paseo del granjero cargado.`}
+            solutionExplanation="Con cinco ejercicios bien elegidos cubres más del 90 % de los objetivos de fuerza, salud articular y composición corporal sin complicarte con rutinas interminables."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-03" accentColor="teal" objective="Cubres los cinco patrones motores evitando descompensaciones." />
 
@@ -373,41 +438,54 @@ console.log(sesionFuerza);`}
             <Calculator className="w-8 h-8 text-teal-600 shrink-0" /> 4. Sobrecarga progresiva sostenible sin sacrificar técnica ni lesionarse
           </h2>
           <p>
-            <strong>Introducción:</strong> Si levantas exactamente las mismas mancuernas de 8 kg durante doce repeticiones todo el año sin cambiar nada, tu cuerpo ya se adaptó en febrero y deja de mejorar. La <strong>Doble Progresión</strong> es el método más seguro para avanzar paso a paso sin forzar saltos peligrosos de peso.
+            Tu cuerpo es una máquina de adaptación extraordinaria: si levantas exactamente las mismas mancuernas de 8 kg durante doce repeticiones cada lunes de enero a diciembre, el estímulo deja de resultar desafiante al cabo de pocas semanas y las adaptaciones se detienen. Para seguir construyendo fuerza y músculo hace falta aplicar <strong>sobrecarga progresiva</strong>, es decir, aumentar de manera gradual, paciente y medible el reto que superan tus fibras.
           </p>
-          <CodeBlock
-            code={`// Metodo de Doble Progresion (rango objetivo: 3 series de 8 a 12 repeticiones):
-const semana1 = { pesoKg: 12, reps: [8, 8, 8] };
-const semana4 = { pesoKg: 12, reps: [12, 12, 11] };
-const semana5 = { pesoKg: 12, reps: [12, 12, 12] }; // Techo alcanzado!
-const semana6 = { pesoKg: 14, reps: [8, 8, 8] };    // Sube peso pequeno y vuelve a 8 reps
-console.log("Progreso sostenible sin egolifting:", semana6);`}
-            language="javascript"
-            title="doble_progresion_fuerza.js"
-            output="Progreso sostenible sin egolifting: { pesoKg: 14, reps: [ 8, 8, 8 ] }"
+          <p>
+            El error típico consiste en pensar que progresar significa añadir discos todas las semanas a cualquier precio. En la práctica, el músculo suele adaptarse más rápido que los tendones y ligamentos. Por eso el método más limpio y seguro para principiantes e intermedios es la <strong>Doble Progresión</strong>: trabajas dentro de un rango definido de repeticiones —por ejemplo, 3 series de 8 a 12— con un peso fijo. Semana tras semana buscas añadir repeticiones limpias con técnica idéntica hasta completar 12 en las tres series; solo entonces subes un escalón pequeño de peso (2 a 2.5 kg en tren superior o 2.5 a 5 kg en tren inferior) y vuelves a empezar desde 8 repeticiones.
+          </p>
+          <p>
+            Para que este sistema funcione existe un requisito no negociable: <strong>registrar tus sesiones</strong>. La memoria falla al cabo de diez días, pero anotar ejercicio, peso, series y repeticiones en una libreta pequeña o en las notas del teléfono convierte cada entrenamiento en una referencia exacta que te dice qué intentar superar hoy sin adivinar.
+          </p>
+
+          <FormulaCard
+            title="Regla práctica de la Doble Progresión (cuándo subir carga)"
+            formula="Mismo peso → Consolidar 8 → 12 reps en TODAS las series → Subir +2 a 2.5 kg → Volver a 8 reps"
+            variables={[
+              { symbol: "Rango", label: "Margen objetivo de repeticiones limpias (ej. 8–12 reps en hipertrofia general)" },
+              { symbol: "Techo", label: "Completar el límite superior (12/12/12) con la misma técnica y recorrido completo" },
+              { symbol: "Salto", label: "Incremento conservador de carga (+2 a 2.5 kg en torso; +2.5 a 5 kg en pierna)" },
+              { symbol: "Piso", label: "Repeticiones iniciales al subir peso (vuelves a ~8 reps y reinicias el ciclo)" }
+            ]}
+            example={{
+              title: "Evolución real en Remo con mancuerna (3 series de 8–12)",
+              inputs: ["Semana 1: 12 kg → 8, 8, 8", "Semana 3: 12 kg → 11, 10, 10", "Semana 5: 12 kg → 12, 12, 12"],
+              calculation: "En la Semana 5 alcanzas el techo limpio (12 repeticiones en las tres series sin balancear el torso).\nEn la Semana 6 pasas a mancuernas de 14 kg y completas 8, 8, 8 con técnica sólida.",
+              result: "+2 kg de carga consolidada en 6 semanas sin sacrificar técnica"
+            }}
+            takeaway="Si en alguna semana solo sumas +1 repetición en la primera serie (por ejemplo pasar de 9, 8, 8 a 10, 8, 8), ya estás progresando. Pequeños pasos repetidos construyen grandes marcas."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Regla de registro:
-// Lo que no anotas en libreta o app se olvida al mes -> anota siempre Peso x Series x Reps de cada sesion.`}
-            language="javascript"
-            title="diario_entrenamiento.js"
+
+          <MythVsEvidenceCard
+            title="Subir peso cada semana acortando cada vez más el recorrido"
+            mythLabel="Error frecuente"
+            myth="Cargar 70 kg en sentadilla o prensa bajando apenas un cuarto del recorrido solo para presumir de un número más alto en la barra."
+            consequence="Engañas a tu registro: reduces la tensión en el punto de mayor estiramiento muscular mientras sometes rodillas y espalda a cargas compresivas para las que aún no están listas."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Mantener un estándar técnico idéntico en cada repetición (misma profundidad, misma bajada controlada) y subir carga únicamente al dominar la parte alta del rango de repeticiones."
+            explanation="La sobrecarga progresiva solo es real cuando comparas repeticiones estandarizadas; acortar el rango reduce el estímulo real aunque la barra pese más."
+            source="Evidencia en rango completo de movimiento (ROM) e hipertrofia muscular."
           />
-          <MistakeCard
-            title="Añadir peso cada semana acortando cada vez más el recorrido hasta hacer medias repeticiones"
-            language="bash"
-            wrongCode={`# Subir de 40kg a 70kg en sentadilla bajando solo un cuarto por ego`}
-            errorText="Engañas al ego bajando el estímulo real sobre el músculo mientras sobrecargas rodillas y espalda."
-            fixedCode={`# Mantener el mismo rango de movimiento limpio y subir carga solo cuando dominas la parte alta del rango de reps`}
-            explanation="Progresar con técnica idéntica es el verdadero progreso medible."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Lleva una nota simple o libreta al entrenamiento de esta semana y registra peso y repeticiones exactas de tus tres ejercicios principales."
+              "Crea una nota rápida en tu móvil o abre una libreta dedicada con tres columnas simples: Ejercicio, Peso y Series × Repeticiones.",
+              "Registra tu siguiente entrenamiento completo y fija como meta de la semana próxima sumar al menos +1 repetición limpia en cada ejercicio manteniendo la misma profundidad."
             ]}
-            solutionCode={`// La semana siguiente intenta sumar apenas +1 repetición en una serie manteniendo igual la técnica.`}
-            language="javascript"
-            solutionExplanation="Sumar una repetición semanal equivale a un avance enorme tras 12 semanas."
+            solutionText={`Ejemplo de registro minimalista en notas:\n• Sentadilla Goblet — 16 kg: 10, 9, 9 (RIR 2)\n• Press mancuernas — 10 kg c/u: 11, 10, 9 (RIR 2)\n• Remo 1 mano — 14 kg: 12, 11, 10 (RIR 2)\nMeta próxima sesión: buscar 10-10-9 en sentadilla y cerrar 12-12-11 en remo.`}
+            solutionExplanation="Ver tu progreso escrito en blanco y negro refuerza la motivación mucho más que depender de sensaciones subjetivas al mirarte al espejo cada semana."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-04" accentColor="teal" objective="Aplicas doble progresión registrada sin sacrificar limpieza técnica." />
 
@@ -416,41 +494,63 @@ console.log("Progreso sostenible sin egolifting:", semana6);`}
             <Activity className="w-8 h-8 text-teal-600 shrink-0" /> 5. Calentamiento efectivo RAMP en ocho minutos antes de cargar peso
           </h2>
           <p>
-            <strong>Introducción:</strong> Pasar de estar ocho horas sentado frío en la silla directo a levantar cargas pesadas invita a tirones innecesarios. En contraste, pasar 25 minutos en la cinta o haciendo estiramientos estáticos largos tampoco ayuda antes de fuerza: ocho minutos siguiendo el protocolo <strong>RAMP</strong> bastan.
+            Pasar directamente de ocho horas sentado en frío frente al escritorio a levantar tu peso máximo en la primera serie es una receta innecesaria para tirones musculares y molestias articulares. En el extremo opuesto, invertir 25 minutos caminando lento en la cinta o haciendo estiramientos estáticos prolongados antes de empezar te roba tiempo útil y reduce momentáneamente la capacidad de producir fuerza explosiva.
           </p>
-          <CodeBlock
-            code={`// Protocolo RAMP de 8 minutos antes del primer levantamiento:
-const ramp = {
-  R_ElevarPulso_2min: "Caminata viva, remo suave o saltos suaves para subir temperatura",
-  A_ActivarYMovilizar_3min: "Rotaciones hombro, dislocaciones banda, sentadilla sin peso, gato-camello",
-  P_PotenciarAproximacion_3min: "2 series progresivas ligeras del primer ejercicio (ej. 50% x 8 reps, 75% x 4 reps sin fatigar)"
-};
-console.log(ramp);`}
-            language="javascript"
-            title="calentamiento_ramp_8min.js"
+          <p>
+            La preparación moderna se resume en el protocolo <strong>RAMP</strong> (por sus siglas en inglés: <em>Raise, Activate, Mobilize, Potentiate</em>), que en apenas ocho minutos eleva la temperatura corporal, lubrica las articulaciones que vas a usar y ensaya el gesto exacto de tu primer ejercicio con cargas progresivas. Sus últimas series —las <strong>series de aproximación</strong>— son la parte más valiosa: le permiten a tu sistema nervioso calibrar el equilibrio, la postura y la velocidad antes de llegar al peso efectivo.
+          </p>
+          <p>
+            Un matiz útil respecto a la flexibilidad: los estiramientos estáticos pasivos mantenidos más de 60 segundos por músculo se reservan mejor para el final de la sesión o para días de movilidad suave. Antes de levantar peso, tu cuerpo responde mucho mejor a movimientos dinámicos controlados y cargas ligeras ascendentes.
+          </p>
+
+          <RoutineTimerCard
+            title="Calentamiento RAMP guiado de 8 minutos"
+            subtitle="Prepara pulso, articulaciones y sistema nervioso antes de tu primer levantamiento pesado"
+            accentColor="teal"
+            items={[
+              {
+                name: "1. Raise — Elevar temperatura corporal",
+                durationSeconds: 120,
+                cue: "Caminata viva, bicicleta suave, remo o saltos bajos hasta notar calor ligero sin fatigarte."
+              },
+              {
+                name: "2. Mobilize — Movilidad dinámica específica",
+                durationSeconds: 120,
+                cue: "Círculos controlados de hombros, gato-camello lumbar, aperturas de cadera y 8 sentadillas sin peso."
+              },
+              {
+                name: "3. Activate — Activación escapular y glútea",
+                durationSeconds: 120,
+                cue: "12 puentes de glúteo con pausa arriba, 10 separaciones con banda elástica (band pull-apart) y plancha corta de 20 s."
+              },
+              {
+                name: "4. Potentiate — 2 series de aproximación",
+                durationSeconds: 120,
+                cue: "Haz 8 reps al ~50 % de tu carga de trabajo y 4 reps al ~75 % con velocidad limpia, sin cansarte."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Nota sobre estiramientos pasivos largos (>60s por musculo):
-// Mejor reservarlos para otro momento o al final suave; antes de fuerza funciona mucho mejor movilidad dinamica + series aproximacion.`}
-            language="javascript"
-            title="movilidad_dinamica_previa.js"
+
+          <MythVsEvidenceCard
+            title="Saltarse las series de aproximación e ir directo al 100 % de la carga"
+            mythLabel="Error frecuente"
+            myth="Cargar desde la primera serie el peso máximo de trabajo en sentadilla, press o remo nada más entrar al gimnasio para ahorrar cinco minutos."
+            consequence="El sistema nervioso aún no ha afinado la trayectoria motora, la sensación de peso es artificialmente más dura y aumenta el riesgo de distensiones musculares o pinzamientos."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Ejecutar 2 a 3 series cortas de aproximación ascendente (por ejemplo 50 % × 8 reps y 75 % × 4 reps) antes de tu primer ejercicio multiarticular del día."
+            explanation="Las series de aproximación engrasan exactamente el patrón que vas a cargar sin agotar reservas energéticas, mejorando tu rendimiento real en las series efectivas."
+            source="Protocolo RAMP de Ian Jeffreys (NSCA) para preparación neuromuscular."
           />
-          <MistakeCard
-            title="Saltarse por completo las series de aproximación e ir directo con el peso máximo de trabajo en la serie 1"
-            language="bash"
-            wrongCode={`# Cargar 100% del peso de trabajo desde frio al entrar al gimnasio`}
-            errorText="Reduce coordinación neuromuscular en la primera serie y eleva riesgo de distensión."
-            fixedCode={`# 2-3 series cortas de aproximacion progresiva antes de las series efectivas`}
-            explanation="Las aproximaciones engrasan exactamente el patrón que vas a cargar."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Cronometra tu calentamiento en la próxima sesión usando RAMP para entrar listo y focalizado en menos de diez minutos."
+              "Usa el temporizador RAMP de este capítulo antes de tu próxima sesión y comprueba cuánto más sólida y fluida se siente tu primera serie efectiva.",
+              "Anota qué dos pesos de aproximación usarás antes de tu primer ejercicio de tren inferior y de tren superior."
             ]}
-            solutionCode={`// Ejemplo previo a sentadilla: 2 min bici suave -> movilidad cadera/tobillo -> 8 reps peso corporal -> 5 reps carga ligera -> serie efectiva.`}
-            language="javascript"
-            solutionExplanation="Eficiente, rápido y protector para articulaciones."
+            solutionText={`Ejemplo de aproximación antes de Sentadilla Goblet con 20 kg:\n• Aproximación 1: 8 repeticiones solo con peso corporal bajando suave.\n• Aproximación 2: 6 repeticiones con 10 kg.\n• Aproximación 3: 3 repeticiones con 16 kg.\n• Descansas 60 segundos y entras listo a tus 3 series efectivas con 20 kg.`}
+            solutionExplanation="Una aproximación bien escalonada tarda menos de tres minutos, te protege en frío y te permite rendir mejor desde la primera serie válida."
           />
 
           <QuickCheckQuiz
@@ -481,42 +581,54 @@ console.log(ramp);`}
             <Calculator className="w-8 h-8 text-teal-600 shrink-0" /> 6. Intensidad medida con RIR y RPE: entrenar cerca del estímulo sin romperse
           </h2>
           <p>
-            <strong>Introducción:</strong> Si terminas una serie de 10 repeticiones sintiendo que podrías haber hecho 22 sin despeinarte, el peso es demasiado ligero para provocar adaptación. Por el contrario, fallar doblando la espalda cada serie tampoco hace falta. La zona dulce para la mayoría de objetivos es terminar sintiendo <strong>RIR 1 a 3</strong> (quedarían 1–3 repeticiones limpias más en el tanque).
+            Una rutina escrita en papel dice «3 × 10», pero ese número por sí solo no indica qué tan duro estás trabajando. Si terminas tus diez repeticiones sintiendo que podrías haber completado veintidós sin despeinarte, el peso resulta demasiado suave como para obligar a tu cuerpo a fortalecerse. En el extremo opuesto, forzar cada serie hasta deformar la postura genera fatiga excesiva en el sistema nervioso y dispara el riesgo de sobrecarga articular.
           </p>
-          <CodeBlock
-            code={`// Escala practica RIR (Repeticiones en Reserva):
-const guiaRIR = {
-  RIR_5_o_mas: "Demasiado suave (sirve de calentamiento, no como serie efectiva)",
-  RIR_2_a_3:   "Zona dulce optima en ejercicios grandes (sentadilla, remo, press)",
-  RIR_1_a_2:   "Zona intensa ideal para accesorios y maquinas seguras",
-  RIR_0:       "Fallo tecnico (reservar puntual para ultima serie en maquinas o aislamiento)"
-};
-console.log(guiaRIR);`}
-            language="javascript"
-            title="guia_practica_rir.js"
+          <p>
+            Para medir el esfuerzo real de forma sencilla se utilizan dos escalas equivalentes: <strong>RIR</strong> (Repeticiones en Reserva, cuántas repeticiones buenas más podrías haber hecho) y <strong>RPE</strong> (Esfuerzo Percibido del 1 al 10). La zona más productiva y sostenible para la mayoría de objetivos se sitúa entre <strong>RIR 1 y RIR 3</strong> (RPE 7 a 9). En ejercicios multiarticulares grandes como sentadillas, remos o peso muerto rumano conviene quedarse en RIR 2–3 para mantener una postura impecable; en máquinas guiadas o ejercicios pequeños de brazos y hombros puedes acercarte con seguridad a RIR 1.
+          </p>
+          <p>
+            Al principio es normal subestimar cuántas repeticiones te quedan realmente en el tanque. Una manera segura de calibrar tu percepción consiste en elegir una vez cada varias semanas un ejercicio de muy bajo riesgo —como flexiones o prensa de piernas guiada— y comprobar en la última serie cuántas repeticiones limpias salen antes de que la velocidad se frene claramente sin perder postura.
+          </p>
+
+          <FormulaCard
+            title="Relación práctica entre esfuerzo percibido (RPE) y repeticiones en reserva (RIR)"
+            formula="RPE ≈ 10 − RIR  |  Zona productiva estándar: RIR 1–3 (RPE 7–9)"
+            variables={[
+              { symbol: "RIR 5+", label: "Esfuerzo muy ligero (RPE ≤ 5): útil para calentar o descargar, insuficiente como serie efectiva" },
+              { symbol: "RIR 2–3", label: "Zona óptima (RPE 7–8): ideal en ejercicios grandes multiarticulares protegiendo técnica" },
+              { symbol: "RIR 1–2", label: "Alta exigencia segura (RPE 8–9): excelente en máquinas guiadas y ejercicios accesorios" },
+              { symbol: "RIR 0", label: "Fallo técnico (RPE 10): reservar puntualmente para última serie en ejercicios muy seguros" }
+            ]}
+            example={{
+              title: "Cómo ajustar el peso con RIR en una sesión real",
+              inputs: ["Meta: 3 × 8–12 @ RIR 2", "Serie 1 con 10 kg: 12 reps sintiendo RIR 4"],
+              calculation: "Al terminar en 12 reps sobrándote todavía 4 repeticiones limpias, la carga quedó por debajo de tu zona efectiva.\nSubes a 12 kg en la siguiente serie y logras 10 reps sintiendo que te quedaban 2 limpias (RIR 2).",
+              result: "Carga calibrada a RIR 2 (RPE 8): máximo estímulo con técnica intacta"
+            }}
+            takeaway="Autorregular por RIR adapta tu entrenamiento automáticamente a días de buen descanso y a semanas con estrés laboral sin romper la progresión."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Como calibrar tu percepcion si eres principiante:
-// De vez en cuando en un ejercicio seguro (ej. flexiones o maquina piernas), comprueba cuantas reps salen realmente hasta perder velocidad limpia.`}
-            language="javascript"
-            title="calibrar_esfuerzo_rir.js"
+
+          <MythVsEvidenceCard
+            title="Detener la serie exactamente al llegar a '10' cuando aún podrías hacer 18"
+            mythLabel="Error frecuente"
+            myth="Cumplir mecánicamente las 10 repeticiones escritas en la hoja con una mancuerna ligera sin notar esfuerzo muscular real ni ralentización en las últimas repeticiones."
+            consequence="El entrenamiento se vuelve un mero calentamiento repetido mes tras mes: pasas horas entrenando sin darle al músculo una razón biológica para adaptarse."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Elegir una carga que haga que las repeticiones finales del rango objetivo resulten genuinamente exigentes (RIR 1–3) manteniendo velocidad controlada y postura estable."
+            explanation="El músculo no cuenta números; responde a la tensión mecánica y al reclutamiento de fibras de alto umbral que ocurre al acercarse al límite técnico."
+            source="Helms et al. — Aplicación práctica de RIR y RPE en entrenamiento de fuerza."
           />
-          <MistakeCard
-            title="Detener la serie exactamente al llegar al número '10' escrito en el papel cuando aún podías hacer 18"
-            language="javascript"
-            wrongCode={`// Rutina dice 3x10 -> paras en 10 aunque no sentiste esfuerzo alguno`}
-            errorText="Sin cercanía real al desafío, el cuerpo no tiene motivo biológico para fortalecerse."
-            fixedCode={`// Ajustar el peso para que las repeticiones 8-12 realmente cuesten manteniendo RIR 1-3`}
-            explanation="El cuerpo responde a la intensidad relativa de las últimas repeticiones exigentes, no al número mágico."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Anota tras cada serie efectiva qué RIR estimado sentiste (ej. '10 reps @ RIR 2') para afinar el peso en la siguiente sesión."
+              "Añade junto a cada serie de tu cuaderno el RIR estimado (por ejemplo: «10 reps @ RIR 2»).",
+              "Si al terminar un ejercicio notas sistemáticamente RIR 4 o superior, planifica subir un escalón moderado de peso en la próxima sesión."
             ]}
-            solutionCode={`// Si anotaste RIR 4 o 5, sube un escalón moderado de carga en el próximo entrenamiento.`}
-            language="javascript"
-            solutionExplanation="Aprender a medir RIR hace que cualquier rutina sea autorregulable en días buenos y malos."
+            solutionText={`Guía rápida para leer tu anotación:\n• RIR 4–5 → peso demasiado fácil, sube carga la semana próxima.\n• RIR 2–3 → punto dulce ideal, sigue aplicando doble progresión.\n• RIR 0 con mala técnica → mantén o reduce ligeramente carga hasta limpiar la ejecución.`}
+            solutionExplanation="Anotar el esfuerzo percibido durante solo dos semanas entrena tu criterio interno y te libera de depender de porcentajes teóricos rígidos."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-06" accentColor="teal" objective="Autorregulas intensidad cerca de RIR 1–3 manteniendo técnica intacta." />
 
@@ -525,42 +637,82 @@ console.log(guiaRIR);`}
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 7. Volumen semanal efectivo y descansos reales entre series pesadas
           </h2>
           <p>
-            <strong>Introducción:</strong> Más no siempre es mejor: hacer 25 series de pecho un lunes destroza la recuperación durante cinco días y empeora la calidad de las últimas diez series. Entre <strong>6 y 12 series efectivas semanales por grupo muscular</strong> en principiantes e intermedios, repartidas en dos o tres estímulos, produce excelentes resultados.
+            En entrenamiento de fuerza, hacer el doble de series no produce el doble de músculo. Acumular veinte series para un solo grupo muscular en una tarde destruye tu capacidad de recuperación durante cinco días y convierte la segunda mitad de la sesión en trabajo mediocre de baja calidad. La evidencia muestra que la mayoría de principiantes progresan de forma excelente con <strong>6 a 10 series efectivas semanales por grupo muscular</strong> (series trabajadas en RIR 1–3), mientras que intermedios suelen rendir muy bien entre 10 y 16 series repartidas en dos o tres sesiones.
           </p>
-          <CodeBlock
-            code={`// Referencia orientativa de volumen semanal por grupo muscular (series RIR 1-3):
-const volumenSemanal = {
-  mantenimiento: "3-5 series semanales",
-  principianteProgreso: "6-10 series semanales (ej. 3 series x 2-3 dias)",
-  intermedioOptimo: "10-16 series semanales repartidas en 2 sesiones/grupo"
-};
-console.log(volumenSemanal);`}
-            language="javascript"
-            title="volumen_semanal_series.js"
+          <p>
+            Igual de determinante es el <strong>tiempo de descanso entre series</strong>. Si haces una serie intensa de sentadillas y vuelves a cargar la barra 30 segundos después todavía jadeando, tus depósitos locales de fosfocreatina no se han recuperado y tu rendimiento se desploma de 10 repeticiones a 5. En ejercicios compuestos exigentes conviene descansar de <strong>2 a 3 minutos reales</strong>; en ejercicios accesorios pequeños bastan 60 a 90 segundos.
+          </p>
+          <p>
+            ¿Cómo conseguir descansos adecuados sin que la sesión dure hora y media? Aplicando <strong>superseries antagonistas</strong>: alternas dos músculos opuestos que no compiten entre sí, como pecho y espalda (press de mancuernas seguido de remo). Descansas 60–75 segundos entre uno y otro; de ese modo cada grupo muscular recibe casi tres minutos reales de recuperación mientras completas toda tu rutina en menos de 45 minutos.
+          </p>
+
+          <FormulaCard
+            title="Cálculo de volumen efectivo semanal por grupo muscular"
+            formula="Volumen Semanal = Series exigentes (RIR 0–3) por sesión × Frecuencia semanal"
+            variables={[
+              { symbol: "3–5 series", label: "Dosis de mantenimiento en semanas de viaje o carga laboral intensa" },
+              { symbol: "6–10 series", label: "Rango óptimo para principiantes (crecimiento rápido con alta recuperación)" },
+              { symbol: "10–16 series", label: "Rango productivo para intermedios repartido en 2–3 estímulos semanales" },
+              { symbol: "Descanso", label: "120–180 s en compuestos grandes; 60–90 s en accesorios o alternando antagonistas" }
+            ]}
+            example={{
+              title: "Volumen semanal de espalda en una rutina Full Body de 3 días",
+              inputs: ["Lunes: Remo en polea (3 series)", "Miércoles: Jalón al pecho (3 series)", "Viernes: Remo mancuerna (3 series)"],
+              calculation: "3 series (lunes) + 3 series (miércoles) + 3 series (viernes) = 9 series efectivas totales.",
+              result: "9 series efectivas/semana con alta calidad y cero agotamiento residual"
+            }}
+            takeaway="Solo cuentan para el volumen las series realizadas cerca del esfuerzo (RIR 0–3); las series ligeras de calentamiento o aproximación no se suman."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Ahorro de tiempo inteligente sin recortar descanso del mismo musculo ("Superseries Antagonistas"):
-// Haces serie de Remo (espalda) -> descansas 60s -> haces serie de Press (pecho) -> descansas 60s -> vuelves a Remo.
-// Cada musculo tuvo >2.5 min reales de reposo mientras terminas todo en 35 min!`}
-            language="javascript"
-            title="superseries_antagonistas.js"
+
+          <RoutineTimerCard
+            title="Temporizador de superserie antagonista (ahorro real de tiempo)"
+            subtitle="Ejemplo Empuje + Tracción: cada músculo descansa más de 2.5 minutos sin alargar tu sesión"
+            accentColor="teal"
+            items={[
+              {
+                name: "Serie A — Empuje (Press o Flexiones)",
+                durationSeconds: 45,
+                cue: "Completa 8–12 repeticiones controladas con bajada de 2 s buscando RIR 2."
+              },
+              {
+                name: "Pausa activa entre antagonistas",
+                durationSeconds: 75,
+                cue: "Camina suave, hidrátate y anota tus repeticiones en el cuaderno sin correr."
+              },
+              {
+                name: "Serie B — Tracción (Remo o Jalón)",
+                durationSeconds: 45,
+                cue: "Tira llevando codos atrás con pecho estable, 8–12 repeticiones @ RIR 2."
+              },
+              {
+                name: "Recuperación antes de la siguiente vuelta",
+                durationSeconds: 75,
+                cue: "Vuelve a respirar tranquilo por la nariz; el pecho habrá descansado 2 min 45 s en total."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Descansar solo 30 segundos entre series de sentadillas o peso muerto por prisa"
-            language="bash"
-            wrongCode={`# Empezar la serie 2 todavia jadeando sin aire -> rendimiento cae de 10 reps a 5 reps`}
-            errorText="La fatiga respiratoria limita el estímulo muscular real antes de tiempo."
-            fixedCode={`# Descansar 2-3 min en ejercicios grandes o alternar antagonistas (pecho/espalda) para ahorrar tiempo`}
-            explanation="El músculo rinde mucho más cuando dejas recuperar fosfocreatina entre series."
+
+          <MythVsEvidenceCard
+            title="Descansar apenas 30 segundos entre series pesadas para 'quemar más'"
+            mythLabel="Error frecuente"
+            myth="Acortar descansos a 25–30 segundos entre series de sentadillas o peso muerto pensando que sudar más equivale a ganar más fuerza."
+            consequence="La fatiga respiratoria y metabólica desploma tus repeticiones en la segunda y tercera serie, reduciendo el volumen útil de tensión mecánica."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Descansar 2–3 minutos en levantamientos multiarticulares grandes o utilizar parejas antagonistas (como pecho/espalda) con 60–75 segundos entre ejercicios."
+            explanation="Permitir que el sistema nervioso y la fosfocreatina se recuperen mantiene alto el número de repeticiones de calidad en cada serie."
+            source="Schoenfeld et al. — Descansos largos frente a cortos en fuerza e hipertrofia."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Prueba en tu siguiente sesión alternar un ejercicio de empuje con uno de tracción con 60–75 segundos entre ambos y mide cuánto tiempo total ahorras."
+              "Prueba en tu siguiente entrenamiento emparejar un ejercicio de empuje con uno de tracción usando el temporizador de superserie antagonista durante 3 vueltas.",
+              "Cronometra tu descanso real en el ejercicio más pesado del día: te sorprenderá comprobar lo rápido que pasan 30 segundos cuando miras el teléfono sin reloj."
             ]}
-            solutionCode={`// Ejemplo: Flexiones / Press -> 60s -> Remo mancuerna -> 60s -> repetir 3 vueltas.`}
-            language="javascript"
-            solutionExplanation="Las parejas antagonistas mantienen sesiones cortas y altamente efectivas."
+            solutionText={`Parejas antagonistas muy cómodas para cualquier rutina:\n• Press pecho con mancuernas ↔ Remo con mancuerna o polea.\n• Press militar sentado ↔ Jalón al pecho.\n• Extensión de cuádriceps o sentadilla ligera ↔ Curl femoral o puente de glúteo.`}
+            solutionExplanation="Las parejas antagonistas recortan entre 12 y 15 minutos por sesión manteniendo intacta la recuperación local de cada músculo."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-07" accentColor="teal" objective="Ajustas series semanales efectivas usando descansos adecuados." />
 
@@ -569,7 +721,13 @@ console.log(volumenSemanal);`}
             <BookOpen className="w-8 h-8 text-teal-600 shrink-0" /> 8. Cómo organizar rutinas de 2, 3 o 4 días: Full Body frente a Torso-Pierna
           </h2>
           <p>
-            <strong>Introducción:</strong> El mejor reparto semanal no es el de un culturista profesional de 6 días, sino aquel que cumples el 90 % de las semanas del año sin fallar. Para dos o tres días a la semana, <strong>Full Body</strong> (cuerpo completo alternando días A/B) es imbatible; con cuatro días disponibles, <strong>Torso-Pierna</strong> reparte genial la fatiga.
+            La mejor división semanal no es la que utiliza un competidor profesional que entrena seis días y vive de su físico, sino la estructura que tú puedes cumplir el 90 % de las semanas del año con trabajo, familia y descanso real. Cuando entrenas dos o tres días a la semana, el enfoque <strong>Full Body</strong> (cuerpo completo alternando Sesión A y Sesión B) resulta difícil de superar: estimula cada grupo muscular dos o tres veces por semana y acelera el aprendizaje técnico de los patrones básicos.
+          </p>
+          <p>
+            Además, Full Body tiene un seguro práctico contra los imprevistos. En las clásicas rutinas de «un músculo por día» (lunes pecho, martes espalda, viernes pierna), si un viaje o una reunión te hace faltar el viernes, tus piernas pasan catorce días enteros sin recibir estímulo. Con cuerpo completo, faltar un día aislado nunca deja olvidada ninguna zona durante dos semanas.
+          </p>
+          <p>
+            Si dispones de cuatro días constantes y ya llevas varios meses de base, la división <strong>Torso-Pierna</strong> (dos sesiones de tren superior y dos de tren inferior) permite repartir algo más de volumen semanal manteniendo entrenamientos de 45–55 minutos sin acumular fatiga excesiva en una sola tarde.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -584,45 +742,43 @@ console.log(volumenSemanal);`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">2 días (ej. Mar y Vie)</td>
-                  <td className="p-4 text-slate-700">Full Body A / Full Body B (45 min)</td>
+                  <td className="p-4 text-slate-700">Full Body A / Full Body B (40–45 min)</td>
                   <td className="p-4 text-emerald-700 font-semibold">Frecuencia 2× por músculo con máximo margen de vida</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">3 días (ej. L–X–V)</td>
                   <td className="p-4 text-slate-700">Full Body A / B / A rotando</td>
-                  <td className="p-4 text-emerald-700 font-semibold">Estándar de oro para principiantes e intermedios</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Referencia más equilibrada para principiantes e intermedios</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">4 días (ej. L–M–J–V)</td>
                   <td className="p-4 text-slate-700">Torso / Pierna × 2</td>
-                  <td className="p-4 text-slate-700">Permite más volumen sin alargar cada sesión</td>
+                  <td className="p-4 text-slate-700">Permite sumar volumen sin alargar cada sesión</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Por que evitar rutinas "Weider" de 1 musculo por dia si entrenas 3 dias o solo vas a 1 dia por semana:
-// Si faltas el viernes por viaje, ese grupo muscular pasa 14 dias enteros sin estimulo! Con Full Body nunca pierdes frecuencia.`}
-            language="javascript"
-            title="ventaja_full_body.js"
+          <MythVsEvidenceCard
+            title="Planificar seis días a la semana sabiendo que tu agenda solo permite tres"
+            mythLabel="Error frecuente"
+            myth="Empezar enero con una rutina compleja de seis días, fallar tres por trabajo, sentir frustración por «no cumplir» y abandonar por completo en febrero."
+            consequence="El enfoque de todo o nada destruye la adherencia y te impide encadenar los meses de continuidad donde ocurren las verdaderas adaptaciones."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Comprometerte con 2 o 3 días realistas que sabes que puedes cumplir incluso en semanas ocupadas; cualquier sesión extra de movilidad o caminata es un complemento voluntario."
+            explanation="Cumplir un plan de tres días al 100 % durante todo el año supera por goleada a cumplir a medias un plan de seis días durante un mes."
+            source="Estudios de frecuencia semanal (2× vs 1× por grupo muscular) a volumen igualado."
           />
-          <MistakeCard
-            title="Elegir una rutina compleja de cinco o seis días en enero sabiendo que tu trabajo solo permite tres reales"
-            language="bash"
-            wrongCode={`# Planificar 6 dias/semana -> fallar 3 -> sentir culpa y abandonar en febrero`}
-            errorText="La inconsistencia rompe la progresión y desmotiva."
-            fixedCode={`# Comprometerte con 2 o 3 dias reales asegurados en calendario; cualquier dia extra es un bonus`}
-            explanation="Cumplir un plan de tres días al 100 % supera siempre a cumplir a medias un plan de seis."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Elige tu estructura realista de los próximos 90 días (2 días Full Body, 3 días Full Body o 4 días Torso-Pierna)."
+              "Elige tu estructura realista para los próximos 90 días: 2 días Full Body, 3 días Full Body o 4 días Torso-Pierna.",
+              "Si dudas entre dos opciones, escoge siempre la de menor compromiso horario para consolidar primero 8 semanas sin fallos."
             ]}
-            solutionCode={`// Si dudas entre 3 y 4 días, empieza siempre por 3 días consolidando el hábito antes de añadir el cuarto.`}
-            language="javascript"
-            solutionExplanation="Quedarte con ganas al terminar la sesión mantiene alta la motivación semanal."
+            solutionText={`Regla práctica de elección:\n• Menos de 6 meses entrenando o semana muy apretada → Full Body 2 o 3 días.\n• Más de 6 meses constantes y 4 huecos fijos asegurados → Torso-Pierna 4 días.\n• Siempre deja al menos un día libre entre sesiones de Full Body (ej. lunes, miércoles y viernes).`}
+            solutionExplanation="Terminar la semana con la sensación de haber cumplido tu plan al 100 % construye identidad deportiva y facilita sostener el hábito."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-08" accentColor="teal" objective="Seleccionas división semanal realista que garantiza frecuencia y constancia." />
 
@@ -631,41 +787,66 @@ console.log(volumenSemanal);`}
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 9. Técnica segura y cuidado práctico de hombros, rodillas y zona lumbar
           </h2>
           <p>
-            <strong>Introducción:</strong> La inmensa mayoría de lesiones de gimnasio no ocurren por mala suerte en un levantamiento concreto sino por mala alineación repetida, abrir demasiado los codos al empujar o redondear la zona lumbar bajo carga. Aprender tres señales técnicas simples protege tus articulaciones décadas.
+            La inmensa mayoría de las molestias en el entrenamiento de fuerza no llegan por un accidente repentino, sino por acumular semanas repitiendo pequeñas desalineaciones: abrir los codos a 90 grados al empujar, redondear la zona lumbar bajo fatiga o dejar que las rodillas colapsen hacia dentro al subir una sentadilla. Corregir tres referencias biomecánicas simples protege tus articulaciones durante décadas.
           </p>
-          <CodeBlock
-            code={`// Tres claves tecnicas protectoras universales:
-const tecnicaSegura = {
-  hombrosEnEmpuje: "Codos a ~45 grados respecto al torso (forma de flecha, NO a 90 grados en T abierta)",
-  espaldaEnBisagra: "Pecho orgulloso y columna neutra activando abdomen (bracing) antes de bajar barra/mancuernas",
-  rodillasEnSentadilla: "Alineadas siguiendo la misma direccion que apuntan las puntas de tus pies"
-};
-console.log(tecnicaSegura);`}
-            language="javascript"
-            title="tres_claves_articulares.js"
+          <p>
+            La segunda gran regla de seguridad es la <strong>individualización anatómica</strong>: no existe ningún ejercicio obligatorio. Las proporciones de fémur, la forma de la cadera y el espacio subacromial del hombro varían mucho entre personas. Si una variante con barra recta te produce un pinchazo localizado en el hombro o en la muñeca, cambiar a mancuernas con agarre semineutro (a 45 grados) o a una máquina convergente te dará el mismo estímulo muscular con cero irritación articular.
+          </p>
+          <p>
+            Aprende también a diferenciar dos sensaciones muy distintas: la <strong>quemazón muscular simétrica</strong> en el vientre del músculo que trabaja es normal y benigna; en cambio, un <strong>dolor punzante, agudo o asimétrico</strong> dentro de la articulación es una señal clara para detener la serie, revisar el ángulo y adaptar el movimiento.
+          </p>
+
+          <ProtocolCard
+            title="Checklist biomecánico de las 3 grandes articulaciones"
+            subtitle="Verifica estas referencias antes de añadir kilos en tus ejercicios principales"
+            duration="Revisión continua"
+            intensity="Técnica limpia"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Hombros en empujes (flexiones y press)",
+                detail: "Mantén los codos aproximadamente a 45 grados respecto al torso (forma de flecha suave, no en cruz abierta a 90 grados) y hombros lejos de las orejas.",
+                cue: "Escápulas estables apoyadas contra el banco o controladas en flexiones."
+              },
+              {
+                label: "Columna en bisagras y remos",
+                detail: "Antes de iniciar la bajada, inhala hacia el cinturón abdominal, activa suavemente el abdomen (bracing) y mantén cabeza, dorso y sacro alineados.",
+                cue: "Empuja caderas hacia atrás en vez de doblar la zona lumbar."
+              },
+              {
+                label: "Rodillas y pies en sentadillas y zancadas",
+                detail: "Reparte el apoyo en todo el pie (trípode: talón, base del dedo gordo y meñique) y guía las rodillas en la misma dirección que apuntan tus punteras.",
+                cue: "Que la rodilla supere ligeramente la punta del pie es natural y seguro si el talón permanece firme."
+              },
+              {
+                label: "Regla de sustitución sin dolor",
+                detail: "Si un ejercicio concreto sigue molestando tras corregir la postura y bajar carga, cámbialo por una variante cómoda del mismo patrón."
+              }
+            ]}
+            note="Los ejercicios siempre se adaptan a tu anatomía, nunca al revés."
           />
-          <CodeBlock
-            code={`// Si sientes molestia articular especifica en 1 variante:
-// No existe ningun ejercicio obligatorio: sustituye press barra por mancuernas neutras o sentadilla trasera por prensa/zancada comoda.`}
-            language="javascript"
-            title="individualizar_sin_dolor.js"
+
+          <MythVsEvidenceCard
+            title="Insistir en ejercicios con barra recta pese a sentir pinchazos articulares"
+            mythLabel="Error frecuente"
+            myth="Seguir haciendo press de banca con barra plana o sentadilla trasera todas las semanas aguantando un pinchazo en hombro o espalda porque «son los ejercicios obligatorios»."
+            consequence="Irrita progresivamente tendones como el supraespinoso o estructuras lumbares hasta obligarte a parar semanas por una lesión evitable."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Sustituir la variante molesta por una alternativa equivalente amigable con tus articulaciones: mancuernas en agarre semineutro, flexiones controladas, sentadilla Goblet o prensa."
+            explanation="El músculo responde a la tensión del patrón motor, no a una barra específica; entrenar sin dolor articular permite progresar ininterrumpidamente."
+            source="Principios de individualización biomecánica en entrenamiento de fuerza."
           />
-          <MistakeCard
-            title="Forzar a tu cuerpo en variantes con barra fija cuando tienes molestias anatómicas sin probar alternativas"
-            language="bash"
-            wrongCode={`# Seguir sintiendo pinchazo en hombro con press barra plano todas las semanas`}
-            errorText="Inflama progresivamente el tendón supraespinoso."
-            fixedCode={`# Cambiar a mancuernas con agarre semi-neutro (45°) o flexiones con buen control escapular`}
-            explanation="Los ejercicios se adaptan a tu anatomía, nunca al revés."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Grábate de lado una sola serie ligera de tu sentadilla y bisagra de cadera para verificar con tus propios ojos que la columna permanece neutra."
+              "Apoya tu teléfono en una botella o banco y graba de perfil una serie ligera de tu sentadilla y de tu peso muerto rumano (15 segundos bastan).",
+              "Revisa tres puntos concretos: espalda neutra, talones apoyados y bajada controlada sin rebote."
             ]}
-            solutionCode={`// Ver un video de 15 segundos corrige vicios posturales invisibles en dos minutos.`}
-            language="javascript"
-            solutionExplanation="La retroalimentación visual rápida ahorra meses de mala técnica."
+            solutionText={`Qué buscar al ver tu vídeo de 15 segundos:\n• En bisagra de cadera: la espalda baja permanece recta y la carga baja pegada a tus muslos.\n• En sentadilla: los talones no se despegan del suelo y la bajada dura al menos 2 segundos.\n• En empujes: tus codos apuntan ligeramente en diagonal hacia atrás, nunca completamente abiertos hacia los lados.`}
+            solutionExplanation="Una sola grabación lateral corrige en dos minutos hábitos invisibles desde dentro que podrían llevarte meses detectar sin espejo ni cámara."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-09" accentColor="teal" objective="Proteges hombros, rodillas y columna aplicando alineación e individualización." />
 
@@ -674,38 +855,61 @@ console.log(tecnicaSegura);`}
             <Wrench className="w-8 h-8 text-teal-600 shrink-0" /> 10. Entrenar en casa con poco material frente a entrenar en gimnasio
           </h2>
           <p>
-            <strong>Introducción:</strong> El músculo solo lee tensión mecánica; no distingue si levantas una mancuerna cara cromada en un club o una mochila/mancuerna ajustable en el salón. Elegir el entorno con menor fricción para cumplir tres días semanales todo el año es la clave real.
+            A tus fibras musculares les da exactamente igual si la resistencia procede de una máquina moderna en un club deportivo o de un par de mancuernas ajustables sobre una esterilla en el salón. El músculo únicamente interpreta tensión mecánica y progresión en el tiempo. Por eso, la pregunta inteligente no es «qué entorno es teóricamente perfecto», sino <strong>cuál presenta menor fricción logística</strong> para que cumplas tus sesiones semana tras semana.
           </p>
-          <CodeBlock
-            code={`// Comparativa de friccion y capacidad de carga:
-const casaMinimal = { costeAnual: "Unico (~$150 mancuernas ajustables + bandas)", tiempoTraslado: "0 min", limite: "Pierna pesada exige variaciones unilaterales (zancada bulgara)" };
-const gimnasio    = { costeAnual: "Cuota mensual", tiempoTraslado: "30-45 min ida/vuelta", ventaja: "Cargas ilimitadas, poleas y maquinas estables" };
-console.log("En casa usa ejercicios a 1 pierna (zancadas) para duplicar carga util sin discos enormes.");`}
-            language="javascript"
-            title="casa_vs_gimnasio.js"
+          <p>
+            Entrenar en casa elimina los desplazamientos, las esperas por máquinas ocupadas y las cuotas mensuales; con un par de mancuernas ajustables (idealmente hasta 20–24 kg cada una), un banco plegable estable o silla robusta y dos bandas elásticas de distinta tensión puedes progresar con rigor durante años. Su único límite —cargar piernas muy fuertes sin barra pesada— se resuelve fácilmente usando variantes unilaterales como la sentadilla búlgara, zancadas atrás y peso muerto rumano a una pierna, que duplican la carga útil sobre cada muslo con la mitad de peso en las manos.
+          </p>
+          <p>
+            El gimnasio comercial, por su parte, brilla cuando buscas cargas elevadas progresivas, poleas versátiles, máquinas guiadas muy estables para aprender desde cero o un espacio separado que te ayude a desconectar de casa. El criterio decisivo sigue siendo práctico: si un gimnasio te queda a 10 minutos a pie de tu ruta habitual, será un gran aliado; si exige 40 minutos de tráfico ida y vuelta, la pereza acabará venciendo.
+          </p>
+
+          <ProtocolCard
+            title="Kit minimalista en casa frente a criterio de elección de gimnasio"
+            subtitle="Reduce la fricción diaria para que empezar cada sesión cueste el mínimo esfuerzo mental"
+            duration="Configuración inicial"
+            intensity="Adherencia práctica"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Opción Casa — Equipamiento esencial (2 × 2 m)",
+                detail: "Un par de mancuernas regulables de rosca o selectoras, una colchoneta firme y dos bandas elásticas (tensión media y fuerte).",
+                cue: "Usa ejercicios a una pierna (sentadilla búlgara, zancada) para desafiar piernas sin necesitar discos gigantes."
+              },
+              {
+                label: "Opción Gimnasio — Regla de los 15 minutos",
+                detail: "Prioriza un centro situado a ≤ 15 minutos de tu casa o trabajo frente a instalaciones más grandes pero lejanas.",
+                cue: "Aprovecha poleas y máquinas guiadas para aprender patrones limpios con máxima estabilidad."
+              },
+              {
+                label: "Preparación la noche anterior",
+                detail: "Deja ropa deportiva, zapatillas planas y botella listas en un punto visible para eliminar excusas al día siguiente."
+              }
+            ]}
+            note="El mejor equipamiento del mundo es el que realmente tocas dos o tres veces cada semana."
           />
-          <CodeBlock
-            code={`// Kit de casa minimalista que cubre el 95% de ejercicios:
-// 1 par de mancuernas ajustables (hasta 20-24 kg c/u) + 1 colchoneta + 2 bandas elasticas de distinta tension.`}
-            language="javascript"
-            title="kit_casa_minimalista.js"
+
+          <MythVsEvidenceCard
+            title="Apuntarse al gimnasio más espectacular a 40 minutos de distancia"
+            mythLabel="Error frecuente"
+            myth="Elegir un centro muy lejano porque tiene máquinas sofisticadas sabiendo que tras una jornada laboral cansada el trayecto suma más de una hora extra."
+            consequence="La fricción logística mata el hábito antes que la falta de equipamiento: pagas cuotas mensuales para acudir apenas tres veces en dos meses."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Elegir el gimnasio más cercano a tu ruta cotidiana o montar un rincón sencillo y ordenado en casa con mancuernas ajustables y bandas."
+            explanation="La ciencia del comportamiento muestra que reducir el tiempo y los pasos previos al inicio multiplica la adherencia a largo plazo."
+            source="Psicología de hábitos y fricción ambiental aplicada a la actividad física."
           />
-          <MistakeCard
-            title="Pagar un gimnasio a 40 minutos en coche sabiendo que tras una jornada cansada no irás por pereza de traslado"
-            language="bash"
-            wrongCode={`# Elegir el gimnasio mas lujoso lejos de casa e ir solo 3 veces en dos meses`}
-            errorText="La fricción logística mata el hábito antes que la falta de máquinas."
-            fixedCode={`# Entrenar en el gimnasio mas cercano a tu ruta diaria O montar esquina limpia de 2x2m en casa`}
-            explanation="El mejor equipamiento del mundo es el que realmente usas martes y viernes."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Evalúa honestamente cuánto tiempo total ida y vuelta te cuesta tu lugar actual de entrenamiento y elimina cualquier fricción innecesaria (dejar bolsa lista la noche antes)."
+              "Calcula el tiempo real puerta a puerta que te exige entrenar en tu entorno actual e identifica dos fricciones que puedas eliminar hoy.",
+              "Prepara desde esta noche tu bolsa deportiva o deja despejado tu espacio de 2 × 2 metros en casa."
             ]}
-            solutionCode={`// Tener ropa y zapatillas preparadas reduce el coste de arranque mental un 50 %.`}
-            language="javascript"
-            solutionExplanation="Facilitar el primer paso asegura empezar."
+            solutionText={`Checklist anti-fricción en 3 minutos:\n• Bolsa o ropa de entreno lista la noche anterior.\n• Rutina de hoy ya escrita en el teléfono (cero improvisación al llegar).\n• Auriculares cargados y botella preparada.\nCuantas menos microdecisiones queden, mayor probabilidad de cumplir incluso en días cansados.`}
+            solutionExplanation="Diseñar tu entorno para que entrenar sea el camino fácil te protege en las semanas donde la motivación inicial baja."
           />
 
           <QuickCheckQuiz
@@ -736,33 +940,54 @@ console.log("En casa usa ejercicios a 1 pierna (zancadas) para duplicar carga ut
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 11. Nutrición para fuerza: proteína diaria, carbohidratos e hidratación
           </h2>
           <p>
-            <strong>Introducción:</strong> El entrenamiento rompe fibras levemente; la comida y el sueño las reconstruyen más fuertes. Para sostener sesiones intensas en adultos sanos conviene rondar 1.4–1.8 g/kg de proteína diaria más carbohidratos complejos suficientes alrededor del entreno e hidratación normal.
+            El entrenamiento en sí mismo es solo la señal arquitectónica; los ladrillos que reconstruyen el tejido más fuerte llegan desde tu plato y tu descanso. Para adultos sanos que entrenan fuerza de forma regular, la literatura nutricional sitúa el aporte óptimo de <strong>proteína diaria entre 1.4 y 1.8 gramos por kilo de peso corporal</strong> (ajustando al peso objetivo en casos de sobrepeso importante), repartidos cómodamente en tres o cuatro comidas principales de 25 a 40 gramos cada una.
           </p>
-          <CodeBlock
-            code={`// Calculo rapido de proteina y combustible alrededor del entrenamiento (adulto sano 72 kg):
-const peso = 72;
-const proteinaDiariaG = Math.round(peso * 1.6); // ~115g repartidos en 3-4 comidas (~30-35g/comida)
-console.log("Meta diaria proteina:", proteinaDiariaG, "g (con 3 comidas reales completas)");`}
-            language="javascript"
-            title="nutricion_soporte_fuerza.js"
-            output="Meta diaria proteina: 115 g (con 3 comidas reales completas)"
+          <p>
+            Junto a la proteína, los <strong>carbohidratos complejos</strong> (arroz, patata, avena, legumbres, pasta integral, fruta) recargan el glucógeno muscular que te permite mantener fuerza y concentración en las series exigentes. Reducirlos al extremo mientras intentas progresar con pesas suele traducirse en sesiones pesadas, peor bombeo y recuperación lenta. Completar el cuadro con grasas saludables e hidratación regular —especialmente antes y durante el entrenamiento— sostiene el rendimiento neuromuscular sin necesidad de dietas rígidas.
+          </p>
+          <p>
+            Olvida el mito de la «ventana anabólica de 15 minutos» donde debes correr a beber un batido nada más soltar la mancuerna. Cumplir tu total diario de proteína y realizar una comida completa en las dos o tres horas posteriores a la sesión cubre prácticamente el 100 % de tus necesidades de síntesis proteica muscular.
+          </p>
+
+          <FormulaCard
+            title="Estimación práctica de proteína diaria para fuerza (adulto sano)"
+            formula="Proteína diaria (g) = Peso corporal de referencia (kg) × 1.6"
+            variables={[
+              { symbol: "1.4–1.8 g/kg", label: "Rango respaldado para ganar o preservar masa muscular entrenando fuerza" },
+              { symbol: "25–40 g", label: "Dosis orientativa por comida principal para estimular síntesis proteica (MPS)" },
+              { symbol: "3–4 tomas", label: "Distribución equilibrada a lo largo del día (desayuno, almuerzo, merienda/cena)" },
+              { symbol: "Hidratos", label: "Incluir una fuente compleja 1.5–3 h antes o después de entrenar para recargar glucógeno" }
+            ]}
+            example={{
+              title: "Ejemplo diario para una persona sana de 72 kg",
+              inputs: ["Peso: 72 kg", "Factor: 1.6 g/kg", "3 comidas + 1 snack proteico"],
+              calculation: "72 kg × 1.6 g/kg = 115 g de proteína diaria.\nReparto práctico: desayuno (25 g) + almuerzo (35 g) + merienda yogur griego (20 g) + cena (35 g).",
+              result: "~115 g de proteína al día alcanzados con comida real"
+            }}
+            takeaway="Prioriza alcanzar tu total diario con alimentos completos (huevos, legumbres, pescado, carnes magras, lácteos fermentados, tofu o tempeh) antes de pensar en batidos."
+            accentColor="teal"
           />
-          <MistakeCard
-            title="Entrenar duro tres veces por semana en ayuno prolongado con déficit extremo esperando construir músculo"
-            language="bash"
-            wrongCode={`# Comer apenas 1,100 kcal y 45g proteina intentando ganar fuerza rapida`}
-            errorText="Sin energía ni aminoácidos suficientes empeora la recuperación y sube fatiga articular."
-            fixedCode={`# Mantener aporte proteico completo diario y equilibrio energetico moderado acorde a objetivo`}
-            explanation="El cuerpo necesita ladrillos proteicos y energía razonable para fabricar tejido nuevo."
+
+          <MythVsEvidenceCard
+            title="Entrenar duro en déficit extremo con muy poca proteína esperando ganar músculo rápido"
+            mythLabel="Error frecuente"
+            myth="Comer apenas 1,100 kcal y menos de 50 g de proteína diaria mientras entrenas pesado tres veces por semana."
+            consequence="El organismo carece de energía y aminoácidos para reparar tejido; aumenta la fatiga, caen tus marcas y se eleva el riesgo de irritación tendinosa."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Asegurar 1.4–1.8 g/kg de proteína diaria y elegir un balance energético acorde a tu objetivo (mantenimiento o déficit moderado de 300–400 kcal si buscas perder grasa)."
+            explanation="Construir y proteger tejido muscular exige materia prima proteica suficiente y disponibilidad energética razonable alrededor de tus sesiones."
+            source="Morton et al. (BJSM) — Meta-análisis sobre ingesta proteica y adaptaciones al entrenamiento de fuerza."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Asegura una comida con 25–35 g de proteína y algo de carbohidrato complejo dentro de las dos horas posteriores a tu sesión de fuerza."
+              "Calcula tu meta aproximada de proteína diaria multiplicando tu peso de referencia por 1.6 y verifica cuánto aportas realmente en el desayuno.",
+              "Planifica una comida sencilla post-entreno que combine 25–35 g de proteína con una porción de carbohidrato complejo."
             ]}
-            solutionCode={`// Ejemplo simple: tortilla de 3 huevos con patata/pan integral y fruta, o bowl de legumbres + arroz + yogur.`}
-            language="javascript"
-            solutionExplanation="Cumplir el total diario repartido importa mucho más que correr por un batido a los 5 minutos."
+            solutionText={`Ideas rápidas con 25–35 g de proteína real:\n• Tortilla de 3 huevos + 100 g de queso fresco o pavo + patata asada o pan integral.\n• Bowl de 150 g de pollo, pescado o tofu firme + arroz o quinoa + verduras.\n• 250 g de yogur griego natural o skyr + avena + fruta + puñado de frutos secos.`}
+            solutionExplanation="El desayuno suele ser la comida más baja en proteína; reforzarlo facilita alcanzar tu objetivo diario sin sentir que tienes que comer cantidades enormes en la cena."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-11" accentColor="teal" objective="Aportas proteína y energía suficientes para sostener adaptación muscular." />
 
@@ -771,35 +996,64 @@ console.log("Meta diaria proteina:", proteinaDiariaG, "g (con 3 comidas reales c
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 12. Recuperación, sueño, agujetas (DOMS) y semanas de descarga programada
           </h2>
           <p>
-            <strong>Introducción:</strong> No creces mientras levantas la barra; mejoras en las 48 horas siguientes cuando duermes bien y descansas el músculo trabajado. Cada 6 a 8 semanas de progreso continuo, programar una <strong>semana de descarga</strong> (reduciendo series a la mitad o pesos un 20 %) limpia fatiga acumulada de tendones y sistema nervioso.
+            Un principio clásico de la fisiología deportiva conviene grabarlo desde el primer mes: <strong>no creces mientras levantas la mancuerna, sino durante las 48 horas posteriores cuando duermes y descansas</strong>. Dormir menos de seis horas de manera habitual reduce la síntesis proteica, altera las hormonas del apetito, empeora la coordinación motriz y hace que el mismo peso se perciba mucho más duro.
           </p>
-          <CodeBlock
-            code={`// Senales claras de que necesitas 5-7 dias de descarga suave:
-const alertaFatiga = [
-  "Pesos que manejabas comodo hace 2 semanas ahora se sienten pesadisimos",
-  "Molestias persistentes en codos, rodillas o espalda baja",
-  "Peor sueno nocturno y cero ganas de entrenar varios dias seguidos"
-];
-console.log("Solución: 1 semana con mismas tecnicas a 50-60% volumen -> vuelves mas fuerte la semana siguiente.");`}
-            language="javascript"
-            title="cuando_hacer_descarga.js"
+          <p>
+            Respecto a las agujetas tardías (DOMS), recuerda que aparecen sobre todo al introducir un movimiento nuevo o tras un descanso largo, alcanzando su pico a las 24–48 horas. No son un trofeo ni una medida de calidad: tras dos semanas repitiendo tu programa, puedes seguir ganando fuerza cada mes prácticamente sin agujetas incapacitantes. Caminar suave, hidratarte bien y mover la musculatura sin carga pesada ayuda a aliviarlas antes que quedarte inmóvil en el sofá.
+          </p>
+          <p>
+            Por último, aunque entrenes con buena técnica, la fatiga se acumula poco a poco en tendones y sistema nervioso central. Programar una <strong>semana de descarga (deload) cada 6 a 8 semanas</strong> —manteniendo tus días y ejercicios habituales pero reduciendo las series efectivas a la mitad o bajando los pesos un 20 %— limpia esa fatiga acumulada y suele desbloquear nuevos avances justo la semana siguiente.
+          </p>
+
+          <ProtocolCard
+            title="Cómo detectar fatiga acumulada y ejecutar una Semana de Descarga"
+            subtitle="Cuatro señales claras para programar 5–7 días suaves antes de estancarte o lesionarte"
+            duration="1 semana cada 6–8 semanas"
+            intensity="Suave (RIR 4–5)"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Revisa tus señales de fatiga acumulada",
+                detail: "Pesos que dominabas hace dos semanas hoy se sienten plomizos, aparecen molestias leves persistentes en codos/rodillas o notas peor sueño y desgana varios días seguidos."
+              },
+              {
+                label: "Reduce el volumen al 50–60 %",
+                detail: "Si normalmente realizas 3 series por ejercicio, durante esta semana haz solo 2 series limpias manteniendo los mismos patrones.",
+                cue: "Conservas el hábito horario y la técnica sin seguir sumando desgaste."
+              },
+              {
+                label: "Baja ligeramente la carga (~15–20 %)",
+                detail: "Entrena dejando 4 o 5 repeticiones fáciles en reserva (RIR 4–5), enfocándote en una ejecución impecable y bajadas suaves."
+              },
+              {
+                label: "Aprovecha el tiempo extra para recuperar",
+                detail: "Suma 20 minutos de caminata relajada, movilidad de cadera/hombros y prioriza dormir 7–8 horas."
+              }
+            ]}
+            note="Dar un paso atrás planificado en la semana 7 te permite avanzar diez pasos más entre las semanas 8 y 16."
           />
-          <MistakeCard
-            title="Entrenar todos los meses al 100 % sin semanas más ligeras ni respetar días de reposo"
-            language="bash"
-            wrongCode={`# Sumar peso todas las semanas 6 meses seguidos sin bajar nunca volumen hasta lesionarse`}
-            errorText="La fatiga oculta en tendones acaba forzando un parón obligatorio de dos meses."
-            fixedCode={`# Planificar descarga preventiva cada 6-8 semanas (o tras semanas de mucho estres laboral)`}
-            explanation="Retroceder un paso voluntariamente en semana 7 te permite avanzar diez pasos más en las semanas 8–16."
+
+          <MythVsEvidenceCard
+            title="Entrenar todos los meses al 100 % sin semanas más ligeras"
+            mythLabel="Error frecuente"
+            myth="Empujar cargas al límite seis meses seguidos sin bajar nunca el volumen y sin respetar días de reposo por miedo a «perder forma» en una semana suave."
+            consequence="La fatiga oculta en tendones y articulaciones acaba provocando estancamiento prolongado o una molestia que te obliga a parar dos meses."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Programar una semana de descarga preventiva cada 6–8 semanas (o coincidiendo con semanas de alto estrés laboral o viajes) bajando volumen al 50 %."
+            explanation="Una semana ligera no provoca pérdida de masa muscular; disipa la fatiga del sistema nervioso y permite que el tejido conectivo alcance el ritmo de adaptación del músculo."
+            source="Principios de periodización y manejo de fatiga acumulada en entrenamiento de fuerza."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Marca en tu calendario de entrenamiento la semana 7 como 'Semana de Descarga Técnica' reduciendo a 2 series ligeras cada ejercicio."
+              "Marca desde hoy en tu calendario la Semana 7 de tu bloque actual como «Semana de Descarga Técnica».",
+              "Anota cuántas horas reales dormiste la noche previa a tu mejor entrenamiento y a tu peor entrenamiento de este mes."
             ]}
-            solutionCode={`// Aprovecha esa semana más corta para pulir técnica lenta y caminar extra al aire libre.`}
-            language="javascript"
-            solutionExplanation="Mantienes el hábito horario sin sobrecargar articulaciones."
+            solutionText={`Plan sencillo para tu Semana 7:\n• Mantén los mismos 2 o 3 días de entrenamiento.\n• Haz 2 series por ejercicio en lugar de 3, usando el 80 % de tu peso habitual.\n• Termina cada serie sintiendo que podrías hacer 4–5 repeticiones más.\n• Al iniciar la Semana 8, retoma tu carga normal con energía renovada.`}
+            solutionExplanation="Descargar de forma planificada te enseña a entrenar pensando en años de progreso y no en sesiones aisladas."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-12" accentColor="teal" objective="Programas descansos y semanas de descarga preventiva para progresar todo el año." />
 
@@ -808,7 +1062,13 @@ console.log("Solución: 1 semana con mismas tecnicas a 50-60% volumen -> vuelves
             <Calculator className="w-8 h-8 text-teal-600 shrink-0" /> 13. Suplementación bajo evidencia: creatina y proteína frente a marketing
           </h2>
           <p>
-            <strong>Introducción:</strong> El 95 % de pre-entrenos multicolores, BCAAs o supuestos "potenciadores de testosterona" son dinero desperdiciado si ya comes suficiente proteína. Solo dos ayudas simples cuentan con amplio respaldo práctico: <strong>creatina monohidrato</strong> (si eres sano y tu médico no indica lo contrario) y <strong>proteína en polvo</strong> únicamente como alimento cómodo cuando no llegas con comida normal.
+            El mercado de suplementos deportivos está lleno de botes llamativos que prometen resultados instantáneos. La realidad basada en ensayos clínicos es mucho más austera y barata: ningún suplemento sustituye entrenar con progresión, comer bien y dormir suficiente. Más del 90 % de los «potenciadores», quemagrasas, glutamina aislada o aminoácidos ramificados (BCAAs) son dinero innecesario si ya alcanzas tu aporte diario de proteína.
+          </p>
+          <p>
+            Solo dos opciones sencillas cuentan con amplio respaldo práctico para población adulta sana. La primera es la <strong>creatina monohidrato</strong> (3 a 5 gramos diarios todos los días, sin fase de carga), el suplemento ergogénico más estudiado de la historia: ayuda a regenerar energía rápida en series intensas, facilita sumar una o dos repeticiones extra con el tiempo y tiene un perfil de seguridad excelente en adultos sanos. Un detalle útil si te haces análisis de sangre: la creatina puede elevar ligeramente la creatinina sérica de forma benigna por mayor recambio muscular, por lo que conviene avisar siempre a tu médico de que la consumes.
+          </p>
+          <p>
+            La segunda es la <strong>proteína en polvo</strong> (suero de leche, soja o mezcla vegetal de guisante y arroz), que no tiene ningún efecto mágico distinto a la comida: es simplemente un alimento cómodo, portátil y económico cuando el horario laboral te impide llegar a tu meta diaria con comidas sólidas.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -822,59 +1082,49 @@ console.log("Solución: 1 semana con mismas tecnicas a 50-60% volumen -> vuelves
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">Creatina Monohidrato (Creapure/sello)</td>
+                  <td className="p-4 font-bold text-slate-900">Creatina Monohidrato (sello de pureza)</td>
                   <td className="p-4 text-emerald-700 font-semibold">Muy alta en adultos sanos</td>
-                  <td className="p-4 text-slate-700">3–5 g diarios constantes (no requiere fase carga)</td>
+                  <td className="p-4 text-slate-700">3–5 g diarios constantes (no requiere fase de carga)</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">Proteína Suero / Soja / Guisante</td>
-                  <td className="p-4 text-emerald-700 font-semibold">Alimento cómodo equivalente a lácteos/soja</td>
+                  <td className="p-4 font-bold text-slate-900">Proteína de suero / soja / guisante</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Alimento cómodo equivalente a lácteos o legumbres</td>
                   <td className="p-4 text-slate-700">Útil solo si te falta tiempo para comida sólida</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Cafeína moderada (solo en horario diurno)</td>
+                  <td className="p-4 text-amber-700 font-semibold">Moderada-alta en alerta y rendimiento</td>
+                  <td className="p-4 text-slate-700">Evitar en las 8–10 horas previas a dormir</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">BCAAs / Glutamina / Pre-entrenos exóticos</td>
                   <td className="p-4 text-rose-700 font-semibold">Redundantes o muy baja utilidad extra</td>
-                  <td className="p-4 text-slate-700">Innecesarios si ya alcanzas proteína diaria total</td>
+                  <td className="p-4 text-slate-700">Innecesarios si ya alcanzas tu proteína diaria total</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Nota de tranquilidad sobre creatina monohidrato en analiticas:
-// Puede elevar ligeramente creatinina serica en sangre de forma benigna por recambio muscular; avisa siempre a tu medico que la tomas.`}
-            language="javascript"
-            title="nota_medica_creatina.js"
+          <MythVsEvidenceCard
+            title="Tomar pre-entrenos con 350 mg de cafeína entrenando a las 19:30"
+            mythLabel="Error frecuente"
+            myth="Usar dos cazos de pre-entreno con dosis altas de estimulantes al salir de la oficina para entrenar excitado por la tarde-noche."
+            consequence="Altera gravemente la arquitectura del sueño profundo esa noche, reduciendo precisamente el proceso nocturno de reparación muscular y hormonal."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Si entrenas por la tarde-noche, prescinde de estimulantes: prioriza buena hidratación, una merienda ligera con carbohidrato 90 minutos antes y un calentamiento RAMP activo."
+            explanation="Una noche de sueño reparador aporta mucha más fuerza, recuperación y longevidad que cualquier pico artificial de cafeína nocturna."
+            source="ISSN Position Stand on Creatine & Caffeine in Exercise Performance."
           />
 
-          <CodeBlock
-            code={`// Suplementacion minimalista con respaldo clinico
-const suplementacionFuerza = {
-  nivelA: "creatina monohidrato 3-5g/dia",
-  nivelCondicional: "proteina en polvo solo si falta en dieta",
-  innecesario: "pre-entrenos con dosis ocultas o BCAAs"
-};
-console.log(suplementacionFuerza.nivelA);`}
-            language="javascript"
-            title="prioridad_suplementos_fuerza.js"
-            output="creatina monohidrato 3-5g/dia"
-          />
-          <MistakeCard
-            title="Tomar pre-entrenos con 350 mg de cafeína entrenando a las 19:30 destruyendo el sueño nocturno"
-            language="bash"
-            wrongCode={`# Doble cazo estimulante tarde -> entrenas excitado y duermes 5 horas agitadas`}
-            errorText="Arruinas exactamente las horas de sueño profundo donde ibas a reparar y construir el músculo."
-            fixedCode={`# Entrenar tarde sin estimulantes: hidratacion, musica y buena comida previa 2h antes`}
-            explanation="El sueño reparador aporta diez veces más fuerza que cualquier estimulante nocturno."
-          />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Revisa si realmente te falta proteína en tus comidas normales antes de comprar ningún bote comercial."
+              "Audita durante tres días si realmente te falta proteína en tus comidas cotidianas antes de comprar ningún suplemento comercial.",
+              "Si decides usar creatina monohidrato siendo adulto sano, elige una fórmula simple sin mezclas propietarias y coméntalo en tu siguiente revisión médica."
             ]}
-            solutionCode={`// Un vaso de leche/bebida soja alta en proteína o 200 g de yogur griego ya aportan 15–20 g de proteína sin suplementos.`}
-            language="javascript"
-            solutionExplanation="La comida real siempre va primero."
+            solutionText={`Alternativas de comida real equivalentes a un batido (~20 g de proteína):\n• 200 g de yogur griego natural o queso batido 0 %.\n• 1 lata grande de atún o sardinas + rebanada de pan integral.\n• 3 huevos enteros o 150 g de tofu firme salteado.\nLa suplementación solo cubre huecos prácticos; nunca es obligatoria para progresar.`}
+            solutionExplanation="Ahorrar en suplementos innecesarios te permite invertir ese presupuesto en alimentos frescos de calidad o en material duradero."
           />
           <ChapterCompleteButton guideSlug="entrenamiento-fuerza" chapterId="fue-13" accentColor="teal" objective="Ahorras dinero usando únicamente ayudas ergogénicas respaldadas si hacen falta." />
 
@@ -883,50 +1133,65 @@ console.log(suplementacionFuerza.nivelA);`}
             <Heart className="w-8 h-8 text-teal-600 shrink-0" /> 14. Entrenamiento de fuerza a partir de los 45–65+ años contra la sarcopenia
           </h2>
           <p>
-            <strong>Introducción:</strong> Con los años se vuelve más importante —no menos— entrenar fuerza, equilibrio y algo de potencia controlada (levantarse ágil de una silla, subir peldaños con seguridad). Las personas mayores responden con ganancias impresionantes de fuerza y autonomía a programas progresivos adaptados y seguros.
+            A partir de la cuarta década de vida, el sedentarismo acelera dos procesos silenciosos: la pérdida progresiva de masa muscular (<strong>sarcopenia</strong>) y la pérdida aún más rápida de potencia y fuerza útil (<strong>dinapenia</strong>). Contrariamente al prejuicio antiguo de que «a cierta edad ya solo toca pasear despacio», la evidencia geriátrica y deportiva confirma que los adultos de 50, 65 y hasta 80+ años responden con ganancias notables de fuerza, equilibrio, densidad ósea y autonomía cuando entrenan de forma progresiva y adaptada.
           </p>
-          <CodeBlock
-            code={`// Prioridades clave a partir de mediana edad y adultos mayores:
-const fuerzaLongevidad = [
-  "1. Fuerza en piernas (sentarse y levantarse sin apoyar manos, subir escaleras con carga)",
-  "2. Equilibrio en apoyo unipodal + movilidad suave de cadera y columna toracica",
-  "3. Fuerza de agarre y traccion alta para proteger hombros y postura",
-  "4. Progresion paciente de tendones (subidas de carga pequeñas cada 3-4 semanas)"
-];
-console.log("Pilares 45+:", fuerzaLongevidad.length);`}
-            language="javascript"
-            title="fuerza_para_mayores.js"
-            output="Pilares 45+: 4"
+          <p>
+            En esta etapa el entrenamiento cobra un sentido aún más práctico: se enfoca en conservar la capacidad de levantarse con soltura de una silla baja sin impulsarse con los brazos, subir escaleras con bolsas, mantener un agarre firme y reaccionar con estabilidad ante un tropiezo para prevenir caídas. Las prioridades incluyen fuerza de piernas, tracción postural para la espalda alta, trabajo de equilibrio en apoyo unipodal y una progresión paciente que respete los tiempos de adaptación del tejido tendinoso.
+          </p>
+          <p>
+            Las adaptaciones prácticas son sencillas: dedicar 2–3 series suaves de aproximación al inicio, trabajar en amplitudes cómodas sin dolor articular punzante, mantener fases excéntricas lentas de 2–3 segundos que fortalecen tendones y subir cargas en escalones pequeños cada tres o cuatro semanas. Con valoración médica previa si existen patologías crónicas, entrenar fuerza se convierte en la inversión más rentable para envejecer con independencia.
+          </p>
+
+          <ProtocolCard
+            title="Los 4 pilares del entrenamiento de fuerza a partir de los 45–65+ años"
+            subtitle="Prioridades funcionales para frenar la sarcopenia, proteger huesos y prevenir caídas"
+            duration="2–3 sesiones/semana"
+            intensity="Progresión paciente"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Fuerza y potencia controlada de piernas",
+                detail: "Sentadillas controladas a silla o banco, subidas a escalón (step-ups) y prensa de piernas buscando levantarte con firmeza.",
+                cue: "Bajar en 3 segundos suaves y subir con decisión entrena fuerza y potencia útil."
+              },
+              {
+                label: "Equilibrio y estabilidad en un apoyo",
+                detail: "Mantener el equilibrio 20–30 segundos sobre una pierna cerca de una pared o respaldo, más zancadas asistidas.",
+                cue: "Reducir el riesgo de caídas es tan valioso como proteger la densidad mineral ósea."
+              },
+              {
+                label: "Fuerza de agarre y tracción dorsal",
+                detail: "Remos con polea o banda elástica y paseos cargados ligeros (farmer carry) para postura erguida y manos fuertes."
+              },
+              {
+                label: "Respeto a los tendones y calentamiento largo",
+                detail: "Realizar siempre 2–3 series ligeras de aproximación y progresar cargas con paciencia cada 3–4 semanas sin dolor punzante."
+              }
+            ]}
+            note="Nunca es tarde para empezar: personas mayores de 70 años que inician fuerza supervisada logran mejoras clínicas relevantes en apenas 12 semanas."
           />
 
-          <CodeBlock
-            code={`// Proteccion articular al progresar con edad
-const ajusteArticular = {
-  calentamientoEspecifico: "2-3 series progresivas antes del peso efectivo",
-  rangoUtil: "profundidad sin dolor punzante articular",
-  excentricas: "2-3 segundos controlados protegen tendones"
-};
-console.log(ajusteArticular.excentricas);`}
-            language="javascript"
-            title="cuidado_tendinoso_45_mas.js"
-            output="2-3 segundos controlados protegen tendones"
+          <MythVsEvidenceCard
+            title="Decirle a adultos mayores que solo pueden pasear despacio y nunca coger peso"
+            mythLabel="Mito extendido"
+            myth="Evitar cualquier esfuerzo muscular a partir de los 60 años por miedo infundado a lesionarse, limitando la actividad exclusivamente a paseos muy lentos."
+            consequence="Acelera la pérdida de fibras rápidas, debilita piernas y cadera, reduce la densidad ósea y multiplica el riesgo de fragilidad y caídas."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Iniciar entrenamiento de fuerza progresivo adaptado (máquinas guiadas, bandas elásticas, mancuernas ligeras o peso corporal asistido) 2–3 veces por semana con visto bueno médico."
+            explanation="La inactividad fragiliza huesos y articulaciones mucho más que el ejercicio dosificado; la carga progresiva segura devuelve autonomía real."
+            source="Fragala et al. (NSCA Position Statement) — Resistance Training for Older Adults."
           />
-          <MistakeCard
-            title="Decirle a padres o mayores de 65 años que 'a su edad solo pueden pasear despacio y no coger pesos'"
-            language="javascript"
-            wrongCode={`// Evitar todo esfuerzo muscular por miedo infundado -> perdida rapida de fuerza y riesgo de caidas`}
-            errorText="La inactividad acelera la fragilidad ósea y muscular mucho más que el ejercicio controlado."
-            fixedCode={`// Iniciar entrenamiento adaptado progresivo (bandas, maquinas o mancuernas ligeras) con visto bueno medico`}
-            explanation="Entrenar fuerza adaptada a los 60 o 70 años es una de las mayores ganancias posibles en calidad de vida."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Prueba de equilibrio y pierna funcional hoy: cronometra si aguantas 20–30 segundos firme sobre una pierna (cerca de una pared por seguridad) y prueba levantarte de una silla sin impulso de brazos."
+              "Realiza hoy dos pruebas funcionales en casa (cerca de una pared o mesa firme por seguridad): mantén el equilibrio sobre una pierna 20–30 segundos por lado y comprueba si puedes sentarte y levantarte de una silla 5 veces sin usar las manos.",
+              "Comparte este capítulo con un familiar mayor de 55 años que crea que ya es tarde para empezar a fortalecer piernas y espalda."
             ]}
-            solutionCode={`// Practicar 5 sentadillas controladas a silla + equilibrio cada dos días mejora notablemente estabilidad.`}
-            language="javascript"
-            solutionExplanation="Medir gestos cotidianos reales conecta el gimnasio con tu autonomía diaria."
+            solutionText={`Cómo usar estas dos pruebas como progreso real:\n• Si necesitas impulsarte con las manos al levantarte, empieza con una silla ligeramente más alta o un cojín firme y realiza 3 series de 6–8 repeticiones controladas.\n• Para el equilibrio, comienza tocando suavemente la pared con dos dedos hasta lograr 30 segundos estables sin apoyo.`}
+            solutionExplanation="Conectar los ejercicios con gestos cotidianos concretos demuestra por qué la fuerza es sinónimo directo de libertad física."
           />
 
           <QuickCheckQuiz
@@ -957,47 +1222,94 @@ console.log(ajusteArticular.excentricas);`}
             <CheckCircle className="w-8 h-8 text-teal-600 shrink-0" /> 15. Programa completo base de 12 semanas para principiantes e intermedios
           </h2>
           <p>
-            <strong>Introducción:</strong> Cambia el "cada día invento algo distinto" por doce semanas estables alternando Sesión A y Sesión B tres veces por semana (ej. lunes, miércoles y viernes). Con solo cinco ejercicios por sesión cubres todo el cuerpo en 45 minutos incluyendo calentamiento RAMP.
+            Ha llegado el momento de juntar todas las piezas en un plan limpio, repetible y libre de ruido. Durante las próximas <strong>12 semanas</strong> vas a sustituir la improvisación diaria por dos sesiones equilibradas —<strong>Sesión A y Sesión B</strong>— alternadas tres veces por semana (Semana 1: A–B–A; Semana 2: B–A–B). Si tu agenda solo permite dos días, simplemente haz Sesión A un día y Sesión B el otro.
           </p>
-          <CodeBlock
-            code={`// Programa Full Body A / B (3 dias/semana alternando A-B-A y B-A-B, doble progresion 8-12 reps):
-const programa12Semanas = {
-  sesionA: [
-    "Sentadilla Goblet / Prensa: 3 x 8-12 (RIR 2)",
-    "Press Pecho Mancuernas / Flexiones: 3 x 8-12 (RIR 2)",
-    "Remo en Polea o Mancuerna: 3 x 8-12 (RIR 2)",
-    "Elevaciones laterales hombros: 2 x 12-15 (RIR 1)",
-    "Plancha frontal controlada: 3 x 30-45s"
-  ],
-  sesionB: [
-    "Peso Muerto Rumano Mancuernas / Maquina isquios: 3 x 8-12 (RIR 2)",
-    "Press Militar Mancuernas sentado: 3 x 8-12 (RIR 2)",
-    "Jalon al pecho / Dominada asistida: 3 x 8-12 (RIR 2)",
-    "Zancadas atras controladas: 2 x 10/pierna (RIR 2)",
-    "Paseo del granjero (cargar peso en manos): 3 x 30m"
-  ]
-};
-console.log("Ejercicios por sesion:", programa12Semanas.sesionA.length);`}
-            language="javascript"
-            title="programa_12_semanas_ab.js"
-            output="Ejercicios por sesion: 5"
+          <p>
+            Cada entrenamiento consta únicamente de cinco ejercicios que cubren los cinco patrones motores, se completan en unos 45 minutos incluyendo el calentamiento RAMP y utilizan <strong>doble progresión</strong> en el rango de 8 a 12 repeticiones trabajando en RIR 2. Durante las semanas 1 y 2 tu prioridad absoluta será aprender los recorridos y calibrar cargas cómodas; de la semana 3 a la 6 buscarás mejoras constantes en tu libreta; en la <strong>semana 7</strong> harás una descarga suave a dos series ligeras; y de la semana 8 a la 12 consolidarás tus mejores marcas técnicas.
+          </p>
+          <p>
+            Recuerda que la sencillez de este bloque no es una limitación, sino su mayor fortaleza: repetir los mismos movimientos durante tres meses le da tiempo a tu sistema nervioso para volverse eficiente y te permite ver en números objetivos cuánto has avanzado desde el día uno.
+          </p>
+
+          <ProtocolCard
+            title="Programa Full Body A / B — 12 semanas (3 días alternos)"
+            subtitle="Alterna A–B–A y B–A–B (por ejemplo lunes, miércoles y viernes) usando doble progresión"
+            duration="45 min/sesión"
+            intensity="RIR 2 (descanso 2 min)"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Sesión A — Bloque principal (5 ejercicios)",
+                detail: "1) Sentadilla Goblet o Prensa: 3 × 8–12 | 2) Press Pecho mancuernas o Flexiones: 3 × 8–12 | 3) Remo en polea o mancuerna: 3 × 8–12 | 4) Elevaciones laterales de hombro: 2 × 12–15 | 5) Plancha frontal controlada: 3 × 30–45 s.",
+                cue: "Puedes emparejar Press + Remo en superserie antagonista para ahorrar 10 minutos."
+              },
+              {
+                label: "Sesión B — Bloque principal (5 ejercicios)",
+                detail: "1) Peso Muerto Rumano mancuernas o Máquina isquios: 3 × 8–12 | 2) Press Militar mancuernas sentado: 3 × 8–12 | 3) Jalón al pecho o Dominada asistida: 3 × 8–12 | 4) Zancadas atrás controladas: 2 × 10/pierna | 5) Paseo del granjero: 3 × 30 m.",
+                cue: "Prioriza espalda neutra en el peso muerto rumano y pasos firmes en el paseo del granjero."
+              },
+              {
+                label: "Progresión y Descarga en Semana 7",
+                detail: "Semanas 1–2 calibra técnica (RIR 3); Semanas 3–6 aplica doble progresión (RIR 2); Semana 7 descarga a 2 series ligeras; Semanas 8–12 busca récords limpios."
+              }
+            ]}
+            note="Anota cada sesión en tu diario: completar 30 a 36 entrenamientos registrados en 12 semanas cambia por completo tu fuerza y tu confianza corporal."
           />
-          <MistakeCard
-            title="Cambiar de rutina cada dos semanas ('confundir al músculo') antes de haber progresado nada"
-            language="bash"
-            wrongCode={`# Cambiar los 10 ejercicios cada lunes segun el video viral de esa semana`}
-            errorText="Tu cuerpo pasa todo el tiempo reaprendiendo coordinación inicial sin poder aplicar sobrecarga progresiva."
-            fixedCode={`# Mantener los mismos ejercicios base durante 10-12 semanas registrando cada mejora`}
-            explanation="El músculo crece porque mejoras marcas sobre movimientos conocidos, no por variar al azar."
+
+          <RoutineTimerCard
+            title="Bloque final de Core y vuelta a la calma (4 minutos)"
+            subtitle="Úsalo al cerrar tu Sesión A o B para consolidar faja media y bajar pulsaciones"
+            accentColor="teal"
+            items={[
+              {
+                name: "Plancha frontal con abdomen firme",
+                durationSeconds: 40,
+                cue: "Alinea oreja, hombro, cadera y tobillo; evita hundir la zona lumbar y respira fluido."
+              },
+              {
+                name: "Descanso breve y preparación lateral",
+                durationSeconds: 30,
+                cue: "Colócate de lado apoyando antebrazo debajo del hombro (rodillas o pies completos)."
+              },
+              {
+                name: "Plancha lateral lado derecho",
+                durationSeconds: 35,
+                cue: "Empuja la cadera arriba con cuello neutro y mirada al frente."
+              },
+              {
+                name: "Plancha lateral lado izquierdo",
+                durationSeconds: 35,
+                cue: "Mantén la misma calidad técnica que en el primer lado sin girar el torso."
+              },
+              {
+                name: "Respiración nasal de recuperación",
+                durationSeconds: 60,
+                cue: "Tumbado boca arriba con rodillas flexionadas: inhala 4 s y exhala lento 6 s para activar recuperación."
+              }
+            ]}
           />
+
+          <MythVsEvidenceCard
+            title="Cambiar toda la rutina cada dos semanas para 'confundir al músculo'"
+            mythLabel="Mito extendido"
+            myth="Cambiar los diez ejercicios cada lunes siguiendo el último vídeo viral para que el músculo «no se acostumbre»."
+            consequence="Tu sistema nervioso pasa todo el tiempo reaprendiendo coordinación inicial, impidiéndote medir avances ni aplicar sobrecarga progresiva real."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Mantener los mismos ejercicios base durante bloques de 10 a 12 semanas registrando cada mejora en repeticiones, control técnico o carga."
+            explanation="El músculo se fortalece cuando superas progresivamente un desafío medible sobre movimientos conocidos, no cuando improvisas ejercicios al azar."
+            source="Principio de especificidad y sobrecarga progresiva en programación de fuerza."
+          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Copia el programa Sesión A / B de este capítulo en tu app de notas o libreta física y completa tu primera Semana 1 priorizando técnica limpia RIR 2–3."
+              "Copia el programa Sesión A / B en tu libreta o en una nota fijada del teléfono y completa esta misma semana tus primeros dos o tres entrenamientos.",
+              "Al acabar la Semana 12, compara tus pesos y repeticiones contra los de la Semana 1 para comprobar con datos objetivos tu evolución."
             ]}
-            solutionCode={`// En Semana 7 reduce temporalmente a 2 series ligeras de descarga y retoma Semanas 8–12 buscando nuevos récords limpios.`}
-            language="javascript"
-            solutionExplanation="Doce semanas registradas con constancia transforman por completo fuerza y confianza física."
+            solutionText={`Plan de arranque inmediato:\n• Hoy: prepara tus notas con Sesión A y Sesión B.\n• Semana 1: elige pesos modestos (RIR 3) para dominar la técnica sin agujetas extremas.\n• Semana 7: respeta la descarga de 2 series ligeras.\n• Semana 12: evalúa resultados y decide si repites otro ciclo de 12 semanas o pasas a Torso-Pierna.`}
+            solutionExplanation="Doce semanas registradas con constancia crean una base de fuerza y hábitos que te acompañará el resto del año."
           />
 
           <QuickCheckQuiz
@@ -1016,115 +1328,144 @@ console.log("Ejercicios por sesion:", programa12Semanas.sesionA.length);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-teal-600 shrink-0" /> 6 Programas y Calculadoras de Entrenamiento
+            <Wrench className="w-8 h-8 text-teal-600 shrink-0" /> 6 Programas y Plantillas Listas para Copiar
           </h2>
           <p className="text-slate-600 mb-8">
-            Plantillas listas en JSON y JavaScript para programar 2, 3 o 4 días, calcular progresión de peso y gestionar descargas seguras.
+            Seis plantillas limpias para copiar directamente en tu libreta o aplicación de notas: rutinas de 2, 3 o 4 días, entrenamiento en casa, hoja de registro semanal y protocolo de descarga.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Rutina minimalista de 2 días Full Body (40 min/día)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "dia1_martes": ["Sentadilla Goblet 3x8-12", "Press Mancuernas 3x8-12", "Remo 3x8-12", "Plancha 3x40s"],
-  "dia2_viernes": ["Peso Muerto Rumano 3x8-12", "Press Militar 3x8-12", "Jalon/Dominada 3x8-12", "Zancadas 2x10"]
-}`}
-              language="json"
-              title="proyecto_1_fullbody_2dias.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Rutina minimalista de 2 días Full Body (40 min/día)"
+            category="Nivel: Principiante"
+            accentColor="teal"
+            template={`OBJETIVO: Base sólida de fuerza en 2 días/semana (ej. martes y viernes)
+CALENTAMIENTO: Protocolo RAMP de 8 minutos antes de empezar
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Calculador automático de Doble Progresión (cuándo subir kg)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function siguienteSesion(pesoActualKg, repsSeries, topeReps = 12, saltoKg = 2.5) {
-  const listoParaSubir = repsSeries.every((r) => r >= topeReps);
-  return listoParaSubir ? { nuevoPesoKg: pesoActualKg + saltoKg, metaReps: 8 } : { mantenerPesoKg: pesoActualKg, objetivo: "Sumar +1 rep" };
-}
-console.log(siguienteSesion(20, [12, 12, 12]));`}
-              language="javascript"
-              title="proyecto_2_doble_progresion.js"
-            />
-          </div>
+DÍA 1 (Martes — Full Body A)
+• Sentadilla Goblet o Prensa de piernas: 3 × 8–12 (RIR 2 | descanso 2 min)
+• Press de pecho con mancuernas o Flexiones: 3 × 8–12 (RIR 2 | descanso 90 s)
+• Remo en polea o con mancuerna: 3 × 8–12 (RIR 2 | descanso 90 s)
+• Plancha frontal controlada: 3 × 35–45 s (descanso 60 s)
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Plantilla Torso-Pierna 4 días para intermedios</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "lunes_TorsoA": ["Press banca 3x6-10", "Remo barra/polea 3x8-12", "Press militar 3x8-12", "Jalon 3x10-12"],
-  "martes_PiernaA": ["Sentadilla/Prensa 3x6-10", "Peso muerto rumano 3x8-12", "Gemelos 3x12-15", "Plancha 3x45s"],
-  "jueves_TorsoB": ["Flexiones/Inclinado 3x8-12", "Remo mancuerna 3x8-12", "Elevaciones lat 3x12-15", "Biceps/Triceps 2x12"],
-  "viernes_PiernaB": ["Zancadas 3x10", "Curl femoral 3x10-12", "Hip thrust 3x8-12", "Paseo granjero 3x30m"]
-}`}
-              language="json"
-              title="proyecto_3_torso_pierna_4d.json"
-            />
-          </div>
+DÍA 2 (Viernes — Full Body B)
+• Peso muerto rumano con mancuernas: 3 × 8–12 (RIR 2 | descanso 2 min)
+• Press militar sentado con mancuernas: 3 × 8–12 (RIR 2 | descanso 90 s)
+• Jalón al pecho o Dominada asistida: 3 × 8–12 (RIR 2 | descanso 90 s)
+• Zancadas atrás controladas: 2 × 10 por pierna (RIR 2 | descanso 90 s)`}
+            usageTip="Si vas justo de tiempo, empareja Press + Remo (Día 1) y Press Militar + Jalón (Día 2) en superserie antagonista con 60–75 s de pausa entre ejercicios."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Rutina completa en casa sin máquinas (solo mancuernas/bandas)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "calentamientoRAMP": "8 min movilidad + 2 series ligeras aproximacion",
-  "circuitoA": "Sentadilla bulgara 3x8-12/pierna + Flexiones pies elevados 3x8-15",
-  "circuitoB": "Remo mancuerna apoyo banco 3x10-12 + Peso muerto rumano 1 pierna/dos manos 3x10-12",
-  "cierreCore": "Plancha lateral + Dead bug 3 series controladas"
-}`}
-              language="json"
-              title="proyecto_4_rutina_casa.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Hoja de registro de Doble Progresión (cuándo subir carga)"
+            category="Nivel: Principiante"
+            accentColor="teal"
+            template={`REGISTRO SEMANAL — EJERCICIO: _______________________
+RANGO OBJETIVO: 3 series × 8–12 repeticiones @ RIR 2
+REGLA DE SUBIDA: Solo subo +2 a 2.5 kg cuando logro 12 / 12 / 12 limpias.
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Calculador de series semanales totales por grupo muscular</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`const seriesEspaldaSemana = { lunesRemo: 3, miercolesJalon: 3, viernesRemo: 3 };
-const total = Object.values(seriesEspaldaSemana).reduce((a, b) => a + b, 0);
-console.log("Total series efectivas espalda/semana:", total, "(optimo 6-14)");`}
-              language="javascript"
-              title="proyecto_5_volumen_grupo.js"
-            />
-          </div>
+Semana 1 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:
+Semana 2 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:
+Semana 3 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:
+Semana 4 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:
+Semana 5 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:
+Semana 6 | Peso: ___ kg | Series: ___, ___, ___ | RIR: ___ | Notas técnicas:`}
+            usageTip="Anota también si dormiste mal o entrenaste con prisa; así interpretarás por qué un día las repeticiones se mantuvieron estables sin frustrarte."
+          />
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Planificador automático de Semana de Descarga (Semana 7)</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function aplicarDescarga(seriesHabituales, pesoHabitualKg) {
-  return {
-    seriesDescarga: Math.max(1, Math.round(seriesHabituales * 0.5)),
-    pesoDescargaKg: Math.round(pesoHabitualKg * 0.8),
-    rirObjetivo: "Dejar 4-5 reps facil en reserva"
-  };
-}
-console.log(aplicarDescarga(4, 60));`}
-              language="javascript"
-              title="proyecto_6_calculador_descarga.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Plantilla Torso-Pierna de 4 días para intermedios"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`DISTRIBUCIÓN RECOMENDADA: Lunes (Torso A), Martes (Pierna A), Jueves (Torso B), Viernes (Pierna B)
+
+TORSO A (Lunes)
+• Press banca o mancuernas plano: 3 × 6–10 (RIR 2)
+• Remo con barra o polea baja: 3 × 8–12 (RIR 2)
+• Press militar mancuernas: 3 × 8–12 (RIR 2)
+• Jalón al pecho agarre neutro: 3 × 10–12 (RIR 1–2)
+
+PIERNA A (Martes)
+• Sentadilla o Prensa de piernas: 3 × 6–10 (RIR 2)
+• Peso muerto rumano: 3 × 8–12 (RIR 2)
+• Elevación de gemelos controlada: 3 × 12–15 (RIR 1)
+• Plancha frontal o Dead Bug: 3 × 40–45 s
+
+TORSO B (Jueves)
+• Press inclinado mancuernas o Flexiones: 3 × 8–12 (RIR 2)
+• Remo con mancuerna a una mano: 3 × 8–12 (RIR 2)
+• Elevaciones laterales de hombros: 3 × 12–15 (RIR 1)
+• Curl de bíceps + Extensión de tríceps (superserie): 2 × 10–12 (RIR 1)
+
+PIERNA B (Viernes)
+• Zancadas atrás o Sentadilla búlgara: 3 × 10 por pierna (RIR 2)
+• Curl femoral en máquina o puente deslizante: 3 × 10–12 (RIR 1–2)
+• Hip thrust o Puente de glúteo cargado: 3 × 8–12 (RIR 2)
+• Paseo del granjero: 3 × 30 metros`}
+            usageTip="Si una semana solo puedes acudir tres días, rota simplemente la sesión pendiente al lunes siguiente sin saltarte ningún bloque."
+          />
+
+          <EditorialTemplateCard
+            title="4. Rutina completa en casa sin máquinas (mancuernas y bandas)"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`MATERIAL: 1 par de mancuernas ajustables, 1 silla/banco estable y 2 bandas elásticas
+CALENTAMIENTO: RAMP 8 minutos + 2 series ligeras de aproximación
+
+BLOQUE A (alternando con 75 s de pausa)
+• Sentadilla búlgara con mancuernas: 3 × 8–12 por pierna (RIR 2)
+• Flexiones inclinadas, normales o pies elevados: 3 × 8–15 (RIR 2)
+
+BLOQUE B (alternando con 75 s de pausa)
+• Remo con mancuerna apoyado en banco/silla: 3 × 10–12 por brazo (RIR 2)
+• Peso muerto rumano a dos piernas o apoyo escalonado (B-stance): 3 × 10–12 (RIR 2)
+
+BLOQUE C (cierre postural y core)
+• Press de hombros con mancuernas o banda: 2 × 10–12 (RIR 2)
+• Plancha lateral (30 s/lado) + Dead Bug (8 reps/lado): 3 rondas controladas`}
+            usageTip="Cuando tus mancuernas se queden ligeras en tren inferior, ralentiza la bajada a 3 segundos completos o pasa a variantes a una pierna."
+          />
+
+          <EditorialTemplateCard
+            title="5. Auditoría de volumen efectivo semanal por grupo muscular"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`META ORIENTATIVA: Principiantes 6–10 series/grupo | Intermedios 10–16 series/grupo
+(Cuenta únicamente series trabajadas en RIR 0–3; excluye calentamientos)
+
+• Cuádriceps (sentadillas, prensa, zancadas): ___ + ___ + ___ = ___ series/sem
+• Isquios y glúteos (peso muerto rumano, hip thrust, curl): ___ + ___ = ___ series/sem
+• Pecho / Empuje horizontal (press, flexiones): ___ + ___ = ___ series/sem
+• Espalda / Tracción (remos, jalones, dominadas): ___ + ___ + ___ = ___ series/sem
+• Hombros (press militar, elevaciones laterales): ___ + ___ = ___ series/sem
+• Core y estabilidad (planchas, paseos cargados): ___ + ___ = ___ series/sem
+
+CHEQUEO DE EQUILIBRIO: ¿Tracción ≥ Empuje? [ ] Sí  [ ] Ajustar`}
+            usageTip="Revisa esta auditoría al inicio de cada bloque de 12 semanas para asegurarte de que ningún músculo queda olvidado ni sobrecargado."
+          />
+
+          <EditorialTemplateCard
+            title="6. Planificador de Semana de Descarga Técnica (Semana 7)"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="teal"
+            template={`CUÁNDO APLICARLA: Cada 6–8 semanas o tras semanas de estrés laboral y fatiga acumulada
+
+AJUSTES PARA TODOS LOS EJERCICIOS DE ESTA SEMANA:
+1. Frecuencia: mantén exactamente tus mismos días y horarios habituales.
+2. Series efectivas: reduce a la mitad (de 3–4 series pasas a 2 series por ejercicio).
+3. Carga utilizada: baja un 20 % tu peso habitual (ej. si usabas 50 kg, trabaja con 40 kg).
+4. Esfuerzo objetivo: RIR 4–5 (terminar cada serie sintiéndote fresco y con técnica impecable).
+5. Prioridad extra: añade 15–20 minutos de caminata diaria y prioriza 7.5–8 horas de sueño.
+
+REINICIO EN SEMANA 8:
+Vuelve a tus series habituales y al peso de la Semana 6 buscando sumar +1 repetición limpia.`}
+            usageTip="No aproveches la semana de descarga para probar récords máximos; el objetivo es salir con articulaciones frescas y ganas de volver a cargar."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-teal-600 shrink-0" /> Glosario de Entrenamiento de Fuerza (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="teal" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1166,7 +1507,7 @@ console.log(aplicarDescarga(4, 60));`}
             </div>
           </section>
 
-          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="entrenamiento-fuerza" />
 
           <div className="bg-teal-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +160,7 @@ export default function GuiaInversionInmobiliaria() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-05-23',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/inversion-inmobiliaria',
   };
 
@@ -202,7 +206,7 @@ export default function GuiaInversionInmobiliaria() {
           </div>
 
           <p className="text-xl text-slate-700 leading-relaxed mb-8 font-medium italic border-l-4 border-emerald-500 pl-6 bg-emerald-50/70 py-6 rounded-r-3xl pr-6">
-            "Las casas siempre suben" y "el inquilino te paga la hipoteca" son frases peligrosas cuando ignoran impuestos de compra, derramas, vacancia y subidas de tipos de interés. Una buena operación inmobiliaria se sostiene con números conservadores el mismo día que firmas.
+            «Las casas siempre suben» y «el inquilino te paga la hipoteca» son frases peligrosas cuando ignoran impuestos de compra, derramas, vacancia y subidas de tipos de interés. Una buena operación inmobiliaria se sostiene con números conservadores el mismo día que firmas.
           </p>
 
           <GuideProgressIndex guideSlug="inversion-inmobiliaria" levels={levels} accentColor="emerald" />
@@ -221,40 +225,68 @@ export default function GuiaInversionInmobiliaria() {
             <TrendingUp className="w-8 h-8 text-emerald-600 shrink-0" /> 1. Cómo funciona el mercado inmobiliario: flujo de caja frente a plusvalía
           </h2>
           <p>
-            <strong>Introducción:</strong> El retorno inmobiliario tiene dos motores muy distintos: el <strong>flujo de caja operativo</strong> (renta neta mensual tras gastos y cuota) y la <strong>plusvalía</strong> (variación de precio al vender años después). Depender solo de esperar que suba el mercado transforma la inversión en especulación cíclica.
+            Todo inmueble destinado a inversión genera retorno a través de dos motores radicalmente distintos: el <strong>flujo de caja operativo</strong> (la renta neta que entra mes a mes tras descontar impuestos, gastos operativos, mantenimiento y cuota hipotecaria) y la <strong>plusvalía</strong> (el posible incremento del precio de mercado al vender años después). Confundir ambos motores es la raíz de la mayoría de malas compras en el sector residencial.
           </p>
-          <CodeBlock
-            code={`// Comparativa basica: compra por flujo de caja vs apuesta de plusvalia
-const pisoFlujo = { precioTotal: 140000, flujoNetoAnual: 5600, plusvaliaEsperadaAnual: 0.02 };
-const pisoBurbuja = { precioTotal: 250000, flujoNetoAnual: -1800, plusvaliaEsperadaAnual: 0.06 };
-console.log("Flujo neto piso A:", pisoFlujo.flujoNetoAnual, "| Deficit anual piso B:", pisoBurbuja.flujoNetoAnual);`}
-            language="javascript"
-            title="flujo_vs_plusvalia.js"
-            output="Flujo neto piso A: 5600 | Deficit anual piso B: -1800"
+          <p>
+            El flujo de caja es verificable hoy con datos del barrio y sostiene el activo durante recesiones; la plusvalía, en cambio, depende de variables que no controlas —ciclos de tipos de interés, crédito bancario, evolución demográfica y normativa municipal— y no existe en tu cuenta bancaria hasta el día que vendes. Cuando compras una vivienda que pierde dinero todos los meses confiando en venderla más cara dentro de cinco años, no estás invirtiendo por flujo: estás especulando con el ciclo de precios.
+          </p>
+          <p>
+            El principio de prudencia inmobiliaria es directo: adquiere una propiedad únicamente cuando el alquiler conservador de mercado cubre todos los gastos, la vacancia, la provisión de mantenimiento y la cuota hipotecaria dejando un colchón mensual positivo desde el primer año. Si además el barrio se revaloriza a lo largo de una década, disfrutas esa plusvalía como un extra bienvenido, jamás como la única tabla de salvación.
+          </p>
+
+          <ScenarioCompareCard
+            title="Compra por flujo de caja frente a apuesta de plusvalía"
+            subtitle="Dos viviendas reales evaluadas bajo el mismo ciclo económico de diez años."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Piso A — Inversión por flujo operativo",
+                badge: "Autosostenible",
+                tone: "emerald",
+                metrics: [
+                  { label: "Coste total llave en mano", value: "$140,000" },
+                  { label: "Flujo neto anual", value: "+$5,600 / año" },
+                  { label: "Dependencia de venta futura", value: "Baja (apreciación como extra)" },
+                ],
+                summary: "Se paga solo desde el primer año. Si el mercado cae un 15 % durante tres años, mantienes el inmueble cobrando rentas sin presión por vender.",
+              },
+              {
+                label: "Piso B — Apuesta pura de plusvalía",
+                badge: "Vulnerable al ciclo",
+                tone: "rose",
+                metrics: [
+                  { label: "Coste total llave en mano", value: "$250,000" },
+                  { label: "Déficit anual de caja", value: "−$1,800 / año" },
+                  { label: "Dependencia de subida de precios", value: "Crítica (≥ +6 % anual)" },
+                ],
+                summary: "Exige poner dinero de tu bolsillo cada mes. Si llega una recesión o un imprevisto laboral en el año tres, vendes forzado con pérdidas dobles.",
+              },
+            ]}
+            takeaway="El flujo de caja positivo te regala el recurso más valioso en bienes raíces: tiempo para atravesar cualquier ciclo bajista sin verte obligado a malvender."
           />
-          <CodeBlock
-            code={`// Principio de prudencia financiera en bienes raices:
-// 1. Compra cuando el flujo de caja aguanta por si mismo sin contar plusvalia futura.
-// 2. Considera cualquier apreciacion a 10 anos como un extra, nunca como plan principal.`}
-            language="javascript"
-            title="regla_flujo_seguro.js"
+
+          <MythVsEvidenceCard
+            title="Justificar flujo mensual negativo esperando revalorización segura"
+            mythLabel="Error frecuente"
+            myth="«Entre hipoteca, comunidad e impuestos pago $1,100 al mes y cobro $850 de alquiler, pero da igual poner $250 mensuales porque en cinco años el piso valdrá el doble.»"
+            consequence="Si los precios se estancan siete años o necesitas liquidez antes de tiempo, terminas malvendiendo tras haber drenado tu ahorro mensual año tras año."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Exigir que la renta conservadora del mismo edificio cubra OpEx, vacancia, provisión CapEx y cuota hipotecaria con saldo neto positivo desde el día uno."
+            explanation="Los precios inmobiliarios han atravesado en numerosos países periodos de 8 a 12 años sin subir en términos reales; solo el flujo operativo protege tu patrimonio durante esos tramos."
+            source="Series históricas de precios reales de vivienda (Case-Shiller / Eurostat House Price Index)"
           />
-          <MistakeCard
-            title="Justificar una compra con flujo mensual negativo confiando en que el precio subirá 'seguro'"
-            language="javascript"
-            wrongCode={`// "Pago $1,100 de hipoteca+gastos y cobro $850 de alquiler, pero en 5 anos valdra el doble"`}
-            errorText="Si llega una recesión o necesitas liquidez en año 3, vendes obligado con pérdidas tras haber perdido caja cada mes."
-            fixedCode={`// Exigir que el alquiler neto esperado cubra gastos, vacancia, CapEx y cuota con colchón positivo`}
-            explanation="El flujo de caja positivo te permite atravesar décadas de ciclos inmobiliarios sin vender nunca por pánico."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Toma un anuncio real de vivienda en tu ciudad y comprueba cuánto se alquila un piso idéntico en la misma calle."
+              "Busca un anuncio real de vivienda en venta en tu ciudad y busca tres pisos equivalentes en alquiler en la misma calle o edificio para contrastar el precio anunciado contra la renta real."
             ]}
-            solutionCode={`// Compara Renta Mensual de mercado vs Precio Anunciado + 10 % de costes de cierre.`}
-            language="javascript"
-            solutionExplanation="Contrastar precio de venta con alquiler real del mismo edificio suele bajar muchas fantasías en 5 minutos."
+            solutionText={`Paso de verificación rápida:
+1. Suma un 10 % estimado al precio de venta anunciado (impuestos de transmisión, notaría y registro).
+2. Multiplica el alquiler real mensual de pisos comparables por 11.4 meses (descontando 5 % de vacancia).
+3. Resta un 20 % aproximado de gastos operativos anuales y compara el resultado con la cuota hipotecaria real antes de ilusionarte con la operación.`}
+            solutionExplanation="Contrastar precio de venta con alquileres verificables del mismo barrio suele enfriar fantasías comerciales en menos de cinco minutos."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-01" accentColor="emerald" objective="Distingues rendimiento operativo verificable de especulación de plusvalía." />
 
@@ -263,49 +295,94 @@ console.log("Flujo neto piso A:", pisoFlujo.flujoNetoAnual, "| Deficit anual pis
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 2. Rentabilidad bruta frente a rentabilidad neta real sobre inversión total
           </h2>
           <p>
-            <strong>Introducción:</strong> La rentabilidad bruta sirve solo como filtro rápido de descarte en cinco segundos; la decisión real se toma exclusivamente sobre la <strong>rentabilidad neta real</strong> usando todo el dinero desembolsado en el denominador.
+            Los portales y escaparates inmobiliarios anuncian casi siempre la <strong>rentabilidad bruta</strong>: toman doce meses teóricos de alquiler sin fallos y los dividen únicamente entre el precio de escritura publicado. Esa cifra sirve como filtro rápido de descarte en cinco segundos —si ya en bruto no llega a un nivel atractivo, ni siquiera merece visita—, pero resulta completamente engañosa para decidir una compra.
           </p>
-          <CodeBlock
-            code={`// De 7.0% bruto aparente a realidad neta:
-const precioEscritura = 120000;
-const impuestosReformaInicial = 18000; // 10% impuestos/notaria + 6k reforma ligera
-const desembolsoTotal = precioEscritura + impuestosReformaInicial;
+          <p>
+            La cifra que manda sobre tu dinero es la <strong>rentabilidad neta real sobre inversión total</strong>. En el denominador debes sumar cada dólar que sale de tu cuenta hasta entregar llaves: precio de escritura, impuestos de compra, notaría, registro, tasación, posible comisión de agencia y reforma o amueblamiento inicial. En el numerador debes partir del alquiler real, restar al menos un 5 % de vacancia entre inquilinos y descontar todos los gastos anuales recurrentes (comunidad, impuesto municipal IBI/predial, seguros de hogar e impago y mantenimiento).
+          </p>
+          <p>
+            Ese paso de la teoría a la realidad suele recortar entre 1.8 y 2.6 puntos porcentuales de golpe. Un apartamento anunciado en $120,000 con $700 mensuales de alquiler ($8,400 al año) presume de un llamativo 7.00 % bruto; cuando sumas $18,000 de impuestos y puesta a punto ($138,000 de inversión real) y restas $420 de vacancia más $1,950 de gastos anuales ($6,030 de NOI), su rentabilidad neta real cae exactamente al <strong>4.37 %</strong> antes de pagar impuestos sobre la renta.
+          </p>
 
-const rentaBrutaAnual = 8400; // $700/mes
-const brutaAparente = (rentaBrutaAnual / precioEscritura) * 100;
+          <FormulaCard
+            title="Rentabilidad Neta Real sobre Inversión Total"
+            formula="Rentabilidad Neta = [ Renta Anual × (1 − Vacancia) − OpEx ] / Inversión Total"
+            variables={[
+              { symbol: "NOI", label: "Ingreso Operativo Neto = Renta efectiva anual menos gastos operativos (OpEx)" },
+              { symbol: "Vacancia", label: "Porcentaje del año sin inquilino (mínimo prudente: 5 %, aprox. 2–3 semanas/año)" },
+              { symbol: "OpEx", label: "Comunidad, IBI/predial, seguros, reparaciones menores y gestión si aplica" },
+              { symbol: "Inversión Total", label: "Precio de escritura + impuestos de compra + notaría/registro + reforma inicial" },
+            ]}
+            example={{
+              title: "Cómo un aparente 7.00 % bruto se convierte en 4.37 % neto real",
+              inputs: [
+                "Precio escritura: $120,000 + Impuestos y reforma: $18,000 → Total: $138,000",
+                "Renta bruta: $700/mes ($8,400/año) → Bruta aparente: 7.00 %",
+                "Vacancia 5 %: $420  |  OpEx anual: $1,950",
+              ],
+              calculation:
+                "NOI anual = $8,400 − $420 − $1,950 = $6,030\nRentabilidad Neta Real = ($6,030 / $138,000) × 100 = 4.37 %",
+              result: "7.00 % bruta anunciada → 4.37 % neta real antes de IRPF",
+            }}
+            takeaway="Nunca compares la rentabilidad bruta de un piso con el rendimiento neto de un fondo indexado o un bono soberano: estarías midiendo peras contra manzanas."
+            accentColor="emerald"
+          />
 
-const vacancia5pct = rentaBrutaAnual * 0.05;
-const gastosAnuales = 1950; // Comunidad, IBI, seguro hogar/impago, mantenimiento
-const noi = rentaBrutaAnual - vacancia5pct - gastosAnuales;
-const netaReal = (noi / desembolsoTotal) * 100;
+          <ScenarioCompareCard
+            title="Ilusión de rentabilidad bruta frente a vivienda realmente rentable"
+            subtitle="Por qué comprar un 12 % más barato o controlar costes fijos cambia por completo el resultado."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Ilusión comercial (precio anunciado sin negociar)",
+                badge: "4.37 % neto",
+                tone: "amber",
+                metrics: [
+                  { label: "Inversión total real", value: "$138,000" },
+                  { label: "Bruta en escaparate", value: "7.00 %" },
+                  { label: "Neta real tras gastos y vacancia", value: "4.37 %" },
+                ],
+                summary: "Muy cerca del rendimiento de la renta fija sin riesgo, pero con trabajo de gestión, iliquidez y riesgo de derramas.",
+              },
+              {
+                label: "Operación negociada con gastos contenidos",
+                badge: "5.85 % neto",
+                tone: "emerald",
+                metrics: [
+                  { label: "Inversión total real", value: "$118,000" },
+                  { label: "NOI anual verificado", value: "$6,900" },
+                  { label: "Neta real tras gastos y vacancia", value: "5.85 %" },
+                ],
+                summary: "El margen de seguridad se construye comprando bien y evitando comunidades infladas, no maquillando la hoja de cálculo.",
+              },
+            ]}
+            takeaway="Dos puntos y medio de diferencia entre bruta y neta son habituales; exígelos siempre en tu análisis antes de reservar una visita."
+          />
 
-console.log({ brutaAparente: brutaAparente.toFixed(2) + "%", netaReal: netaReal.toFixed(2) + "%" });`}
-            language="javascript"
-            title="bruta_vs_neta_real.js"
-            output='{ brutaAparente: "7.00%", netaReal: "4.37%" }'
+          <MythVsEvidenceCard
+            title="Dividir la renta anual solo por el precio del anuncio"
+            mythLabel="Error frecuente"
+            myth="«Alquilo el piso a $700 al mes ($8,400 al año) y cuesta $120,000: me da un 7 % redondo, mucho mejor que cualquier alternativa conservadora.»"
+            consequence="Al omitir el 15 % adicional de impuestos y puesta a punto más el 28 % entre gastos operativos y vacancia, sobreestimas el retorno real en más de 2.6 puntos."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Calcular siempre el NOI honesto dividido entre el desembolso total llave en mano y comprobar si esa rentabilidad neta compensa el trabajo y la iliquidez frente a activos líquidos."
+            explanation="El dinero que pagaste en impuestos de transmisión, notaría y reforma salió exactamente del mismo bolsillo y no produce intereses en otro sitio."
+            source="Estándares de valoración de ingresos inmobiliarios (NOI / RICS)"
           />
-          <CodeBlock
-            code={`// Por que el denominador siempre es Precio + Impuestos + Notaria + Tasacion + Reforma Inicial:
-// Tu capital real inmovilizado incluye cada dolar que salio de tu cuenta hasta entregar llaves.`}
-            language="javascript"
-            title="denominador_honesto.js"
-          />
-          <MistakeCard
-            title="Dividir la renta anual solo por el precio anunciado del portal inmobiliario"
-            language="javascript"
-            wrongCode={`// Bruto = (700 * 12) / 120000 = 7.0% -> "¡Vendo ETFs para comprar esto!"`}
-            errorText="Al ignorar el 15 % extra de impuestos/reforma y el 28 % de gastos/vacancia, sobreestimas el retorno real en 2.6 puntos."
-            fixedCode={`// Calcular NOI honesto / Desembolso Total antes de impuestos sobre la renta`}
-            explanation="Nunca compares la rentabilidad bruta de un piso contra el rendimiento neto de otro activo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Aplica la fórmula del snippet anterior a una vivienda de $150,000 con renta estimada de $850/mes."
+              "Calcula la rentabilidad bruta aparente y la rentabilidad neta real de un piso anunciado en $150,000 con alquiler de mercado de $850/mes, $16,000 en gastos de cierre y reforma, 5 % de vacancia y $2,190 de gastos anuales."
             ]}
-            solutionCode={`// Bruto = 10,200 / 150,000 = 6.80%. Desembolso total ~166,000; tras gastos+vacancia (~2,700), neto ~4.52%.`}
-            language="javascript"
-            solutionExplanation="Ver caer 2.3 puntos al pasar a números netos cambia por completo la comparación de activos."
+            solutionText={`Resolución paso a paso:
+• Rentabilidad bruta aparente = ($850 × 12) / $150,000 = $10,200 / $150,000 = 6.80 %
+• Desembolso total real = $150,000 + $16,000 = $166,000
+• Vacancia (5 %) = $510  |  OpEx anual = $2,190 → Total deducciones = $2,700
+• NOI real = $10,200 − $2,700 = $7,500
+• Rentabilidad neta real = $7,500 / $166,000 = 4.52 %`}
+            solutionExplanation="Ver caer 2.28 puntos porcentuales al pasar de bruta a neta cambia por completo el precio que estás dispuesto a ofertar."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-02" accentColor="emerald" objective="Calculas rentabilidad neta real incluyendo compra total, gastos y vacancia." />
 
@@ -314,7 +391,13 @@ console.log({ brutaAparente: brutaAparente.toFixed(2) + "%", netaReal: netaReal.
             <AlertTriangle className="w-8 h-8 text-emerald-600 shrink-0" /> 3. Todos los costes ocultos: impuestos de compra, notaría, vacancia y mantenimiento
           </h2>
           <p>
-            <strong>Introducción:</strong> A diferencia de comprar un fondo indexado con comisiones mínimas, adquirir bienes raíces conlleva fuertes fricciones de entrada y salida más gastos permanentes que corren tengas o no inquilino dentro.
+            A diferencia de un ETF indexado que puedes comprar y vender en segundos con comisiones casi simbólicas, el mercado inmobiliario físico está rodeado de <strong>altas fricciones de entrada, tenencia y salida</strong>. Cada euro que olvidas presupuestar antes de firmar reduce directamente tu margen o te obliga a echar mano de tus ahorros personales apenas recibes las llaves.
+          </p>
+          <p>
+            Al entrar, los impuestos de transmisión patrimonial (o IVA en obra nueva), los honorarios de notaría, registro, gestoría, tasación bancaria, comisión de agencia cuando aplica y la puesta a punto inicial (pintura, cerraduras, electrodomésticos y mobiliario) añaden habitualmente entre un 8 % y un 15 % por encima del precio de escritura. En una compra de $150,000, el desembolso real «llave en mano» escala con facilidad por encima de los $173,000.
+          </p>
+          <p>
+            Durante la tenencia corren gastos permanentes aunque el piso permanezca vacío sesenta días entre inquilinos: impuesto municipal anual (IBI o predial), cuota ordinaria de comunidad, seguro de continente y responsabilidad civil, seguro de protección de rentas y la provisión para desgaste y reparaciones. Finalmente, si decides vender pronto, los costes de agencia (3 %–5 %) más impuestos sobre la ganancia o plusvalía municipal castigan con dureza cualquier horizonte inferior a siete o diez años.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -345,47 +428,50 @@ console.log({ brutaAparente: brutaAparente.toFixed(2) + "%", netaReal: netaReal.
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Presupuesto completo de entrada (sin olvidar ni una partida)
-const compra = {
-  precioPiso: 150000,
-  impuestoTransmisionObraNueva: 13500, // varia segun pais/region (6-11%)
-  notariaRegistroGestoria: 2200,
-  comisionAgenciaSiAplica: 3000,
-  tasacionYEstudio: 450,
-  mobiliarioYPuestaAPunto: 4500
-};
-const totalOperacion = Object.values(compra).reduce((a, b) => a + b, 0);
-console.log("Coste real llave en mano:", totalOperacion);`}
-            language="javascript"
-            title="costes_ocultos_compra.js"
-            output="Coste real llave en mano: 173650"
+
+          <FormulaCard
+            title="Presupuesto Completo de Entrada (Llave en Mano)"
+            formula="Coste Total = Precio Escritura + Impuesto Compra + Notaría/Registro + Agencia + Tasación + Puesta a Punto"
+            variables={[
+              { symbol: "Impuesto Compra", label: "ITP vivienda usada o IVA/AJD obra nueva según región (habitual 6 %–11 %)" },
+              { symbol: "Notaría/Registro", label: "Aranceles notariales, inscripción registral y gestoría de cierre" },
+              { symbol: "Puesta a Punto", label: "Pintura, cerradura nueva, electrodomésticos y pequeñas reparaciones iniciales" },
+            ]}
+            example={{
+              title: "Desglose real de una vivienda de $150,000 hasta estar lista para alquilar",
+              inputs: [
+                "Escritura: $150,000  |  Impuesto (9 %): $13,500",
+                "Notaría y registro: $2,200  |  Agencia: $3,000",
+                "Tasación: $450  |  Puesta a punto y mobiliario: $4,500",
+              ],
+              calculation:
+                "Total desembolsado = $150,000 + $13,500 + $2,200 + $3,000 + $450 + $4,500 = $173,650 (+15.8 % sobre escritura)",
+              result: "Coste real llave en mano: $173,650 (requiere +$23,650 sobre el precio anunciado)",
+            }}
+            takeaway="Nunca agotes tu liquidez en la escritura olvidando los últimos $5,000–$10,000 necesarios para dejar el inmueble alquilable y con reserva."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Partidas anuales recurrentes (aunque el piso este vacio 2 meses):
-// 1. Impuesto municipal anual (IBI / Predial)
-// 2. Cuota ordinaria comunidad de propietarios + derramas puntuales
-// 3. Seguro de continente/responsabilidad + seguro de proteccion de rentas
-// 4. Provision de mantenimiento y electrodomesticos (5-10% renta anual)`}
-            language="javascript"
-            title="gastos_operativos_anuales.js"
+
+          <MythVsEvidenceCard
+            title="Ignorar los costes de entrada y salida en plazos cortos"
+            mythLabel="Error frecuente"
+            myth="«Voy a probar comprando este piso; si en dos años veo que me da trabajo o me mudo de ciudad, lo vendo y recupero mi dinero.»"
+            consequence="Entre impuestos de compra (8 %–10 %), agencia de venta (3 %–5 %) y tributos de transmisión, entrar y salir en pocos años destruye entre un 12 % y un 16 % del valor total del activo."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Comprar inmueble físico exclusivamente cuando tienes visibilidad razonable de un horizonte mínimo de 7 a 10+ años que amortice por completo los costes de transacción."
+            explanation="El ladrillo premia la permanencia prolongada y castiga severamente la rotación temprana por sus fricciones fiscales y comerciales."
+            source="Guía de costes de compraventa residencial (CFPB / registros fiscales locales)"
           />
-          <MistakeCard
-            title="Olvidar el coste de fricción al salir si vendes antes de 7 años"
-            language="javascript"
-            wrongCode={`// Comprar pensando "si no me convence, lo vendo en 2 años y recupero mi dinero"`}
-            errorText="Entre impuestos de compra (8–10 %), agencia de venta (3–5 %) y plusvalía municipal, entrar y salir rápido destruye 12–16 % del capital."
-            fixedCode={`// Solo comprar inmueble físico con horizonte real mínimo de 7 a 10+ años`}
-            explanation="El ladrillo castiga severamente los plazos cortos por sus altísimos costes de transacción."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Consulta exactamente qué porcentaje de impuestos de transmisión, notaría y registro se paga por vivienda usada en tu región o país."
+              "Investiga hoy el porcentaje exacto del impuesto de transmisión de vivienda usada, aranceles aproximados de notaría/registro y comisiones habituales de agencia en tu ciudad o país."
             ]}
-            solutionCode={`// Suma: ITP/Impuesto local + 1.5% notaría/registro + tasación + puesta a punto antes de visitar pisos.`}
-            language="javascript"
-            solutionExplanation="Ese porcentaje exacto define cuánta liquidez real necesitas antes de poder ofertar."
+            solutionText={`Fórmula rápida para tu región:
+Anótalo en tu hoja de análisis como tu «Factor de Cierre Local» (por ejemplo: 8 % ITP + 1.5 % notaría/registro + tasación = 9.8 %). Aplícalo automáticamente a cada anuncio que revises antes de concertar visitas.`}
+            solutionExplanation="Conocer tu porcentaje exacto de impuestos locales determina cuánta liquidez real necesitas ahorrada antes de empezar a ofertar."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-03" accentColor="emerald" objective="Contabilizas cada coste de entrada, tenencia y salida antes de ofertar." />
 
@@ -394,47 +480,61 @@ console.log("Coste real llave en mano:", totalOperacion);`}
             <Scale className="w-8 h-8 text-emerald-600 shrink-0" /> 4. Métricas clave: Cap Rate, Cash-on-Cash Return y apalancamiento
           </h2>
           <p>
-            <strong>Introducción:</strong> El <strong>Cap Rate</strong> mide la calidad intrínseca del activo sin deuda; el <strong>Cash-on-Cash Return</strong> mide cuánto renta tu dinero puesto en efectivo tras pagar hipoteca. Separar ambos evita disfrazar un mal piso con deuda barata o al revés.
+            Para analizar bienes raíces con precisión necesitas separar dos preguntas que los principiantes suelen mezclar: qué tan buena es la propiedad en sí misma y qué tan eficiente resulta tu financiación. El <strong>Cap Rate</strong> (tasa de capitalización) responde a la primera pregunta dividiendo el Ingreso Operativo Neto (NOI) entre la inversión total como si pagaras al contado, lo que permite comparar en igualdad de condiciones un estudio económico y una vivienda familiar cara.
           </p>
-          <CodeBlock
-            code={`// Comparacion Cap Rate vs Cash-on-Cash con hipoteca
-const inversionTotal = 165000;
-const noiAnual = 7920;
-const capRate = (noiAnual / inversionTotal) * 100; // 4.80%
+          <p>
+            El <strong>Cash-on-Cash Return</strong> responde a la segunda pregunta midiendo el flujo de caja neto anual que queda en tu bolsillo tras pagar la cuota hipotecaria, dividido entre el efectivo real que aportaste (entrada + impuestos de compra + reforma). Complementariamente, el <strong>PER inmobiliario</strong> (inversión total dividida entre la renta bruta anual) indica cuántos años de alquiler hacen falta para igualar el precio de compra: un PER de 15 a 18 años suele reflejar mercados equilibrados, mientras que un PER de 30 años delata precios muy exigentes frente a los alquileres.
+          </p>
+          <p>
+            Esta separación desvela de inmediato cuándo el apalancamiento juega a tu favor y cuándo te perjudica. Si el Cap Rate del inmueble (por ejemplo 5.0 %) supera el coste total TAE de tu hipoteca (3.5 %), la deuda amplifica tu rentabilidad sobre el capital propio (<strong>apalancamiento positivo</strong>). Si el Cap Rate (3.8 %) es inferior al interés hipotecario (5.2 %), la deuda destruye tu retorno cada año (<strong>apalancamiento negativo</strong>).
+          </p>
 
-const efectivoPuesto = 45000; // Entrada + gastos de cierre
-const cuotaHipotecaAnual = 5900; // Capital + intereses de $120k financiados
-const flujoAntesIRPF = noiAnual - cuotaHipotecaAnual;
-const cashOnCash = (flujoAntesIRPF / efectivoPuesto) * 100;
+          <FormulaCard
+            title="Cap Rate, Cash-on-Cash Return y PER Inmobiliario"
+            formula="Cap Rate = NOI / Inversión Total  |  Cash-on-Cash = Flujo Neto / Efectivo Aportado"
+            variables={[
+              { symbol: "Cap Rate", label: "Rentabilidad operativa pura del activo sin deuda (NOI / Inversión total)" },
+              { symbol: "Cash-on-Cash", label: "Retorno líquido anual sobre tu efectivo desembolsado tras pagar la hipoteca" },
+              { symbol: "PER Inmobiliario", label: "Inversión total / Renta anual bruta (años de renta para pagar el piso)" },
+              { symbol: "Apalancamiento", label: "Positivo si Cap Rate > TAE hipotecaria; negativo si Cap Rate < TAE" },
+            ]}
+            example={{
+              title: "Evaluación completa de un inmueble de $165,000 con hipoteca de $120,000",
+              inputs: [
+                "Inversión total: $165,000  |  Efectivo puesto: $45,000",
+                "Renta bruta anual: $10,200  |  NOI anual: $7,920",
+                "Cuota hipoteca anual (capital + intereses): $5,900",
+              ],
+              calculation:
+                "Cap Rate = ($7,920 / $165,000) × 100 = 4.80 %\nFlujo neto antes de IRPF = $7,920 − $5,900 = $2,020 / año ($168/mes)\nCash-on-Cash = ($2,020 / $45,000) × 100 = 4.49 %\nPER Inmobiliario = $165,000 / $10,200 = 16.2 años",
+              result: "Cap Rate: 4.80 %  |  Cash-on-Cash: 4.49 %  |  PER: 16.2 años",
+            }}
+            takeaway="A estas métricas de liquidez se suma a largo plazo la amortización mensual del capital hipotecado, pero jamás confundas patrimonio ilíquido amortizado con efectivo disponible hoy."
+            accentColor="emerald"
+          />
 
-console.log({ capRate: capRate.toFixed(2) + "%", cashOnCash: cashOnCash.toFixed(2) + "%", flujoAntesIRPF });`}
-            language="javascript"
-            title="cap_rate_vs_cash_on_cash.js"
-            output='{ capRate: "4.80%", cashOnCash: "4.49%", flujoAntesIRPF: 2020 }'
+          <MythVsEvidenceCard
+            title="Confundir amortización de hipoteca con flujo de caja líquido"
+            mythLabel="Error frecuente"
+            myth="«Aunque el piso me deja −$150 mensuales de flujo, cada mes amortizo $350 de principal de hipoteca, así que en realidad estoy ganando $200 netos líquidos.»"
+            consequence="La amortización aumenta tu patrimonio neto a futuro, pero no paga una caldera rota, una derrama ni el impuesto municipal el mes que llegan."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Llevar dos líneas separadas en tu control: Flujo de Caja Líquido (supervivencia y sostenibilidad hoy) y Amortización de Deuda (construcción patrimonial a largo plazo)."
+            explanation="Los propietarios entran en dificultades por falta de liquidez mensual, no porque les falte patrimonio inmovilizado en ladrillo."
+            source="Principios de análisis financiero inmobiliario (CCIM Institute)"
           />
-          <CodeBlock
-            code={`// Regla de apalancamiento positivo frente a negativo:
-// Si Cap Rate (4.8%) > Coste financiero TAE (3.5%) -> la deuda aumenta tu retorno sobre efectivo.
-// Si Cap Rate (3.8%) < Coste financiero TAE (5.2%) -> la deuda DESTRUYE tu retorno (apalancamiento negativo).`}
-            language="javascript"
-            title="apalancamiento_positivo_negativo.js"
-          />
-          <MistakeCard
-            title="Confundir amortización de principal de la hipoteca con dinero líquido disponible hoy"
-            language="javascript"
-            wrongCode={`// Contar lo que amortizas de deuda como efectivo para pagar gastos de hoy`}
-            errorText="La amortización aumenta tu patrimonio a futuro, pero no paga una caldera rota ni impuestos este mes."
-            fixedCode={`// Separar Cash Flow liquido (supervivencia hoy) del Patrimonio amortizado (riqueza a largo plazo)`}
-            explanation="Los inversores quiebran por falta de liquidez mensual, no por patrimonio ilíquido sobre papel."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Calcula el Cap Rate de dos propiedades reales de precios distintos usando sus gastos reales para ver cuál genera más NOI por dólar invertido."
+              "Calcula el Cap Rate y el PER inmobiliario de dos propiedades reales de distinto precio en tu ciudad para identificar cuál produce mayor NOI por cada dólar invertido."
             ]}
-            solutionCode={`// Cap Rate = NOI / (Precio + Impuestos compra + Reforma inicial).`}
-            language="javascript"
-            solutionExplanation="El Cap Rate nivela pisos caros y baratos en la misma escala objetiva."
+            solutionText={`Criterio de comparación objetiva:
+• Propiedad A ($120,000 totales, NOI $6,240) → Cap Rate 5.20 %
+• Propiedad B ($240,000 totales, NOI $9,120) → Cap Rate 3.80 %
+Aunque la Propiedad B genere más dólares absolutos de renta, la Propiedad A es mucho más eficiente por cada unidad de capital inmovilizado.`}
+            solutionExplanation="El Cap Rate coloca viviendas de distinto tamaño y precio sobre una misma regla objetiva antes de añadir financiación."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-04" accentColor="emerald" objective="Distingues Cap Rate del activo frente a Cash-on-Cash del capital propio." />
 
@@ -443,7 +543,13 @@ console.log({ capRate: capRate.toFixed(2) + "%", cashOnCash: cashOnCash.toFixed(
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 5. Liquidez inmobiliaria frente a fondos indexados y REITs/SOCIMIs
           </h2>
           <p>
-            <strong>Introducción:</strong> Comprar un apartamento directo no es el único modo de invertir patrimonio, ni siquiera el único modo de invertir en inmobiliario. Comparar honestamente ladrillo directo frente a REITs y fondos indexados globales evita asumir trabajo extra innecesario.
+            Comprar una vivienda directa no es el único camino para construir patrimonio, ni siquiera el único modo de obtener exposición al sector inmobiliario. Antes de inmovilizar $45,000 o $60,000 de entrada y asumir veinte años de gestión en un único código postal, resulta imprescindible medir el <strong>coste de oportunidad</strong> frente a alternativas cotizadas líquidas como los ETFs indexados globales y los REITs o SOCIMIs.
+          </p>
+          <p>
+            Cada vehículo tiene fortalezas y compromisos muy definidos. El inmueble físico posee una ventaja singular para un ahorrador con ingresos estables: el acceso a <strong>crédito hipotecario a largo plazo y tipo fijo sin llamadas de margen</strong> (<em>margin calls</em>), de modo que si los precios caen temporalmente el banco no te exige devolver el préstamo mientras pagues tus cuotas. A cambio, concentra gran parte de tu patrimonio en un solo edificio, tarda meses en convertirse en efectivo y consume horas reales de administración.
+          </p>
+          <p>
+            Los fondos indexados globales y los REITs cotizados ocupan el extremo opuesto: puedes empezar desde $50, diversificas instantáneamente entre miles de empresas o propiedades comerciales y residenciales de distintos países, vendes parcialmente en un clic si necesitas liquidez y dedicas cero horas a reformas o incidencias. Comparar ambos con frialdad te permite elegir según tu momento vital o combinarlos en equilibrio.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -485,29 +591,35 @@ console.log({ capRate: capRate.toFixed(2) + "%", cashOnCash: cashOnCash.toFixed(
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Ventaja real y riesgo real del ladrillo directo frente a bolsa:
-// Ventaja: credito hipotecario largo a interes fijo sin llamadas de margen si bajan precios.
-// Riesgo: concentracion absoluta en 1 edificio/ciudad + iliquidez + trabajo operativo.`}
-            language="javascript"
-            title="tradeoff_ladrillo_bolsa.js"
+          <FinanceCalculatorCard
+            mode="compound"
+            title="Coste de Oportunidad: Qué Hace tu Entrada Invertida de Forma Pasiva"
+            subtitle="Compara el capital inicial que inmovilizarías en entrada y cierre ($50,000) frente a una cartera indexada líquida sin gestión a 10 años."
+            accentColor="emerald"
+            defaults={{ initial: 50000, monthly: 0, years: 10, nominalRate: 6.5, inflation: 2.5, ter: 0.2 }}
           />
-          <MistakeCard
-            title="Llamar 'ingreso pasivo' a un piso alquilado que requiere reformas, seguros e inquilinos"
-            language="bash"
-            wrongCode={`# Comprar lejos de casa pensando que el piso se gestiona solo al 100 %`}
-            errorText="Si contratas gestión externa pierdes 8–10 % de la renta; si lo llevas tú, consume horas reales."
-            fixedCode={`# Imputar un coste de gestión (aunque lo hagas tú al principio) en tu cálculo de rentabilidad neta`}
-            explanation="Valorar tus propias horas te permite ver si el inmueble rinde más por esfuerzo que un ETF pasivo."
+
+          <MythVsEvidenceCard
+            title="Etiquetar el alquiler directo como ingreso 100 % pasivo"
+            mythLabel="Error frecuente"
+            myth="«Comprar un piso para alquilar es dinero pasivo: firmas en notaría, metes un inquilino y cobras cada mes sin hacer nada.»"
+            consequence="Subestimas las horas reales en visitas, búsqueda de inquilinos, averías, juntas vecinales y fiscalidad; o descubres tarde que delegar la gestión consume un 8 %–10 % de la renta."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Imputar siempre un coste de gestión del 8 %–10 % en tu análisis (aunque al principio lo gestiones tú) para comprobar si la operación compensa tu tiempo frente a un ETF pasivo."
+            explanation="Valorar tus propias horas te asegura que solo compras inmuebles cuando la rentabilidad ajustada por esfuerzo y apalancamiento supera con holgura alternativas sin trabajo."
+            source="Análisis comparativo de activos reales y financieros (Nareit / Vanguard)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Evalúa si hoy tu prioridad es liquidez/cero gestión (ETFs/REITs) o construir flujo aprovechando capacidad hipotecaria estable."
+              "Evalúa honestamente tu situación en los próximos 3–5 años (ahorro acumulado, estabilidad geográfica, tiempo libre y capacidad hipotecaria) para decidir si hoy te conviene más liquidez en ETFs/REITs o preparar una compra directa."
             ]}
-            solutionCode={`// Si tu fondo de emergencia aún no llega a 6 meses o puedes mudarte de país pronto, prioriza liquidez.`}
-            language="javascript"
-            solutionExplanation="La fase de vida personal manda sobre cualquier moda financiera."
+            solutionText={`Regla de alineación con tu fase vital:
+• Si todavía estás completando tu fondo de emergencia de 6 meses o podrías mudarte de país pronto → prioriza liquidez diversificada (ETFs/REITs).
+• Si ya tienes suelo blindado, estabilidad laboral ≥ 2 años, tiempo disponible y entrada + cierre ahorrados aparte → tiene sentido analizar operaciones directas con números exigentes.`}
+            solutionExplanation="La etapa personal y la disponibilidad de tiempo mandan por encima de cualquier moda inversora."
           />
 
           <QuickCheckQuiz
@@ -538,44 +650,73 @@ console.log({ capRate: capRate.toFixed(2) + "%", cashOnCash: cashOnCash.toFixed(
             <Building2 className="w-8 h-8 text-emerald-600 shrink-0" /> 6. Análisis de ubicación, demanda de alquiler y precio real por metro cuadrado
           </h2>
           <p>
-            <strong>Introducción:</strong> Puedes reformar un piso feo por dentro, pero nunca cambiar su calle, el ruido exterior ni la economía del barrio. Analiza demanda estable de empleo, transporte público, servicios y transacciones reales cerradas por m².
+            Puedes sustituir una cocina anticuada, cambiar ventanas y renovar toda la instalación eléctrica, pero jamás podrás cambiar la calle, el ruido nocturno, la calidad del transporte público ni la economía del barrio. En bienes raíces, la <strong>micro-ubicación</strong> define tanto la velocidad con la que encuentras un inquilino solvente como la liquidez real el día que decidas vender.
           </p>
-          <CodeBlock
-            code={`// Evaluacion de micro-ubicacion en 5 indicadores practicos:
-const zona = {
-  transportePublicoMin: 6,     // distancia a metro/bus
-  empleadoresCercanos: true,   // hospital, universidad, polos trabajo
-  diasEnAlquilarseSimilar: 10, // velocidad de absorcion
-  conservacionPortal: "Media-Alta",
-  normativaLocalAlquiler: "Estable y clara"
-};
-console.log("Demanda liquida en zona:", zona.diasEnAlquilarseSimilar <= 15 && zona.empleadoresCercanos);`}
-            language="javascript"
-            title="evaluador_ubicacion.js"
-            output="Demanda liquida en zona: true"
+          <p>
+            Una zona saludable para inversión residencial de largo plazo reúne motores reales y diversificados de empleo cercanos (hospitales, universidades, parques empresariales, administraciones o nodos logísticos), acceso a pie al transporte público en menos de diez minutos, servicios cotidianos consolidados y una velocidad de absorción rápida —viviendas bien mantenidas que se alquilan en ≤ 15 días a precios de mercado—.
+          </p>
+          <p>
+            Al analizar el precio por metro cuadrado, evita caer en la trampa de los portales inmobiliarios: los anuncios visibles representan el <strong>precio de oferta</strong> (<em>asking price</em>), no el precio real de cierre. Los inmuebles sobrevalorados permanecen publicados durante seis meses deformando el promedio aparente, mientras las viviendas a precio justo desaparecen en pocos días. Contrastar precios registrales oficiales, consultar a agentes locales y hacer seguimiento quincenal a los anuncios que realmente se retiran te da la referencia verdadera.
+          </p>
+
+          <ProtocolCard
+            title="Auditoría de Micro-Ubicación y Demanda en 5 Pasos"
+            subtitle="Valida la liquidez real de alquiler de un barrio antes de perder tiempo visitando viviendas."
+            duration="14 días de observación"
+            intensity="Filtro de zona"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Mapea polos de empleo y transporte público cercano",
+                detail: "Verifica que existan múltiples empleadores estables a menos de 20–30 minutos y parada de metro, tren o autobús frecuente a ≤ 8 minutos caminando.",
+                cue: "Evita depender de una sola fábrica o empresa local.",
+              },
+              {
+                label: "Mide la velocidad real de absorción en alquiler",
+                detail: "Guarda diez anuncios reales de alquiler en ese barrio y comprueba catorce días después cuántos se han retirado del portal.",
+                cue: "Zona sana: anuncios a precio justo desaparecen en ≤ 15 días.",
+              },
+              {
+                label: "Separa precio de oferta de precio real de cierre",
+                detail: "Consulta estadísticas notariales/registrales oficiales del distrito por m² y descarta los anuncios que llevan más de 90 días sin venderse.",
+                cue: "Tu referencia de compra es el cierre real, nunca el deseo del vendedor.",
+              },
+              {
+                label: "Inspecciona el entorno físico a dos horas distintas",
+                detail: "Camina la calle entre semana por la mañana y un viernes por la noche para observar conservación de portales, comercios activos, iluminación y ruido.",
+                cue: "Un portal limpio y cuidado suele reflejar una comunidad solvente.",
+              },
+              {
+                label: "Comprueba la normativa local de alquiler vigente",
+                detail: "Revisa si la zona está declarada tensionada, si existen topes de renta, requisitos energéticos mínimos o restricciones de uso.",
+                cue: "La seguridad jurídica local forma parte inseparable de la ubicación.",
+              },
+            ]}
+            note="Preferir un barrio consolidado con demanda líquida constante protege mucho más tu patrimonio que perseguir gangas aisladas sin inquilinos solventes."
           />
-          <CodeBlock
-            code={`// Trampa clasica de portales: precio de oferta (asking price) != precio de cierre real.
-// Los pisos sobrevalorados llevan meses anunciados sin venderse; los buenos precios desaparecen rapido.`}
-            language="javascript"
-            title="asking_vs_closing_price.js"
+
+          <MythVsEvidenceCard
+            title="Comprar en zonas sin demanda solo porque el precio parece barato"
+            mythLabel="Error frecuente"
+            myth="«He encontrado un piso en un pueblo alejado por $35,000 que promete un 11 % bruto sobre papel; es imposible conseguir eso en la ciudad.»"
+            consequence="Sin masa crítica de inquilinos solventes ni mercado activo de reventa, el piso pasa nueve meses vacío o sufre impagos recurrentes, hundiendo la rentabilidad real cerca de cero."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Priorizar barrios urbanos o metropolitanos consolidados con demografía estable, múltiples fuentes de empleo y rotación rápida de alquiler, aunque el retorno teórico inicial sea 2 puntos menor."
+            explanation="Una rentabilidad del 5.5 % cobrada puntualmente doce meses al año durante una década destruye a un 11 % teórico que nunca entra en la cuenta."
+            source="Análisis de riesgo de liquidez y vacancia en mercados secundarios"
           />
-          <MistakeCard
-            title="Comprar en un pueblo o zona sin demanda laboral solo porque el precio de compra parece muy barato"
-            language="javascript"
-            wrongCode={`// "Compre un piso por $35,000, da un 11% bruto sobre papel!" -> lleva 9 meses sin inquilino solvente`}
-            errorText="Sin masa crítica de inquilinos ni mercado de reventa, la rentabilidad sobre papel vale cero."
-            fixedCode={`// Priorizar barrios consolidados de demanda media constante frente a gangas aisladas sin liquidez`}
-            explanation="La liquidez de alquiler (alquilar en menos de 15 días a perfil solvente) protege mucho más que un 2 % extra teórico."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Haz seguimiento durante 14 días a diez pisos en alquiler de un mismo barrio para medir cuántos desaparecen en menos de dos semanas."
+              "Selecciona un barrio objetivo y realiza un seguimiento de 14 días sobre diez viviendas en alquiler anotando superficie útil, habitaciones, precio mensual y cuántos días tardan en desaparecer del portal."
             ]}
-            solutionCode={`// Anota precio/m², habitaciones y días publicado hasta desaparecer del portal.`}
-            language="javascript"
-            solutionExplanation="Ver la velocidad real de absorción revela qué tipología tiene demanda real inmediata."
+            solutionText={`Qué observar en tu registro de 14 días:
+• Identifica la tipología exacta más demandada (por ejemplo, 2 dormitorios con ascensor entre $800 y $950/mes).
+• Calcula el alquiler real por m² únicamente de los pisos que se retiraron rápido; descarta los que siguen colgados tras dos semanas por estar fuera de mercado.`}
+            solutionExplanation="Medir la absorción real elimina suposiciones y te dice con exactitud qué producto quiere alquilar ese barrio."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-06" accentColor="emerald" objective="Validas demanda real del micro-mercado antes de analizar hipotecas." />
 
@@ -584,45 +725,76 @@ console.log("Demanda liquida en zona:", zona.diasEnAlquilarseSimilar <= 15 && zo
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 7. Financiación e hipotecas: tasa fija vs variable, LTV, TAE y riesgo de deuda
           </h2>
           <p>
-            <strong>Introducción:</strong> La hipoteca convierte un bien ilíquido en una operación apalancada durante veinte o treinta años. Compara varias entidades usando la <strong>TAE real</strong> (incluyendo comisiones y seguros obligados), no solo el tipo nominal publicitario.
+            La hipoteca convierte un activo ilíquido en un compromiso financiero de veinte o treinta años. En la mayoría de mercados residenciales se utiliza el <strong>sistema de amortización francés</strong> (cuota constante en tipo fijo), donde al principio pagas mayor proporción de intereses y con el paso de los años crece la parte que reduce el capital adeudado. Negociar bien esas condiciones tiene un impacto de decenas de miles de dólares a lo largo de la vida del préstamo.
           </p>
-          <CodeBlock
-            code={`// Calculo exacto de cuota mensual hipotecaria (sistema frances)
-function cuotaHipoteca(capital, tasaAnualPct, anos) {
-  const r = tasaAnualPct / 100 / 12;
-  const n = anos * 12;
-  const cuota = (capital * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
-  return Number(cuota.toFixed(2));
-}
+          <p>
+            Al comparar bancos, ignora el tipo nominal publicitario (TIN) y fija tu atención exclusivamente en la <strong>TAE o CAT real</strong>. Muchas entidades ofrecen un aparente 3.10 % TIN que exige contratar seguros de vida, hogar o tarjetas de costes inflados ($600 o más al año), resultando finalmente más caro que otro banco al 3.35 % TIN sin vinculaciones obligatorias. Compara siempre ofertas vinculantes completas de al menos tres o cuatro entidades en el mismo documento.
+          </p>
+          <p>
+            La elección entre <strong>tipo fijo y tipo variable</strong> debe alinearse con tu tolerancia al riesgo y el margen de la operación. Cuando el plan depende de estabilidad mensual en el flujo de caja, pagar unas décimas más por un tipo fijo (o mixto con tramo fijo largo) compra certeza absoluta durante décadas: sabes exactamente cuánto pagarás en el año quince pase lo que pase con los bancos centrales.
+          </p>
 
-console.log("Cuota $120k al 3.4% a 25a:", cuotaHipoteca(120000, 3.4, 25));`}
-            language="javascript"
-            title="cuota_hipoteca_francesa.js"
-            output="Cuota $120k al 3.4% a 25a: 594.33"
+          <FinanceCalculatorCard
+            mode="mortgage"
+            title="Simulador Hipotecario e Inmobiliario: Cuota, Cap Rate, Cashflow y Cash-on-Cash"
+            subtitle="Introduce precio, entrada, impuestos de cierre, tipo de interés, alquiler mensual y gastos anuales para evaluar cualquier operación en tiempo real."
+            accentColor="emerald"
+            defaults={{ price: 180000, downPct: 20, closingPct: 10, interestRate: 3.5, years: 25, monthlyRent: 950, annualCosts: 2400 }}
           />
-          <CodeBlock
-            code={`// Compara coste real de bonificaciones:
-// Banco A: 3.10% TIN + seguro de vida caro ($600/ano extra)
-// Banco B: 3.35% TIN sin vinculaciones caras -> muchas veces Banco B sale mas barato en TAE neta.`}
-            language="javascript"
-            title="trampa_vinculaciones.js"
+
+          <ScenarioCompareCard
+            title="Hipoteca a tipo fijo frente a tipo variable bajo estrés de +2 %"
+            subtitle="Préstamo de $120,000 a 25 años respaldado por un alquiler neto operativo de $690/mes ($8,280 NOI/año)."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: "Hipoteca Tipo Fijo (3.5 % constante)",
+                badge: "Predecible",
+                tone: "emerald",
+                metrics: [
+                  { label: "Cuota mensual constante", value: "$601 / mes" },
+                  { label: "Flujo mensual tras cuota", value: "+$89 / mes" },
+                  { label: "Impacto si tipos suben +2 %", value: "$0 (inmune)" },
+                ],
+                summary: "Margen estable durante los 25 años mientras el alquiler tiende a actualizarse gradualmente con la inflación.",
+              },
+              {
+                label: "Hipoteca Tipo Variable (3.1 % inicial → 5.1 %)",
+                badge: "Riesgo de tipos",
+                tone: "rose",
+                metrics: [
+                  { label: "Cuota inicial (3.1 %)", value: "$575 / mes" },
+                  { label: "Cuota tras subida +2 % (5.1 %)", value: "$709 / mes (+$134)" },
+                  { label: "Flujo mensual estresado", value: "−$19 / mes (déficit)" },
+                ],
+                summary: "Ahorrar $26 mensuales el primer año te expone a entrar en flujo negativo durante años si suben los tipos de referencia.",
+              },
+            ]}
+            takeaway="Una subida de dos puntos porcentuales en un préstamo variable puede transformar en pocos meses una operación sana en una fuente constante de estrés."
           />
-          <MistakeCard
-            title="Firmar hipoteca a tipo variable al límite de tu cuota mensual máxima solo por ahorrar 0.4 % hoy"
-            language="javascript"
-            wrongCode={`// Cuota variable $780 frente a alquiler neto $820 -> margen de seguridad de apenas $40`}
-            errorText="Una subida de 2 puntos en el tipo de referencia dispara la cuota por encima de la renta."
-            fixedCode={`// Si tu plan depende de flujo estable, priorizar tipo fijo o mixto largo con margen amplio`}
-            explanation="Pagar un pequeño seguro de estabilidad en tipo fijo evita depender de decisiones futuras de bancos centrales."
+
+          <MythVsEvidenceCard
+            title="Firmar hipoteca variable al límite por ahorrar 0.4 % hoy"
+            mythLabel="Error frecuente"
+            myth="«El tipo variable está 0.4 % más barato que el fijo y me deja $40 de margen al mes; si algún día suben los tipos ya veré cómo lo cubro.»"
+            consequence="Un repunte de 2 puntos porcentuales en el índice de referencia eleva la cuota entre $130 y $200 mensuales y borra de golpe tu margen positivo."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Priorizar financiación a tipo fijo (o mixto con tramo fijo largo y plan de amortización) manteniendo un LTV moderado (≤ 70 %–80 %) y comparando siempre TAE sin vinculaciones caras."
+            explanation="El tipo fijo transfiere el riesgo de inflación y tipos de interés al banco, permitiéndote planificar a veinte años con costes fijos conocidos."
+            source="Estudios de sensibilidad hipotecaria y protección al consumidor (CFPB / Banco de España)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Calcula cuánto sube la cuota mensual de una hipoteca de $120,000 a 25 años si el interés pasa del 3.0 % al 5.5 %."
+              "Usa el simulador superior con una hipoteca de $120,000 a 25 años y comprueba cuánto sube exactamente la cuota mensual si el interés pasa del 3.0 % al 5.5 %."
             ]}
-            solutionCode={`// Al 3.0%: $569/mes. Al 5.5%: $737/mes (+$168/mes o +$2,016/año).`}
-            language="javascript"
-            solutionExplanation="Calcular ese salto por adelantado muestra el riesgo exacto de la deuda variable."
+            solutionText={`Resultado numérico verificado:
+• Al 3.0 % durante 25 años → cuota mensual de $569/mes.
+• Al 5.5 % durante 25 años → cuota mensual de $737/mes.
+• Diferencia real: +$168 cada mes (+$2,016 al año), suficiente para voltear el flujo de caja de la mayoría de pisos residenciales.`}
+            solutionExplanation="Ver la cifra exacta del salto de cuota antes de firmar te inmuniza frente a argumentos comerciales cortoplacistas."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-07" accentColor="emerald" objective="Comparas financiación hipotecaria por TAE real y tolerancia al cambio de tipos." />
 
@@ -631,43 +803,58 @@ console.log("Cuota $120k al 3.4% a 25a:", cuotaHipoteca(120000, 3.4, 25));`}
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 8. Stress-test financiero: subidas de tipos de interés, vacancia e impagos
           </h2>
           <p>
-            <strong>Introducción:</strong> Ninguna hoja de cálculo optimista garantiza que el mundo coopere. El <strong>stress-test</strong> simula el escenario malo (subida de tipos o caída del alquiler del 15 % + dos meses vacío + reparación) para verificar que nunca comprometes tu economía familiar.
+            Cualquier operación parece atractiva en una hoja de cálculo donde el inquilino paga el día uno durante treinta años seguidos, nunca se avería la caldera y los tipos nunca suben. La realidad es menos complaciente: los inquilinos rotan, las reformas de comunidad llegan sin avisar y los ciclos económicos se enfrían. Por eso todo inversor prudente somete cada candidatura a un <strong>stress-test financiero</strong> antes de presentar una oferta.
           </p>
-          <CodeBlock
-            code={`// Simulador Stress-Test en escenario adverso
-function stressTestInmueble({ rentaMensual, vacanciaPct, gastosFijosMes, cuotaAdversaMes }) {
-  const ingresoEfectivo = rentaMensual * (1 - vacanciaPct);
-  const flujoAdverso = ingresoEfectivo - gastosFijosMes - cuotaAdversaMes;
-  return { ingresoEfectivo: Math.round(ingresoEfectivo), flujoAdverso: Math.round(flujoAdverso) };
-}
+          <p>
+            Un stress-test riguroso combina tres tensiones simultáneas: una vacancia elevada del 12 % al 15 % anual (casi dos meses sin cobrar renta), un aumento de gastos o una caída temporal del alquiler de mercado y, si la deuda no es fija, una subida de tipos de +2 %. Si bajo ese escenario adverso aparece un pequeño déficit temporal, debes comprobar dos cosas: que tu <strong>ratio de esfuerzo hipotecario total</strong> sigue por debajo del 30 %–35 % de tus ingresos familiares netos y que cuentas con una reserva exclusiva del inmueble capaz de absorberlo sin despeinarte.
+          </p>
+          <p>
+            Regla innegociable de supervivencia: jamás utilices tu fondo de emergencia familiar para completar la entrada del piso de inversión. Además de tu colchón personal intacto (6 meses de gastos del hogar), cada vivienda en cartera debe arrancar con su propia subcuenta blindada equivalente a <strong>seis meses de cuota más gastos fijos</strong> junto a $2,000 iniciales para averías imprevistas.
+          </p>
 
-console.log(stressTestInmueble({ rentaMensual: 850, vacanciaPct: 0.12, gastosFijosMes: 190, cuotaAdversaMes: 620 }));`}
-            language="javascript"
-            title="stress_test_inmueble.js"
-            output="{ ingresoEfectivo: 748, flujoAdverso: -62 }"
+          <FormulaCard
+            title="Ratio de Esfuerzo Hipotecario y Colchón Exclusivo del Inmueble"
+            formula="Esfuerzo = Cuotas Totales / Ingreso Neto Hogar (≤ 35 %)  |  Colchón Piso = 6 × (Cuota + OpEx) + $2,000"
+            variables={[
+              { symbol: "Cuotas Totales", label: "Suma de todas tus cuotas hipotecarias y préstamos personales mensuales" },
+              { symbol: "Ingreso Neto", label: "Ingresos mensuales estables del hogar sin contar el alquiler hipotético" },
+              { symbol: "Colchón Piso", label: "Liquidez exclusiva e independiente del fondo de emergencia familiar" },
+            ]}
+            example={{
+              title: "Prueba de estrés con 12 % vacancia y cálculo de reserva dedicada",
+              inputs: [
+                "Renta normal: $850/mes  |  Vacancia adversa: 12 % → Ingreso efectivo: $748/mes",
+                "Gastos fijos mensuales (OpEx): $190  |  Cuota adversa: $620",
+              ],
+              calculation:
+                "Flujo en escenario adverso = $748 − $190 − $620 = −$62 / mes\nColchón exclusivo requerido = 6 × ($620 + $190) + $2,000 = $4,860 + $2,000 = $6,860",
+              result: "Con $6,860 reservados para el piso, un año difícil (−$62/mes) se absorbe sin tocar tu vida cotidiana",
+            }}
+            takeaway="Si el déficit bajo estrés supera el 10 % de tu ahorro mensual o no llegas a reunir el colchón del piso aparte de tu fondo personal, todavía no es momento de comprar."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Colchon minimo exclusivo por propiedad antes de comprar:
-// Reserva recomendada = 6 meses de (Cuota Hipoteca + Comunidad + IBI/12) + $2,000 emergencias`}
-            language="javascript"
-            title="reserva_liquidez_inmueble.js"
+
+          <MythVsEvidenceCard
+            title="Vaciar el fondo de emergencia familiar para llegar a la entrada"
+            mythLabel="Error frecuente"
+            myth="«Me faltan $6,000 para pagar impuestos y notaría: saco casi todo de mi fondo de emergencia personal y en seis meses lo recupero con el alquiler.»"
+            consequence="Quedas con $400 en cuenta justo al salir de la notaría; la primera avería de fontanería o treinta días sin inquilino te empujan a tarjetas de crédito caras."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Mantener intactos los 3–6 meses de fondo de emergencia familiar más una reserva independiente de 6 cuotas por propiedad antes de firmar las arras."
+            explanation="Una inversión patrimonial debe ampliar tu seguridad financiera futura, nunca dejar vulnerable tu estabilidad presente."
+            source="Criterios de solvencia prudencial para propietarios particulares"
           />
-          <MistakeCard
-            title="Usar tu propio fondo de emergencia familiar para completar la entrada del piso de inversión"
-            language="javascript"
-            wrongCode={`// Quedar con $400 en cuenta bancaria justo el dia despues de firmar en notaria`}
-            errorText="La primera avería de fontanería o vacancia de 30 días te obliga a financiarte con tarjetas caras."
-            fixedCode={`// Separar intacto tu fondo personal (3-6 meses) + reserva independiente del piso antes de comprar`}
-            explanation="Una buena inversión inmobiliaria nunca debe dejarte vulnerable en tu vida cotidiana."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Somete tu operación teórica a un 15 % de vacancia y +2 % de interés hipotecario: ¿puedes cubrir un déficit temporal con tu ingreso actual sin estrés?"
+              "Toma tu operación candidata y aplica simultáneamente 15 % de vacancia y +2 % de interés (si es variable): comprueba cuánto déficit mensual produce y calcula el colchón exacto que necesitarías antes de comprar."
             ]}
-            solutionCode={`// Si el déficit adverso supera el 10% de tu capacidad mensual de ahorro, pide mayor rebaja en precio o aporta más entrada.`}
-            language="javascript"
-            solutionExplanation="Ajustar el precio en fase de oferta resuelve lo que después no arregla ningún deseo."
+            solutionText={`Criterio de decisión tras el stress-test:
+• Si el flujo adverso se mantiene cercano a cero o ligeramente negativo pero fácilmente cubierto por el colchón del piso → operación resistente.
+• Si el déficit adverso te genera angustia o consume más del 10 % de tu capacidad mensual de ahorro → reduce el precio ofertado, aporta mayor entrada o descarta el inmueble.`}
+            solutionExplanation="Corregir el riesgo bajando el precio antes de ofertar resuelve de raíz lo que después no arregla ningún deseo."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-08" accentColor="emerald" objective="Validas cada operación bajo escenarios adversos antes de comprometer ahorros." />
 
@@ -676,44 +863,81 @@ console.log(stressTestInmueble({ rentaMensual: 850, vacanciaPct: 0.12, gastosFij
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 9. Inspección técnica, due diligence registral y cargas ocultas de edificio
           </h2>
           <p>
-            <strong>Introducción:</strong> La pintura recién dada es el truco más barato para tapar humedades y grietas estructurales. Antes de entregar arras o señal, realiza doble verificación: física (instalaciones y estructura) y documental (registro, deudas del vendedor y actas vecinales).
+            Una mano de pintura blanca recién aplicada cuesta menos de mil dólares y es el recurso más frecuente para disimular humedades activas, grietas estructurales o instalaciones eléctricas obsoletas de hace cuarenta años. En inversión inmobiliaria, lo que no inspeccionas antes de entregar arras o señal pasa a ser legalmente tu problema y tu factura al día siguiente de la escritura.
           </p>
-          <CodeBlock
-            code={`// Checklist fisico + documental previo a firmar arras:
-const dueDiligence = [
-  "Nota simple / certificado registral reciente (cargas, embargos, usufructos)",
-  "Ultimas 2 actas de junta de comunidad (derramas previstas en tejado/ascensor)",
-  "Certificado de estar al corriente de pagos con comunidad e IBI/predial",
-  "Presion de agua, cuadro electrico actualizado, bajantes y ventanas",
-  "Metros utiles reales frente a escritura y cedula/licencia habitabilidad"
-];
-console.log("Puntos verificacion:", dueDiligence.length);`}
-            language="javascript"
-            title="checklist_due_diligence.js"
-            output="Puntos verificacion: 5"
+          <p>
+            Una <strong>due diligence</strong> seria opera siempre en dos planos complementarios: el físico y el registral-comunitario. En el plano físico revisas elementos caros de sustituir —bajantes generales, presión de agua en grifos y duchas, cuadro eléctrico con toma de tierra, estado de ventanas y carpintería, olores de humedad bajo fregaderos y conservación de fachada, cubierta y ascensor—. Si el edificio supera los 35–40 años, pagar unos cientos de dólares a un arquitecto técnico o aparejador para una inspección previa suele ahorrar miles en sorpresas.
+          </p>
+          <p>
+            En el plano documental solicitas nota simple o certificado registral actualizado (para descartar hipotecas sin cancelar, embargos o usufructos), compruebas coincidencia entre metros útiles, catastro y escritura, revisas el certificado de estar al corriente en pagos con la comunidad e impuestos municipales y lees las <strong>dos últimas actas de junta de propietarios</strong> para detectar derramas aprobadas o pendientes en fachada, tejado o ascensor. Si financias, añade siempre una cláusula suspensiva de concesión hipotecaria y entrega libre de cargas en el contrato de arras.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de Due Diligence Física y Registral en Visita de Piso"
+            subtitle="Lista interactiva de verificación en seis pasos antes de entregar un solo dólar de señal o arras."
+            duration="45 min visita + revisión documental"
+            intensity="Obligatorio pre-arras"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Solicita nota simple / certificado registral reciente",
+                detail: "Verifica titularidad real del vendedor y confirma ausencia de embargos, cargas urbanísticas, usufructos o litigios inscritos.",
+                cue: "Pídela antes de reservar; cuesta pocos euros y evita desastres legales.",
+              },
+              {
+                label: "Lee las dos últimas actas de la comunidad de vecinos",
+                detail: "Busca derramas aprobadas o presupuestadas (tejado, fachada, bajantes, ascensor, inspección técnica ITE) y nivel de morosidad entre vecinos.",
+                cue: "Una derrama de $8,000 aprobada borra tres años completos de flujo.",
+              },
+              {
+                label: "Contrasta metros útiles, catastro y cédula de habitabilidad",
+                detail: "Comprueba que la superficie real coincide con registro y catastro para evitar recortes inesperados en la tasación hipotecaria.",
+                cue: "Discrepancias de metros sin legalizar bloquean hipotecas.",
+              },
+              {
+                label: "Revisa agua, cuadro eléctrico, bajantes y humedad oculta",
+                detail: "Abre todos los grifos a la vez, mira dentro de muebles bajo fregadero con linterna, comprueba diferenciales del cuadro y observa techos de baños y esquinas.",
+                cue: "Olor fuerte a pintura fresca o ambientador intenso exige doble revisión.",
+              },
+              {
+                label: "Exige certificados al corriente de comunidad e IBI/predial",
+                detail: "Verifica que no existen recibos atrasados que puedan recaer sobre el nuevo propietario al inscribir la compraventa.",
+                cue: "Solicita también recibos reales de suministros y certificado energético.",
+              },
+              {
+                label: "Protege las arras con condición de financiación y cargas",
+                detail: "Incluye por escrito que la operación queda sujeta a concesión de hipoteca en condiciones normales y entrega totalmente libre de cargas y ocupantes.",
+                cue: "Jamás entregues arras penitenciales sin haber leído los documentos.",
+              },
+            ]}
+            note="La prisa comercial suele beneficiar únicamente a quien quiere cerrar la operación antes de que detectes un defecto costoso."
           />
-          <CodeBlock
-            code={`// Clausula protectora en arras si financias:
-// "Contrato sujeto a concesion de financiacion hipotecaria en condiciones de mercado y entrega libre de cargas."`}
-            language="javascript"
-            title="condicion_suspensiva_arras.js"
+
+          <MythVsEvidenceCard
+            title="Entregar arras penitenciales bajo presión comercial sin revisar actas"
+            mythLabel="Error frecuente"
+            myth="«El agente me dice que hay tres compradores detrás listos para firmar hoy; entrego $10,000 de señal ahora y ya pediré las actas de la comunidad la semana que viene.»"
+            consequence="Descubres después de firmar que existe una derrama de $9,000 por rehabilitación de fachada o un problema de tasación y pierdes tu señal si desistes."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Condicionar cualquier reserva a revisión completa de nota simple, actas vecinales e informe de tasación suficiente, aceptando perder el piso si el vendedor se niega a mostrar papeles."
+            explanation="Un vendedor transparente con un activo sano facilita la documentación en 24–48 horas; ocultar actas casi siempre delata un coste inminente."
+            source="Buenas prácticas de compraventa y protección contractual inmobiliaria"
           />
-          <MistakeCard
-            title="Firmar arras penitenciales sin haber pedido actas de comunidad ni nota simple registral"
-            language="bash"
-            wrongCode={`# Entregar $10,000 de señal rapido "porque hay tres compradores detras"`}
-            errorText="Descubres tras firmar que hay una derrama de $9,000 aprobada por fachada o discrepancia de metros para tasar."
-            fixedCode={`# Condicionar cualquier reserva a verificación documental y tasación suficiente`}
-            explanation="La prisa comercial suele beneficiar únicamente a quien intenta ocultar un defecto."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Prepara tu lista de inspección para visitas: linterna para bajos de fregadero, comprobador de enchufes y preguntas clave al agente."
+              "Prepara tu kit físico de visita (linterna pequeña, metro láser o cinta, comprobador simple de enchufes y cámara del móvil) junto con cinco preguntas técnicas obligatorias para el vendedor o agente."
             ]}
-            solutionCode={`// Preguntar siempre: año de bajantes generales, fecha última ITE/inspección técnica y derramas votadas.`}
-            language="javascript"
-            solutionExplanation="Hacer preguntas técnicas precisas ahorra miles en reparaciones sorpresa."
+            solutionText={`Cinco preguntas técnicas de alto valor en cada visita:
+1. ¿De qué año son las bajantes generales, el cuadro eléctrico y la caldera?
+2. ¿Cuándo pasó el edificio la última inspección técnica (ITE/IEE) y cuál fue el resultado?
+3. ¿Existe alguna derrama aprobada, en estudio o problema de morosidad en la comunidad?
+4. ¿Cuánto pagan exactamente al año de IBI/predial y cuánto al mes de comunidad ordinaria?
+5. ¿Cuál es el motivo real de la venta y qué plazo necesitan para entregar llaves?`}
+            solutionExplanation="Hacer preguntas técnicas directas revela información valiosa y transmite desde el primer minuto que eres un comprador informado."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-09" accentColor="emerald" objective="Ejecutas auditoría técnica y registral previa a comprometer señal económica." />
 
@@ -722,45 +946,79 @@ console.log("Puntos verificacion:", dueDiligence.length);`}
             <Scale className="w-8 h-8 text-emerald-600 shrink-0" /> 10. Negociación basada en datos comparables y margen desde la compra
           </h2>
           <p>
-            <strong>Introducción:</strong> En bienes raíces, el margen de seguridad se construye comprando bien, no esperando milagros al vender. Negociar con respeto pero armado con tres comparables reales y un presupuesto de reforma objetivo quita la emoción de la mesa.
+            En el sector inmobiliario existe una máxima probada durante generaciones: <strong>el dinero se gana al comprar, no al vender</strong>. Cuando pagas un 10 % o un 15 % por encima del valor respaldado por los alquileres del barrio, condenas la rentabilidad neta de toda la década siguiente sin que ninguna reforma estética pueda compensarlo.
           </p>
-          <CodeBlock
-            code={`// Formula de oferta maxima admisible por rentabilidad objetivo (Cap Rate meta = 5.0%):
-const noiAnual = 7500;
-const capRateObjetivo = 0.05;
-const inversionMaximaPermitida = noiAnual / capRateObjetivo; // $150,000
-const reformaEstimada = 12000;
-const factorImpuestosCierre = 1.10; // 10% sobre precio escritura
-const precioMaximoOferta = (inversionMaximaPermitida - reformaEstimada) / factorImpuestosCierre;
+          <p>
+            Negociar bien no consiste en regatear de forma agresiva ni en ofender al propietario con ofertas arbitrarias, sino en trabajar hacia atrás desde tu rentabilidad mínima aceptable. Primero calculas el NOI realista del piso y lo divides entre tu Cap Rate objetivo para obtener tu inversión máxima permitida; luego restas el presupuesto objetivo de reforma y divides entre el factor de impuestos y gastos de cierre. El número resultante es tu <strong>precio máximo inamovible de escritura</strong>.
+          </p>
+          <p>
+            Presentar una oferta por escrito respaldada en tres comparables reales del mismo barrio, un presupuesto claro de las mejoras necesarias (cuadro eléctrico, ventanas, pintura) y la certeza de financiación preaprobada cambia por completo la conversación. Ofreces seguridad y cierre rápido a cambio de un precio racional, y si el vendedor no acepta, agradeces el tiempo y pasas con calma a la siguiente oportunidad.
+          </p>
 
-console.log("Precio maximo oferta escritura:", Math.round(precioMaximoOferta));`}
-            language="javascript"
-            title="precio_maximo_oferta.js"
-            output="Precio maximo oferta escritura: 125455"
+          <FormulaCard
+            title="Precio Máximo Admisible de Oferta según Cap Rate Objetivo"
+            formula="Precio Máx. Escritura = [ (NOI Anual / Cap Rate Meta) − Reforma ] / (1 + % Gastos Cierre)"
+            variables={[
+              { symbol: "NOI Anual", label: "Ingreso operativo neto conservador tras vacancia y OpEx" },
+              { symbol: "Cap Rate Meta", label: "Rentabilidad neta mínima que exiges al activo (ej. 0.05 para 5.0 %)" },
+              { symbol: "Reforma", label: "Presupuesto realista de obra y puesta a punto incluyendo 15 % imprevistos" },
+              { symbol: "% Gastos Cierre", label: "Impuestos de compra + notaría/registro + agencia (ej. 0.10 para 10 %)" },
+            ]}
+            example={{
+              title: "Cálculo inverso para exigir un 5.0 % de Cap Rate real",
+              inputs: [
+                "NOI anual estimado: $7,500  |  Cap Rate objetivo: 5.0 %",
+                "Reforma estimada: $12,000  |  Gastos de cierre: 10 % (factor 1.10)",
+              ],
+              calculation:
+                "Inversión total máxima permitida = $7,500 / 0.05 = $150,000\nImporte disponible tras reforma = $150,000 − $12,000 = $138,000\nPrecio máximo de oferta en escritura = $138,000 / 1.10 = $125,455",
+              result: "Techo máximo de oferta en escritura: $125,455 (no subir de aquí)",
+            }}
+            takeaway="Calcula tu techo numérico antes de entrar por la puerta de la vivienda; así la estética o la presión de otros compradores jamás secuestrarán tus cuentas."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Argumentario neutral para presentar oferta por debajo de anuncio:
-// "Basado en el alquiler de la zona ($X) y el presupuesto tecnico de reforma/cuadro electrico ($Y),
-//  nuestro techo economico cerrado con arras rapidas es $Z. Si encaja, avanzamos esta semana."`}
-            language="javascript"
-            title="guion_oferta_objetiva.js"
+
+          <EditorialTemplateCard
+            title="Ficha de Evaluación de Inmueble y Guion de Oferta Objetiva"
+            category="Negociación basada en datos"
+            accentColor="emerald"
+            template={`FICHA DE EVALUACIÓN Y OFERTA — [DIRECCIÓN / BARRIO]
+1. Datos base: [m² útiles] | [Habitaciones] | [Planta / Ascensor] | [Año edificio]
+2. Precio anunciado: $[145,000]  |  Comparables cerrados zona: $[1,950/m²]
+3. Alquiler conservador verificado: $[800/mes] ($9,600/año)
+4. Vacancia (5 %) + OpEx anual estimado: $[2,100] → NOI = $[7,500]
+5. Cap Rate mínimo exigido: [5.0 %] → Inversión total máx.: $[150,000]
+6. Reforma + puesta a punto (con +15 % colchón): $[12,000]
+7. Gastos de cierre locales ([10 %]) → PRECIO MÁXIMO OFERTA: $[125,455]
+
+GUION NEUTRAL PARA PRESENTAR OFERTA POR ESCRITO:
+«Agradecemos la visita y el tiempo dedicado. Tras analizar los alquileres vigentes en la calle ($[800]/mes) y presupuestar la actualización necesaria de [instalación eléctrica / ventanas / pintura] ($[12,000]), nuestro techo económico cerrado es de $[125,000]. Contamos con financiación preaprobada y disponibilidad para firmar arras esta misma semana una vez revisada nota simple y actas de comunidad. Si encaja al propietario, avanzamos de inmediato.»`}
+            usageTip="Envía siempre tu oferta por escrito con validez de 48–72 horas y un tono respetuoso; la solvencia demostrada y la rapidez de cierre valen dinero para muchos vendedores."
           />
-          <MistakeCard
-            title="Enamorarse de la estética de un piso y subir tu oferta máxima emocionalmente en plena puja"
-            language="javascript"
-            wrongCode={`// Limite calculado $125k -> "Por $15k mas no lo dejo escapar" -> tu flujo desaparece 20 anos`}
-            errorText="Un pequeño exceso pagado hoy borra la rentabilidad neta durante años."
-            fixedCode={`// Respetar el techo numérico calculado antes de visitar; siempre salen nuevas oportunidades`}
-            explanation="La disciplina para levantarte de la mesa cuando no salen las cuentas es tu mejor herramienta."
+
+          <MythVsEvidenceCard
+            title="Subir tu techo de oferta en caliente por apego emocional"
+            mythLabel="Error frecuente"
+            myth="«Mi límite calculado era $125,000, pero el piso tiene mucha luz y hay otro interesado: ofrezco $140,000 para no dejarlo escapar.»"
+            consequence="Pagar $15,000 de más hoy destruye tu margen de seguridad y te deja atrapado durante veinte años en una rentabilidad mediocre."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Respetar a rajatabla el precio máximo calculado antes de la visita y aceptar con tranquilidad que nueve de cada diez ofertas sean rechazadas: siempre aparecen nuevas oportunidades."
+            explanation="En bienes raíces, tu herramienta de negociación más poderosa es la serenidad real para levantarte de la mesa cuando los números dejan de cuadrar."
+            source="Principios de margen de seguridad aplicados a activos reales"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Calcula tu precio máximo de oferta para una vivienda si exige Cap Rate mínimo de 5.2 %, NOI de $8,400 y reforma de $10,000."
+              "Calcula el precio máximo de oferta en escritura para una vivienda cuyo NOI anual verificado es $8,400, con reforma estimada de $10,000 y gastos de cierre del 10 %, si exiges un Cap Rate mínimo del 5.2 %."
             ]}
-            solutionCode={`// Inversión máx = $8,400 / 0.052 = $161,538. Precio escritura máx (~10% gastos) = ($161,538 - $10,000) / 1.10 = $137,762.`}
-            language="javascript"
-            solutionExplanation="Entrar a negociar con número cerrado evita improvisar ante presiones."
+            solutionText={`Cálculo inverso resuelto:
+1. Inversión total máxima permitida = $8,400 / 0.052 = $161,538
+2. Menos presupuesto de reforma ($10,000) = $151,538
+3. Dividido entre factor de gastos de cierre (1.10) = $137,762
+Precio máximo de oferta en escritura: $137,762 (si piden $160,000, ofertas con datos o descartas).`}
+            solutionExplanation="Dominar este cálculo inverso te permite evaluar y fijar ofertas racionales en menos de dos minutos."
           />
 
           <QuickCheckQuiz
@@ -791,7 +1049,13 @@ console.log("Precio maximo oferta escritura:", Math.round(precioMaximoOferta));`
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 11. Modalidades: alquiler tradicional, habitaciones, reforma y REITs cotizados
           </h2>
           <p>
-            <strong>Introducción:</strong> A mayor rentabilidad bruta prometida suele corresponder mayor dedicación operativa o riesgo regulatorio. Elige la modalidad acorde al tiempo real del que dispones cada mes y la seguridad jurídica de tu ciudad.
+            No existe una única estrategia inmobiliaria válida para todos los perfiles. Como norma general, cada punto adicional de rentabilidad bruta prometida viene acompañado de más horas de gestión operativa, mayor rotación de inquilinos o mayor exposición a cambios regulatorios locales. El error habitual consiste en elegir la modalidad que luce más alta en un video promocional sin comprobar si encaja con tu jornada laboral y tu tranquilidad.
+          </p>
+          <p>
+            El <strong>alquiler residencial tradicional de largo plazo</strong> ofrece el mejor equilibrio para quien mantiene un empleo a tiempo completo: baja rotación, desgaste contenido y gestión predecible. El <strong>alquiler por habitaciones</strong> eleva los ingresos por metro cuadrado en zonas universitarias o céntricas, pero multiplica altas y bajas, incidencias de convivencia, suministros incluidos y consumo de mobiliario. Las operaciones de <strong>compra, reforma y venta</strong> (<em>flipping</em>) constituyen en la práctica un negocio activo de construcción con fuerte carga fiscal y riesgo de ciclo, no una inversión pasiva.
+          </p>
+          <p>
+            Por encima de todo, aplica la regla del <strong>Plan B residencial</strong>: si compras un inmueble pensando en explotación turística o por habitaciones, asegúrate de que los números también aguantan dignamente en alquiler residencial tradicional. Las ordenanzas municipales y los estatutos comunitarios pueden restringir usos intensivos de un año para otro, y contar con un Plan B sólido blinda tu inversión frente a cambios normativos.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -833,29 +1097,27 @@ console.log("Precio maximo oferta escritura:", Math.round(precioMaximoOferta));`
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla de compatibilidad de tiempo disponible:
-// Si trabajas 45h/semana y viajas -> evita estrategias de alta rotacion (turistico/habitaciones)
-// salvo que pagues gestion profesional y aun asi cuadre el margen neto.`}
-            language="javascript"
-            title="alinear_tiempo_modalidad.js"
+          <MythVsEvidenceCard
+            title="Modelar una compra dependiendo exclusivamente de licencia turística"
+            mythLabel="Error frecuente"
+            myth="«El piso es caro para alquiler normal, pero en alquiler vacacional de temporada alta se paga solo y deja el doble de margen.»"
+            consequence="Una moratoria municipal, un cambio en los estatutos de la comunidad de vecinos o una caída turística hunden los ingresos y te dejan con una hipoteca insostenible."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Verificar previamente estatutos comunitarios y normativa municipal, y exigir que la propiedad se sostenga en alquiler residencial clásico como Plan B seguro."
+            explanation="El Plan B residencial elimina el riesgo existencial de depender de licencias revocables o temporadas pico."
+            source="Regulación municipal de vivienda de uso turístico y propiedad horizontal"
           />
-          <MistakeCard
-            title="Modelar un piso pensando que tendrá licencia turística o uso por habitaciones indefinido sin respaldo legal"
-            language="bash"
-            wrongCode={`# Comprar caro confiando solo en ingresos de alquiler vacacional de temporada alta`}
-            errorText="Un cambio de ordenanza municipal o prohibición de estatutos de vecinos hunde de golpe los ingresos."
-            fixedCode={`# Asegurar que los números del piso aguantan también en alquiler residencial clásico de largo plazo`}
-            explanation="El 'Plan B' en alquiler residencial tradicional protege tu inversión ante cambios normativos."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Verifica qué permite exactamente la normativa de tu comunidad de vecinos y municipio respecto al uso de alquiler que planeas."
+              "Comprueba qué modalidad encaja con tus horas disponibles reales cada mes y revisa la normativa municipal vigente en tu ciudad sobre alquiler residencial, habitaciones y uso turístico."
             ]}
-            solutionCode={`// Revisar estatutos de comunidad (prohibiciones expresas) y ordenanza municipal de usos.`}
-            language="javascript"
-            solutionExplanation="Confirmar el marco de uso antes de comprar evita conflictos vecinales y multas."
+            solutionText={`Criterio de compatibilidad horaria:
+• Si trabajas 40–50 h/semana o viajas con frecuencia → apuesta por alquiler residencial de largo plazo (o REITs cotizados si buscas cero gestión).
+• Si decides explorar habitaciones, incluye en tu cálculo el 10 %–15 % de gestión delegada desde el principio para ver si sigue mereciendo la pena.`}
+            solutionExplanation="Alinear la modalidad con tu agenda real evita el desgaste personal que lleva a malvender buenos activos."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-11" accentColor="emerald" objective="Seleccionas estrategia inmobiliaria ajustada a tu tiempo real y marco legal." />
 
@@ -864,44 +1126,97 @@ console.log("Precio maximo oferta escritura:", Math.round(precioMaximoOferta));`
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 12. Gestión de inquilinos, contratos claros y prevención de morosidad
           </h2>
           <p>
-            <strong>Introducción:</strong> Tener el piso vacío un mes más buscando un inquilino solvente y cuidadoso es diez veces más barato que alquilar con prisas al primero que aparece. Contratos actualizados por un especialista, inventario fotográfico firmado y criterios objetivos de solvencia marcan toda la diferencia.
+            Dejar una vivienda vacía tres semanas adicionales esperando al inquilino adecuado cuesta unos cientos de dólares; entregar las llaves con prisas a un candidato insolvente puede costarte miles en impagos, desperfectos y trámites judiciales prolongados. La selección profesional, objetiva y documentada es el seguro más rentable de todo tu proyecto inmobiliario.
           </p>
-          <CodeBlock
-            code={`// Ratio prudente de esfuerzo de renta del inquilino:
-function evaluarSolvencia(rentaMensual, ingresosNetosHogar) {
-  const esfuerzo = rentaMensual / ingresosNetosHogar;
-  return { esfuerzoPct: (esfuerzo * 100).toFixed(1) + "%", cumpleCriterio35pct: esfuerzo <= 0.35 };
-}
-console.log(evaluarSolvencia(800, 2600));`}
-            language="javascript"
-            title="filtro_solvencia_35pct.js"
-            output='{ esfuerzoPct: "30.8%", cumpleCriterio35pct: true }'
+          <p>
+            El estándar prudente de solvencia consiste en verificar que la renta mensual no supere el <strong>35 % de los ingresos netos estables y demostrables</strong> del hogar arrendatario (nóminas recientes, contrato laboral estable o declaraciones fiscales si es autónomo), idealmente respaldado por el filtro independiente de un seguro de protección de rentas. Aplicar exactamente los mismos criterios objetivos a todos los candidatos evita decisiones impulsivas basadas en simpatía o urgencia.
+          </p>
+          <p>
+            Una vez seleccionado el buen inquilino, la relación profesional hace el resto: utiliza un contrato actualizado a la legislación vigente (nunca plantillas anticuadas bajadas al azar), firma un anexo de inventario con fotografías fechadas el día de entrega de llaves, deposita la fianza en el organismo oficial obligatorio y atiende con rapidez cualquier avería real. Tratar bien a un inquilino cumplidor fomenta estancias tranquilas de cinco o más años sin vacancia ni costes de rotación.
+          </p>
+
+          <FormulaCard
+            title="Ratio de Solvencia del Inquilino (Regla del 35 %)"
+            formula="Esfuerzo de Renta = (Alquiler Mensual / Ingresos Netos Demostrables del Hogar) × 100 ≤ 35 %"
+            variables={[
+              { symbol: "Alquiler Mensual", label: "Renta mensual pactada en contrato" },
+              { symbol: "Ingresos Netos", label: "Suma de ingresos líquidos recurrentes y documentados de los titulares" },
+              { symbol: "Límite ≤ 35 %", label: "Margen sano que permite afrontar imprevistos sin retrasarse en la renta" },
+            ]}
+            example={{
+              title: "Evaluación objetiva para un alquiler de $800/mes",
+              inputs: [
+                "Renta mensual solicitada: $800",
+                "Ingresos netos demostrables del hogar candidato: $2,600/mes",
+              ],
+              calculation:
+                "Ratio de esfuerzo = ($800 / $2,600) × 100 = 30.8 % (≤ 35 % → cumple holgadamente)",
+              result: "Esfuerzo 30.8 % → Candidato financieramente viable",
+            }}
+            takeaway="Cuando el alquiler consume más del 40 %–45 % de los ingresos netos, cualquier gasto inesperado del hogar amenaza de inmediato el pago mensual."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Documentos basicos del expediente del contrato:
-// 1. Contrato redactado segun legislacion vigente (no plantillas viejas de internet)
-// 2. Anexo de inventario con fotos fechadas el dia de entrega de llaves
-// 3. Fianza depositada en el organismo oficial obligatorio de tu region
-// 4. Seguro de impago evaluando previamente al candidato`}
-            language="javascript"
-            title="expediente_alquiler.js"
+
+          <ProtocolCard
+            title="Protocolo de Selección Objetiva y Entrega de Llaves"
+            subtitle="Cinco pasos estandarizados para prevenir morosidad y malentendidos desde el primer día."
+            duration="Proceso completo por rotación"
+            intensity="Estándar profesional"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Define requisitos objetivos antes de publicar el anuncio",
+                detail: "Establece por escrito esfuerzo ≤ 35 %, documentación de ingresos y número máximo de ocupantes para filtrar con transparencia desde el primer contacto.",
+                cue: "Aplica el mismo criterio objetivo a todos los solicitantes.",
+              },
+              {
+                label: "Verifica documentación y pasa estudio de seguro de impago",
+                detail: "Solicita identificación, contrato laboral o actividad estable, últimas nóminas o declaración fiscal y somete el expediente a la aseguradora.",
+                cue: "El filtro independiente de la aseguradora aporta una segunda capa objetiva.",
+              },
+              {
+                label: "Redacta contrato actualizado a la normativa vigente",
+                detail: "Emplea un contrato revisado por especialista legal local que precise duración, actualización de renta, reparto de suministros y conservación.",
+                cue: "Las plantillas viejas suelen contener cláusulas nulas o desactualizadas.",
+              },
+              {
+                label: "Firma inventario fotográfico fechado y lecturas de contadores",
+                detail: "Documenta el estado de paredes, suelos, electrodomésticos y mobiliario más las lecturas de agua, luz y gas en el acta de entrega.",
+                cue: "Evita el 90 % de discusiones al devolver la fianza años después.",
+              },
+              {
+                label: "Deposita la fianza en el organismo oficial correspondiente",
+                detail: "Cumple puntualmente con el depósito legal de fianza en tu región y guarda el resguardo junto al contrato en tu carpeta digital.",
+                cue: "Incumplir el depósito conlleva sanciones y puede bloquear deducciones fiscales.",
+              },
+            ]}
+            note="Un mantenimiento ágil y un trato respetuoso retienen a los mejores inquilinos durante años, minimizando la vacancia."
           />
-          <MistakeCard
-            title="Alquilar por intuición o simpatía saltándose la verificación de ingresos estables"
-            language="bash"
-            wrongCode={`# "Parecia muy majo y me pago 3 meses por adelantado en mano sin nominas"`}
-            errorText="Un impago prolongado con proceso judicial largo consume años de beneficio acumulado."
-            fixedCode={`# Aplicar el mismo estándar objetivo de solvencia (<35 % esfuerzo) y filtro documental a todos`}
-            explanation="Tratar al buen inquilino con respeto, mantenimiento rápido y reglas claras fomenta estancias de 5+ años sin rotación."
+
+          <MythVsEvidenceCard
+            title="Alquilar por intuición o pagos en mano sin comprobar solvencia"
+            mythLabel="Error frecuente"
+            myth="«No traía nóminas claras pero parecía muy amable y me ofreció pagar tres meses en efectivo por adelantado, así que le entregué las llaves ese mismo día.»"
+            consequence="Ofrecer varios meses en efectivo sin ingresos verificables suele ser una señal clásica de alerta; tras agotarse ese adelanto puede iniciarse un impago prolongado."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Mantener siempre el filtro documental de ingresos estables (esfuerzo ≤ 35 %), verificación externa y contrato formal registrado sin excepciones por simpatía."
+            explanation="La prevención documental en la semana previa a firmar cuesta muy poco y protege años enteros de rentabilidad acumulada."
+            source="Recomendaciones de prevención de morosidad en arrendamientos urbanos"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Prepara una carpeta modelo digital con la lista de requisitos documentales estándar para cualquier futuro inquilino."
+              "Crea una carpeta modelo en la nube con las subcarpetas y lista exacta de documentos que pedirás a cualquier futuro candidato antes de firmar contrato."
             ]}
-            solutionCode={`// Contrato laboral/actividad estable, últimas nóminas o declaración renta, comprobación seguro impago, inventario foto.`}
-            language="javascript"
-            solutionExplanation="Un proceso estandarizado evita decisiones apresuradas."
+            solutionText={`Estructura recomendada del expediente del inquilino:
+• 01_Identificacion_y_Solvencia (documento identidad, contrato laboral/alta fiscal, 3 últimas nóminas o renta anual)
+• 02_Seguro_Impago_y_Polizas
+• 03_Contrato_Firmado_y_Fianza_Oficial
+• 04_Inventario_Fotografico_y_Contadores_Entrada`}
+            solutionExplanation="Un proceso estandarizado te mantiene calmado, profesional y consistente en cada rotación."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-12" accentColor="emerald" objective="Estandarizas selección objetiva, inventario firmado y relación profesional." />
 
@@ -910,38 +1225,59 @@ console.log(evaluarSolvencia(800, 2600));`}
             <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 13. Fondo de reserva CapEx: caldera, cubierta, comunidad y reformas cíclicas
           </h2>
           <p>
-            <strong>Introducción:</strong> Los inmuebles envejecen físicamente cada año aunque no se note día a día. Apartar mensualmente un porcentaje para futuras sustituciones mayores (CapEx) convierte averías caras en simples retiros planificados desde una subcuenta reservada.
+            Todo inmueble envejece físicamente cada día aunque durante los tres primeros años no presente ni una sola avería. Las calderas duran alrededor de diez años, los electrodomésticos entre siete y diez, la pintura necesita refresco cada cinco años y un baño o cocina exigen renovación parcial cada quince años. Cuando no contemplas esa depreciación silenciosa en tus cuentas, el gasto futuro parece «mala suerte» en lugar de un coste matemático completamente previsible.
           </p>
-          <CodeBlock
-            code={`// Calculo de provision mensual realista de CapEx (vida util estimada):
-const componentes = [
-  { elemento: "Caldera / Termo", coste: 1800, vidaAnos: 10 },
-  { elemento: "Electrodomesticos", coste: 2000, vidaAnos: 8 },
-  { elemento: "Pintura / puesta a punto", coste: 1200, vidaAnos: 5 },
-  { elemento: "Reforma parcial bano/cocina", coste: 9000, vidaAnos: 15 }
-];
-const mensualCapex = componentes.reduce((s, c) => s + c.coste / (c.vidaAnos * 12), 0);
-console.log("Provision CapEx recomendada/mes:", Math.round(mensualCapex));`}
-            language="javascript"
-            title="provision_capex_mensual.js"
-            output="Provision CapEx recomendada/mes: 106"
+          <p>
+            La solución profesional es el <strong>fondo de reserva CapEx</strong> (gastos de capital): automatizar cada mes el traspaso de un 8 % a 10 % de la renta bruta hacia una subcuenta exclusiva de mantenimiento mayor del inmueble. Ese hábito convierte una factura inesperada de $1,800 por caldera nueva o una derrama comunitaria en un simple retiro programado que jamás altera tu presupuesto familiar.
+          </p>
+          <p>
+            Además, calcular la vida útil restante de los componentes clave te da una ventaja enorme en la compra. Si visitas un apartamento cuya caldera tiene catorce años y cuyas ventanas tienen filtraciones, no es una sorpresa futura: es un gasto inminente de varios miles de dólares que debes descontar explícitamente en tu oferta desde el primer día.
+          </p>
+
+          <FormulaCard
+            title="Provisión Mensual Realista de CapEx por Vida Útil"
+            formula="CapEx Mensual = Suma de [ Coste de Reposición / (Vida Útil en Años × 12) ]"
+            variables={[
+              { symbol: "Coste de Reposición", label: "Presupuesto estimado actual para sustituir cada elemento al fin de su vida" },
+              { symbol: "Vida Útil", label: "Duración media esperable del componente en alquiler residencial" },
+            ]}
+            example={{
+              title: "Cálculo mensual realista para una vivienda residencial estándar",
+              inputs: [
+                "Caldera / termo: $1,800 ÷ 10 años ($15/mes)",
+                "Electrodomésticos: $2,000 ÷ 8 años ($21/mes)",
+                "Pintura y puesta a punto: $1,200 ÷ 5 años ($20/mes)",
+                "Renovación parcial baño/cocina: $9,000 ÷ 15 años ($50/mes)",
+              ],
+              calculation:
+                "Provisión mensual total = $15 + $21 + $20 + $50 = $106 / mes ($1,272 / año)",
+              result: "Apartar ~$106/mes (aprox. 8 %–10 % de la renta) en subcuenta exclusiva CapEx",
+            }}
+            takeaway="Cuando tu subcuenta CapEx alcance un techo holgado (por ejemplo $6,000 por vivienda), el excedente adicional sí puede pasar libremente a ahorro o nueva inversión."
+            accentColor="emerald"
           />
-          <MistakeCard
-            title="Gastarse el 100 % del excedente del alquiler como sueldo extra sin guardar reserva del inmueble"
-            language="javascript"
-            wrongCode={`// Año 4: se rompe la caldera ($1,800) y hay derrama de ascensor ($3,000) -> pánico financiero`}
-            errorText="La rentabilidad acumulada se convierte en deuda si no reservaste depreciación real."
-            fixedCode={`// Automatizar cada mes el 8-10 % de la renta bruta en cuenta exclusiva de mantenimiento/CapEx`}
-            explanation="Cuando la reserva supera un techo cómodo (ej. $6,000), el excedente sí pasa a inversión o disfrute."
+
+          <MythVsEvidenceCard
+            title="Gastar el 100 % del excedente mensual sin provisionar desgaste físico"
+            mythLabel="Error frecuente"
+            myth="«Este año no se ha roto nada, así que todo lo que sobra tras pagar la hipoteca es beneficio neto disponible para gastar cada mes.»"
+            consequence="En el año cuatro coinciden la rotura de la caldera ($1,800) y una derrama de ascensor ($3,000), borrando de golpe años de supuesto beneficio y generando tensión de liquidez."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Transferir automáticamente cada mes entre el 8 % y el 10 % de la renta bruta a una subcuenta remunerada dedicada únicamente a CapEx y derramas del inmueble."
+            explanation="Provisionar el desgaste desde el mes uno refleja la rentabilidad real verdadera y elimina los sustos cuando envejecen las instalaciones."
+            source="Contabilidad de reposición y mantenimiento de activos inmobiliarios"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Calcula la vida útil restante aproximada de caldera, ventanas, instalación eléctrica y tejado en tu inmueble objetivo."
+              "Estima la vida útil restante de caldera, electrodomésticos, pintura, ventanas e instalación eléctrica en tu vivienda objetivo y calcula qué gastos caerán previsiblemente en los próximos cinco años."
             ]}
-            solutionCode={`// Suma las sustituciones previstas en los próximos 5 años e inclúyelas desde el Día 1 como sobrecoste de compra.`}
-            language="javascript"
-            solutionExplanation="Una caldera de 14 años no es sorpresa: es un gasto inminente negociable en el precio."
+            solutionText={`Regla de valoración en compra:
+• Todo elemento al final de su vida útil (ej. caldera > 12 años o termo oxidado) se suma directamente al presupuesto de «Puesta a punto inicial» en tu fórmula de precio máximo de oferta.
+• Una vez en explotación, automatiza la transferencia mensual de $90–$120 a la subcuenta de reserva del inmueble.`}
+            solutionExplanation="Diferenciar mantenimiento esperado de imprevistos reales profesionaliza tu gestión desde el primer inmueble."
           />
           <ChapterCompleteButton guideSlug="inversion-inmobiliaria" chapterId="inm-13" accentColor="emerald" objective="Presupuestas desgaste físico CapEx dentro de tu rentabilidad real." />
 
@@ -950,43 +1286,70 @@ console.log("Provision CapEx recomendada/mes:", Math.round(mensualCapex));`}
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 14. Fiscalidad general, gastos deducibles y registro contable del propietario
           </h2>
           <p>
-            <strong>Introducción:</strong> La rentabilidad que importa al final del año es la que queda después de impuestos. Conservar todas las facturas deducibles (intereses hipotecarios, seguros, comunidad, reparaciones, amortización permitida según país) reduce la factura fiscal legalmente.
+            La única rentabilidad que mejora tu vida es la que permanece en tu cuenta <strong>después de impuestos</strong>. Aunque las tasas, reducciones por alquiler de vivienda habitual y porcentajes exactos varían según cada país y legislación regional, casi todos los sistemas fiscales permiten deducir los gastos necesarios para obtener las rentas siempre que estén debidamente justificados mediante factura a tu nombre y vinculados a la dirección exacta del inmueble.
           </p>
-          <CodeBlock
-            code={`// Estructura contable minima por inmueble (hoja anual ordenada):
-const libroAnual = {
-  ingresosRenta: 9600,
-  gastosDeduciblesComunes: {
-    comunidad: 720,
-    impuestoMunicipal: 420,
-    seguros: 380,
-    reparacionesFacturadas: 450,
-    interesesHipoteca: 3100
-  }
-};
-const totalGastos = Object.values(libroAnual.gastosDeduciblesComunes).reduce((a, b) => a + b, 0);
-console.log("Base neta previa a amortizacion/reducciones:", libroAnual.ingresosRenta - totalGastos);`}
-            language="javascript"
-            title="registro_fiscal_inmueble.js"
-            output="Base neta previa a amortizacion/reducciones: 4530"
+          <p>
+            Entre las partidas habitualmente deducibles destacan los <strong>intereses del préstamo hipotecario</strong> (no la parte de capital amortizado), las cuotas ordinarias de comunidad, el impuesto municipal anual (IBI/predial), los seguros de hogar y de protección de rentas, los honorarios de gestión o asesoría, las reparaciones y conservación facturadas y la <strong>amortización legal del valor de construcción</strong> (excluyendo el valor del suelo) según el porcentaje admitido por tu autoridad tributaria.
+          </p>
+          <p>
+            Llevar una contabilidad limpia no exige software caro: basta una hoja anual por vivienda junto a una carpeta digital organizada en la nube donde guardas cada PDF de factura el mismo día en que pagas. Además de agilizar la declaración anual y blindarte ante cualquier comprobación tributaria, conservar las facturas de mejoras y gastos de compra eleva tu valor de adquisición fiscal el día que decidas vender, reduciendo legalmente el impuesto sobre la ganancia patrimonial.
+          </p>
+
+          <EditorialTemplateCard
+            title="Libro Contable Anual del Propietario (por Inmueble)"
+            category="Registro fiscal y contable"
+            accentColor="emerald"
+            template={`LIBRO CONTABLE ANUAL — INMUEBLE: [Dirección / Referencia Catastral]
+Ejercicio fiscal: [2026]  |  Días alquilado: [365]
+
+1. INGRESOS BRUTOS COBRADOS
+• Renta mensual cobrada (12 meses): $[9,600]
+
+2. GASTOS DEDUCIBLES JUSTIFICADOS (CON FACTURA/RECIBO)
+• Intereses hipotecarios del ejercicio (certificado bancario): $[3,100]
+• Cuotas ordinarias de comunidad de propietarios: $[720]
+• Impuesto municipal anual (IBI / Predial / Tasas): $[420]
+• Seguros (hogar continente/RC + protección de rentas): $[380]
+• Reparaciones y conservación con factura detallada: $[450]
+• Otros (gestoría, agencia, suministros asumidos): $[0]
+→ Total gastos operativos e intereses: $[5,070]
+
+3. BASE PREVIA A AMORTIZACIÓN Y REDUCCIONES LEGALES
+• Ingresos ($9,600) − Gastos ($5,070) = $[4,530]
+• Amortización legal de construcción y mobiliario (consultar norma local): $[X,XXX]
+• Reducciones fiscales aplicables a vivienda habitual (si existen en tu país): [XX %]
+
+ARCHIVO DOCUMENTAL EN LA NUBE (CONSERVAR TODA LA TENENCIA + PLAZO PRESCRIPCIÓN):
+[ ] Escritura compra + facturas notaría, registro e impuestos
+[ ] Facturas de reformas/mejoras (suman al valor de adquisición al vender)
+[ ] Certificado anual de intereses hipotecarios y pólizas
+[ ] Recibos de comunidad, IBI y reparaciones ordenados por mes`}
+            usageTip="Revisa siempre con un asesor fiscal de tu jurisdicción las reglas vigentes de amortización, límites de deducción de intereses y posibles reducciones por alquiler residencial."
           />
-          <MistakeCard
-            title="Aceptar reparaciones o pagos sin factura para ahorrar un pequeño porcentaje hoy"
-            language="bash"
-            wrongCode={`# Pagar reforma de $5,000 en efectivo sin factura para "ahorrar IVA"`}
-            errorText="Pierdes trazabilidad de gasto deducible, pierdes garantía legal frente a vicios ocultos y reduces tu base fiscal si vendes mañana."
-            fixedCode={`# Exigir factura detallada con dirección del inmueble en cada reparación y mejora`}
-            explanation="El archivo ordenado de facturas durante años protege tu margen ante inspecciones y ventas futuras."
+
+          <MythVsEvidenceCard
+            title="Aceptar reparaciones o reformas sin factura para ahorrar IVA hoy"
+            mythLabel="Error frecuente"
+            myth="«El fontanero o contratista me ofrece descontarme el impuesto si le pago $5,000 en efectivo sin factura; así me ahorro dinero hoy.»"
+            consequence="Pierdes la deducción fiscal del gasto, pierdes toda garantía legal si la obra presenta fallos ocultos y además pagas más impuestos por ganancia patrimonial el día que vendas."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Exigir siempre factura completa con tus datos fiscales, dirección del inmueble y detalle de los trabajos, archivándola de inmediato en tu carpeta anual."
+            explanation="La trazabilidad documental te protege frente a vicios ocultos, inspecciones fiscales y tributación excesiva en una futura venta."
+            source="Normativa general de deducibilidad y conservación de justificantes fiscales"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Investiga qué porcentaje exacto de amortización del valor de construcción y qué gastos admite deducir la autoridad fiscal de tu país en alquiler."
+              "Investiga qué porcentaje exacto de amortización del valor de construcción y qué reducciones fiscales sobre alquiler residencial aplica la autoridad tributaria de tu país."
             ]}
-            solutionCode={`// Guarda una carpeta anual en la nube con subcarpetas: Escrituras | Hipoteca | Seguros | Comunidad | Reparaciones.`}
-            language="javascript"
-            solutionExplanation="Hacer la declaración anual en 30 minutos empieza por guardar el PDF correcto el día que pagas."
+            solutionText={`Checklist de arranque contable:
+1. Crea hoy una carpeta en la nube con estructura: [Año] / [Inmueble] / (01_Escrituras_y_Cierre, 02_Hipoteca_Seguros, 03_Comunidad_IBI, 04_Reparaciones_Facturas, 05_Contratos).
+2. Guarda cada justificante en PDF el mismo día del pago con formato AAAA-MM-DD_Concepto_Importe.pdf.`}
+            solutionExplanation="Hacer tu declaración anual en treinta minutos sin errores empieza por archivar el justificante el mismo día que pagas."
           />
+
           <QuickCheckQuiz
             title="Comprobación Nivel 3 — Gestión y Fiscalidad"
             question="¿Qué filtro objetivo ayuda más a prevenir impagos al seleccionar inquilino?"
@@ -1015,40 +1378,77 @@ console.log("Base neta previa a amortizacion/reducciones:", libroAnual.ingresosR
             <Landmark className="w-8 h-8 text-emerald-600 shrink-0" /> 15. Checklist final previo a ofertar y criterios para saber cuándo NO comprar
           </h2>
           <p>
-            <strong>Introducción:</strong> La mayoría de errores inmobiliarios ocurren porque el comprador siente prisa tras visitar veinte viviendas y termina bajando sus filtros por cansancio. Saber cuándo decir <strong>NO</strong> protege años de ahorro.
+            Uno de los sesgos más costosos del comprador principiante es la <strong>fatiga de búsqueda</strong>. Tras analizar cuarenta anuncios y visitar quince viviendas durante cuatro meses sin cerrar ninguna operación, aparece el cansancio y la tentación de relajar los filtros «para terminar de una vez». Esa bajada de exigencia en el último tramo suele explicar la inmensa mayoría de compras mediocres que luego pesan durante una década.
           </p>
-          <CodeBlock
-            code={`// Semáforo definitivo antes de pasar oferta (todos deben ser TRUE):
-const filtros = {
-  fondoEmergenciaPersonalIntacto: true,
-  reserva6MesesDelPisoLista: true,
-  capRateSuperaCosteDeuda: true,
-  aguantaStressTest12pctVacancia: true,
-  dueDiligenceSinDerramasOcultas: true,
-  horizonteMinimo8Anos: true
-};
-const apta = Object.values(filtros).every(Boolean);
-console.log("¿Operacion aprobada?:", apta);`}
-            language="javascript"
-            title="semaforo_aprobacion_compra.js"
-            output="¿Operacion aprobada?: true"
+          <p>
+            Tu mejor defensa contra el impulso es un <strong>semáforo binario de seis filtros</strong> que debe mostrar luz verde en todos sus puntos antes de presentar una oferta vinculante. Si falla incluso uno solo —por ejemplo, si para llegar a la entrada debes tocar tu fondo de emergencia personal, si el Cap Rate queda por debajo del coste de la deuda o si existen derramas ocultas sin descontar del precio—, la respuesta automática es <strong>no comprar</strong>.
+          </p>
+          <p>
+            Recuerda que en inversión patrimonial nunca tienes la obligación de comprar ladrillo en un año concreto. Mientras esperas una operación que cumpla tus criterios con holgura, tu capital puede descansar seguro en cuentas remuneradas o trabajar diversificado en mercados líquidos globales. Saber decir «no» con serenidad protege años enteros de ahorro.
+          </p>
+
+          <ProtocolCard
+            title="Semáforo de 6 Filtros Obligatorios antes de Ofertar"
+            subtitle="Solo pasa a oferta vinculante cuando los seis puntos estén marcados en verde sin excepciones."
+            duration="15 minutos de validación final"
+            intensity="Filtro Go / No-Go"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Filtro 1 — Fondo de emergencia personal 100 % intacto",
+                detail: "Confirmas que tras pagar entrada, impuestos de compra y reforma mantienes íntegros tus 3–6 meses de gastos domésticos.",
+                cue: "Si debes tocar tu colchón familiar, detén la operación.",
+              },
+              {
+                label: "Filtro 2 — Reserva independiente del inmueble lista (6 cuotas + $2,000)",
+                detail: "El piso nace con su propia liquidez reservada para vacancia inicial, suministros y primeras incidencias.",
+                cue: "Cada propiedad debe sostenerse sola ante imprevistos.",
+              },
+              {
+                label: "Filtro 3 — Cap Rate real superior al coste TAE de la financiación",
+                detail: "La rentabilidad neta sobre desembolso total genera apalancamiento positivo y compensa holgadamente la renta fija sin riesgo.",
+                cue: "Evita comprar en apalancamiento negativo confiando en plusvalías.",
+              },
+              {
+                label: "Filtro 4 — Supera el stress-test de 12 % vacancia y subida de tipos",
+                detail: "Incluso en un año difícil de vacancia o tipos adversos, el flujo no pone en apuros tus finanzas familiares.",
+                cue: "Ratio de esfuerzo hipotecario total del hogar ≤ 30 %–35 %.",
+              },
+              {
+                label: "Filtro 5 — Due diligence física y registral limpia",
+                detail: "Nota simple sin cargas, catastro coincidente y actas comunitarias revisadas sin derramas ocultas sin descontar en precio.",
+                cue: "Incluye condición suspensiva de financiación en el contrato de arras.",
+              },
+              {
+                label: "Filtro 6 — Horizonte real ≥ 8 años y Plan B en alquiler tradicional",
+                detail: "No necesitas recuperar el capital a corto plazo y la vivienda funciona en alquiler residencial clásico ante cualquier cambio normativo.",
+                cue: "Si falla un solo filtro: descarta sin remordimientos.",
+              },
+            ]}
+            note="Analizar diez o quince operaciones en frío antes de ofertar por la primera afina tu criterio y elimina compras emocionales."
           />
-          <MistakeCard
-            title="Comprar por presión de 'si no compro hoy subirá otro 10 %' ignorando tus filtros financieros"
-            language="javascript"
-            wrongCode={`// Comprar activo al 2.8% neto con hipoteca al 4.2% solo por miedo a quedarse fuera`}
-            errorText="Inmovilizas decenas de miles durante una década en una operación matemáticamente negativa."
-            fixedCode={`// Aplicar disciplina estricta: nunca necesitas cerrar una mala operación habiendo liquidez y fondos indexados`}
-            explanation="No comprar cuando los números no salen también es una excelente decisión de inversión."
+
+          <MythVsEvidenceCard
+            title="Comprar por miedo a quedarse fuera ignorando tus filtros numéricos"
+            mythLabel="Error frecuente"
+            myth="«Si no compro ya, el año que viene los pisos habrán subido otro 10 %; aunque solo dé un 2.8 % neto con hipoteca al 4.2 %, tengo que entrar hoy.»"
+            consequence="Inmovilizas decenas de miles de dólares durante una década en una operación matemáticamente negativa que drena tu flujo de caja mes tras mes."
+            evidenceLabel="Práctica fundamentada"
+            evidence="Mantener disciplina estricta: nunca necesitas cerrar una mala operación inmobiliaria cuando existen liquidez remunerada y carteras globales indexadas disponibles cada día."
+            explanation="No comprar cuando los números no salen es una de las decisiones de inversión más rentables que puedes tomar."
+            source="Disciplina de asignación de capital y prevención del sesgo FOMO"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Evalua dos anuncios reales completos usando el semáforo de 6 filtros de este capítulo y redacta por qué aceptarías o descartarías cada uno."
+              "Toma dos anuncios reales de viviendas hoy en tu ciudad, pásalos por el semáforo completo de 6 filtros y redacta en cinco líneas por qué ofertarías (y a qué precio máximo) o por qué los descartarías."
             ]}
-            solutionCode={`// Analizar 10 operaciones en hoja de cálculo antes de ofertar entrena tu ojo y elimina compras impulsivas.`}
-            language="javascript"
-            solutionExplanation="Analizar diez inmuebles sobre papel antes de visitar el primero multiplica tu criterio."
+            solutionText={`Entrenamiento recomendado antes de visitar pisos:
+Completa esta ficha sobre diez inmuebles reales consecutivos en tu hoja de cálculo. Descubrirás que 8 o 9 fallan por precio o gastos, y ese entrenamiento te permitirá reconocer al instante la décima oportunidad real cuando aparezca.`}
+            solutionExplanation="Practicar en frío con anuncios reales antes de involucrar emociones construye criterio real sin costarte un solo dólar."
           />
 
           <QuickCheckQuiz
@@ -1070,21 +1470,32 @@ console.log("¿Operacion aprobada?:", apta);`}
             <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Modelos Prácticos de Análisis Inmobiliario
           </h2>
           <p className="text-slate-600 mb-8">
-            Calculadoras y checklists en JavaScript y JSON para evaluar cualquier vivienda, hipoteca o alternativa inmobiliaria paso a paso.
+            Seis plantillas, hojas de cálculo manuales y checklists copiables para evaluar cualquier vivienda, hipoteca, due diligence o coste de oportunidad paso a paso.
           </p>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Calculador completo de inversión total de compra</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Hoja de presupuesto completo de inversión total de compra</h3>
               <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
             </div>
-            <CodeBlock
-              code={`function totalInversion(precio, itpPct, gastosFijos, reforma) {
-  return Math.round(precio * (1 + itpPct) + gastosFijos + reforma);
-}
-console.log("Desembolso total:", totalInversion(140000, 0.08, 2500, 9000));`}
-              language="javascript"
-              title="proyecto_1_total_inversion.js"
+            <EditorialTemplateCard
+              title="Plantilla de desembolso total llave en mano"
+              category="Modelo 1 · Costes reales"
+              accentColor="emerald"
+              template={`PRESUPUESTO COMPLETO DE COMPRA (LLAVE EN MANO)
+• Precio pactado en escritura: $[140,000]
+• Impuesto de transmisión / IVA ([8 %]): $[11,200]
+• Notaría, registro, gestoría y tasación: $[2,500]
+• Comisión de agencia comprador (si aplica): $[0]
+• Reforma inicial + pintura + electrodomésticos (+15 % margen): $[9,000]
+------------------------------------------------------------
+DESEMBOLSO TOTAL DE INVERSIÓN: $[162,700] (+16.2 % sobre escritura)
+
+Desglose de efectivo necesario si financias el 80 % de escritura ($112,000):
+• Entrada (20 % escritura): $[28,000]
+• Impuestos + cierre + reforma (no financiados): $[22,700]
+→ Efectivo propio mínimo requerido: $[50,700] (+ reserva independiente del piso)`}
+              usageTip="Rellena esta plantilla antes de visitar cualquier vivienda para saber con exactitud cuánto efectivo real debes tener disponible aparte de tu fondo de emergencia."
             />
           </div>
 
@@ -1093,79 +1504,127 @@ console.log("Desembolso total:", totalInversion(140000, 0.08, 2500, 9000));`}
               <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Evaluador de Rentabilidad Bruta, NOI y Cap Rate</h3>
               <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
             </div>
-            <CodeBlock
-              code={`function analizarCapRate(rentaMes, invTotal, opexAnual, vacanciaPct = 0.05) {
-  const brutaAnual = rentaMes * 12;
-  const noi = brutaAnual * (1 - vacanciaPct) - opexAnual;
-  return { noi: Math.round(noi), capRatePct: ((noi / invTotal) * 100).toFixed(2) };
-}
-console.log(analizarCapRate(850, 162700, 2100));`}
-              language="javascript"
-              title="proyecto_2_noi_cap_rate.js"
+            <EditorialTemplateCard
+              title="Ficha de cálculo de NOI y Cap Rate neto"
+              category="Modelo 2 · Rentabilidad real"
+              accentColor="emerald"
+              template={`ANÁLISIS OPERATIVO DEL INMUEBLE (SIN DEUDA)
+• Inversión total llave en mano: $[162,700]
+• Alquiler mensual conservador verificado: $[850] → Renta bruta anual: $[10,200]
+• Rentabilidad Bruta aparente ($10,200 / $140,000 escritura): 7.29 %
+
+Deducciones operativas anuales:
+• Vacancia estimada (5 % de renta bruta): −$[510]
+• Comunidad ordinaria anual: −$[720]
+• Impuesto municipal anual (IBI / Predial): −$[420]
+• Seguros (hogar + protección de rentas): −$[410]
+• Mantenimiento menor y provisión CapEx básica: −$[550]
+------------------------------------------------------------
+• INGRESO OPERATIVO NETO (NOI): $[7,590] / año
+• CAP RATE REAL ($7,590 / $162,700): 4.67 %
+• PER Inmobiliario ($162,700 / $10,200): 15.95 años`}
+              usageTip="Compara siempre el Cap Rate resultante contra la TAE de tu hipoteca y contra el bono público de tu país para validar si existe margen real."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Simulador de sensibilidad de hipoteca (+1 %, +2 %, +3 %)</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Tabla de sensibilidad de hipoteca (+1 %, +2 %, +3 %)</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`function cuota(cap, pct, anos) {
-  const r = pct / 100 / 12, n = anos * 12;
-  return Number(((cap * r * (1 + r) ** n) / ((1 + r) ** n - 1)).toFixed(0));
-}
-[3.0, 4.0, 5.0, 6.0].forEach((t) => console.log(t + "% -> cuota:", cuota(112000, t, 25)));`}
-              language="javascript"
-              title="proyecto_3_sensibilidad_tipos.js"
+            <EditorialTemplateCard
+              title="Matriz de estrés de cuota hipotecaria"
+              category="Modelo 3 · Sensibilidad de tipos"
+              accentColor="emerald"
+              template={`SENSIBILIDAD DE CUOTA MENSUAL (HIPOTECA $112,000 A 25 AÑOS)
+• Al 3.0 % TAE → Cuota: $531 / mes  ($6,372 / año)
+• Al 4.0 % TAE → Cuota: $591 / mes  ($7,092 / año)  [+$60 / mes]
+• Al 5.0 % TAE → Cuota: $655 / mes  ($7,860 / año)  [+$124 / mes]
+• Al 6.0 % TAE → Cuota: $722 / mes  ($8,664 / año)  [+$191 / mes]
+
+Contraste con NOI mensual del ejemplo ($7,590 / 12 = $633 / mes):
+• Al 3.0 %–4.0 %: flujo positivo (+$102 a +$42 / mes)
+• Al 5.0 %–6.0 %: flujo negativo (−$22 a −$89 / mes)
+
+Conclusión: si tu margen se vuelve negativo con +2 %, prioriza tipo fijo o reduce el importe financiado negociando el precio.`}
+              usageTip="Usa el simulador hipotecario del Capítulo 7 para rellenar esta tabla con tu importe exacto y tu plazo."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha técnica JSON de Due Diligence pre-arras</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Ficha de Due Diligence documental y técnica pre-arras</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`{
-  "notaSimpleSinCargas": true,
-  "certificadoCorrienteComunidad": true,
-  "ultimasActasSinDerramas": true,
-  "superficieCatastroCoincide": true,
-  "condicionFinanciacionEnArras": true
-}`}
-              language="json"
-              title="proyecto_4_due_diligence.json"
+            <EditorialTemplateCard
+              title="Checklist pre-arras de verificación obligatoria"
+              category="Modelo 4 · Due diligence"
+              accentColor="emerald"
+              template={`DUE DILIGENCE PRE-ARRAS — INMUEBLE: [Dirección]
+Bloque Registral y Legal:
+[ ] Nota simple / certificado registral reciente sin embargos ni cargas ocultas
+[ ] Certificado de estar al corriente de comunidad y recibos IBI/predial
+[ ] Superficie y distribución coincidentes entre realidad, catastro y escritura
+[ ] Cédula de habitabilidad y certificado energético vigentes
+[ ] Cláusula suspensiva de concesión de hipoteca incluida en arras
+
+Bloque Comunidad y Edificio:
+[ ] Lectura de las 2 últimas actas de junta (sin derramas ocultas sin descontar)
+[ ] Estado de ITE / inspección técnica del edificio y estatutos (uso alquiler permitido)
+
+Bloque Técnico en Visita:
+[ ] Presión de agua, bajantes, cuadro eléctrico, caldera y ausencia de humedades`}
+              usageTip="Lleva esta lista impresa o en el móvil a tu segunda visita y no firmes ninguna señal hasta marcar cada verificación crítica."
             />
           </div>
 
           <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Comparador Ladrillo Directo vs ETF Indexado (coste de oportunidad)</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Comparador Ladrillo Directo vs. ETF Indexado (coste de oportunidad)</h3>
               <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
             </div>
-            <CodeBlock
-              code={`const efectivoInicial = 50000;
-const valorETF10Anos = Math.round(efectivoInicial * Math.pow(1.065, 10)); // 6.5% anual orientativo sin garantia
-console.log("Alternativa ETF sin gestion a 10a (orientativo):", valorETF10Anos);`}
-              language="javascript"
-              title="proyecto_5_coste_oportunidad.js"
+            <EditorialTemplateCard
+              title="Hoja de coste de oportunidad a 10 años"
+              category="Modelo 5 · Alternativas líquidas"
+              accentColor="emerald"
+              template={`COMPARADOR DE COSTE DE OPORTUNIDAD ($50,000 INICIALES A 10 AÑOS)
+Opción A — ETF Indexado Global Diversificado (sin deuda, gestión nula):
+• Capital inicial: $50,000
+• Referencia ilustrativa al 6.5 % nominal compuesto (sin garantía): ~$93,857 en 10 años
+• Liquidez: inmediata (1–2 días hábiles)  |  Horas de gestión/año: ~1 hora
+
+Opción B — Inmueble Directo Financiado ($50,000 entrada + cierre):
+• Flujo neto acumulado en 10 años (tras vacancia, OpEx y CapEx): $[XX,XXX]
+• Capital hipotecario amortizado por las rentas en 10 años: $[XX,XXX]
+• Liquidez: baja (meses en vender, costes de salida 4 %–6 %)  |  Gestión/año: 15–40 h
+
+Pregunta de cierre: ¿El retorno combinado neto del inmueble supera claramente a la Opción A como para compensar la concentración, la iliquidez y tus horas?`}
+              usageTip="Esta comparación evita comprar inmuebles con rentabilidades mediocres cuando una cartera global líquida ofrece mejor retorno por hora y menor riesgo concentrado."
             />
           </div>
 
           <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Plan de reserva CapEx + colchón por inmueble</h3>
+              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Plan de reserva CapEx + colchón de liquidez por inmueble</h3>
               <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
             </div>
-            <CodeBlock
-              code={`const reservaObjetivoMeses = 6;
-const cuotaHipoteca = 560;
-const gastosFijosMes = 165;
-const mantenimientoImprevisto = 2000;
-console.log("Reserva minima bloqueada:", reservaObjetivoMeses * (cuotaHipoteca + gastosFijosMes) + mantenimientoImprevisto);`}
-              language="javascript"
-              title="proyecto_6_colchon_inmueble.js"
+            <EditorialTemplateCard
+              title="Ficha de reserva blindada por propiedad"
+              category="Modelo 6 · Gestión de reservas"
+              accentColor="emerald"
+              template={`PLAN DE RESERVA Y CAPEX POR INMUEBLE
+1. Colchón inicial bloqueado (aparte de tu fondo personal):
+   • Cuota hipotecaria mensual: $[560]
+   • Gastos fijos mensuales (comunidad + IBI/12 + seguros/12): $[165]
+   • Reserva 6 meses de costes fijos (6 × $725): $[4,350]
+   • Fondo base para avería mayor inicial: $[2,000]
+   → RESERVA MÍNIMA BLOQUEADA AL FIRMAR: $[6,350]
+
+2. Provisión mensual automática CapEx (en explotación):
+   • Traspaso automático el día 5 de cada mes: $[95–$110] (8 %–10 % de la renta)
+   • Subcuenta dedicada: [Cuenta remunerada exclusiva Inmueble #1]
+   • Destino exclusivo: caldera, electrodomésticos, pintura entre inquilinos y derramas.`}
+              usageTip="Mantén una subcuenta numerada por cada propiedad; así siempre sabrás en un vistazo la salud financiera real de cada activo."
             />
           </div>
 
@@ -1173,7 +1632,7 @@ console.log("Reserva minima bloqueada:", reservaObjetivoMeses * (cuotaHipoteca +
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> Glosario de Inversión Inmobiliaria (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="emerald" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1216,7 +1675,7 @@ console.log("Reserva minima bloqueada:", reservaObjetivoMeses * (cuotaHipoteca +
             </div>
           </section>
 
-          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="inversion-inmobiliaria" />
 
           <div className="bg-emerald-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

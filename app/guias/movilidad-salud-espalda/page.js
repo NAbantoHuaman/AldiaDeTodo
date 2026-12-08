@@ -7,9 +7,11 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import RoutineTimerCard from '@/components/guias/RoutineTimerCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -221,36 +223,64 @@ export default function GuiaMovilidadSaludEspalda() {
             <Activity className="w-8 h-8 text-teal-600 shrink-0" /> 1. Qué ocurre en tu espalda tras 8 horas sentado y por qué estirar solo no basta
           </h2>
           <p>
-            <strong>Introducción:</strong> Pasar jornadas enteras en una silla encadena tres adaptaciones previsibles: flexores de cadera acortados, glúteos inhibidos por compresión continua y columna dorsal redondeada para acercar la vista al monitor. El resultado suele sentirse en forma de rigidez lumbar o carga cervical al final del día.
+            Cuando pasas ocho horas seguidas sentado frente a una pantalla, tu cuerpo no permanece «descansando en neutro»; se adapta exactamente a la forma de la silla. Las caderas quedan fijas en flexión de 90 grados, lo que vuelve rígidos a los flexores de cadera (psoas-ilíaco) mientras los glúteos reciben compresión continua y reducen su tono activo. Al mismo tiempo, la espalda media se redondea gradualmente para acercar las manos al teclado y la cabeza avanza unos centímetros hacia el monitor.
           </p>
-          <CodeBlock
-            code={`// Mapa causa-efecto habitual del sedentarismo de escritorio:
-// 1. Caderas en flexión fija 90° -> Psoas tenso + Glúteo poco reclutado
-// 2. Dorso encorvado frente pantalla -> Columna torácica rígida
-// 3. Cabeza adelantada compensando vista -> Tensión suboccipital y cuello`}
-            language="text"
-            title="cadena_sedentaria.txt"
+          <p>
+            El resultado rara vez duele en el lugar donde nació el problema. Cuando te levantas a las 18:00 y caminas o recoges una bolsa del suelo, la rigidez acumulada en tus caderas y en tu columna torácica obliga a la zona lumbar y al cuello a asumir rotaciones y extensiones que no les corresponden. Por eso muchas personas sienten tirantez baja o nudos en el trapecio sin haber levantado un solo objeto pesado en todo el día.
+          </p>
+          <p>
+            Aquí aparece la razón por la que estirar únicamente la espalda baja suele ofrecer apenas veinte minutos de alivio pasajero: la lumbar ya está fatigada por trabajar en exceso. Una estrategia eficaz combina siempre dos frentes complementarios: devolver <strong>movilidad libre a columna torácica y caderas</strong> mientras recuperas <strong>estabilidad y activación en glúteos y faja abdominal</strong>.
+          </p>
+
+          <ProtocolCard
+            title="Mapa causa-efecto de la jornada de escritorio y cómo romperlo"
+            subtitle="Entiende la cadena de compensaciones para atacar el origen y no solo el síntoma"
+            duration="Lectura + 3 min de descarga"
+            intensity="Suave preventiva"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Caderas fijas a 90° → Psoas rígido y glúteos apagados",
+                detail: "Al levantarte, el acortamiento delantero tira de la pelvis y obliga a la espalda baja a trabajar extra en cada paso.",
+                cue: "Contrarresta combinando zancadas suaves con puentes de glúteo."
+              },
+              {
+                label: "Dorso encorvado frente al monitor → Columna torácica bloqueada",
+                detail: "Si las vértebras dorsales pierden extensión, levantar los brazos o girar la cabeza recae sobre hombros y cervicales."
+              },
+              {
+                label: "Cabeza adelantada → Sobrecarga suboccipital y trapecios",
+                detail: "Cada centímetro que avanza tu barbilla multiplica el esfuerzo continuo de los extensores del cuello."
+              },
+              {
+                label: "Descarga inmediata de 3 minutos al cerrar el ordenador",
+                detail: "Túmbate boca arriba con las pantorrillas apoyadas sobre una silla (caderas y rodillas a 90°) y realiza respiraciones nasales profundas."
+              }
+            ]}
+            note="La fórmula que funciona a largo plazo es doble: movilidad donde falta rango (torácica y cadera) + estabilidad donde hace falta soporte (lumbar y escápulas)."
           />
-          <CodeBlock
-            code={`// Principio clave: solo estirar lumbares doloridas suele aliviar 20 minutos, pero no corrige el origen.
-// Combina siempre: (A) movilidad en torácica + caderas y (B) activación en glúteo + faja media.`}
-            language="text"
-            title="ecuacion_equilibrio.txt"
+
+          <MythVsEvidenceCard
+            title="Estirar tocando los pies con rebotes cuando notas tensión lumbar"
+            mythLabel="Error frecuente"
+            myth="Doblar la espalda con fuerza intentando alcanzar el suelo con las manos apenas sientes la zona lumbar cargada después de estar sentado."
+            consequence="Muchas molestias lumbares por sedentarismo reflejan fatiga protectora de tejidos que ya pasaron horas en flexión; añadir rebotes agresivos irrita aún más los discos."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Comenzar con una descarga pasiva neutra (tumbado boca arriba con piernas sobre una silla durante 2–3 minutos) seguida de movilidad suave de cadera y extensión torácica."
+            explanation="Descargar primero la presión estática calma la señal de alerta muscular y permite trabajar caderas y espalda media sin irritar la zona baja."
+            source="Principios de mecánica espinal preventiva (Dr. Stuart McGill / OMS)."
           />
-          <MistakeCard
-            title="Estirar con fuerza tocando los pies cuando notas tensión lumbar tras estar sentado"
-            language="text"
-            wrongCode={`Forzar rebotes intentando tocar el suelo apenas sientes la zona baja cargada`}
-            errorText="Muchas lumbalgias sienten tirantez por fatiga protectora; doblar de golpe irrita tejidos fatigados."
-            fixedCode={`// Prefiere descargar tumbado boca arriba con pantorrillas sobre una silla y respirar profundo 3 min`}
-            explanation="Descarga pasiva suave más activación de cadera alivia sin irritar discos."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
-            tasks={["Anota qué tres partes de tu cuerpo sientes más rígidas a las 18:00 tras un día normal frente al ordenador."]}
-            solutionCode={`// Patrón clásico reportado: nuca/trapecio superior, entre los omóplatos y zona lumbar baja al levantarse.`}
-            language="text"
-            solutionExplanation="Identificar tus focos personales guía qué bloques practicarás en tus pausas."
+            variant="editorial"
+            tasks={[
+              "Hoy a las 18:00, antes de cambiar de actividad, haz un escaneo rápido de 30 segundos y anota qué tres zonas exactas sientes más rígidas o cargadas.",
+              "Prueba 2 minutos tumbado boca arriba con las pantorrillas apoyadas en una silla o sofá y observa cómo cambia la tensión lumbar al levantarte."
+            ]}
+            solutionText={`Patrón más frecuente tras 8 horas de escritorio:\n1. Base del cuello y trapecio superior (por pantalla baja o cabeza adelantada).\n2. Zona media entre los omóplatos (por falta de extensión dorsal).\n3. Zona lumbar baja al incorporarte de la silla (por psoas acortado y glúteos inactivos).\nTus tres puntos personales marcarán qué bloques repetir más días.`}
+            solutionExplanation="Localizar tus focos reales evita perder tiempo en estiramientos genéricos y te permite medir mejoras objetivas en dos semanas."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-01" accentColor="teal" objective="Entiendes por qué la rigidez nace de adaptaciones en cadena y no de un músculo aislado." />
 
@@ -259,62 +289,64 @@ export default function GuiaMovilidadSaludEspalda() {
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 2. Flexibilidad pasiva frente a movilidad articular activa con control
           </h2>
           <p>
-            <strong>Introducción:</strong> Poder abrir las piernas apoyado en el suelo es <em>flexibilidad pasiva</em>; poder levantar y controlar esa misma articulación con fuerza propia en todo su recorrido es <strong>movilidad activa</strong>, que es exactamente lo que protege tus articulaciones en la vida real.
+            En el lenguaje cotidiano solemos usar flexibilidad y movilidad como sinónimos, pero en salud articular representan capacidades muy distintas. Poder acercar tu rodilla al pecho tirando con ambas manos es <strong>flexibilidad pasiva</strong>: dependes de una fuerza externa —tus brazos, el suelo o una banda— para alcanzar ese ángulo. En cambio, soltar las manos y sostener esa misma pierna arriba usando exclusivamente tu propia musculatura es <strong>movilidad articular activa</strong>.
           </p>
-          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
-            <table className="w-full text-sm text-left">
+          <p>
+            Esta diferencia importa muchísimo para prevenir lesiones. Cuando existe una brecha grande entre lo que tu articulación se deja doblar pasivamente y lo que eres capaz de controlar con fuerza propia, ese margen desprotegido se convierte en terreno vulnerable ante gestos cotidianos imprevistos: resbalar en un bordillo, girar rápido para coger un objeto o levantarte del suelo cargado.
+          </p>
+          <p>
+            Por eso una rutina moderna de espalda no consiste solo en aguantar posturas pasivas sufriendo. La secuencia más eficaz combina un <strong>estiramiento cómodo de 20–30 segundos</strong> sin dolor (incomodidad leve 4/10 respirando tranquilo) seguido de <strong>8–10 segundos de activación consciente</strong> en ese rango ganado, enseñándole a tu sistema nervioso que ese ángulo es seguro y usable.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-sm text-left border-collapse">
               <thead className="bg-slate-900 text-white">
                 <tr>
-                  <th className="px-4 py-3 font-bold">Criterio</th>
-                  <th className="px-4 py-3 font-bold">Flexibilidad Pasiva</th>
-                  <th className="px-4 py-3 font-bold">Movilidad Articular Activa</th>
+                  <th className="px-4 py-3.5 font-bold">Criterio</th>
+                  <th className="px-4 py-3.5 font-bold">Flexibilidad Pasiva</th>
+                  <th className="px-4 py-3.5 font-bold">Movilidad Articular Activa</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Cómo se logra</td>
-                  <td className="px-4 py-3 text-slate-700">Gravedad, banda o empuje relajado</td>
-                  <td className="px-4 py-3 text-slate-600">Contracción consciente en el límite seguro</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Cómo se logra</td>
+                  <td className="px-4 py-3.5 text-slate-700">Gravedad, banda o empuje relajado con manos</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Contracción consciente en el límite seguro</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Transferencia diaria</td>
-                  <td className="px-4 py-3 text-slate-700">Moderada si no va unida a fuerza</td>
-                  <td className="px-4 py-3 text-slate-600">Alta: protege cargas y gestos imprevistos</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Transferencia diaria</td>
+                  <td className="px-4 py-3.5 text-slate-700">Moderada si no se consolida con fuerza</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Alta: protege cargas, giros y gestos imprevistos</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Ejemplo práctico</td>
-                  <td className="px-4 py-3 text-slate-700">Llevar rodilla al pecho jalando con manos</td>
-                  <td className="px-4 py-3 text-slate-600">Elevar rodilla arriba sosteniendo 3s sin manos</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Ejemplo práctico</td>
+                  <td className="px-4 py-3.5 text-slate-700">Llevar rodilla al pecho jalando con las manos</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Elevar rodilla arriba sosteniendo 5 s sin manos</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Regla de oro en rangos nuevos:
-// Fuerza > Amplitud sin control. Trabaja rangos donde puedas respirar normal y contraer suave.`}
-            language="text"
-            title="principio_control_activo.txt"
+
+          <MythVsEvidenceCard
+            title="Buscar dolor intenso al estirar creyendo que 'si duele, estira más'"
+            mythLabel="Mito extendido"
+            myth="Aguantar un tirón punzante de 9/10 conteniendo la respiración para forzar al músculo a alargarse más rápido."
+            consequence="El sistema nervioso interpreta peligro, activa el reflejo miotático protector y tensa todavía más el músculo en cuanto sueltas la postura."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Trabajar en una sensación de estiramiento suave a moderado (4/10) manteniendo inhalaciones y exhalaciones lentas por la nariz, seguido de una contracción controlada en ese ángulo."
+            explanation="La respiración calmada envía una señal directa de seguridad al sistema nervioso central, permitiendo que el tejido ceda rango de forma duradera."
+            source="Fisiología del reflejo miotático y entrenamiento de movilidad activa (CARs / PAILs-RAILs)."
           />
-          <CodeBlock
-            code={`// Secuencia de 2 minutos:
-// 1) Estirar suave 30s sin dolor -> 2) Activar activamente el músculo opuesto 10s en ese extremo`}
-            language="text"
-            title="estirar_y_activar.txt"
-          />
-          <MistakeCard
-            title="Buscar sensación de dolor intenso al estirar creyendo que 'si duele, estira más'"
-            language="text"
-            wrongCode={`Aguantar dolor punzante 9/10 conteniendo la respiración`}
-            errorText="El sistema nervioso activa reflejo miotático protector y tensa todavía más el músculo al soltar."
-            fixedCode={`// Mantén incomodidad moderada 4/10 mientras inhalas y exhalas lento por la nariz`}
-            explanation="La relajación respiratoria envía señal de seguridad para ceder rango real."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
-            tasks={["Tumbado boca arriba, abraza una rodilla al pecho, suelta las manos e intenta sostener la rodilla exactamente ahí 5 segundos usando tu cadera."]}
-            solutionCode={`// Notarás la brecha real entre tu rango pasivo (con manos) y tu movilidad activa (sin manos).`}
-            language="text"
-            solutionExplanation="Entrenar esa zona final fortalece tus articulaciones donde suelen aparecer lesiones."
+            variant="editorial"
+            tasks={[
+              "Tumbado boca arriba con una pierna estirada en el suelo, abraza la otra rodilla suavemente hacia tu pecho.",
+              "Suelta las manos despacio e intenta mantener la rodilla exactamente en esa altura durante 5 segundos completos usando solo la musculatura de tu cadera."
+            ]}
+            solutionText={`Cómo interpretar lo que acabas de sentir:\n• La distancia que cayó tu rodilla al soltar las manos es la brecha exacta entre tu flexibilidad pasiva y tu movilidad activa real.\n• Repetir 5 elevaciones activas lentas por lado durante dos semanas cierra esa brecha y vuelve tu cadera mucho más estable.`}
+            solutionExplanation="Entrenar el control en el extremo final de cada articulación protege exactamente la zona donde suelen aparecer tirones y sobrecargas."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-02" accentColor="teal" objective="Distingues movilidad activa útil frente a estiramientos pasivos sin control." />
 
@@ -323,36 +355,64 @@ export default function GuiaMovilidadSaludEspalda() {
             <CheckCircle2 className="w-8 h-8 text-teal-600 shrink-0" /> 3. Mitos de la postura perfecta: tu mejor postura siempre es la siguiente
           </h2>
           <p>
-            <strong>Introducción:</strong> Intentar sentarse tieso a 90 grados militares durante cuatro horas seguidas fatiga la musculatura erectora tanto como encorvarse por completo. La ergonomía actual coincide: el cuerpo necesita <strong>variabilidad postural</strong> y movimiento frecuente, no estatuas rígidas.
+            Durante años se nos repitió la imagen de la «postura perfecta»: sentado inmóvil formando ángulos rectos de 90 grados rígidos en tobillos, rodillas y caderas durante toda la jornada. Sin embargo, si intentas mantener esa postura de estatua durante tres horas sin moverte, tus músculos erectores espinales se fatigan y acaban doliendo casi tanto como si trabajaras completamente encorvado.
           </p>
-          <CodeBlock
-            code={`// Rotación saludable de posturas durante una mañana de oficina de 3 horas:
-// 09:00-09:45 -> Sentado apoyando espalda completa en respaldo
-// 09:45-09:50 -> Caminar 2 min + extensión suave de brazos arriba
-// 09:50-10:25 -> De pie (si tienes atril) o sentado más erguido con pies planos`}
-            language="text"
-            title="variabilidad_horaria.txt"
+          <p>
+            La fisioterapia y la ergonomía contemporáneas resumen el cambio de paradigma en una frase memorable: <strong>tu mejor postura siempre es la siguiente</strong>. Los tejidos articulares, los discos intervertebrales y los músculos no están diseñados para una única geometría inmutable, sino para la <strong>variabilidad postural</strong>: alternar apoyos en el respaldo, cambiar el ángulo de las piernas, trabajar un rato de pie y levantarse brevemente cada 45–55 minutos.
+          </p>
+          <p>
+            Este enfoque también aclara qué pensar de los correctores pasivos rígidos de hombros que se anuncian como solución mágica. Usarlos durante horas hace el trabajo por tu musculatura dorsal, debilitándola todavía más a medio plazo. En lugar de atarte a una correa externa, construir espalda alta resistente y rotar posturas cada hora te da comodidad real sin dependencias.
+          </p>
+
+          <ProtocolCard
+            title="Rotación saludable de posturas en una mañana de trabajo (3 horas)"
+            subtitle="Sustituye la rigidez estática por cambios suaves programados sin interrumpir tu concentración"
+            duration="Ciclo continuo de 50 min"
+            intensity="Muy suave"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Bloque 09:00–09:45 — Sentado con apoyo completo",
+                detail: "Apoya toda la espalda en el respaldo con pies firmes en el suelo o reposapiés y antebrazos descansando sin encoger hombros."
+              },
+              {
+                label: "Pausa 09:45–09:48 — Micro-cambio activo",
+                detail: "Levántate por agua, camina por la habitación 90 segundos y haz 5 aperturas suaves de pecho llevando brazos arriba.",
+                cue: "Romper bloques mayores a 60 minutos quieto es la intervención preventiva más efectiva."
+              },
+              {
+                label: "Bloque 09:50–10:30 — Cambio de ángulo o estación de pie",
+                detail: "Si tienes atril o mesa alta, trabaja 20–30 minutos de pie; si sigues sentado, varía ligeramente la inclinación del respaldo y posición de pies."
+              },
+              {
+                label: "Llamadas de voz en movimiento",
+                detail: "Asocia cualquier llamada sin pantalla compartida a levantarte y caminar despacio por el pasillo o despacho."
+              }
+            ]}
+            note="No te obsesiones buscando una postura impecable todo el día; enfócate en no quedarte congelado en ninguna."
           />
-          <CodeBlock
-            code={`// Cuidado con correctores pasivos rígidos de hombros usados todo el día:
-// Pueden sustituir el trabajo natural de tu musculatura dorsal debilitándola más a medio plazo.`}
-            language="text"
-            title="fajas_vs_musculo.txt"
+
+          <MythVsEvidenceCard
+            title="Culpar a pequeñas asimetrías estéticas de todos tus dolores cotidianos"
+            mythLabel="Mito extendido"
+            myth="Mirarse al espejo preocupado porque un hombro está medio centímetro más alto o porque la pelvis no es perfectamente simétrica, asumiendo que eso condena tu espalda al dolor."
+            consequence="Genera miedo al movimiento (kinesiofobia) y ansiedad postural que aumenta todavía más la tensión muscular involuntaria."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Aceptar que las ligeras asimetrías anatómicas son completamente normales y enfocar tu energía en los factores que sí pesan: variabilidad de postura, fuerza básica, descanso nocturno y manejo del estrés."
+            explanation="Estudios de imagen muestran que personas sin dolor presentan asimetrías posturales constantes; la capacidad de carga y el movimiento frecuente protegen mucho más que la simetría estética."
+            source="Slater et al. (JOSPT) — 'Sit Up Straight': Time to Re-evaluate."
           />
-          <MistakeCard
-            title="Culpar a una ligera asimetría postural de todos tus dolores cotidianos"
-            language="text"
-            wrongCode={`Obsesionarse frente al espejo buscando hombros milimétricamente iguales`}
-            errorText="La variabilidad anatómica normal rara vez causa dolor por sí sola; el sedentarismo, estrés y falta de descanso pesan mucho más."
-            fixedCode={`// Enfócate en tolerancia de carga, pausas activas y sueño suficiente`}
-            explanation="Construir capacidad muscular da mucha más libertad que perseguir simetrías estéticas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
-            tasks={["Pon hoy una alarma silenciosa cada 50 minutos simplemente para cambiar de posición o levantarte por agua."]}
-            solutionCode={`// Meta: cero bloques continuos de más de 60 minutos clavado en la misma posición.`}
-            language="text"
-            solutionExplanation="Romper la continuidad estática es la intervención con mejor retorno preventivo."
+            variant="editorial"
+            tasks={[
+              "Configura hoy un recordatorio discreto (en reloj, móvil o temporizador de escritorio) cada 50 minutos con la etiqueta «Cambia de postura 90 s».",
+              "Anota al final del día cuántas veces lograste evitar bloques continuos de más de una hora clavado en la misma posición."
+            ]}
+            solutionText={`Trucos sin fricción para recordar cambiar de postura:\n• Usa una botella o vaso de agua pequeño: al vaciarse te obliga a levantarte de forma natural.\n• Haz de pie las primeras dos llamadas de cada mañana.\n• Cada vez que envíes un correo importante o cierres una reunión, levántate y estira brazos al techo durante 20 segundos.`}
+            solutionExplanation="Los disparadores ligados a tareas reales de tu jornada funcionan mucho mejor que depender de tu fuerza de voluntad en mitad de una mañana intensa."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-03" accentColor="teal" objective="Sustituyes la postura estática rígida por variabilidad frecuente." />
 
@@ -361,36 +421,68 @@ export default function GuiaMovilidadSaludEspalda() {
             <Sparkles className="w-8 h-8 text-teal-600 shrink-0" /> 4. Respiración diafragmática y presión intraabdominal para descomprimir lumbares
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando estás estresado o tecleando rápido sueles respirar corto con el pecho y los hombros elevados, sobrecargando cuello y trapecios. Reaprender la expansión lateral de las costillas bajas estabiliza la faja lumbar de forma natural.
+            Aunque casi nunca la asociamos con la salud de la espalda, la forma en que respiras veinte mil veces al día influye directamente en tu cuello y en tu estabilidad lumbar. Bajo estrés laboral o prisa frente al ordenador, la respiración suele volverse rápida y superficial, elevando el pecho y los hombros en cada inhalación. Eso mantiene contraídos durante horas a músculos accesorios del cuello como escalenos y trapecio superior, disparando dolores tensionales cervicales.
           </p>
-          <CodeBlock
-            code={`// Protocolo respiración 360 grados (tumbado rodillas flexionadas, 2 minutos):
-// 1. Pon manos en los costados de tus costillas inferiores
-// 2. Inhala por nariz 4 segundos sintiendo empujar las manos hacia los lados y espalda contra el suelo
-// 3. Exhala lento por boca o nariz 6 segundos bajando costillas sin tensar hombros`}
-            language="text"
-            title="respiracion_360.txt"
+          <p>
+            El diafragma, además de ser tu principal músculo respiratorio, actúa como el techo de un cilindro de estabilidad alrededor de tu columna lumbar. Cuando practicas la <strong>respiración 360 grados</strong> —expandiendo suavemente las costillas inferiores hacia delante, hacia los costados y hacia la espalda baja— generas una <strong>presión intraabdominal</strong> equilibrada que protege tus vértebras sin rigidez cervical.
+          </p>
+          <p>
+            Este mecanismo tiene una doble aplicación inmediata: por un lado, seis exhalaciones lentas (inhalar 4 segundos, exhalar 6 segundos) relajan el tono muscular defensivo y descargan cuello y hombros entre reuniones; por otro, inhalar hacia ese cinturón abdominal y activar suavemente el abdomen (<em>bracing</em> ligero) antes de levantar una maleta o una caja pesada convierte tu tronco en una columna firme y protegida.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de Respiración 360° y Bracing suave (2 minutos)"
+            subtitle="Reentrena el diafragma para estabilizar la lumbar y relajar cuello y hombros"
+            duration="2–3 minutos"
+            intensity="Relajante / Control motor"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Posición inicial cómoda",
+                detail: "Túmbate boca arriba con las rodillas flexionadas y pies apoyados en el suelo (o siéntate erguido con espalda apoyada)."
+              },
+              {
+                label: "Coloca tus manos en los costados bajos",
+                detail: "Rodea las últimas costillas con tus manos (pulgares hacia atrás, dedos al frente) relajando completamente hombros y mandíbula."
+              },
+              {
+                label: "Inhala lento por la nariz en 4 segundos",
+                detail: "Siente cómo las costillas empujan suavemente tus manos hacia los lados y tu espalda baja se ensancha contra el suelo sin levantar los hombros.",
+                cue: "Busca expansión lateral y trasera, no hinchar únicamente la barriga hacia arriba."
+              },
+              {
+                label: "Exhala despacio en 6 segundos",
+                detail: "Deja bajar las costillas de forma natural vaciando el aire sin encorvarte; repite 6 a 8 ciclos completos."
+              },
+              {
+                label: "Aplicación al levantar peso cotidiano (Bracing)",
+                detail: "Antes de alzar una garrafa o maleta, toma un 50 % de aire hacia el cinturón abdominal, tensa suave como esperando un toque amistoso y levanta usando piernas."
+              }
+            ]}
+            note="Alargar la exhalación respecto a la inhalación activa la respuesta parasimpática, bajando tanto la tensión cervical como el estrés mental."
           />
-          <CodeBlock
-            code={`// Aplicación al levantar algo pesado (ej. garrafa o maleta):
-// Inhala suave hacia el cinturón abdominal -> activa suavemente como si esperaras un toque -> levanta con piernas`}
-            language="text"
-            title="bracing_suave.txt"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Elevar los hombros hacia las orejas en cada inhalación sentado"
-            language="text"
-            wrongCode={`Respiración clavicular superficial 20 veces por minuto`}
-            errorText="Mantiene en contracción constante escalenos y trapecio superior generando dolor cervical tensional."
-            fixedCode={`// Realiza 6 exhalaciones lentas antes de retomar reuniones o bloques profundos`}
-            explanation="Alargar la exhalación calma tanto tono cervical como sistema nervioso simpático."
+            mythLabel="Error frecuente"
+            myth="Mantener respiración clavicular corta y rápida (18–22 respiraciones por minuto) mientras tecleas o respondes mensajes tensos."
+            consequence="Sobrecarga sin pausa los músculos accesorios del cuello y trapecios, perpetuando cefaleas tensionales y sensación de rigidez cervical crónica."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Insertar 6 ciclos de respiración nasal lenta 4–6 con expansión costal baja antes de reuniones exigentes o al notar los hombros encogidos."
+            explanation="Devolver protagonismo al diafragma libera la musculatura cervical auxiliar y estabiliza de forma refleja la musculatura profunda lumbar."
+            source="Fisiología respiratoria y estabilidad lumbo-pélvica (Kolar / DNS)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
-            tasks={["Pon una mano en el pecho y otra en los laterales del abdomen durante 5 respiraciones sentado. ¿Cuál se mueve primero?"]}
-            solutionCode={`// Meta gradual: lograr expansión baja y lateral suave antes de que suba la parte superior del pecho.`}
-            language="text"
-            solutionExplanation="Recuperar el movimiento natural del diafragma alivia tensión lumbar y dorsal alta."
+            variant="editorial"
+            tasks={[
+              "Coloca ahora mismo una mano sobre tu pecho superior y la otra sobre los laterales de tus costillas bajas durante cinco respiraciones normales.",
+              "Observa qué mano se mueve primero y practica cinco ciclos nuevos dirigiendo suavemente el aire primero hacia tus costillas bajas."
+            ]}
+            solutionText={`Referencia clara durante tus 5 respiraciones:\n• Si sube primero la mano del pecho y los hombros se elevan, llevas horas en respiración superficial de alerta.\n• Con solo 2 minutos diarios de práctica tumbado, en menos de una semana recuperarás expansión baja natural incluso trabajando sentado.`}
+            solutionExplanation="Hacer consciente el patrón respiratorio es el botón más rápido y gratuito para bajar el tono tenso de cuello y espalda baja en cualquier momento del día."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-04" accentColor="teal" objective="Estabilizas tu zona media con respiración 360 grados sin tensar cuello." />
 
@@ -399,36 +491,62 @@ export default function GuiaMovilidadSaludEspalda() {
             <Heart className="w-8 h-8 text-teal-600 shrink-0" /> 5. Autoevaluación sencilla de rangos en 5 minutos sin material
           </h2>
           <p>
-            <strong>Introducción:</strong> Medir tres movimientos básicos hoy te da una foto clara de tus prioridades para las siguientes seis semanas y permite comprobar avances reales sin adivinar.
+            Antes de empezar cualquier rutina conviene tomar una fotografía honesta de tu punto de partida. Sin esta referencia inicial es fácil repartir el tiempo al azar y abandonar al mes pensando que «no notas nada». Con tres pruebas caseras indolorosas —que no requieren ningún aparato y se completan en cinco minutos— identificarás exactamente qué eslabón de tu cadena pide atención prioritaria.
           </p>
-          <CodeBlock
-            code={`// Mini test casero (sin forzar dolor ni competir):
-// Test A (Torácica/Hombro): pegado a pared (talones 10cm delante), subir brazos en V sin despegar lumbar
-// Test B (Tobillo): rodilla toca pared manteniendo talón apoyado a 8-10 cm de distancia
-// Test C (Resistencia lumbar): cuánto aguantas cómodamente en Bird-Dog limpio por lado (meta 30s)`}
-            language="text"
-            title="autoevaluacion_5min.txt"
+          <p>
+            El primer test evalúa la combinación de <strong>extensión torácica y hombros</strong> apoyado contra una pared; el segundo comprueba la <strong>dorsiflexión de tobillo</strong>, pieza silenciosa que condiciona cómo te agachas y caminas; y el tercero mide tu <strong>resistencia de estabilidad lumbar</strong> en posición de Bird-Dog. Ninguno es una competición: si aparece cualquier pinchazo detienes la prueba y anotas el límite cómodo.
+          </p>
+          <p>
+            Anota fecha y sensaciones en una nota sencilla hoy mismo y repite exactamente las mismas tres mediciones dentro de seis semanas. Ver cómo tus muñecas se acercan a la pared sin arquear la lumbar o cómo tu tobillo gana dos centímetros convierte tu constancia en progreso tangible.
+          </p>
+
+          <ProtocolCard
+            title="Autoevaluación postural de 5 minutos sin material"
+            subtitle="Tres pruebas sencillas e indolorosas para definir tus prioridades durante 6 semanas"
+            duration="5 minutos"
+            intensity="Evaluación suave"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Test A — Deslizamiento de brazos en pared (Torácica y Hombros)",
+                detail: "Apoya glúteos, espalda media y nuca contra una pared con talones 10 cm adelantados. Sube ambos brazos en «V» sin despegar las costillas ni arquear la lumbar.",
+                cue: "Si tus costillas se disparan hacia delante antes de subir del todo, prioriza el Capítulo 6."
+              },
+              {
+                label: "Test B — Rodilla a la pared (Dorsiflexión de Tobillo)",
+                detail: "Descalzo frente a una pared, coloca la punta del pie a 8–10 cm e intenta tocar la pared con tu rodilla sin despegar el talón del suelo.",
+                cue: "Evalúa ambos lados por separado; una diferencia notable entre tobillos explica muchas compensaciones."
+              },
+              {
+                label: "Test C — Control en Bird-Dog (Estabilidad Lumbar)",
+                detail: "En cuadrupedia con espalda neutra, extiende brazo derecho y pierna izquierda largos hacia atrás sin girar la pelvis. Comprueba si sostienes 20–30 s limpio.",
+                cue: "Si la cadera rota o tiembla antes de 15 s, prioriza el Capítulo 10 (Big 3)."
+              }
+            ]}
+            note="Repite estos mismos tres tests a las 6 semanas para comprobar tus avances con objetividad."
           />
-          <CodeBlock
-            code={`// Registra fecha y resultado en una nota simple:
-// Hoy: Pared V = arqueo medio | Tobillo = 6cm | Bird-Dog = tiembla a 15s -> Prioridad clara`}
-            language="text"
-            title="registro_inicial.txt"
+
+          <MythVsEvidenceCard
+            title="Arquear la zona lumbar contra la pared para aparentar mayor movilidad de hombros"
+            mythLabel="Error frecuente"
+            myth="Despegar exageradamente la espalda baja y sacar costillas hacia delante durante el test en pared para conseguir que las muñecas toquen atrás."
+            consequence="Esconde la rigidez real de tu espalda dorsal y tus hombros, engañándote sobre tu punto de partida y entrenando una compensación lumbar."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Fijar suavemente las costillas y la zona media hacia la pared mientras exhalas, y medir con honestidad hasta qué ángulo suben tus brazos manteniendo el tronco estable."
+            explanation="Evaluar sin trampas te ahorra semanas de trabajo desenfocado y muestra progresos reales cuando tu columna dorsal empieza a liberarse."
+            source="Evaluación funcional de movilidad segmentaria sin compensación lumbar."
           />
-          <MistakeCard
-            title="Forzar la zona lumbar despegándola de la pared para aparentar que tus brazos llegan arriba"
-            language="text"
-            wrongCode={`Arquear exageradamente las costillas para tocar la pared con las muñecas`}
-            errorText="Esconde rigidez real de hombros y espalda dorsal engañándote en el progreso."
-            fixedCode={`// Fija suavemente costillas y abdomen contra la pared; evalúa solo hasta dónde suben sin arquear`}
-            explanation="Evaluar con honestidad evita entrenar compensaciones."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
-            tasks={["Ejecuta el Test A (deslizamiento de brazos en pared) hoy y observa si se arquea tu espalda baja al llegar a 120 grados."]}
-            solutionCode={`// Si las costillas se disparan hacia delante, tu foco prioritario está en extensión torácica (Capítulo 6).`}
-            language="text"
-            solutionExplanation="Los test rápidos orientan exactamente qué capítulos repetir más días a la semana."
+            variant="editorial"
+            tasks={[
+              "Ejecuta los tres tests (Pared en V, Rodilla a pared y Bird-Dog) hoy mismo en un pasillo o habitación tranquila.",
+              "Guarda una línea de registro con fecha actual para compararla dentro de seis semanas."
+            ]}
+            solutionText={`Ejemplo de registro inicial limpio:\n• Fecha: Hoy\n• Test A (Pared V): costillas se despegan a ~130° → prioridad alta (Cap. 6).\n• Test B (Tobillo): izq 8 cm / der 6 cm → trabajar tobillo derecho (Cap. 9).\n• Test C (Bird-Dog): estable 15 s por lado → practicar Big 3 tres veces por semana (Cap. 10).`}
+            solutionExplanation="Tener tu línea base por escrito te permite personalizar el resto de la guía en lugar de aplicar ejercicios a ciegas."
           />
 
           <QuickCheckQuiz
@@ -459,35 +577,61 @@ export default function GuiaMovilidadSaludEspalda() {
             <Activity className="w-8 h-8 text-teal-600 shrink-0" /> 6. Columna torácica: extensiones y rotaciones para liberar cuello y hombros
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando la zona media dorsal se queda bloqueada en cifosis de escritorio, cada vez que miras hacia arriba o levantas el brazo el esfuerzo extra recae sobre cervicales o lumbar. Devolverle extensión y rotación alivia dos zonas vecinas a la vez.
+            La <strong>columna torácica</strong> —las doce vértebras de la espalda media donde se anclan las costillas— está diseñada anatómica y mecánicamente para rotar y extenderse con soltura. Sin embargo, el trabajo frente a pantallas y el uso del teléfono la bloquean en flexión encorvada día tras día. Cuando ese segmento central se vuelve rígido como una tabla, cada vez que giras el tronco o subes el brazo para alcanzar un estante alto, el movimiento faltante se lo robas al cuello o a la espalda baja.
           </p>
-          <CodeBlock
-            code={`// Combo torácico de 3 minutos en casa:
-// 1. Extensión apoyando codos en silla/banco (bajar pecho exhalando): 8 reps lentas con pausa 3s
-// 2. Rotación en libro abierto tumbado de lado (rodilla superior pegada): 8 reps por lado`}
-            language="text"
-            title="bloque_toracico.txt"
+          <p>
+            La buena noticia es que la columna torácica responde con mucha rapidez a estímulos breves y bien dirigidos. Dos movimientos sencillos —la <strong>extensión torácica apoyando codos sobre una silla</strong> y la <strong>rotación en libro abierto tumbado de lado</strong>— devuelven en apenas tres minutos una sensación inmediata de apertura en pecho, hombros y zona cervical.
+          </p>
+          <p>
+            El secreto técnico en ambos ejercicios es aislar el segmento dorsal evitando que la zona lumbar haga trampa. Mantener una exhalación lenta al abrir el brazo o descender el pecho relaja la musculatura pectoral y permite que las vértebras medias se muevan milímetro a milímetro sin forzar tirones.
+          </p>
+
+          <ProtocolCard
+            title="Combo de desbloqueo torácico (3 minutos en casa o en silla)"
+            subtitle="Recupera extensión y rotación dorsal para descargar hombros, cuello y espalda baja"
+            duration="3 minutos"
+            intensity="Suave controlada"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Extensión torácica con codos en silla o banco",
+                detail: "Arrodillado frente a una silla firme, apoya codos separados al ancho de hombros, lleva glúteos atrás y deja caer suavemente el pecho hacia el suelo al exhalar.",
+                cue: "8 repeticiones lentas con pausa de 3 s abajo sin arquear de golpe la zona lumbar."
+              },
+              {
+                label: "Rotación en libro abierto tumbado de lado",
+                detail: "De costado con rodillas dobladas a 90° apoyando la rodilla superior sobre un cojín fijo, abre el brazo superior dibujando un arco lento mientras sigues la mano con la mirada.",
+                cue: "6 a 8 repeticiones por lado exhalando despacio al abrir el pecho."
+              },
+              {
+                label: "Variante rápida en la oficina (sentado)",
+                detail: "Entrelaza manos suavemente detrás de la nuca, fija el abdomen y abre codos hacia atrás mirando ligeramente arriba durante 5 respiraciones tranquilas."
+              }
+            ]}
+            note="Muchas personas con cuello cargado obtienen más alivio trabajando 3 minutos de espalda media que con masajes repetidos solo en el trapecio."
           />
-          <CodeBlock
-            code={`// Variación sentado en pausa de oficina:
-// Manos tras la nuca -> abre codos atrás inhalando suave sin sacar abdomen -> 5 repeticiones`}
-            language="text"
-            title="extension_silla.txt"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Despegar la rodilla superior del suelo al hacer rotaciones en libro abierto"
-            language="text"
-            wrongCode={`Dejar girar las piernas acompañando el brazo para tocar el suelo atrás`}
-            errorText="Convierte el ejercicio en giro lumbar barato en lugar de rotar la espalda media."
-            fixedCode={`// Apoya la rodilla superior sobre un cojín o bloque fijo presionándola suavemente abajo`}
-            explanation="Fijar la pelvis obliga a que la rotación ocurra exactamente en las vértebras torácicas."
+            mythLabel="Error frecuente"
+            myth="Dejar que la pelvis y las piernas giren hacia atrás acompañando al brazo para conseguir tocar el suelo con el hombro a toda costa."
+            consequence="Convierte el ejercicio en una torsión lumbar innecesaria en lugar de movilizar las vértebras dorsales que realmente están rígidas."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Apoyar la rodilla superior sobre un cojín o bloque y presionarla suavemente hacia abajo durante todo el giro, deteniendo el brazo donde llegue limpiamente."
+            explanation="Anclar la pelvis bloquea las vértebras lumbares y garantiza que cada grado de rotación ocurra exactamente en la columna torácica."
+            source="Biomecánica segmentaria de rotación torácica frente a estabilidad lumbar."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
-            tasks={["Realiza 6 rotaciones en libro abierto por cada lado exhalando al abrir el brazo hacia atrás."]}
-            solutionCode={`// Notarás mejora inmediata al volver a girar el cuello y alzar brazos sin tirones en trapecio.`}
-            language="text"
-            solutionExplanation="Una dorsalgia o cuello cargado suele agradecer más trabajo torácico que masajes locales repetidos."
+            variant="editorial"
+            tasks={[
+              "Realiza hoy 6 rotaciones en libro abierto por cada lado con un cojín bajo la rodilla superior, exhalando despacio en la apertura.",
+              "Al ponerte de pie, comprueba si sientes más libertad al girar la cabeza a ambos lados y al elevar los brazos por encima de la cabeza."
+            ]}
+            solutionText={`Indicador de buena ejecución:\n• Notarás un estiramiento agradable cruzando el pecho y entre los omóplatos, nunca un pinchazo en la espalda baja.\n• Si un lado gira notablemente menos que el otro, realiza 2–3 repeticiones extra suaves en el lado más rígido.`}
+            solutionExplanation="Ganar rotación torácica limpia protege automáticamente tanto tu cuello como tus hombros cuando entrenes empujes o trabajes muchas horas."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-06" accentColor="teal" objective="Recuperas rotación y extensión dorsal descargando cuello y lumbar." />
 
@@ -496,35 +640,66 @@ export default function GuiaMovilidadSaludEspalda() {
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 7. Escápulas saludables y cuello anteriorizado (cuello de texto)
           </h2>
           <p>
-            <strong>Introducción:</strong> Por cada par de centímetros que adelantas la cabeza respecto a los hombros mirando el portátil o teléfono, se multiplica el trabajo de los extensores cervicales. Activar la musculatura interescapular y practicar retracción cervical suave restaura el equilibrio.
+            La cabeza adulta pesa alrededor de 4.5 a 5 kilos. Cuando descansa equilibrada sobre los hombros, los músculos cervicales apenas gastan energía para sostenerla. Sin embargo, al inclinarla hacia delante mirando un portátil bajo o el teléfono durante horas —el llamado «cuello de texto»—, el brazo de palanca multiplica la carga que soportan los extensores cervicales y la zona entre los omóplatos.
           </p>
-          <CodeBlock
-            code={`// Chin Tuck (retracción cervical suave) + Wall Angels (ángeles en pared):
-// Chin Tuck: sentado erguido, desliza horizontalmente barbilla hacia atrás (sin bajarla al pecho) 8 x 3s
-// Y-T-W tumbado boca abajo en colchoneta: eleva brazos dibujando letras Y, T y W activando omóplatos`}
-            language="text"
-            title="cervical_escapulas.txt"
+          <p>
+            Solucionar esta sobrecarga exige actuar sobre dos frentes inseparables: despertar la musculatura profunda del cuello y la <strong>musculatura interescapular</strong> (romboides y trapecio medio e inferior) y, al mismo tiempo, corregir la altura de tu pantalla para no deshacer en siete horas lo que cuidaste en cinco minutos.
+          </p>
+          <p>
+            Ejercicios precisos como la <strong>retracción cervical suave (Chin Tuck)</strong>, los deslizamientos de antebrazos en pared (<em>Wall Slides</em>) y la secuencia <strong>Y–T–W</strong> boca abajo sin peso enseñan a tus omóplatos a deslizarse atrás y abajo con suavidad, devolviendo descanso a los trapecios superiores sobrecargados.
+          </p>
+
+          <ProtocolCard
+            title="Secuencia cervical y escapular sin material (4 minutos)"
+            subtitle="Realigna cabeza sobre hombros y fortalece la musculatura entre los omóplatos"
+            duration="4 minutos"
+            intensity="Control preciso"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Retracción cervical suave (Chin Tuck)",
+                detail: "Sentado o de pie erguido con mirada horizontal, desliza suavemente la barbilla hacia atrás (como cerrando un cajón, sin mirar al suelo) manteniendo 3 segundos.",
+                cue: "6 a 8 repeticiones suaves sin apretar la mandíbula ni tensar el cuello."
+              },
+              {
+                label: "Deslizamientos en pared (Wall Slides)",
+                detail: "Espalda y antebrazos apoyados en la pared en forma de «W»; desliza brazos despacio hacia arriba en «Y» manteniendo hombros lejos de las orejas.",
+                cue: "10 repeticiones lentas controlando que las costillas no se despeguen."
+              },
+              {
+                label: "Secuencia Y–T–W boca abajo en colchoneta",
+                detail: "Con frente apoyada en toalla doblada, eleva suavemente los brazos dibujando letras Y, T y W juntando omóplatos atrás sin encoger el cuello.",
+                cue: "2 rondas de 5 repeticiones de cada letra con pausa de 2 s arriba."
+              },
+              {
+                label: "Ajuste instantáneo del entorno",
+                detail: "Eleva tu portátil con un soporte o libros firmes + teclado y ratón externos para llevar el borde superior de la pantalla a la altura de tus ojos."
+              }
+            ]}
+            note="Dos minutos de Chin Tuck más elevar tu pantalla 12 cm suelen transformar dolores cervicales de años en pocas semanas."
           />
-          <CodeBlock
-            code={`// Regla rápida de pantalla:
-// Sube el portátil con soporte o libros + teclado externo para no inclinar el cuello hacia abajo horas`}
-            language="text"
-            title="altura_pantalla.txt"
+
+          <MythVsEvidenceCard
+            title="Hacer círculos rápidos forzados con el cuello echando la cabeza atrás"
+            mythLabel="Error frecuente"
+            myth="Girar el cuello en círculos amplios y rápidos comprimiendo la nuca hacia atrás para «soltar tensiones» al levantarte de la silla."
+            consequence="Puede irritar las articulaciones facetarias cervicales posteriores y provocar mareos o pinzamientos en cuellos ya sensibles."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Practicar giros horizontales lentos (como decir «no» despacio dentro de un rango indoloro), inclinaciones laterales suaves y retracciones cervicales (Chin Tuck)."
+            explanation="La columna cervical agradece movimientos precisos, lentos y bien alineados, no compresiones bruscas en extensión máxima."
+            source="Recomendaciones clínicas de fisioterapia cervical preventiva (NHS / JOSPT)."
           />
-          <MistakeCard
-            title="Hacer círculos rápidos forzados con el cuello echando la cabeza totalmente hacia atrás"
-            language="text"
-            wrongCode={`Rotaciones cervicales amplias con compresión rápida trasera`}
-            errorText="Puede irritar facetas cervicales posteriores en personas ya tensas o con desgaste."
-            fixedCode={`// Haz giros horizontales suaves (decir "no" lento) e inclinaciones controladas sin forzar atrás`}
-            explanation="El cuello prefiere movimientos suaves, precisos y alineación sin tirones."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
-            tasks={["Mide con un colega o foto de perfil si tu oreja queda muy por delante de tu hombro al trabajar sentado."]}
-            solutionCode={`// Eleva pantalla 10-15 cm y acerca silla a la mesa para apoyar antebrazos sin encorvarte.`}
-            language="text"
-            solutionExplanation="Corregir el entorno multiplica el efecto de 5 minutos diarios de ejercicios."
+            variant="editorial"
+            tasks={[
+              "Pide a alguien (o usa el temporizador de tu cámara) una foto de perfil natural mientras trabajas en tu mesa habitual.",
+              "Observa si tu oreja cae muy adelantada respecto a tu hombro y realiza hoy el ajuste de altura de tu monitor o portátil."
+            ]}
+            solutionText={`Ajuste rápido en menos de 3 minutos:\n• Sube el monitor o portátil 10–15 cm hasta que el tercio superior quede a nivel de tus ojos.\n• Acerca tu silla a la mesa para apoyar antebrazos cómodamente sin estirarte hacia delante.\n• Practica 5 Chin Tucks suaves al iniciar y terminar cada bloque de trabajo.`}
+            solutionExplanation="Mejorar tu entorno de trabajo reduce horas diarias de tensión pasiva, multiplicando el resultado de tus ejercicios breves."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-07" accentColor="teal" objective="Alineas cabeza y omóplatos fortaleciendo la cadena dorsal alta." />
 
@@ -533,35 +708,62 @@ export default function GuiaMovilidadSaludEspalda() {
             <Activity className="w-8 h-8 text-teal-600 shrink-0" /> 8. Flexores de cadera y glúteos dormidos: el origen oculto de mucha lumbalgia
           </h2>
           <p>
-            <strong>Introducción:</strong> El psoas nace directamente de las vértebras lumbares. Cuando pasa horas acortado y los glúteos quedan apagados, tu zona baja sufre tensión continua al caminar o mantenerte de pie en una fila.
+            Muchos episodios recurrentes de espalda baja cansada tienen su origen anatómico justo debajo de la cintura. El músculo <strong>psoas-ilíaco</strong> nace directamente en las vértebras lumbares y cruza por delante de la cadera hasta el fémur. Tras meses de silla prolongada, estos flexores pierden tolerancia a extenderse mientras los glúteos —aplastados contra el asiento durante ocho horas— pierden activación refleja, fenómeno conocido popularmente como <strong>amnesia glútea</strong>.
           </p>
-          <CodeBlock
-            code={`// Dúo restaurador tras la jornada de silla:
-// 1. Zancada arrodillada (Couch Stretch suave): aprieta glúteo de la pierna trasera y bascula pelvis atrás (30s/lado)
-// 2. Puente de glúteo a dos o una pierna: empuja talones sin arquear lumbar arriba (2 series de 12 x 2s pausa)`}
-            language="text"
-            title="psoas_y_gluteos.txt"
+          <p>
+            Cuando te levantas para caminar o estar de pie en una fila, la falta de extensión limpia de cadera y el bajo reclutamiento del glúteo mayor transfieren el trabajo a los erectores lumbares y a los isquiotibiales. Por eso el alivio duradero no llega solo estirando: necesitas <strong>abrir la parte delantera de la cadera con la pelvis controlada</strong> y, justo después, <strong>despertar el glúteo con puentes limpios</strong>.
+          </p>
+          <p>
+            Completar ese dúo con unas transiciones suaves en posición <strong>90/90 en el suelo</strong> nutre la rotación interna y externa de la articulación coxofemoral, quitándole estrés rotacional tanto a tus rodillas como a las vértebras L4–L5.
+          </p>
+
+          <ProtocolCard
+            title="Dúo restaurador de caderas y glúteos tras la silla (5 minutos)"
+            subtitle="Combina apertura controlada del flexor con activación real del glúteo mayor"
+            duration="5 minutos"
+            intensity="Moderada segura"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Zancada arrodillada con retroversión pélvica",
+                detail: "Rodilla trasera sobre un cojín, torso vertical. Antes de avanzar, aprieta suavemente el glúteo de la pierna trasera y bascula la pelvis ligeramente atrás (metiendo sacro).",
+                cue: "30–40 segundos por lado respirando lento; bastan pocos centímetros de avance para sentir el estiramiento limpio en la ingle."
+              },
+              {
+                label: "Puente de glúteo con pausa controlada",
+                detail: "Tumbado boca arriba con rodillas dobladas y talones cerca de los glúteos, empuja el suelo subiendo la cadera hasta alinear rodilla-cadera-hombro sin arquear la lumbar.",
+                cue: "2 series de 12 repeticiones sosteniendo 2–3 segundos arriba sintiendo trabajar los glúteos."
+              },
+              {
+                label: "Transiciones de cadera 90/90 en el suelo",
+                detail: "Sentado con pierna delantera y trasera formando ángulos de 90°, gira suavemente las rodillas hacia el lado contrario ayudándote con las manos atrás si hace falta.",
+                cue: "6 transiciones lentas por lado dentro de un rango completamente cómodo."
+              }
+            ]}
+            note="Practicar primero la apertura del flexor e inmediatamente después el puente de glúteo fija el nuevo rango con fuerza activa."
           />
-          <CodeBlock
-            code={`// Extra 90/90 para rotación interna y externa de cadera en el suelo:
-// Pierna delantera a 90° y trasera a 90°; transiciona lento lado a lado 6 veces por lado`}
-            language="text"
-            title="cadera_90_90.txt"
+
+          <MythVsEvidenceCard
+            title="Arquear la espalda baja hacia atrás al estirar el flexor de cadera en zancada"
+            mythLabel="Error frecuente"
+            myth="Empujar la cadera muy hacia delante doblando la zona lumbar como un plátano para intentar notar un tirón más intenso."
+            consequence="Comprimes las facetas lumbares posteriores sin llegar a estirar realmente la inserción superior del psoas."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Mantener el torso erguido, activar suavemente el abdomen y apretar el glúteo de la pierna trasera antes de deslizar la cadera apenas unos centímetros."
+            explanation="Estabilizar la pelvis en retroversión suave aísla exactamente el flexor de cadera y protege por completo las vértebras lumbares."
+            source="Biomecánica pélvica aplicada al estiramiento del complejo psoas-ilíaco."
           />
-          <MistakeCard
-            title="Arquear la zona lumbar hacia atrás al estirar el flexor de cadera en zancada"
-            language="text"
-            wrongCode={`Empujar cadera adelante doblando la espalda como banana para sentir más tirón`}
-            errorText="Pinzas las vértebras lumbares sin estirar de verdad el origen del psoas."
-            fixedCode={`// Mantén torso vertical, aprieta abdomen y glúteo trasero primero: bastarán 3 centímetros para sentirlo limpio`}
-            explanation="Alinear la pelvis con retroversión suave multiplica la eficacia sin molestias bajas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
-            tasks={["Ejecuta 12 puentes de glúteo sintiendo dónde trabaja más: ¿glúteos, parte trasera del muslo o zona lumbar?"]}
-            solutionCode={`// Si tira primero el muslo o la lumbar, acerca ligeramente talones al glúteo y empuja sin exagerar el arco arriba.`}
-            language="text"
-            solutionExplanation="Despertar el reclutamiento glúteo quita trabajo excesivo a la espalda baja."
+            variant="editorial"
+            tasks={[
+              "Ejecuta hoy 12 puentes de glúteo lentos con pausa de 2 segundos arriba y presta atención honesta a qué zona trabaja primero: ¿glúteos, parte trasera del muslo o zona lumbar?",
+              "Si notas primero isquiotibiales o lumbar, acerca 5 cm los talones a tus glúteos, exhala al subir y detén la subida justo cuando el torso quede recto sin hiperextender."
+            ]}
+            solutionText={`Ajuste instantáneo para sentir el glúteo limpio:\n• Acerca ligeramente los talones hacia ti y presiona el suelo con toda la planta.\n• Piensa en empujar las rodillas suavemente hacia delante mientras aprietas los glúteos arriba.\n• Nunca subas el pecho ni arquees las costillas: la línea hombro-cadera-rodilla debe quedar recta.`}
+            solutionExplanation="Despertar de nuevo la conexión neuromuscular con tus glúteos descarga automáticamente horas de fatiga de la espalda baja."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-08" accentColor="teal" objective="Liberas caderas acortadas y reactivas glúteos tras la silla." />
 
@@ -570,34 +772,61 @@ export default function GuiaMovilidadSaludEspalda() {
             <CheckCircle2 className="w-8 h-8 text-teal-600 shrink-0" /> 9. Tobillos rígidos y bisagra de cadera segura al agacharse a diario
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchos tirones agudos no pasan entrenando cargas grandes en gimnasio, sino recogiendo un calcetín o sacando las compras del coche con espalda redondeada en frío. Aprender el gesto automático de <strong>bisagra de cadera</strong> protege tu columna todo el día.
+            Muchos episodios agudos de lumbalgia no ocurren entrenando en un gimnasio, sino en gestos cotidianos triviales: agacharte en frío a recoger un calcetín, sacar bolsas pesadas del maletero del coche o levantar a un niño con la espalda redondeada y girada a la vez. Automatizar un patrón limpio de <strong>bisagra de cadera</strong> protege tu columna docenas de veces cada día sin pensar.
           </p>
-          <CodeBlock
-            code={`// Práctica de Bisagra de Cadera con palo de escoba en casa (1 minuto):
-// Palo pegado en 3 puntos detrás: cabeza + entre omóplatos + sacro
-// Empuja caderas atrás doblando mínimo rodillas manteniendo esos 3 contactos pegados (10 reps)`}
-            language="text"
-            title="bisagra_con_palo.txt"
+          <p>
+            La bisagra consiste en doblar el cuerpo desde las caderas —llevando los glúteos atrás como si quisieras cerrar una puerta con ellos— mientras tu columna mantiene su alineación natural neutra y las piernas hacen el trabajo principal. Acercar siempre el objeto al centro de gravedad de tu cuerpo reduce drásticamente el brazo de palanca que soportan tus vértebras bajas.
+          </p>
+          <p>
+            En esta misma cadena entra un gran olvidado: la <strong>movilidad de tobillo (dorsiflexión)</strong>. Cuando tus tobillos están rígidos por calzado rígido o sedentarismo, las rodillas no pueden avanzar suavemente al agacharte o bajar escaleras, obligando a tu tronco a inclinarse de golpe hacia delante y sobrecargando la espalda baja. Dos minutos de trabajo en pared devuelven fluidez a toda la cadena inferior.
+          </p>
+
+          <ProtocolCard
+            title="Reeducación de Bisagra de Cadera con palo + Movilidad de Tobillo"
+            subtitle="Automatiza el gesto seguro para recoger objetos del suelo sin redondear la lumbar"
+            duration="3 minutos"
+            intensity="Técnica / Control"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Bisagra de cadera con palo de escoba (3 puntos de contacto)",
+                detail: "Sujeta un palo detrás de tu espalda tocando simultáneamente tres puntos: parte trasera de la cabeza, entre los omóplatos y el sacro (pelvis).",
+                cue: "Empuja caderas hacia atrás con rodillas levemente desbloqueadas sin perder ninguno de los tres contactos (10 reps)."
+              },
+              {
+                label: "Regla de carga pegada al cuerpo",
+                detail: "Al levantar bolsas, cajas o maletas, colócate de frente, acerca el objeto pegado a tus espinillas y gira siempre moviendo los pies, nunca torciendo la cintura."
+              },
+              {
+                label: "Dorsiflexión de tobillo en pared",
+                detail: "Pie a 8–10 cm de una pared: lleva la rodilla hacia delante rozando la pared sin que el talón se levante del suelo ni el pie colapse hacia dentro.",
+                cue: "10 repeticiones suaves con pausa de 2 s por cada lado."
+              }
+            ]}
+            note="Si al hacer la bisagra el palo se despega del sacro, significa que estás doblando la lumbar en lugar de articular desde la cadera."
           />
-          <CodeBlock
-            code={`// Movilidad de tobillo en pared: pie a 8 cm de la pared -> toca con rodilla sin levantar talón -> 10 reps/lado`}
-            language="text"
-            title="dorsiflexion_tobillo.txt"
+
+          <MythVsEvidenceCard
+            title="Girar el tronco mientras levantas bolsas pesadas del maletero o del suelo"
+            mythLabel="Error frecuente"
+            myth="Inclinarte con la espalda redondeada y, al mismo tiempo, girar la cintura para sacar compras o una caja pesada del coche."
+            consequence="La combinación de flexión espinal y torsión bajo carga concentra estrés mecánico elevado sobre los discos intervertebrales."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Acercarte frontalmente a la carga, aplicar bracing suave en bisagra de cadera, pegar el paquete a tu tronco y cambiar de dirección dando un paso con los pies."
+            explanation="Mover los pies en lugar de retorcer la cintura y mantener el objeto cerca del cuerpo reduce la carga compresiva lumbar a una fracción."
+            source="Principios de higiene postural en manejo manual de cargas (NIOSH / McGill)."
           />
-          <MistakeCard
-            title="Girar el tronco mientras levantas algo pesado del suelo o del maletero"
-            language="text"
-            wrongCode={`Flexión + rotación brusca combinada cargando bolsas del supermercado`}
-            errorText="La combinación de flexión con torsión bajo carga concentra estrés en los anillos del disco."
-            fixedCode={`// Acércate primero frontalmente a la carga, bloquea abdomen en bisagra y gira moviendo los pies`}
-            explanation="Mover los pies para cambiar de dirección ahorra esfuerzos innecesarios a la columna."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
-            tasks={["Practica hoy recoger tu mochila o bolsa del suelo usando bisagra limpia y pegando el objeto cerca del centro de gravedad."]}
-            solutionCode={`// Acercar la carga al cuerpo reduce drásticamente el brazo de palanca sobre la zona L4-L5.`}
-            language="text"
-            solutionExplanation="La física básica de palancas explica por qué pegar los paquetes protege la espalda."
+            variant="editorial"
+            tasks={[
+              "Coge un palo de escoba durante 60 segundos y practica 10 bisagras lentas verificando que cabeza, espalda alta y sacro permanecen en contacto con la madera.",
+              "Aplica el gesto hoy mismo al recoger tu mochila o bolsa del suelo pegándola cerca de tus piernas."
+            ]}
+            solutionText={`Cómo notar que la bisagra salió bien:\n• Sentirás tensión elástica en la parte trasera de los muslos (isquiotibiales) y firmeza en glúteos.\n• Tu espalda baja permanecerá completamente tranquila y sin redondearse.\n• Este mismo patrón es la base técnica del peso muerto rumano en fuerza.`}
+            solutionExplanation="Aprender la bisagra en casa con un palo de escoba transfiere seguridad tanto a tu vida cotidiana como a cualquier rutina de gimnasio."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-09" accentColor="teal" objective="Automatizas la bisagra de cadera segura en movimientos cotidianos." />
 
@@ -606,92 +835,107 @@ export default function GuiaMovilidadSaludEspalda() {
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 10. Estabilidad lumbar activa: los 3 ejercicios protectores (McGill Big 3)
           </h2>
           <p>
-            <strong>Introducción:</strong> Construir un corsé muscular natural alrededor de la zona baja requiere más resistencia estable que fuerza explosiva. El protocolo <strong>McGill Big 3</strong> trabaja parte frontal, lateral y posterior sin someter la columna a movimientos irritantes.
+            Proteger la zona lumbar a largo plazo no depende de hacer cientos de abdominales rápidos ni de buscar agujetas extremas en el abdomen. La investigación biomecánica del Dr. Stuart McGill demostró que la espalda sana depende sobre todo de la <strong>resistencia muscular isométrica equilibrada</strong> alrededor de toda la cintura —parte delantera, costados y espalda posterior— actuando como un corsé natural que impide micro-movimientos irritantes.
           </p>
-          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
-            <table className="w-full text-sm text-left">
+          <p>
+            El protocolo <strong>McGill Big 3</strong> reúne tres ejercicios de muy baja compresión espinal que cubren los tres planos de estabilidad: el <strong>Curl-up modificado</strong> (pared abdominal anterior sin doblar cuello ni aplastar el arco lumbar), la <strong>Plancha lateral</strong> (oblicuos y cuadrado lumbar) y el <strong>Bird-Dog controlado</strong> (cadena posterior, glúteos y control anti-rotación).
+          </p>
+          <p>
+            Su formato de ejecución también es distinto al habitual: en lugar de aguantar planchas eternas hasta temblar y hundir la cadera, se realizan <strong>pausas breves impecables de 8 a 10 segundos</strong> siguiendo una pirámide descendente (por ejemplo 6–4–2 repeticiones por lado, o 4–2 al comenzar), descansando brevemente entre bloques para mantener una alineación perfecta de principio a fin.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-sm text-left border-collapse">
               <thead className="bg-slate-900 text-white">
                 <tr>
-                  <th className="px-4 py-3 font-bold">Ejercicio Big 3</th>
-                  <th className="px-4 py-3 font-bold">Zona estabilizada</th>
-                  <th className="px-4 py-3 font-bold">Clave de ejecución limpia</th>
+                  <th className="px-4 py-3.5 font-bold">Ejercicio Big 3</th>
+                  <th className="px-4 py-3.5 font-bold">Plano que protege</th>
+                  <th className="px-4 py-3.5 font-bold">Clave técnica principal</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Curl-up modificado</td>
-                  <td className="px-4 py-3 text-slate-700">Pared abdominal anterior</td>
-                  <td className="px-4 py-3 text-slate-600">Manos bajo arco lumbar sin aplastar ni tirar del cuello</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">1. Curl-up modificado</td>
+                  <td className="px-4 py-3.5 text-slate-700">Pared abdominal anterior (anti-extensión)</td>
+                  <td className="px-4 py-3.5 text-slate-600">Una pierna doblada, manos bajo el arco lumbar natural; eleva ligeramente cabeza y hombros en bloque sin doblar el cuello</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Plancha lateral</td>
-                  <td className="px-4 py-3 text-slate-700">Oblicuos y cuadrado lumbar</td>
-                  <td className="px-4 py-3 text-slate-600">Línea recta rodilla/tobillo-cadera-hombro sin hundirse</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">2. Plancha lateral</td>
+                  <td className="px-4 py-3.5 text-slate-700">Estabilidad lateral (oblicuos y cuadrado lumbar)</td>
+                  <td className="px-4 py-3.5 text-slate-600">Desde rodillas o pies completos, alinea oreja, hombro, cadera y tobillo sin hundir la cintura</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Bird-Dog</td>
-                  <td className="px-4 py-3 text-slate-700">Cadena posterior y glúteo</td>
-                  <td className="px-4 py-3 text-slate-600">Patear atrás largo manteniendo pelvis totalmente nivelada</td>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">3. Bird-Dog controlado</td>
+                  <td className="px-4 py-3.5 text-slate-700">Cadena posterior y anti-rotación</td>
+                  <td className="px-4 py-3.5 text-slate-600">Patea largo hacia atrás sin subir demasiado la pierna; imagina equilibrar un vaso de agua sobre tu espalda baja</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-slate-900 text-white">
-                <tr>
-                  <th className="px-4 py-3 font-bold">Ejercicio</th>
-                  <th className="px-4 py-3 font-bold">Plano que protege</th>
-                  <th className="px-4 py-3 font-bold">Clave técnica principal</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 bg-white">
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Curl-up modificado</td>
-                  <td className="px-4 py-3 text-slate-700">Estabilidad anterior (anti-extensión)</td>
-                  <td className="px-4 py-3 text-slate-600">Manos bajo arco lumbar natural sin doblar cuello</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Plancha lateral</td>
-                  <td className="px-4 py-3 text-slate-700">Estabilidad lateral y cuadrado lumbar</td>
-                  <td className="px-4 py-3 text-slate-600">Alinear oreja, hombro, cadera y tobillo sin hundirse</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Bird-Dog controlado</td>
-                  <td className="px-4 py-3 text-slate-700">Cadena posterior y anti-rotación</td>
-                  <td className="px-4 py-3 text-slate-600">Extender lejos sin elevar de más pierna ni arquear lumbar</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <CodeBlock
-            code={`// Protocolo pirámide descendente (sostener cada repetición 8 segundos con respiración controlada):
-// 1. Curl-up modificado (una pierna extendida, manos bajo arco lumbar): 6-4-2 reps
-// 2. Plancha lateral (rodillas o pies completos, cuerpo alineado): 6-4-2 reps por lado
-// 3. Bird-Dog (brazo y pierna opuestos extendidos sin arquear espalda): 6-4-2 reps por lado`}
-            language="text"
-            title="mcgill_big_three.txt"
+
+          <RoutineTimerCard
+            title="Temporizador guiado McGill Big 3 (1 ronda completa de técnica limpia)"
+            subtitle="Pausas isométricas limpias con respiración nasal fluida — repite 2 a 3 rondas en pirámide 6–4–2"
+            accentColor="teal"
+            items={[
+              {
+                name: "Curl-up modificado — Pausa isométrica",
+                durationSeconds: 10,
+                cue: "Manos bajo el arco lumbar sin aplastarlo; despega ligeramente hombros mirando al techo y respira corto sin tensar cuello."
+              },
+              {
+                name: "Cambio suave a Plancha lateral derecha",
+                durationSeconds: 10,
+                cue: "Apoya antebrazo justo bajo el hombro derecho; elige rodillas (inicial) o pies completos."
+              },
+              {
+                name: "Plancha lateral derecha — Sostener firme",
+                durationSeconds: 10,
+                cue: "Empuja cadera arriba formando línea recta lateral sin girar el pecho hacia el suelo."
+              },
+              {
+                name: "Plancha lateral izquierda — Sostener firme",
+                durationSeconds: 10,
+                cue: "Alinea hombro, cadera y rodilla/tobillo respirando controlado sin encoger el hombro de apoyo."
+              },
+              {
+                name: "Bird-Dog derecho (brazo izq + pierna der)",
+                durationSeconds: 10,
+                cue: "Extiende el talón lejos atrás con puño suave al frente y pelvis nivelada sin arquear."
+              },
+              {
+                name: "Bird-Dog izquierdo (brazo der + pierna izq)",
+                durationSeconds: 10,
+                cue: "Mantén la misma calma y estabilidad; evita subir el pie por encima de la línea del glúteo."
+              },
+              {
+                name: "Pausa respiratoria entre series",
+                durationSeconds: 20,
+                cue: "Descansa relajado antes de la siguiente repetición o siguiente escalón de la pirámide."
+              }
+            ]}
           />
-          <CodeBlock
-            code={`// Clave técnica en Bird-Dog:
-// Imagina equilibrar un vaso de agua sobre tu zona baja; patea hacia atrás largo sin subir la pierna muy alto.`}
-            language="text"
-            title="detalle_bird_dog.txt"
+
+          <MythVsEvidenceCard
+            title="Sostener planchas de 3 minutos con la espalda lumbar hundida y temblando"
+            mythLabel="Error frecuente"
+            myth="Perseguir récords de cronómetro en plancha frontal aguantando hasta el colapso técnico con la pelvis caída y los hombros encogidos."
+            consequence="En cuanto la musculatura abdominal se fatiga y pierdes alineación, cargas pasivamente los ligamentos y discos lumbares."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Ejecutar series breves impecables de 8 a 12 segundos en pirámide descendente (6–4–2 o 4–2), priorizando máxima tensión controlada y columna neutra."
+            explanation="La resistencia espinal protectora se construye sumando tiempo de calidad técnica limpia, nunca acumulando minutos en postura colapsada."
+            source="Dr. Stuart McGill — Low Back Disorders & Back Mechanic."
           />
-          <MistakeCard
-            title="Sostener planchas abdominales de 3 minutos con la zona lumbar hundida y temblando"
-            language="text"
-            wrongCode={`Aguantar hasta el colapso técnico persiguiendo récords de cronómetro`}
-            errorText="Una vez pierdes alineación pélvica cargas pasivamente ligamentos lumbares."
-            fixedCode={`// Haz series cortas perfectas de 8-12 segundos descansando 3s entre repeticiones`}
-            explanation="Calidad técnica limpia supera en seguridad a mantener minutos en mala postura."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
-            tasks={["Ejecuta una ronda reducida de 4-2 repeticiones del Big 3 hoy verificando cero dolor lumbar."]}
-            solutionCode={`// Tardarás menos de 5 minutos y sentirás activación firme alrededor de toda la cintura sin cargar el cuello.`}
-            language="text"
-            solutionExplanation="La progresión piramidal permite sumar volumen seguro sin fatigar la técnica."
+            variant="editorial"
+            tasks={[
+              "Completa hoy una pirámide suave de 4–2 repeticiones del McGill Big 3 (sosteniendo 8–10 segundos cada repetición) verificando cero dolor lumbar.",
+              "En el Bird-Dog, apoya una botella pequeña o un cojín ligero sobre tu zona baja para comprobar si tu pelvis permanece estable."
+            ]}
+            solutionText={`Progresión segura para 4 semanas:\n• Semana 1: 4–2 repeticiones de 8 s (plancha lateral sobre rodillas).\n• Semana 2–3: 6–4–2 repeticiones de 8–10 s.\n• Semana 4: 6–4–2 pasando a plancha lateral sobre pies completos cuando las rodillas se sientan muy estables.`}
+            solutionExplanation="Esta progresión gradual construye un corsé natural sólido en menos de seis minutos sin irritar la espalda ni el cuello."
           />
 
           <QuickCheckQuiz
@@ -722,31 +966,92 @@ export default function GuiaMovilidadSaludEspalda() {
             <Clock className="w-8 h-8 text-teal-600 shrink-0" /> 11. Micro-pausas cada 50 minutos y configuración ergonómica práctica
           </h2>
           <p>
-            <strong>Introducción:</strong> Ajustar tu puesto en cinco minutos reduce la carga acumulada todo el año: pies apoyados, borde superior de pantalla a altura de ojos, codos cerca del cuerpo sin estirar brazos lejos y pausas de 90 segundos cada bloque de foco.
+            No hace falta gastar mil euros en mobiliario sofisticado para que tu escritorio deje de pasarte factura. Cuatro ajustes sencillos que se completan en cinco minutos —altura de pantalla, cercanía de codos, apoyo firme de pies y posición de teclado— eliminan la inmensa mayoría de las tensiones acumuladas durante una jornada de ocho horas.
           </p>
-          <CodeBlock
-            code={`// Checklist escritorio en 4 ajustes sin gastar dinero innecesario:
-// 1. Pantalla: borde superior al nivel de tus ojos (usa soporte/libros en laptop)
-// 2. Codos: ~90°-100° pegados cerca del torso (teclado y ratón externos si usas portátil)
-// 3. Caderas y pies: pies apoyados planos y rodillas ligeramente más bajas o igual que cadera
-// 4. Descanso ocular + pausa física: regla 20-20-20 + ponerse de pie 90s cada 50 min`}
-            language="text"
-            title="ergonomia_escritorio.txt"
+          <p>
+            El segundo ingrediente igual de poderoso son las <strong>micro-pausas activas de 90 segundos cada 50 minutos</strong>. Interrumpir brevemente la quietud restablece la circulación local en músculos posturales, lubrica las articulaciones y descansa la vista (aplicando la regla 20–20–20: mirar a 6 metros durante 20 segundos) sin sacar tu mente del flujo de trabajo.
+          </p>
+          <p>
+            Si trabajas principalmente con ordenador portátil, recuerda que su diseño integrado une pantalla y teclado en una geometría pensada para viajes puntuales, no para ocho horas diarias. Añadir un elevador plegable económico (o una pila firme de libros) junto a un teclado y ratón externos es probablemente la inversión ergonómica más rentable que existe.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="px-4 py-3.5 font-bold">Elemento del puesto</th>
+                  <th className="px-4 py-3.5 font-bold">Configuración que sobrecarga</th>
+                  <th className="px-4 py-3.5 font-bold">Ajuste práctico sin gastar de más</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Pantalla / Monitor</td>
+                  <td className="px-4 py-3.5 text-slate-700">Portátil plano sobre mesa obligando a mirar abajo</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Borde superior a la altura de tus ojos a ~50–70 cm</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Codos y hombros</td>
+                  <td className="px-4 py-3.5 text-slate-700">Mesa muy alta encogiendo hombros o brazos estirados lejos</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Codos relajados cerca del torso (~90°–100°) con antebrazos apoyados</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Caderas y pies</td>
+                  <td className="px-4 py-3.5 text-slate-700">Pies colgando o cruzados en tensión horas seguidas</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">Pies apoyados planos (usa caja o reposapiés si subiste la silla)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-bold text-slate-900">Pausas de movimiento</td>
+                  <td className="px-4 py-3.5 text-slate-700">Bloques de 3 horas continuas sin levantarse</td>
+                  <td className="px-4 py-3.5 text-teal-800 font-semibold">90 segundos de pie y movilidad ligera cada 50 minutos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <RoutineTimerCard
+            title="Micro-pausa express de oficina (90 segundos de pie)"
+            subtitle="Activa circulación, descarga cuello y abre el pecho cada 50 minutos sin sudar ni cambiarte de ropa"
+            accentColor="teal"
+            items={[
+              {
+                name: "Retracción cervical (Chin Tuck suave)",
+                durationSeconds: 25,
+                cue: "De pie mirando al horizonte, desliza la barbilla atrás 6 veces sosteniendo 2 s cada una."
+              },
+              {
+                name: "Apertura torácica con manos tras la nuca",
+                durationSeconds: 30,
+                cue: "Abre suavemente los codos inhalando hacia el pecho y exhala largo bajando hombros (5 ciclos)."
+              },
+              {
+                name: "Sentadillas lentas + elevación de talones",
+                durationSeconds: 35,
+                cue: "Haz 8 sentadillas suaves al ritmo cómodo y termina subiendo de puntillas para activar gemelos y circulación."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Trabajar 4 horas seguidas con el portátil sobre el regazo o mirando hacia abajo en mesa baja"
-            language="text"
-            wrongCode={`Portátil directo en escritorio sin elevar pantalla durante jornadas enteras`}
-            errorText="Mantiene cuello flexionado 30-45 grados multiplicando tensión cervical."
-            fixedCode={`// Un elevador plegable y teclado básico transforman tu ergonomía por un coste mínimo`}
-            explanation="El portátil nació para movilidad puntual, no como puesto fijo sin elevar."
+
+          <MythVsEvidenceCard
+            title="Trabajar 4 horas seguidas con el portátil sobre la mesa baja o el regazo"
+            mythLabel="Error frecuente"
+            myth="Usar el portátil directamente sobre el escritorio o en el sofá durante toda la semana sin elevar la pantalla ni conectar teclado externo."
+            consequence="Mantiene las vértebras cervicales flexionadas 30–45 grados durante miles de horas al año, multiplicando la fatiga de nuca y hombros."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Elevar el portátil a la línea visual con un soporte plegable o libros estables y teclear con teclado y ratón externos manteniendo codos cerca del cuerpo."
+            explanation="Corregir el ángulo de mirada reduce inmediatamente la carga mecánica cervical sin exigir esfuerzo consciente continuo."
+            source="Guías ergonómicas de estaciones de trabajo con pantallas (OSHA / INSST)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
-            tasks={["Comprueba hoy la distancia entre tu silla y la mesa y si puedes apoyar ambos antebrazos relajados sin encoger hombros."]}
-            solutionCode={`// Ajusta altura de silla pensando primero en codos relajados; si tus pies quedan algo altos usa un reposapiés o caja firme.`}
-            language="text"
-            solutionExplanation="Alinear codos y ojos primero marca la altura real de trabajo."
+            variant="editorial"
+            tasks={[
+              "Ajusta primero la altura de tu silla pensando en que tus codos queden relajados al nivel del teclado, y usa una caja firme bajo los pies si quedan ligeramente altos.",
+              "Prueba ahora mismo el temporizador de micro-pausa de 90 segundos al terminar de leer este capítulo."
+            ]}
+            solutionText={`Orden correcto de ajuste en 2 minutos:\n1. Altura de silla → codos relajados a 90–100° sin encoger hombros.\n2. Apoyo de pies → planos en suelo o reposapiés.\n3. Altura de monitor → borde superior al nivel de tus ojos.\n4. Teclado y ratón → cerca del borde para no estirar los brazos hacia delante.`}
+            solutionExplanation="Alinear primero codos y mirada evita el fallo común de ajustar la silla solo por el suelo y acabar con los hombros encogidos todo el día."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-11" accentColor="teal" objective="Configuras tu estación de trabajo y activas micro-pausas sostenibles." />
 
@@ -755,29 +1060,60 @@ export default function GuiaMovilidadSaludEspalda() {
             <Activity className="w-8 h-8 text-teal-600 shrink-0" /> 12. Caminar como bálsamo vertebral y ritmo mínimo semanal de pasos
           </h2>
           <p>
-            <strong>Introducción:</strong> Caminar a ritmo ligero pero firme durante 15-25 minutos después del trabajo —con brazos sueltos balanceándose de forma natural y sin mirar el teléfono todo el trayecto— realiza una suave irrigación hidráulica de los discos espinales sin sobrecargar articulaciones.
+            Si hubiera que elegir una única herramienta gratuita y respaldada para calmar espaldas cargadas por oficina, sería <strong>caminar a paso vivo con braceo natural</strong>. Los discos intervertebrales carecen de vasos sanguíneos directos en la edad adulta; se nutren e hidratan por difusión mediante ciclos suaves de compresión y descarga rítmica, exactamente el bombeo hidráulico que genera caminar con soltura durante 15 a 25 minutos.
           </p>
-          <CodeBlock
-            code={`// Estrategia fácil para sumar +3,000 pasos diarios sin "sacar horas extra":
-// - Llamadas de audio caminando por el pasillo o parque cercano (10-15 min)
-// - Paseo corto de 15 minutos después de comer para digestión y descarga dorsal`}
-            language="text"
-            title="estrategia_caminar.txt"
+          <p>
+            Al caminar a un ritmo ligero y firme —algo más ágil que pasear mirando escaparates—, tus glúteos vuelven a activarse en cada zancada y el balanceo natural de los brazos induce una micro-rotación opuesta entre pelvis y caja torácica que descomprime los tejidos lumbares sin sobrecargarlos. Incluso varios ensayos clínicos recientes muestran que caminar de forma regular reduce de manera significativa las recaídas de lumbalgia inespecífica.
+          </p>
+          <p>
+            No hace falta buscar dos horas libres imposibles: dividir la caminata en dos o tres bloques sencillos —diez minutos después de comer y quince minutos al cerrar el ordenador como ritual de transición laboral— suma fácilmente entre 2,500 y 3,500 pasos diarios extra que agradecen a la vez tu columna, tu digestión y tu descanso nocturno.
+          </p>
+
+          <ProtocolCard
+            title="Cómo sumar +3,000 pasos descompresivos sin robar horas al día"
+            subtitle="Pequeños bloques de marcha ágil integrados en tu rutina habitual"
+            duration="2 bloques de 10–15 min"
+            intensity="Paso vivo natural"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Ritual post-almuerzo (10–12 minutos)",
+                detail: "Sal a dar una vuelta a paso ligero tras comer: corta la tarde sedentaria, ayuda a la glucosa postprandial y reactiva glúteos."
+              },
+              {
+                label: "Llamadas de audio en movimiento",
+                detail: "Cualquier llamada de 10–15 minutos sin necesidad de pantalla se convierte en un bloque natural de descarga vertebral."
+              },
+              {
+                label: "Paseo de cierre de jornada (15 minutos sin móvil)",
+                detail: "Guarda el teléfono en el bolsillo, mira al horizonte y deja que ambos brazos se balanceen con soltura desde los hombros.",
+                cue: "Evita caminar lento mirando mensajes: perderías el braceo que libera tu espalda dorsal."
+              }
+            ]}
+            note="Apuntar a 7,000–8,500 pasos diarios sostenidos en la semana ya aporta gran parte del beneficio preventivo vertebral y cardiovascular."
           />
-          <MistakeCard
-            title="Caminar encorvado leyendo mensajes en el teléfono con los brazos rígidos adelante"
-            language="text"
-            wrongCode={`Paseo de 30 min mirando el móvil con cuello doblado y sin balanceo de brazos`}
-            errorText="Pierdes exactamente la rotación dorsal natural y la relajación de hombros del paseo."
-            fixedCode={`// Guarda el móvil en bolsillo o escucha pódcast con la mirada en el horizonte`}
-            explanation="El braceo natural acompaña una rotación dorsal suave que alivia la espalda baja."
+
+          <MythVsEvidenceCard
+            title="Caminar 30 minutos encorvado leyendo mensajes en el teléfono"
+            mythLabel="Error frecuente"
+            myth="Salir a pasear sujetando el móvil delante del pecho con ambos brazos bloqueados y el cuello flexionado hacia abajo todo el recorrido."
+            consequence="Anulas la rotación torácica natural y el braceo libre mientras mantienes exactamente la misma tensión cervical que tenías frente al ordenador."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Guardar el teléfono en el bolsillo (o escuchar audio con auriculares), mantener la mirada lejos en el horizonte y caminar a paso vivo con brazos sueltos."
+            explanation="El balanceo libre de los brazos coordina una contrarrotación suave del tronco que nutre discos lumbares y relaja hombros."
+            source="Ensayo WalkBack (The Lancet, 2024) sobre caminata regular y prevención de recurrencia de lumbalgia."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
-            tasks={["Elige 2 bloques fijos diarios de 10 minutos para caminar ligero sin pantallas."]}
-            solutionCode={`// Ejemplo: 10 min tras el almuerzo + 15 min al cerrar el ordenador como ritual de transición laboral.`}
-            language="text"
-            solutionExplanation="Caminar funciona a la vez como desconexión mental y alivio vertebral."
+            variant="editorial"
+            tasks={[
+              "Elige dos momentos fijos de tu día laboral para insertar 10–15 minutos de caminata ligera sin mirar pantallas.",
+              "En tu próximo paseo, acelera ligeramente el ritmo durante cinco minutos y nota cómo aumenta naturalmente el balanceo de tus brazos."
+            ]}
+            solutionText={`Combinación muy fácil de sostener:\n• 10 minutos justo después de comer.\n• 15 minutos al cerrar el portátil por la tarde (marca el final real de la jornada).\nTotal: ~2,500 pasos extra diarios y 25 minutos de descarga espinal sin apuntarte a nada.`}
+            solutionExplanation="Usar la caminata como frontera entre trabajo y vida personal cuida tanto la espalda como la desconexión mental."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-12" accentColor="teal" objective="Integras caminatas descompresivas en tu rutina diaria." />
 
@@ -786,58 +1122,64 @@ export default function GuiaMovilidadSaludEspalda() {
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 13. Cuándo progresar cargas vs señales rojas para detenerte e ir al médico
           </h2>
           <p>
-            <strong>Introducción:</strong> Sentir trabajo muscular suave o leve estiramiento forma parte del progreso; experimentar dolor agudo punzante o síntomas nerviosos nunca lo es. Saber distinguir ambas sensaciones es tu mejor filtro de seguridad.
+            Uno de los miedos más frecuentes al empezar a moverse tras meses de rigidez es no saber qué sensaciones son seguras y cuáles exigen frenar. Sentir trabajo muscular suave, calor local o una tirantez moderada (≤ 3/10) que mejora a medida que entras en calor forma parte normal de la adaptación física. En cambio, un pinchazo articular agudo que empeora en cada repetición te indica que debes acortar el rango o cambiar a una variante más amable.
           </p>
-          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
-            <table className="w-full text-sm text-left">
+          <p>
+            Por encima de esas molestias mecánicas leves existen las <strong>Banderas Rojas Clínicas (Red Flags)</strong>: síntomas que indican posible afectación neurológica, radicular o sistémica y que <strong>siempre</strong> requieren detener los ejercicios por cuenta propia y acudir a evaluación médica o de fisioterapia. Entre ellas figuran el dolor eléctrico irradiado hacia pierna o brazo, hormigueo o pérdida de sensibilidad, debilidad muscular nueva (como dificultad para levantar la punta del pie), dolor nocturno constante que no cede al descansar, aparición tras un golpe o caída, fiebre asociada o alteración de esfínteres (urgencia médica inmediata).
+          </p>
+          <p>
+            Conocer esta frontera clara aporta tranquilidad en ambos sentidos: te protege evitando agravar un problema clínico y, cuando tus síntomas son solo rigidez muscular habitual sin banderas rojas, te da confianza para moverte con suavidad en lugar de quedarte inmovilizado en cama.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-sm text-left border-collapse">
               <thead className="bg-slate-900 text-white">
                 <tr>
-                  <th className="px-4 py-3 font-bold">Tipo de señal</th>
-                  <th className="px-4 py-3 font-bold">Cómo se percibe</th>
-                  <th className="px-4 py-3 font-bold">Conducta recomendada</th>
+                  <th className="px-4 py-3.5 font-bold">Nivel del semáforo</th>
+                  <th className="px-4 py-3.5 font-bold">Cómo se percibe</th>
+                  <th className="px-4 py-3.5 font-bold">Conducta recomendada</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Normal / Adaptación</td>
-                  <td className="px-4 py-3 text-slate-700">Tensión muscular simétrica leve, fatiga 3/10 al trabajar</td>
-                  <td className="px-4 py-3 text-slate-600">Continuar controlado y progresar gradualmente</td>
+                  <td className="px-4 py-3.5 font-bold text-emerald-700">Verde — Normal / Adaptación (0–3/10)</td>
+                  <td className="px-4 py-3.5 text-slate-700">Tensión muscular simétrica suave, fatiga controlada que cede al terminar</td>
+                  <td className="px-4 py-3.5 text-slate-600">Continuar controlado y progresar gradualmente</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Precaución articular</td>
-                  <td className="px-4 py-3 text-slate-700">Pinzamiento localizado que aumenta en cada repetición</td>
-                  <td className="px-4 py-3 text-slate-600">Acortar rango o cambiar de variante indolora</td>
+                  <td className="px-4 py-3.5 font-bold text-amber-700">Ámbar — Precaución articular (4–5/10)</td>
+                  <td className="px-4 py-3.5 text-slate-700">Pinzamiento localizado que aumenta al repetir el mismo ángulo</td>
+                  <td className="px-4 py-3.5 text-slate-600">Acortar amplitud, bajar carga o sustituir por variante indolora</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900">Bandera Roja Clínica</td>
-                  <td className="px-4 py-3 text-slate-700">Hormigueo a brazo/pierna, pérdida fuerza, dolor nocturno o tras trauma</td>
-                  <td className="px-4 py-3 text-slate-600">Detener ejercicios y acudir a evaluación médica/fisioterapia</td>
+                  <td className="px-4 py-3.5 font-bold text-rose-700">Rojo — Bandera Roja Clínica (≥ 6/10 o neurológico)</td>
+                  <td className="px-4 py-3.5 text-slate-700">Dolor eléctrico irradiado a extremidad, hormigueo, pérdida de fuerza, trauma o dolor nocturno persistente</td>
+                  <td className="px-4 py-3.5 text-slate-600">Detener ejercicios de inmediato y acudir a evaluación médica o de fisioterapia</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Regla del semáforo durante ejercicios preventivos:
-// Verde (0-3/10 molestia muscular suave que mejora al calentar): sigue normal
-// Ámbar (4-5/10 localizado): reduce amplitud / carga
-// Rojo (>= 6/10, punzante o irradiado): parar y consultar especialista`}
-            language="text"
-            title="regla_semaforo_dolor.txt"
+
+          <MythVsEvidenceCard
+            title="Intentar 'soltar' una ciática o dolor irradiado con estiramientos agresivos"
+            mythLabel="Error frecuente"
+            myth="Tirar fuerte del pie para estirar isquiotibiales o aplicarse masajes muy profundos cuando baja un calambre o dolor eléctrico por la pierna."
+            consequence="Un nervio irritado responde peor cuando se le aplica tracción mecánica brusca, prolongando la inflamación radicular durante semanas."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Evitar tensar un nervio irritado, mantener únicamente posturas o caminatas muy suaves que no disparen la irradiación y acudir a valoración médica o fisioterapéutica individualizada."
+            explanation="Ante irritación nerviosa el objetivo inicial es calmar el tejido sensibilizado bajo guía profesional, no forzar amplitudes."
+            source="Guías clínicas NICE y OMS para el manejo de lumbalgia y radiculopatía."
           />
-          <MistakeCard
-            title="Intentar 'romper' una ciática o dolor irradiado con masajes fuertes o estiramientos agresivos"
-            language="text"
-            wrongCode={`Tirar fuerte del pie para estirar isquiotibiales cuando baja dolor eléctrico por la pierna`}
-            errorText="Un nervio irritado empeora cuando se le aplica tensión mecánica brusca."
-            fixedCode={`// Evita tensar nervios irritados; busca valoración profesional clínica individualizada`}
-            explanation="Ante irritación radicular el manejo debe guiarlo un médico o fisioterapeuta."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
-            tasks={["Memoriza los tres síntomas de Bandera Roja que siempre exigen parada preventiva."]}
-            solutionCode={`// 1) Dolor irradiado / calambre a extremidad, 2) Hormigueo o pérdida de sensibilidad, 3) Debilidad muscular nueva o alteración esfínteres (urgencia médica).`}
-            language="text"
-            solutionExplanation="Tener claro cuándo consultar te permite entrenar el resto de días sin miedos infundados."
+            variant="editorial"
+            tasks={[
+              "Repasa y memoriza las tres categorías principales de Bandera Roja que exigen detener el autoentrenamiento.",
+              "Aplica la regla del semáforo (Verde 0–3 / Ámbar 4–5 / Rojo ≥ 6 o irradiado) en tu próxima rutina para regular amplitudes sin miedo ni excesos."
+            ]}
+            solutionText={`Resumen rápido de Banderas Rojas que nunca se ignoran:\n1. Dolor irradiado o eléctrico hacia pierna o brazo.\n2. Hormigueo, acorchamiento o pérdida de sensibilidad.\n3. Debilidad muscular nueva, traumatismo reciente o alteración de esfínteres (acudir a urgencias).\nAnte cualquiera de estas señales, la valoración clínica siempre va primero.`}
+            solutionExplanation="Saber distinguir claramente qué es seguro y qué requiere médico te da criterio responsable para cuidar tu espalda toda la vida."
           />
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-13" accentColor="teal" objective="Distingues fatiga muscular normal de señales clínicas que requieren valoración." />
 
@@ -846,28 +1188,64 @@ export default function GuiaMovilidadSaludEspalda() {
             <Heart className="w-8 h-8 text-teal-600 shrink-0" /> 14. Integración con entrenamiento de fuerza y descanso nocturno reparador
           </h2>
           <p>
-            <strong>Introducción:</strong> La movilidad abre la puerta al rango de movimiento y el <strong>entrenamiento de fuerza básico</strong> fija esa mejora fortaleciendo tendones y erectores espinales. Acompáñalo con buena higiene de sueño para que los tejidos se reparen cada noche.
+            La movilidad y el entrenamiento de fuerza no son mundos separados: son dos caras de la misma moneda. La movilidad abre la puerta a un rango articular cómodo y libre de rigidez, mientras que el <strong>entrenamiento de fuerza progresivo</strong> (remos, sentadillas controladas, peso muerto rumano, paseos cargados) fortalece músculos, tendones y huesos dentro de ese recorrido para que el cambio sea permanente.
           </p>
-          <CodeBlock
-            code={`// Usar tu rutina de movilidad (6 min) como calentamiento RAMP previo a fuerza:
-// Cat-Camel (6 reps) -> Libro abierto (6/lado) -> Puente glúteo (10) -> Bird-Dog (4/lado)`}
-            language="text"
-            title="calentamiento_previo_fuerza.txt"
+          <p>
+            En la práctica, una manera excelente de unir ambos mundos sin duplicar el tiempo semanal es usar un bloque compacto de seis minutos de esta guía —Gato-Camello, Libro abierto, Puente de glúteo y Bird-Dog— como tu <strong>calentamiento articular previo a tus sesiones de fuerza</strong>. Entras a levantar con caderas despiertas, columna torácica libre y faja media activada.
+          </p>
+          <p>
+            El tercer pilar silencioso ocurre mientras duermes: durante siete a ocho horas nocturnas tus discos intervertebrales se rehidratan y tus tejidos musculares se reparan. Cuidar la alineación en la cama —evitando dormir boca abajo con el cuello torcido en rotación máxima y usando una almohada acorde a tu postura— suma miles de horas al año de descarga real sin ningún esfuerzo extra.
+          </p>
+
+          <ProtocolCard
+            title="Puente entre movilidad, fuerza y descanso nocturno alineado"
+            subtitle="Integra 6 minutos de movilidad como calentamiento previo y ajusta tu postura de sueño"
+            duration="6 min pre-entreno + higiene nocturna"
+            intensity="Activación suave"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Calentamiento articular de 6 minutos antes de fuerza",
+                detail: "Gato-Camello (6 ciclos lentos) → Libro abierto (6/lado) → Puente de glúteo (12 reps) → Bird-Dog (4/lado con pausa 6 s).",
+                cue: "Prepara exactamente las zonas más rígidas tras la silla antes de tocar mancuernas o barra."
+              },
+              {
+                label: "Consolida rangos con fuerza básica 2–3 veces/semana",
+                detail: "Prioriza remos, sentadillas controladas, peso muerto rumano ligero y paseos del granjero con bajadas de 2–3 segundos."
+              },
+              {
+                label: "Alineación al dormir de lado",
+                detail: "Usa una almohada que rellene el hueco exacto entre hombro y oreja (cuello horizontal) y prueba colocar un cojín fino entre las rodillas para evitar torsión pélvica."
+              },
+              {
+                label: "Alineación al dormir boca arriba",
+                detail: "Almohada de altura moderada que no empuje la barbilla al pecho; si sientes tensión lumbar al acostarte, un cojín bajo las rodillas relaja el psoas."
+              }
+            ]}
+            note="Dormir 7–8 horas bien alineado multiplica la recuperación tanto de tus sesiones de movilidad como de tu entrenamiento de fuerza."
           />
-          <MistakeCard
-            title="Dormir boca abajo con almohada gruesa girando el cuello 8 horas"
-            language="text"
-            wrongCode={`Posición boca abajo con cuello torcido en rotación máxima toda la noche`}
-            errorText="Despiertas con rigidez suboccipital y dolor cervical recurrente sin relación con el colchón."
-            fixedCode={`// Prioriza dormir de lado con almohada que llene hueco entre oreja y colchón (y cojín fino entre rodillas)`}
-            explanation="Un cojín entre las rodillas al dormir de lado evita la torsión nocturna de la pelvis."
+
+          <MythVsEvidenceCard
+            title="Dormir boca abajo con almohada gruesa manteniendo el cuello torcido 8 horas"
+            mythLabel="Error frecuente"
+            myth="Acostarse boca abajo cada noche con la cabeza girada al límite hacia un lado sobre una almohada alta."
+            consequence="Somete a las vértebras cervicales y a la zona lumbar a una rotación y extensión mantenidas durante horas, provocando despertares con rigidez de nuca."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Transicionar gradualmente a dormir de lado con almohada de grosor adecuado (y cojín fino entre rodillas) o boca arriba con soporte cervical neutro."
+            explanation="Mantener cabeza, cuello y pelvis alineados durante el sueño elimina micro-tensiones nocturnas acumuladas y permite despertar más descansado."
+            source="Higiene postural del descanso y alineación cervico-lumbar."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
-            tasks={["Prueba esta semana colocar una almohada fina entre tus rodillas si duermes de lado y observa cómo amanece tu zona lumbar."]}
-            solutionCode={`// Reduce caída de la pierna superior e iguala alineación lumbo-pélvica durante 7-8 horas.`}
-            language="text"
-            solutionExplanation="Pequeños ajustes nocturnos suman miles de horas de descarga articular al año."
+            variant="editorial"
+            tasks={[
+              "Si sueles dormir de lado, prueba durante cinco noches colocar una almohada delgada o cojín entre tus rodillas y observa cómo amanece tu espalda baja.",
+              "Utiliza la secuencia de 6 minutos (Gato-Camello + Libro abierto + Puente + Bird-Dog) como inicio de tu próximo entrenamiento de fuerza."
+            ]}
+            solutionText={`Por qué funciona el cojín entre rodillas:\n• Al dormir de lado sin apoyo, la pierna superior cae hacia delante arrastrando la cadera y torciendo suavemente la zona lumbar durante horas.\n• El cojín nivela ambas caderas y mantiene neutra la columna lumbo-pélvica toda la noche.`}
+            solutionExplanation="Pequeños ajustes sostenidos siete horas cada noche generan un alivio acumulativo enorme a lo largo del año."
           />
 
           <QuickCheckQuiz
@@ -898,28 +1276,78 @@ export default function GuiaMovilidadSaludEspalda() {
             <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 15. Adherencia realista: diseñar tu rutina mínima invencible de 10 minutos
           </h2>
           <p>
-            <strong>Introducción:</strong> El secreto de una espalda agradecida no está en sesiones épicas aisladas cuando ya duele, sino en asociar 8-10 minutos automáticos a un disparador diario fijo —como justo después de prepararte el café o inmediatamente al apagar el ordenador por la tarde.
+            El secreto de una espalda cómoda y resistente no reside en hacer sesiones épicas de una hora el fin de semana cuando ya llevas días con contracturas, sino en construir una <strong>dosis mínima diaria de 8 a 10 minutos</strong> que puedas sostener casi en piloto automático. La fisiología articular premia mucho más la frecuencia suave repetida cinco o seis días por semana que los esfuerzos intensos esporádicos.
           </p>
-          <CodeBlock
-            code={`// Hábito anclado (Habit Stacking):
-// "Después de cerrar la tapa del portátil a las 18:00, extiendo la esterilla 8 minutos antes de mirar el teléfono."`}
-            language="text"
-            title="anclaje_habito.txt"
+          <p>
+            La técnica más fiable para consolidar este hábito es el <strong>anclaje de hábitos (habit stacking)</strong>: une tu rutina a una acción que ya realizas todos los días sin falta. Por ejemplo: «Inmediatamente después de cerrar la tapa del portátil a las 18:00, extiendo la esterilla durante 10 minutos antes de mirar el teléfono» o «Justo mientras se enfría el café de la mañana, hago mis 6 minutos de despertar vertebral».
+          </p>
+          <p>
+            Y para las semanas inevitables de viajes, entregas urgentes o cansancio extremo, define de antemano tu <strong>versión mínima de emergencia de 3 minutos</strong> (descarga con piernas en silla, 6 ciclos de Gato-Camello y 5 Chin Tucks). Mantener vivo el hábito con tres minutos impide romper la cadena y hace facilísimo retomar los diez minutos completos en cuanto pase la tormenta.
+          </p>
+
+          <RoutineTimerCard
+            title="Reseteo completo post-escritorio guiado (10 minutos exactos)"
+            subtitle="Tu rutina diaria todo-terreno al terminar la jornada laboral para liberar cuello, dorso, caderas y lumbar"
+            accentColor="teal"
+            items={[
+              {
+                name: "1. Respiración 360° de descarga",
+                durationSeconds: 90,
+                cue: "Tumbado boca arriba con piernas sobre silla o rodillas dobladas: inhala 4 s hacia costillas bajas, exhala lento 6 s."
+              },
+              {
+                name: "2. Gato-Camello suave en cuadrupedia",
+                durationSeconds: 60,
+                cue: "6–8 ciclos muy lentos redondeando y extendiendo suavemente la espalda dentro de un rango indoloro."
+              },
+              {
+                name: "3. Rotación en libro abierto (60 s por lado)",
+                durationSeconds: 120,
+                cue: "Rodilla superior fija sobre un cojín; abre el pecho exhalando despacio y cambia de lado al minuto."
+              },
+              {
+                name: "4. Zancada arrodillada de cadera (50 s por lado)",
+                durationSeconds: 100,
+                cue: "Torso vertical, aprieta glúteo trasero y bascula pelvis suave sin arquear la espalda baja."
+              },
+              {
+                name: "5. Puente de glúteo con pausa arriba",
+                durationSeconds: 90,
+                cue: "15 repeticiones lentas pausando 2 s arriba con costillas abajo y glúteos firmes."
+              },
+              {
+                name: "6. Extensión torácica apoyando codos en silla",
+                durationSeconds: 80,
+                cue: "8 repeticiones lentas bajando el pecho al exhalar para liberar zona dorsal y hombros."
+              },
+              {
+                name: "7. Bird-Dog estable alterno",
+                durationSeconds: 60,
+                cue: "3 repeticiones de 8–10 s por lado pateando largo atrás con pelvis completamente nivelada."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Abandonar por completo la movilidad las semanas de mucho trabajo porque 'no tengo 45 minutos'"
-            language="text"
-            wrongCode={`Todo o nada: 45 min completos o cero minutos`}
-            errorText="Pasar 3 semanas de pico laboral sin moverte dispara otra vez las contracturas."
-            fixedCode={`// Activa tu versión mínima de emergencia: 3 minutos (Cat-Camel + Zancada + Chin Tuck)`}
-            explanation="Mantener vivo el hilo con 3 minutos en semanas caóticas evita volver a empezar de cero."
+
+          <MythVsEvidenceCard
+            title="Abandonar por completo la movilidad en semanas ocupadas porque 'no tengo 45 minutos'"
+            mythLabel="Error frecuente"
+            myth="Caer en la mentalidad de todo o nada: si no hay tiempo para una clase completa de 45 minutos, pasar tres semanas seguidas sin hacer nada."
+            consequence="Tres semanas de picos laborales con cero movimiento reactivan rigideces, contracturas y dolor, obligándote a empezar de cero una y otra vez."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Activar automáticamente tu protocolo mínimo de emergencia de 3 minutos en días caóticos y retomar los 10 minutos habituales en cuanto el horario respire."
+            explanation="Proteger la continuidad del hábito con una dosis breve mantiene lubricadas las articulaciones y consolida tu identidad activa."
+            source="Ciencia de formación de hábitos y dosis mínima efectiva en prevención musculoesquelética."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
-            tasks={["Elige ahora mismo la hora fija y el lugar exacto donde dejarás enrollada una esterilla visible esta semana."]}
-            solutionCode={`// Dejar la esterilla a la vista cerca del escritorio reduce la fricción de inicio casi a cero.`}
-            language="text"
-            solutionExplanation="El diseño del entorno facilita la constancia mucho más que la motivación pasajera."
+            variant="editorial"
+            tasks={[
+              "Completa esta frase hoy mismo: «Justo después de ____________, haré mi rutina de 10 minutos en ____________».",
+              "Deja tu esterilla visible y a mano junto a ese lugar durante esta primera semana para reducir la fricción de inicio casi a cero."
+            ]}
+            solutionText={`Ejemplo de diseño ambiental efectivo:\n• Disparador fijo: cerrar el ordenador al terminar la jornada laboral.\n• Lugar exacto: alfombra o esterilla enrollada a la vista en el salón.\n• Plan B de emergencia (3 min): 6 ciclos de Gato-Camello + 5 Chin Tucks + 10 min de caminata sin móvil.`}
+            solutionExplanation="Hacer visible el recordatorio y acortar el arranque hace que la constancia dependa de tu entorno, no de tener ganas cada tarde."
           />
 
           <QuickCheckQuiz
@@ -937,84 +1365,97 @@ export default function GuiaMovilidadSaludEspalda() {
           <ChapterCompleteButton guideSlug="movilidad-salud-espalda" chapterId="mov-15" accentColor="teal" objective="Consolidas una rutina realista, adaptable y duradera para tu espalda." />
 
           {/* SECCIÓN 6 RUTINAS */}
-          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-8 border-b-2 border-teal-100 pb-4 flex items-center gap-3">
-            <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 6 Rutinas Guiadas Listas para Practicar
+          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-teal-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 6 Rutinas Guiadas Listas para Practicar y Copiar
           </h2>
+          <p className="text-slate-600 mb-8">
+            Copia estas seis rutinas limpias en tu aplicación de notas o recordatorios para tener siempre a mano la secuencia exacta según el momento del día.
+          </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">1. Despertar vertebral suave matinal (6 minutos)</h3>
-            <CodeBlock
-              code={`1. Respiración 360° tumbado: 6 respiraciones lentas
-2. Gato-Camello lento: 8 ciclos indoloros
-3. Rotación libro abierto: 6 por lado
-4. Puente de glúteo: 12 reps con pausa 2s`}
-              language="text"
-              title="proyecto_1_rutina_matinal.txt"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Despertar vertebral suave matinal (6 minutos)"
+            category="Mañana • Sin material"
+            accentColor="teal"
+            template={`CUÁNDO: Al levantarte (espera 10–15 min antes de flexiones profundas si amaneces rígido)
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">2. Micro-pausa express de pie en oficina (90 segundos)</h3>
-            <CodeBlock
-              code={`1. Chin Tuck suave: 6 repeticiones x 2s
-2. Manos tras nuca abriendo pecho suavemente: 5 respiraciones
-3. Sentadilla al aire controlada + elevación de talones: 8 repeticiones`}
-              language="text"
-              title="proyecto_2_micropausa_90s.txt"
-            />
-          </div>
+1. Respiración 360° tumbado boca arriba: 6 respiraciones nasales lentas (4 s inhalar / 6 s exhalar)
+2. Gato-Camello lento en cuadrupedia: 8 ciclos suaves sin forzar extremos
+3. Rotación en libro abierto tumbado de lado: 6 repeticiones por lado fijando rodilla superior
+4. Puente de glúteo controlado: 12 repeticiones con pausa de 2 segundos arriba`}
+            usageTip="Perfecta para quitar la rigidez matinal sin cansarte; hazla a ritmo pausado acompañando cada movimiento con tu exhalación."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">3. Reseteo post-escritorio de 10 minutos</h3>
-            <CodeBlock
-              code={`1. Zancada arrodillada con activación de glúteo: 40s por lado
-2. Cadera 90/90 transiciones suaves: 6 por lado
-3. Extensión torácica apoyando codos en silla: 8 repeticiones
-4. Bird-Dog con pausa de 6 segundos: 6 por lado`}
-              language="text"
-              title="proyecto_3_reseteo_10min.txt"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Micro-pausa express de pie en oficina (90 segundos)"
+            category="Oficina • Cada 50 min"
+            accentColor="teal"
+            template={`CUÁNDO: Al finalizar cada bloque de 50 minutos de trabajo concentrado
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">4. Bloque cuello y hombros sin carga lumbar</h3>
-            <CodeBlock
-              code={`1. Deslizamiento de antebrazos en pared (Wall Slides): 10 reps lentas
-2. Y-T-W tumbado boca abajo sin pesas: 2 rondas de 6 letras cada una
-3. Giros horizontales cervicales indoloros: 5 suaves a cada lado`}
-              language="text"
-              title="proyecto_4_cuello_escapulas.txt"
-            />
-          </div>
+1. Retracción cervical suave (Chin Tuck): 6 repeticiones × 2 segundos mirando al horizonte
+2. Manos tras la nuca abriendo el pecho: 5 respiraciones profundas sin arquear la lumbar
+3. Sentadilla suave al aire + elevación de talones: 8 repeticiones fluidas
+4. Regla visual 20-20-20: mira por la ventana a un punto lejano durante 20 segundos`}
+            usageTip="Puedes realizarla con ropa de oficina normal; enlázala al momento de levantarte a rellenar tu vaso de agua."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">5. Estabilidad Central McGill Big 3</h3>
-            <CodeBlock
-              code={`Pirámide 6 - 4 - 2 repeticiones (8s cada pausa, 3s descanso entre series):
-- Curl-up modificado (respetando arco neutro)
-- Plancha lateral ambos lados
-- Bird-Dog ambos lados`}
-              language="text"
-              title="proyecto_5_estabilidad_big3.txt"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Reseteo post-escritorio completo (10 minutos)"
+            category="Tarde • Esterilla + Silla"
+            accentColor="teal"
+            template={`CUÁNDO: Nada más cerrar el ordenador al terminar la jornada laboral
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">6. Protocolo mínimo de emergencia (3 minutos en días caóticos)</h3>
-            <CodeBlock
-              code={`1. Descarga tumbado con piernas sobre silla + 8 respiraciones 360°
-2. 6 ciclos lentos Gato-Camello
-3. 15 minutos caminata sin móvil al cerrar el día`}
-              language="text"
-              title="proyecto_6_emergencia_3min.txt"
-            />
-          </div>
+1. Respiración 360° con piernas apoyadas sobre una silla: 8 ciclos lentos (90 s)
+2. Zancada arrodillada con activación de glúteo y retroversión pélvica: 40 segundos por lado
+3. Cadera 90/90 transiciones suaves en el suelo: 6 por lado
+4. Extensión torácica apoyando codos en silla: 8 repeticiones lentas exhalando al bajar
+5. Bird-Dog con pausa controlada de 6–8 segundos: 6 repeticiones por lado`}
+            usageTip="También puedes seguir esta misma secuencia con el temporizador guiado de 10 minutos incluido en el Capítulo 15."
+          />
+
+          <EditorialTemplateCard
+            title="4. Bloque cuello y hombros sin carga lumbar (5 minutos)"
+            category="Cervical y Escápulas"
+            accentColor="teal"
+            template={`CUÁNDO: Días de muchas reuniones en pantalla o sensación de trapecios cargados
+
+1. Deslizamiento de antebrazos en pared (Wall Slides): 10 repeticiones lentas manteniendo costillas abajo
+2. Secuencia Y–T–W tumbado boca abajo sin pesas: 2 rondas de 6 repeticiones de cada letra (pausa 2 s)
+3. Giros horizontales cervicales indoloros («decir no» lento): 5 suaves hacia cada lado
+4. Cierre: 4 exhalaciones largas dejando caer hombros lejos de las orejas`}
+            usageTip="Si sientes que el trapecio superior se tensa al subir los brazos en la pared, acorta ligeramente el recorrido hasta ganar control."
+          />
+
+          <EditorialTemplateCard
+            title="5. Estabilidad Central McGill Big 3 (6 minutos)"
+            category="Resistencia Lumbar • 3–5 días/sem"
+            accentColor="teal"
+            template={`FORMATO: Pirámide descendente 6 – 4 – 2 repeticiones (8–10 s cada pausa | 20 s descanso entre bloques)
+PRINCIPIANTES: Comenzar con pirámide 4 – 2 y plancha lateral sobre rodillas
+
+• Ejercicio 1 — Curl-up modificado: manos bajo arco lumbar natural, una pierna extendida y otra doblada
+• Ejercicio 2 — Plancha lateral (ambos lados): cuerpo en línea recta sin hundir la cadera
+• Ejercicio 3 — Bird-Dog controlado (ambos lados): patear largo atrás con pelvis completamente nivelada`}
+            usageTip="Nunca busques fatiga extrema ni temblores; detén cada repetición antes de perder la alineación neutra de tu columna."
+          />
+
+          <EditorialTemplateCard
+            title="6. Protocolo mínimo de emergencia (3 minutos en días caóticos)"
+            category="Continuidad • Días de poco tiempo"
+            accentColor="teal"
+            template={`CUÁNDO: Viajes, entregas urgentes o días donde sientes que no tienes tiempo para nada
+
+1. Descarga tumbado boca arriba con piernas sobre una silla + 8 respiraciones 360° (90 s)
+2. Gato-Camello muy lento en cuadrupedia: 6 ciclos indoloros (60 s)
+3. Retracción cervical (Chin Tuck) de pie: 5 repeticiones suaves (30 s)
++ Bonus cuando puedas: 15 minutos de caminata ligera sin mirar el móvil al cerrar el día`}
+            usageTip="Esta micro-rutina evita abandonar en semanas difíciles y protege la continuidad de tu hábito todo el año."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-teal-600 shrink-0" /> Glosario de Movilidad y Salud Postural (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="teal" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">

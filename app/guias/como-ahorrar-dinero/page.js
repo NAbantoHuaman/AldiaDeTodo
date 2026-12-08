@@ -1,15 +1,19 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  TrendingUp, ChevronLeft, BookOpen, Code, Layers, ShieldCheck, HelpCircle,
+  TrendingUp, ChevronLeft, BookOpen, Layers, ShieldCheck, HelpCircle,
   ArrowRight, Wrench, Rocket, ExternalLink, Wallet, Calculator
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +160,7 @@ export default function GuiaComoAhorrarCompleta() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-31',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/como-ahorrar-dinero',
   };
 
@@ -221,42 +225,83 @@ export default function GuiaComoAhorrarCompleta() {
             <Wallet className="w-8 h-8 text-teal-600 shrink-0" /> 1. Diagnóstico honesto: ingreso neto real y radiografía de 30 días
           </h2>
           <p>
-            <strong>Introducción:</strong> No puedes corregir una fuga que no ves. El primer paso no es prohibirte todo sino descargar los últimos 30 días de movimientos de tu banco y tarjeta y clasificar cada salida en tres cajas: <strong>Esencial</strong>, <strong>Deseos/Opcional</strong> y <strong>Deudas/Ahorro</strong>.
+            No puedes corregir una fuga financiera que todavía no has visto sobre el papel. La mayoría de las personas estima de memoria cuánto gasta al mes en comida fuera, transporte o compras menores y suele quedarse entre un 20 % y un 35 % por debajo de la realidad. Por eso el primer paso para ahorrar no consiste en prohibirte nada ni en descargar diez aplicaciones complejas, sino en abrir el extracto de tu cuenta bancaria y de tus tarjetas de los últimos treinta días para mirar los números exactos sin juzgarte.
           </p>
-          <CodeBlock
-            code={`// Calcular tu Tasa de Ahorro real este mes en JS o calculadora:
-const ingresoNeto = 1600;
-const gastoTotal = 1440;
-const ahorrado = ingresoNeto - gastoTotal;
-const tasaAhorro = ((ahorrado / ingresoNeto) * 100).toFixed(1);
-console.log(\`Ahorraste \$\${ahorrado} (\${tasaAhorro}%)\`);`}
-            language="javascript"
-            title="tasa_ahorro_real.js"
-            output="Ahorraste $160 (10.0%)"
+          <p>
+            El segundo punto clave del diagnóstico es partir exclusivamente de tu <strong>ingreso neto real</strong>: la cifra exacta que aterriza en tu banco después de impuestos, cotizaciones y retenciones. Si tu contrato menciona $2,000 brutos pero cada mes recibes $1,600 en cuenta, tu presupuesto vive en el mundo de los $1,600. Clasificar cada salida del último mes en siete grupos sencillos —vivienda y servicios, supermercado, transporte, deudas, suscripciones, ocio y compras varias— convierte una sensación difusa de agobio en un mapa manejable.
+          </p>
+          <p>
+            Una vez que sumas todos los gastos y los restas de tu ingreso neto, obtienes tu punto de partida: tu <strong>tasa de ahorro actual</strong>. Aunque hoy sea del 2 %, del 0 % o incluso negativa por el uso de tarjeta, conocer la cifra exacta te devuelve el timón. Al poner luz sobre treinta días reales, casi siempre aparecen entre $100 y $300 mensuales en pagos repetidos, pedidos improvisados o comisiones que puedes redirigir de inmediato hacia tu tranquilidad.
+          </p>
+
+          <FormulaCard
+            title="Tasa de Ahorro Mensual Real"
+            formula="Tasa de Ahorro (%) = ((Ingreso Neto − Gastos Totales) ÷ Ingreso Neto) × 100"
+            variables={[
+              { symbol: "Ingreso Neto", label: "Dinero efectivo recibido en cuenta bancaria tras impuestos y retenciones." },
+              { symbol: "Gastos Totales", label: "Suma de todos los pagos fijos, variables, ocio y cuotas de deuda del mes." },
+              { symbol: "Ahorro Neto", label: "Diferencia positiva retenida en cuentas separadas o destinada a amortizar capital." },
+            ]}
+            example={{
+              title: "Ejemplo con nómina mensual estándar",
+              inputs: ["Ingreso neto: $1,600", "Gastos totales del mes: $1,440"],
+              calculation: "Ahorro del mes = $1,600 − $1,440 = $160\nTasa de ahorro = ($160 ÷ $1,600) × 100 = 10.0 %",
+              result: "$160 ahorrados → 10.0 % de tasa de ahorro mensual",
+            }}
+            takeaway="Medir tu tasa en porcentaje permite comparar tu progreso aunque cambie tu salario o tu moneda."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Categorías rápidas para tu radiografía de 30 días:
-// 1. Vivienda y servicios | 2. Supermercado | 3. Transporte | 4. Deudas
-// 5. Suscripciones fijas  | 6. Comida fuera / Ocio | 7. Compras varias`}
-            language="javascript"
-            title="categorias_radiografia.js"
+
+          <ProtocolCard
+            title="Radiografía financiera de 30 días"
+            subtitle="Completa tu foto real en menos de 40 minutos sin hojas sofisticadas"
+            duration="35–40 min"
+            intensity="Diagnóstico inicial"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Descarga los últimos 30 días de movimientos",
+                detail: "Reúne el extracto de tu cuenta corriente principal, tarjetas de crédito/débito y billeteras digitales.",
+                cue: "Incluye retiros de efectivo indicando en qué categoría se usaron.",
+              },
+              {
+                label: "Anota tu ingreso neto exacto recibido",
+                detail: "Suma únicamente el dinero disponible en banco, ignorando salario bruto y promesas de bonos futuros.",
+              },
+              {
+                label: "Etiqueta cada gasto en 3 grandes cajas",
+                detail: "Marca cada movimiento como Esencial (techo, comida básica, luz, transporte), Opcional (ocio, delivery, caprichos) o Deudas/Ahorro.",
+                cue: "Si dudas sobre un cargo, pregúntate: si perdiera el empleo mañana, ¿seguiría pagándolo?",
+              },
+              {
+                label: "Identifica las 3 mayores fugas recuperables",
+                detail: "Subraya las tres partidas opcionales que sumaron más dinero sin haberte aportado una satisfacción proporcional.",
+              },
+            ]}
+            note="Esta radiografía es informativa, no un juicio moral. Mirar tus datos con calma el primer día vale más que diez promesas de fuerza de voluntad."
           />
-          <MistakeCard
-            title="Hacer tu presupuesto calculando sobre el sueldo BRUTO en lugar del NETO real en banco"
-            language="javascript"
-            wrongCode={`// Ganar $2,000 brutos pero presupuestar como si llegaran $2,000 cuando tras impuestos entran $1,600`}
-            errorText="Dejas un agujero automático de $400 todos los meses desde el día 1."
-            fixedCode={`// Toma exactamente la cifra neta transferida a tu cuenta bancaria`}
-            explanation="Solo puedes repartir el dinero efectivo que realmente aterriza en tu cuenta."
+
+          <MythVsEvidenceCard
+            title="Presupuestar sobre el sueldo bruto frente al ingreso neto real"
+            mythLabel="Error frecuente"
+            myth="Calcular tus límites de alquiler, cuotas y gastos tomando como referencia el salario bruto anual que figura en el contrato ($2,000/mes) en lugar del dinero líquido que entra al banco ($1,600/mes)."
+            consequence="Arrancas cada mes con un agujero estructural de $400 que suele cubrirse tirando de tarjeta de crédito o vaciando ahorros previos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Construye todas tus proporciones sobre el ingreso neto depositado en cuenta. Si recibes pagas extra o comisiones irregulares, déjalas fuera del gasto fijo mensual y asígnalas aparte."
+            explanation="Solo puedes repartir el dinero efectivo que realmente controla tu cuenta corriente; todo lo retenido antes de cobrar no existe para pagar facturas cotidianas."
+            source="Principios básicos de planificación del flujo de caja familiar — CFPB Consumer Tools."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Descarga el extracto bancario de los últimos 30 días y suma cuánto se fue exactamente en comida fuera, envíos y compras pequeñas."
+              "Descarga el extracto bancario de los últimos 30 días y suma cuánto se fue exactamente en comida fuera, entregas a domicilio y compras pequeñas.",
+              "Calcula tu tasa de ahorro real del último mes dividiendo lo retenido entre tu ingreso neto depositado."
             ]}
-            solutionCode={`// Fórmula tasa de ahorro: ((Ingreso Neto - Gastos Totales) / Ingreso Neto) * 100.`}
-            language="javascript"
-            solutionExplanation="Poner un número real sobre la mesa suele revelar de inmediato 100-300 dólares recuperables."
+            solutionText={`Paso 1 — Suma los ingresos netos depositados en el periodo (ejemplo: $1,600).\nPaso 2 — Suma todas las salidas reales, incluyendo pagos con tarjeta aunque venzan el mes siguiente (ejemplo: $1,440).\nPaso 3 — Calcula la brecha: $1,600 − $1,440 = $160 → ($160 ÷ $1,600) × 100 = 10.0 %.\nPaso 4 — Revisa específicamente el bloque de comida fuera y pedidos: suele concentrar la primera oportunidad rápida de liberar $80–$200 mensuales.`}
+            solutionExplanation="Poner una cifra concreta sobre la mesa transforma el estrés difuso en decisiones simples y medibles."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-01" accentColor="teal" objective="Conoces tu ingreso neto exacto y tu foto real de gastos." />
 
@@ -265,41 +310,83 @@ console.log(\`Ahorraste \$\${ahorrado} (\${tasaAhorro}%)\`);`}
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 2. Psicología del gasto: compras por impulso y fricción positiva
           </h2>
           <p>
-            <strong>Introducción:</strong> Las tiendas de internet están diseñadas para eliminar fricción (comprar con 1 clic en 3 segundos). Vencer el impulso funciona mejor añadiendo <strong>fricción positiva</strong> en tu entorno que peleando contra tu fuerza de voluntad a las 11 de la noche.
+            El comercio electrónico moderno invierte millones de dólares en eliminar cualquier obstáculo entre el deseo momentáneo y el pago: compra en un clic, tarjetas guardadas en el navegador, envíos en horas y alertas de "últimas unidades" justo cuando estás cansado por la noche. Si intentas competir contra ese diseño únicamente con disciplina mental a las once de la noche tras una jornada larga, terminarás cediendo varias veces al mes.
           </p>
-          <CodeBlock
-            code={`// 3 barreras prácticas de fricción positiva (coste 0):
-// 1. Borrar tarjetas guardadas del navegador y de apps de entrega
-// 2. Regla de las 48 horas para cualquier compra no esencial superior a $40
-// 3. Quitar notificaciones push de ofertas ("Solo por hoy 40% OFF")`}
-            language="javascript"
-            title="friccion_positiva.js"
+          <p>
+            La alternativa que sí resiste el paso de los años se llama <strong>fricción positiva</strong>: introducir deliberadamente pequeños pasos intermedios que te devuelven treinta segundos o cuarenta y ocho horas de calma antes de pagar. Cuando tienes que levantarte a buscar la tarjeta física, escribir los dieciséis dígitos a mano y esperar dos días para confirmar si todavía quieres ese artículo, el pico emocional se disipa y la parte racional retoma el control.
+          </p>
+          <p>
+            Una segunda herramienta sumamente efectiva consiste en traducir las etiquetas de precio a <strong>horas reales de tu trabajo neto</strong>. Un par de auriculares o una chaqueta de $180 suena distinta cuando descubres que, con un salario neto de $12 por hora, te costarán quince horas completas de tu vida laboral —casi dos jornadas enteras—. Esta conversión no busca prohibirte disfrutar, sino asegurarte de que intercambias tu tiempo por cosas que de verdad valoras.
+          </p>
+
+          <FormulaCard
+            title="Coste Real de una Compra en Horas de Vida Laboral"
+            formula="Horas de Vida = Precio del Producto ÷ (Ingreso Neto Mensual ÷ Horas Trabajadas al Mes)"
+            variables={[
+              { symbol: "Precio", label: "Importe total de la compra, incluyendo envío, impuestos o intereses." },
+              { symbol: "Ingreso Neto", label: "Tu sueldo neto mensual real recibido en banco." },
+              { symbol: "Horas / Mes", label: "Horas laborales efectivas al mes (incluyendo desplazamientos si deseas máxima precisión)." },
+            ]}
+            example={{
+              title: "Evaluar una compra impulsiva de $180",
+              inputs: ["Precio: $180", "Ingreso neto: $1,920/mes", "Jornada: 160 horas/mes ($12/hora)"],
+              calculation: "Tarifa neta real = $1,920 ÷ 160 h = $12 por hora\nCoste en tiempo = $180 ÷ $12/h = 15 horas de trabajo neto",
+              result: "$180 equivalen a 15 horas completas de tu vida laboral",
+            }}
+            takeaway="Pregúntate antes de pagar: ¿aceptaría trabajar dos jornadas enteras gratis a cambio de este objeto?"
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Traducir precio a horas reales de tu trabajo antes de comprar por impulso:
-const precioProducto = 180;
-const valorHoraNeta = 12;
-console.log("Equivale a", precioProducto / valorHoraNeta, "horas de tu vida laboral.");`}
-            language="javascript"
-            title="costo_en_horas_vida.js"
-            output="Equivale a 15 horas de tu vida laboral."
+
+          <ProtocolCard
+            title="Barreras de fricción positiva (coste $0)"
+            subtitle="Instala estas 4 reglas una sola vez para blindar tus decisiones nocturnas"
+            duration="15 min"
+            intensity="Configuración única"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Borra tarjetas guardadas del navegador y tiendas",
+                detail: "Elimina el autocompletado de pagos en apps de compras y entregas a domicilio.",
+                cue: "Tener que teclear los 16 dígitos frena más de la mitad de los caprichos de madrugada.",
+              },
+              {
+                label: "Activa la regla de las 48 horas para compras ≥ $40",
+                detail: "Anota el enlace y el precio en una nota llamada 'Lista de espera 48h' y cierra la pestaña.",
+                cue: "Si dos días después sigue encajando en tu presupuesto de ocio, cómpralo sin culpa.",
+              },
+              {
+                label: "Silencia notificaciones push y boletines de ofertas",
+                detail: "Desuscríbete de correos promocionales con cuentas regresivas y desactiva alertas de tiendas en tu móvil.",
+              },
+              {
+                label: "Sustituye el 'navegar tiendas' como descanso",
+                detail: "Quita los iconos de marketplaces de la primera pantalla del teléfono para evitar abrirlos por aburrimiento.",
+              },
+            ]}
+            note="No necesitas fuerza de voluntad infinita cuando tu entorno hace fácil ahorrar e incómodo gastar por impulso."
           />
-          <MistakeCard
-            title="Ir de compras o navegar tiendas online como entretenimiento para aliviar el estrés"
-            language="bash"
-            wrongCode={`# Abrir apps de compras por aburrimiento tarde por la noche`}
-            errorText="Asocia compras pequeñas con alivio rápido de dopamina sumando decenas de paquetes innecesarios."
-            fixedCode={`# Lista de espera de 48h en notas del móvil: el 70 % de los caprichos pierden interés dos días después`}
-            explanation="Separar el estímulo del pago protege tanto tu cuenta como tu espacio en casa."
+
+          <MythVsEvidenceCard
+            title="Navegar tiendas online como entretenimiento para aliviar el estrés"
+            mythLabel="Hábito perjudicial"
+            myth="Abrir aplicaciones de compras o comida rápida tarde por la noche para desconectar de un mal día, justificando cada pedido porque 'solo son $25 o $30'."
+            consequence="El cerebro asocia comprar con alivio inmediato de dopamina, acumulando decenas de paquetes poco usados y cientos de dólares fugados cada trimestre."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mantén una lista de espera de 48 horas en las notas del teléfono y elimina las tarjetas guardadas en un clic. Alrededor del 70 % de los caprichos pierden su atractivo dos días después."
+            explanation="Separar el estímulo emocional del acto de pago rompe el bucle automático sin privarte de las compras que realmente deseas planificar."
+            source="Economía conductual aplicada al consumo digital y arquitectura de decisiones."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Anota cuánto equivale en horas de tu trabajo neto una compra que pensabas hacer esta semana."
+              "Calcula tu tarifa neta por hora real dividiendo tu ingreso neto mensual entre tus horas trabajadas al mes.",
+              "Toma una compra no esencial que pensabas realizar esta semana, tradúcela a horas de trabajo y ponla en una lista de espera de 48 horas."
             ]}
-            solutionCode={`// Horas reales = Precio / (Ingreso Neto Mensual / Horas trabajadas al mes).`}
-            language="javascript"
-            solutionExplanation="Valorar precios en horas de trabajo vuelve cristalina cada decisión."
+            solutionText={`Ejemplo guiado:\n• Ingreso neto mensual: $1,600 ÷ 160 horas = $10/hora.\n• Compra evaluada: zapatillas de $120 → equivalen a 12 horas completas de trabajo.\n• Acción: anota fecha y artículo en tu lista de espera; revisa dentro de 48 horas si sigue siendo prioritario frente a tus metas del mes.`}
+            solutionExplanation="Poner el precio en unidades de tiempo vivido vuelve cristalina la comparación entre comprar hoy o conservar tu libertad."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-02" accentColor="teal" objective="Añades fricción saludable para frenar compras emocionales." />
 
@@ -308,65 +395,76 @@ console.log("Equivale a", precioProducto / valorHoraNeta, "horas de tu vida labo
             <Calculator className="w-8 h-8 text-teal-600 shrink-0" /> 3. La regla 50/30/20 adaptada a tu ciudad y realidad actual
           </h2>
           <p>
-            <strong>Introducción:</strong> La regla <strong>50/30/20</strong> divide tu ingreso neto en 3 grandes cubos sin necesidad de rastrear 40 subcategorías: <strong>50 % Necesidades</strong>, <strong>30 % Estilo de vida/Deseos</strong> y <strong>20 % Ahorro y amortización extra de deudas</strong>. Si tu ciudad tiene alquileres altos, ajústala temporalmente a 60/25/15 o 65/25/10 sin culpa.
+            Muchos presupuestos fracasan antes de cumplir un mes porque exigen clasificar cada recibo en treinta subcategorías distintas. La <strong>regla 50/30/20</strong>, popularizada por Elizabeth Warren, resuelve ese agotamiento dividiendo tu ingreso neto en tres grandes bloques claros: <strong>50 % para necesidades básicas</strong>, <strong>30 % para estilo de vida y deseos</strong> y <strong>20 % para ahorro, metas y amortización extra de deudas</strong>.
           </p>
+          <p>
+            Ahora bien, un marco útil debe servirte a ti y no convertirse en una camisa de fuerza. En ciudades con alquileres elevados o durante los primeros años de carrera profesional, es habitual que vivienda, suministros y alimentación básica consuman el 60 % o el 65 % del salario neto. En ese escenario, la respuesta sana no es abandonar el ahorro, sino reequilibrar temporalmente los bloques a <strong>60/25/15</strong> o <strong>65/25/10</strong> mientras reduces compromisos fijos o aumentas tus ingresos.
+          </p>
+          <p>
+            La verdadera fortaleza de este reparto está en el equilibrio psicológico: cuando tienes un bloque explícito destinado a disfrute y salidas, puedes tomar un café con amigos o ir al cine sin culpa siempre que respetes ese techo. Al mismo tiempo, blindar un porcentaje fijo de ahorro —aunque hoy empieces por el 8 % o 10 % y lo subas dos puntos cada semestre— construye el hábito que transforma tu patrimonio a cinco y diez años.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
                 <tr>
                   <th className="px-4 py-3 font-bold">Bloque</th>
                   <th className="px-4 py-3 font-bold">Base 50/30/20</th>
-                  <th className="px-4 py-3 font-bold">Ejemplo con $1,500 netos</th>
+                  <th className="px-4 py-3 font-bold">Ciudad cara (60/25/15)</th>
+                  <th className="px-4 py-3 font-bold">Ejemplo con $1,500 netos (base)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Necesidades básicas</td>
-                  <td className="px-4 py-3 text-slate-700">50 % (hasta 60-65 % en ciudades caras)</td>
+                  <td className="px-4 py-3 text-slate-700">50 %</td>
+                  <td className="px-4 py-3 text-slate-700">60 % ($900)</td>
                   <td className="px-4 py-3 text-slate-600">$750 (vivienda, luz, comida básica, transporte)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Deseos y ocio</td>
                   <td className="px-4 py-3 text-slate-700">30 %</td>
+                  <td className="px-4 py-3 text-slate-700">25 % ($375)</td>
                   <td className="px-4 py-3 text-slate-600">$450 (salidas, streaming, viajes, hobbies)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Ahorro / Metas</td>
-                  <td className="px-4 py-3 text-slate-700">20 % (o empezar en 10 % e ir subiendo)</td>
+                  <td className="px-4 py-3 text-slate-700">20 %</td>
+                  <td className="px-4 py-3 text-slate-700">15 % ($225)</td>
                   <td className="px-4 py-3 text-slate-600">$300 (fondo de emergencia, metas, inversión)</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`function repartir503020(ingresoNeto) {
-  return {
-    necesidades: Math.round(ingresoNeto * 0.50),
-    deseos: Math.round(ingresoNeto * 0.30),
-    ahorro: Math.round(ingresoNeto * 0.20),
-  };
-}
-console.log(repartir503020(1800));`}
-            language="javascript"
-            title="calculadora_50_30_20.js"
-            output="{ necesidades: 900, deseos: 540, ahorro: 360 }"
+
+          <FinanceCalculatorCard
+            mode="budget503020"
+            title="Simulador interactivo de Presupuesto 50/30/20"
+            subtitle="Introduce tu ingreso neto mensual y ajusta los porcentajes a tu ciudad para ver tus topes reales y cuánto acumulas en 12 meses."
+            accentColor="teal"
+            defaults={{ netIncome: 1800, needsPct: 50, wantsPct: 30, savingsPct: 20 }}
           />
-          <MistakeCard
-            title="Abandonar por completo el hábito porque hoy solo puedes apartar 5 % o 10 % en vez de 20 %"
-            language="javascript"
-            wrongCode={`// "Si no puedo ahorrar $300 al mes entonces ni vale la pena ahorrar"`}
-            errorText="Dejar pasar años enteros en cero impide construir el músculo ni juntar colchón."
-            fixedCode={`// Empieza hoy apartando $40 o 5-10 % fijo y sube +2 % cada semestre`}
-            explanation="Construir primero el hábito importa más que la cifra exacta del primer mes."
+
+          <MythVsEvidenceCard
+            title="Abandonar el ahorro porque hoy no llegas al 20 % exacto"
+            mythLabel="Mito del todo o nada"
+            myth="Pensar que si hoy solo puedes apartar $50 o un 7 % de tu salario en vez del 20 % ideal, entonces no merece la pena empezar a ahorrar hasta que ganes mucho más."
+            consequence="Dejas pasar años enteros con saldo cero, sin construir el músculo del ahorro ni un pequeño colchón que te proteja de deudas caras."
+            evidenceLabel="Práctica recomendada"
+            evidence="Empieza hoy con el porcentaje sostenible que permita tu realidad (5 %, 8 % o 10 %) en transferencia automática y súbelo +2 % cada seis meses o con cada incremento salarial."
+            explanation="Construir primero la rutina y la arquitectura bancaria importa más que la cifra exacta del primer mes; cuando suban tus ingresos, el sistema ya estará funcionando."
+            source="Finanzas para Todos (CNMV / Banco de España) — Planificación presupuestaria progresiva."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Calcula tus tres bloques exactos usando nuestra herramienta interactiva Calculadora 50/30/20 enlazada al final."
+              "Introduce tu ingreso neto actual en el simulador 50/30/20 de este capítulo y comprueba qué porcentaje exacto absorben hoy tus gastos básicos.",
+              "Define tu reparto realista para los próximos 3 meses (por ejemplo 60/25/15) asegurando que los tres bloques sumen exactamente 100 %."
             ]}
-            solutionCode={`// Revisa si tus gastos fijos de vivienda + servicios superan el 55 % y evalúa qué gasto fijo puedes optimizar.`}
-            language="javascript"
-            solutionExplanation="Tener topes claros por bloque quita culpa cuando gastas dentro del 30 % de ocio."
+            solutionText={`Cómo interpretar tu resultado:\n• Si Necesidades ≤ 50 %: puedes aplicar 50/30/20 directo o acelerar ahorro al 25 %.\n• Si Necesidades está entre 55 % y 65 %: ajusta Deseos al 20–25 % y protege al menos 10–15 % de ahorro mientras evalúas optimizar vivienda, transporte o ingresos.\n• Si Necesidades > 65 %: prioriza primero renegociar gastos fijos (Capítulo 13) y aumentar ingresos sin endeudarte.`}
+            solutionExplanation="Tener techos claros por bloque elimina la ansiedad y te permite disfrutar tu partida de ocio sin remordimientos."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-03" accentColor="teal" objective="Repartes ingresos con equilibrio entre necesidades, disfrute y ahorro." />
 
@@ -375,41 +473,84 @@ console.log(repartir503020(1800));`}
             <Layers className="w-8 h-8 text-teal-600 shrink-0" /> 4. Presupuesto base cero frente al método de cuentas o sobres
           </h2>
           <p>
-            <strong>Introducción:</strong> El <strong>presupuesto base cero</strong> da nombre a cada dólar el día 1 del mes (incluyendo diversión y ahorro) para que nada quede flotando sin propósito. Puedes aplicarlo sin hojas complejas usando 3 subcuentas gratuitas: <em>Cuenta Fijos</em>, <em>Cuenta Ocio</em> y <em>Cuenta Colchón</em>.
+            El <strong>presupuesto base cero</strong> parte de una premisa sencilla y poderosa: antes de empezar el mes, cada unidad de tu ingreso neto recibe un nombre y un destino concreto —vivienda, comida, transporte, ocio, metas o ahorro— de modo que el dinero "sin asignar" quede exactamente en cero. Eso no significa vaciar tu cuenta bancaria, sino evitar que queden cientos de dólares flotando sin dueño que acaban evaporándose en compras sin rastro.
           </p>
-          <CodeBlock
-            code={`// Estructura simple de 3 subcuentas bancarias sin registrar cafés uno por uno:
-// 1. Cuenta Nómina / Fijos: recibe sueldo, paga alquiler, recibos y supermercado
-// 2. Cuenta Ocio / Tarjeta diaria: recibe asignación fija semanal para salidas y caprichos
-// 3. Cuenta Ahorro separada (idealmente en otro banco sin tarjeta a mano): recibe el % de ahorro`}
-            language="javascript"
-            title="sistema_3_cuentas.js"
+          <p>
+            Para quienes disfrutan revisando categorías, una hoja sencilla con presupuesto base cero ofrece máxima precisión. Sin embargo, si sabes que te cansarás de apuntar cada café a la segunda semana, existe una versión igual de eficaz y casi libre de mantenimiento: el <strong>sistema de tres cuentas separadas</strong> (o sobres digitales). En este esquema, el dinero se reparte físicamente el día de cobro entre una cuenta para fijos, una tarjeta con saldo acotado para ocio y una cuenta aparte para ahorro.
+          </p>
+          <p>
+            Separar el ahorro en una entidad o subcuenta distinta —idealmente sin tarjeta de débito en tu cartera— introduce una barrera visual imbatible. Cuando abres la app de tu cuenta diaria y ves solo lo asignado a la semana en curso, tu cerebro ajusta el ritmo de gasto de forma natural y tu colchón queda fuera del alcance de un impulso momentáneo.
+          </p>
+
+          <ScenarioCompareCard
+            title="Presupuesto Base Cero Detallado vs. Sistema de 3 Cuentas Automáticas"
+            subtitle="Dos formas válidas de asignar el 100 % de tu ingreso; elige la que sostendrás todo el año"
+            accentColor="teal"
+            scenarios={[
+              {
+                label: "Presupuesto Base Cero en Hoja",
+                badge: "Máximo detalle",
+                tone: "indigo",
+                metrics: [
+                  { label: "Tiempo semanal", value: "15–20 min" },
+                  { label: "Control por categoría", value: "Muy alto" },
+                  { label: "Riesgo de abandono", value: "Medio-alto si es rígido" },
+                ],
+                summary: "Ideal durante tus primeros 2–3 meses de diagnóstico o si tienes varias metas y deudas que ajustar al céntimo.",
+              },
+              {
+                label: "Sistema de 3 Subcuentas",
+                badge: "Recomendado a largo plazo",
+                tone: "emerald",
+                metrics: [
+                  { label: "Tiempo semanal", value: "0–5 min" },
+                  { label: "Control de fugas", value: "Automático por saldo" },
+                  { label: "Adherencia anual", value: "Muy alta" },
+                ],
+                summary: "Cuenta 1 (Nómina y Fijos), Cuenta 2 (Ocio semanal con tope) y Cuenta 3 (Ahorro separado sin tarjeta a mano).",
+              },
+            ]}
+            takeaway="Puedes combinar ambos: haz el reparto base cero en 10 minutos el día 1 y ejecuta el movimiento mediante 3 cuentas separadas."
           />
-          <CodeBlock
-            code={`// Verificación Base Cero: la resta de todas tus partidas asignadas debe dar exactamente 0
-const ingreso = 1500;
-const asignado = 750 + 400 + 250 + 100; // fijos + variable + ahorro + metas
-console.log("Pendiente por asignar:", ingreso - asignado);`}
-            language="javascript"
-            title="verificacion_base_cero.js"
-            output="Pendiente por asignar: 0"
+
+          <FormulaCard
+            title="Verificación del Presupuesto Base Cero"
+            formula="Pendiente por Asignar = Ingreso Neto − (Fijos + Variables + Ahorro + Metas) = 0"
+            variables={[
+              { symbol: "Fijos", label: "Alquiler/hipoteca, suministros, seguros, internet y cuotas mínimas." },
+              { symbol: "Variables", label: "Supermercado, transporte diario y ocio consciente presupuestado." },
+              { symbol: "Ahorro + Metas", label: "Fondo de emergencia, Sinking Funds e inversión de largo plazo." },
+            ]}
+            example={{
+              title: "Reparto completo de $1,500 netos el día 1",
+              inputs: ["Ingreso neto: $1,500", "Fijos: $750", "Variables y ocio: $400", "Ahorro: $250", "Metas anuales: $100"],
+              calculation: "Total asignado = $750 + $400 + $250 + $100 = $1,500\nSaldo sin asignar = $1,500 − $1,500 = $0",
+              result: "$0 flotando sin propósito → cada dólar tiene trabajo asignado",
+            }}
+            takeaway="Dar nombre al dinero antes de gastarlo evita preguntarte el día 25 en qué se fue el sueldo."
+            accentColor="teal"
           />
-          <MistakeCard
-            title="Guardar el fondo de emergencia en la misma cuenta corriente donde pasas la tarjeta todos los días"
-            language="bash"
-            wrongCode={`# Ver "$3,500" totales en la misma app donde pagas el supermercado`}
-            errorText="Mentalmente parece que sobra dinero y terminas gastando parte del colchón sin notarlo."
-            fixedCode={`# Separa el ahorro en otra cuenta o subcuenta visualmente aparte desde el día de cobro`}
-            explanation="Ojos que no ven la reserva, tarjeta que no la gasta."
+
+          <MythVsEvidenceCard
+            title="Guardar el ahorro en la misma cuenta corriente donde pasas la tarjeta a diario"
+            mythLabel="Trampa visual"
+            myth="Mantener tu fondo de emergencia mezclado en la misma cuenta corriente donde pagas el supermercado, viendo un saldo total abultado de $3,500."
+            consequence="El cerebro interpreta que sobra dinero disponible y, entre salidas y caprichos graduales, vas comiendo tu colchón sin darte cuenta."
+            evidenceLabel="Práctica recomendada"
+            evidence="Separa el ahorro desde el día del cobro hacia una cuenta remunerada distinta o subcuenta sin tarjeta asociada. Deja en la cuenta diaria solo el flujo del mes."
+            explanation="La separación física de cuentas aprovecha el principio de 'ojos que no ven la reserva, tarjeta que no la gasta'."
+            source="Arquitectura de cuentas separadas — Finanzas conductuales aplicadas al ahorro familiar."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "¿Qué beneficio psicológico aporta asignar una partida explícita de 'Ocio sin culpa' dentro del presupuesto?"
+              "Diseña tu esquema de 3 cuentas indicando qué banco o subcuenta cumplirá el rol de Fijos, Ocio diario y Ahorro separado.",
+              "Explica por qué incluir una partida explícita de 'Ocio sin culpa' hace más duradero un presupuesto base cero."
             ]}
-            solutionCode={`// Evita sentir privación extrema, haciendo sostenible el plan durante años sin rebotes de gasto.`}
-            language="javascript"
-            solutionExplanation="Un presupuesto realista incluye disfrutar dentro de un límite claro."
+            solutionText={`Estructura sugerida sin comisiones:\n1. Cuenta A (Fijos): recibe la nómina y paga alquiler, suministros, supermercado y recibos.\n2. Cuenta B (Ocio): recibe una transferencia semanal fija (ej. $70 cada lunes) para restaurantes, cafés y hobbies.\n3. Cuenta C (Colchón): cuenta remunerada aparte que recibe el ahorro el día 2.\n\nPor qué incluir 'Ocio sin culpa': un presupuesto prohibitivo genera fatiga y rebotes de gasto; acotar un margen libre vuelve sostenible el sistema durante años.`}
+            solutionExplanation="Un sistema sencillo que aguanta tu rutina real siempre vence a una hoja perfecta que abandonas al tercer martes."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-04" accentColor="teal" objective="Organizas tus cuentas por propósito separando gasto diario de ahorro." />
 
@@ -418,43 +559,100 @@ console.log("Pendiente por asignar:", ingreso - asignado);`}
             <Wrench className="w-8 h-8 text-teal-600 shrink-0" /> 5. Auditoría de gastos fijos, suscripciones fantasma y gasto hormiga
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuatro plataformas de video que no ves juntas suman casi USD 60/mes (USD 720 al año). Auditar cargos recurrentes y calcular el peso anual de pequeños hábitos revela dinero disponible al instante sin bajar tu calidad de vida.
+            Los cargos recurrentes están diseñados para pasar desapercibidos: $12 por una plataforma de series que apenas abres, $10 por almacenamiento duplicado, $15 de exceso en tu tarifa móvil y $9 cada vez que pides comida con comisión de envío. Mirados de uno en uno parecen insignificantes, pero cuando los multiplicas por doce meses descubres que se llevan entre $800 y $1,200 al año —el equivalente a unas vacaciones completas o un mes entero de tu fondo de emergencia—.
           </p>
-          <CodeBlock
-            code={`// Impacto anual real de suscripciones y fugas pequeñas:
-const fugasMensuales = [
-  { concepto: '2 plataformas video sin uso', mensual: 24 },
-  { concepto: 'Comisiones envío comida 3x/sem', mensual: 36 },
-  { concepto: 'Plan móvil sobredimensionado', mensual: 15 }
-];
-const ahorroAnual = fugasMensuales.reduce((s, x) => s + x.mensual * 12, 0);
-console.log("Recuperable al año:", ahorroAnual);`}
-            language="javascript"
-            title="impacto_anual_fugas.js"
-            output="Recuperable al año: 900"
+          <p>
+            Una auditoría inteligente no consiste en vivir con austeridad extrema ni en renunciar al café que realmente disfrutas cada mañana. Consiste en eliminar el <strong>gasto fantasma</strong> (pagos automáticos por servicios que ya no aprovechas) y el <strong>gasto hormiga inconsciente</strong> (comisiones de envío, recargos evitables o compras por inercia que no te generan alegría real).
+          </p>
+          <p>
+            Para el entretenimiento digital funciona de maravilla la <strong>técnica de rotación mensual</strong>: en lugar de pagar cuatro plataformas de streaming en paralelo durante todo el año, mantén activa solo una cada mes, disfruta las series pendientes, cancela la renovación y cambia a la siguiente el mes próximo. Verás exactamente el mismo contenido pagando una cuarta parte del coste anual.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Fuga recurrente habitual</th>
+                  <th className="px-4 py-3 font-bold">Coste mensual</th>
+                  <th className="px-4 py-3 font-bold">Impacto anual</th>
+                  <th className="px-4 py-3 font-bold">Acción sin perder calidad de vida</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">2 plataformas de video sin uso</td>
+                  <td className="px-4 py-3 text-slate-700">$24</td>
+                  <td className="px-4 py-3 text-rose-700 font-semibold">$288 / año</td>
+                  <td className="px-4 py-3 text-slate-600">Rotar 1 sola suscripción activa cada mes</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Comisiones de envío comida (3x/sem)</td>
+                  <td className="px-4 py-3 text-slate-700">$36</td>
+                  <td className="px-4 py-3 text-rose-700 font-semibold">$432 / año</td>
+                  <td className="px-4 py-3 text-slate-600">Recoger en local o dejar cena lista para 2 noches</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Plan móvil sobredimensionado</td>
+                  <td className="px-4 py-3 text-slate-700">$15</td>
+                  <td className="px-4 py-3 text-rose-700 font-semibold">$180 / año</td>
+                  <td className="px-4 py-3 text-slate-600">Ajustar gigas al consumo real de los últimos 3 meses</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Total recuperable ejemplo</td>
+                  <td className="px-4 py-3 font-bold text-teal-800">$75</td>
+                  <td className="px-4 py-3 font-bold text-teal-800">$900 / año</td>
+                  <td className="px-4 py-3 text-slate-700">Redirigir directo a transferencia automática de ahorro</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <EditorialTemplateCard
+            title="Plantilla de Auditoría Trimestral de Suscripciones y Fugas"
+            category="Auditoría de Gastos"
+            accentColor="teal"
+            template={`AUDITORÍA DE CARGOS RECURRENTES (Fecha: ____ / ____ / 2026)
+
+1. Servicio / App: ________________________
+   - Coste mensual: $______  | Coste anual (×12): $______
+   - Última vez que lo usé realmente: ___________________
+   - Decisión: [ ] Mantener  [ ] Rotar  [ ] Cancelar hoy
+
+2. Servicio / App: ________________________
+   - Coste mensual: $______  | Coste anual (×12): $______
+   - Última vez que lo usé realmente: ___________________
+   - Decisión: [ ] Mantener  [ ] Rotar  [ ] Cancelar hoy
+
+3. Revisión de comisiones bancarias y tarifas:
+   - Mantenimiento de cuenta / tarjeta: $______ → ¿Eliminable? Sí / No
+   - Comisiones de entregas a domicilio último mes: $______
+
+RESUMEN DE AHORRO RECUPERADO:
+• Ahorro mensual liberado: $______
+• Ahorro anual (×12): $______ → Aumentar transferencia automática de ahorro en esa cifra.`}
+            usageTip="Revisa esta ficha el primer fin de semana de cada trimestre mirando el buscador de tu correo con palabras como 'recibo', 'factura', 'suscripción' o 'renovación'."
           />
-          <CodeBlock
-            code={`// Técnica de rotación mensual para streaming:
-// Mantén 1 sola plataforma activa por mes, cancela al terminar la serie y rota al mes siguiente.`}
-            language="javascript"
-            title="rotacion_suscripciones.js"
+
+          <MythVsEvidenceCard
+            title="Activar pruebas gratuitas sin cancelar la renovación automática"
+            mythLabel="Fuga silenciosa"
+            myth="Suscribirte a una prueba de '7 días gratis' con tu tarjeta principal confiando en que recordarás cancelarla la próxima semana."
+            consequence="Al octavo día llega un cargo sorpresa —muchas veces por la anualidad completa— por un servicio que apenas abriste una vez."
+            evidenceLabel="Práctica recomendada"
+            evidence="Cancela la renovación automática el mismo minuto en que activas la prueba gratuita (la mayoría mantiene el acceso completo durante los 7 días) o crea una alarma inmediata para el día 5."
+            explanation="Desactivar la renovación al instante protege tu cuenta sin renunciar a probar la herramienta con calma."
+            source="Protección al consumidor frente a renovaciones automáticas — CFPB."
           />
-          <MistakeCard
-            title="Pagar planes anuales automáticos en pruebas gratuitas que olvidaste cancelar"
-            language="bash"
-            wrongCode={`# Activar '7 días gratis' con tu tarjeta principal sin poner alarma el día 5`}
-            errorText="Al día 8 te cobran la anualidad completa por sorpresa."
-            fixedCode={`# Cancela la renovación el mismo día que activas la prueba (sigues disfrutando los 7 días gratis) o usa tarjeta virtual con $1`}
-            explanation="Cancelar al instante mantiene el acceso del periodo de prueba sin cobros fantasma."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Revisa tus últimos 2 meses de extractos y cancela hoy mismo al menos 1 suscripción o cargo recurrente que no hayas aprovechado en 30 días."
+              "Revisa tus últimos 2 meses de extractos bancarios y tiendas de aplicaciones (App Store / Google Play) y cancela hoy mismo al menos 1 suscripción sin uso en los últimos 30 días.",
+              "Multiplica el ahorro mensual obtenido por 12 y programa ese mismo monto hacia tu cuenta de ahorro."
             ]}
-            solutionCode={`// Ejemplo: pasar plan de gimnasio/app sin uso o rotar servicios digitales dejando solo 1 activo.`}
-            language="javascript"
-            solutionExplanation="Ahorrar en algo que ni siquiera usas no se siente como sacrificio."
+            solutionText={`Ejemplo real de impacto:\n• Cancelar 1 plataforma de streaming sin uso ($14/mes) + 1 app de productividad duplicada ($8/mes) = $22/mes.\n• Impacto anual: $22 × 12 = $264 recuperados sin renunciar a nada que estuvieras usando.\n• Acción clave: si no trasladas esos $22 a tu ahorro automático, acabarán diluyéndose en otros gastos menores.`}
+            solutionExplanation="Recortar aquello que ni siquiera estás usando produce alivio financiero inmediato con cero sensación de sacrificio."
           />
 
           <QuickCheckQuiz
@@ -485,38 +683,72 @@ console.log("Recuperable al año:", ahorroAnual);`}
             <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 6. Págate primero: automatizar transferencias el mismo día de cobro
           </h2>
           <p>
-            <strong>Introducción:</strong> Programa en tu banca online una transferencia periódica el día siguiente al cobro de tu nómina. Con eso tomas la decisión correcta una sola vez y dejas que trabaje sola doce veces al año.
+            Intentar ahorrar lo que sobra el día 30 choca contra una ley cotidiana del comportamiento: el gasto se expande de forma silenciosa hasta ocupar casi todo el dinero visible en la cuenta. El principio de <strong>págate primero</strong> invierte exactamente esa secuencia: tratas tu ahorro como la primera factura obligatoria del mes, transfiriéndolo el día siguiente al ingreso de tu nómina antes de empezar a gastar en salidas o compras opcionales.
           </p>
-          <CodeBlock
-            code={`// Calendario automatizado mensual ejemplo (cobro día 1 o día 28):
-// Día 2: Transferencia automática del 15-20% hacia Cuenta Colchón / Metas
-// Día 3: Pago automático de servicios fijos (evitar recargos por olvido)
-// Resto del mes: vives tranquilo con el saldo restante en cuenta diaria`}
-            language="javascript"
-            title="flujo_automatico_dia_cobro.js"
+          <p>
+            La verdadera magia aparece cuando configuras esa orden como una <strong>transferencia periódica automática</strong> en tu banca online. Así tomas una buena decisión una sola vez —en cinco minutos tranquilos— y el sistema la ejecuta doce veces al año incluso en meses estresantes, festivos o llenos de trabajo. Si hoy partes desde cero, comienza con un porcentaje cómodo como el 10 % durante tres meses, sube al 12 % en el segundo trimestre y apunta gradualmente al 15–20 %.
+          </p>
+          <p>
+            Al sostener esa transferencia automática durante varios años —y pasar el excedente a vehículos rentables una vez cubierto tu colchón—, el tiempo trabaja a tu favor mediante el interés compuesto. Usa el simulador interactivo de abajo para observar cómo una aportación automática constante construye un capital real muy superior a la suma de tus aportes mensuales.
+          </p>
+
+          <ProtocolCard
+            title="Calendario bancario automático al cobrar"
+            subtitle="Configura una vez tu circuito mensual para ahorrar sin pensar"
+            duration="10 min"
+            intensity="Automatización base"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Día 1 (o día de nómina): entrada de ingreso neto",
+                detail: "Tu salario entra en la cuenta principal destinada a gastos fijos del hogar.",
+              },
+              {
+                label: "Día 2: transferencia automática de ahorro y metas",
+                detail: "Se mueve automáticamente tu 10–20 % hacia la cuenta de colchón/metas (más la cuota mensual de Sinking Funds).",
+                cue: "Programa siempre al día siguiente del cobro habitual para evitar sobregiros si el banco retrasa unas horas.",
+              },
+              {
+                label: "Día 3–5: domiciliación de recibos esenciales",
+                detail: "Alquiler, internet, electricidad y pago total de tarjeta quedan automatizados para evitar intereses por olvido.",
+              },
+              {
+                label: "Resto del mes: vive tranquilo con el saldo libre",
+                detail: "Lo que queda en tu cuenta de ocio semanal puedes gastarlo sin culpa sabiendo que tu futuro ya fue financiado primero.",
+              },
+            ]}
+            note="Progresión sugerida desde cero: Meses 1–3 al 10 % → Meses 4–6 al 12 % → Mes 7 en adelante al 15–20 %."
           />
-          <CodeBlock
-            code={`// Porcentaje sugerido progresivo si empiezas desde cero:
-// Mes 1-3: 10 % automático | Mes 4-6: 12 % | Mes 7+: 15-20 %`}
-            language="javascript"
-            title="progresion_ahorro_gradual.js"
+
+          <FinanceCalculatorCard
+            mode="compound"
+            title="Simulador de Ahorro Automático e Interés Compuesto"
+            subtitle="Visualiza cuánto capital nominal y poder adquisitivo real acumula una transferencia automática constante con el paso de los años."
+            accentColor="teal"
+            defaults={{ initial: 500, monthly: 200, years: 15, nominalRate: 6, inflation: 2.5, ter: 0.2 }}
           />
-          <MistakeCard
-            title="Esperar a sentir que 'este mes fue tranquilo' para transferir manualmente el día 30"
-            language="bash"
-            wrongCode={`# Decidir cada mes a mano cuánto apartar`}
-            errorText="Siempre aparece algún cumpleaños, imprevisto o salida que deja cero ahorro."
-            fixedCode={`# Programa transferencia automática el día 2 por un monto realista sostenible`}
-            explanation="La automatización convierte el ahorro en un hábito por defecto."
+
+          <MythVsEvidenceCard
+            title="Decidir manualmente el día 30 cuánto transferir a ahorros"
+            mythLabel="Dependencia de la motivación"
+            myth="Esperar al final del mes para comprobar si 'fue un mes tranquilo' y transferir a mano lo que haya sobrado en la cuenta corriente."
+            consequence="Casi todos los meses surge un cumpleaños, una cena o un capricho menor que consume el sobrante y deja el ahorro en cero."
+            evidenceLabel="Práctica recomendada"
+            evidence="Automatiza una transferencia periódica el día posterior al cobro por una cantidad realista y sostenible, y ajústala al alza cada semestre."
+            explanation="Cuando el ahorro ocurre por defecto, tu vida cotidiana se adapta en pocas semanas al saldo restante sin sentir privación diaria."
+            source="Estudios de automatización del ahorro (Save More Tomorrow — Thaler & Benartzi)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Entra hoy en tu app bancaria y configura una transferencia periódica mensual aunque empieces con una cantidad modesta."
+              "Entra hoy en tu app bancaria y programa una transferencia periódica mensual hacia una cuenta separada para el día siguiente a tu fecha habitual de cobro.",
+              "Anota en tu calendario un recordatorio dentro de 90 días para evaluar si puedes subir esa transferencia un 2 % adicional."
             ]}
-            solutionCode={`// Monto fijo programado el día siguiente al ingreso de nómina hacia cuenta separada.`}
-            language="javascript"
-            solutionExplanation="Siempre puedes ajustar el monto hacia arriba conforme pagas deudas o suben ingresos."
+            solutionText={`Checklist de configuración exitosa:\n• Importe inicial sostenible: por ejemplo, $120 o el 10 % de tu ingreso neto.\n• Fecha de ejecución: 24–48 horas después del ingreso de tu nómina.\n• Destino: subcuenta o cuenta remunerada distinta a tu tarjeta diaria.\n• Resultado: 12 aportes garantizados al año sin depender de tu estado de ánimo.`}
+            solutionExplanation="Una transferencia automática modesta mantenida 12 meses acumula mucho más que una promesa ambiciosa que solo cumples en enero."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-06" accentColor="teal" objective="Dejas de depender de disciplina diaria automatizando tu ahorro." />
 
@@ -525,41 +757,84 @@ console.log("Recuperable al año:", ahorroAnual);`}
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 7. Fondo de emergencia: por qué 3 a 6 meses de gastos esenciales
           </h2>
           <p>
-            <strong>Introducción:</strong> El <strong>fondo de emergencia</strong> se calcula sobre tus <strong>gastos básicos indispensables</strong> (vivienda, comida, luz, deuda mínima, transporte), NO sobre tu sueldo total ni contando vacaciones. Tener 3 meses (empleo estable) a 6 meses (freelance o familia) evita endeudarte ante cualquier golpe.
+            El <strong>fondo de emergencia</strong> es el cimiento de toda salud financiera: sin él, cualquier avería del coche, urgencia dental o retraso salarial te obliga a recurrir a tarjetas de crédito caras o a vender inversiones en el peor momento. Su función no es hacerse rico ni batir al mercado, sino comprar tranquilidad inmediata y tiempo para tomar buenas decisiones cuando ocurre un imprevisto serio.
           </p>
-          <CodeBlock
-            code={`// Cálculo exacto de tu meta de Fondo de Emergencia:
-const gastosBasicosMes = 950; // vivienda + comida + transporte + servicios mínimos
-const metaMinima3Meses = gastosBasicosMes * 3;
-const metaSolida6Meses = gastosBasicosMes * 6;
-console.log({ metaMinima3Meses, metaSolida6Meses });`}
-            language="javascript"
-            title="calcular_fondo_emergencia.js"
-            output="{ metaMinima3Meses: 2850, metaSolida6Meses: 5700 }"
+          <p>
+            Un error muy común al dimensionarlo consiste en multiplicarlo sobre el salario total. En realidad, el colchón se calcula sobre tus <strong>gastos básicos indispensables</strong> —vivienda, alimentación en casa, suministros, transporte necesario, seguros y pagos mínimos de deuda—, excluyendo viajes, suscripciones de ocio o compras discrecionales que pausarías al instante en una crisis. Con esa cifra clara, una meta de <strong>3 meses</strong> suele bastar si tienes empleo muy estable y pocos dependientes, mientras que <strong>6 meses</strong> es el objetivo prudente para familias con hijos o profesionales con ingresos variables.
+          </p>
+          <p>
+            Tan importante como juntar el dinero es definir de antemano qué califica como emergencia real y qué no. Si llamas emergencia a las rebajas de invierno, a una invitación de boda o a las vacaciones de verano, vaciarás el colchón cada pocos meses y quedarás desprotegido cuando de verdad lo necesites.
+          </p>
+
+          <FormulaCard
+            title="Cálculo Exacto de tu Fondo de Emergencia"
+            formula="Meta de Colchón = Gastos Esenciales Mensuales × Meses de Cobertura (3 a 6)"
+            variables={[
+              { symbol: "Gastos Esenciales", label: "Mínimo vital mensual: techo, comida básica, luz/agua, transporte y cuotas obligatorias." },
+              { symbol: "3 Meses", label: "Nivel mínimo operativo para empleo estable, sin dependientes y sector con alta demanda." },
+              { symbol: "6 Meses", label: "Nivel sólido para familias, un solo ingreso en casa o trabajadores independientes." },
+            ]}
+            example={{
+              title: "Hogar con gastos esenciales de $950 al mes",
+              inputs: ["Vivienda + servicios: $550", "Comida básica: $260", "Transporte + mínimos: $140", "Total esencial: $950/mes"],
+              calculation: "Meta mínima (3 meses) = $950 × 3 = $2,850\nMeta sólida (6 meses) = $950 × 6 = $5,700",
+              result: "Hito 1: $2,850 (3 meses) → Hito 2: $5,700 (6 meses)",
+            }}
+            takeaway="Al ritmo de $250 mensuales de ahorro, alcanzas tu primer hito de 1 mes en menos de 4 meses y 3 meses completos en menos de un año."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Qué SÍ es emergencia vs qué NO lo es:
-// SÍ: perder empleo, urgencia médica, reparación vital del auto/techo
-// NO: rebajas de ropa, regalo olvidado, vacaciones de verano (para eso van Sinking Funds)`}
-            language="javascript"
-            title="reglas_uso_fondo.js"
+
+          <ScenarioCompareCard
+            title="Regla de Uso: Emergencia Real vs. Falsa Emergencia"
+            subtitle="Una emergencia genuina cumple tres filtros: es inesperada, necesaria y urgente"
+            accentColor="teal"
+            scenarios={[
+              {
+                label: "SÍ es una emergencia real",
+                badge: "Usar colchón sin culpa",
+                tone: "emerald",
+                metrics: [
+                  { label: "Ingresos", value: "Despido o baja sin sueldo" },
+                  { label: "Salud", value: "Urgencia médica o dental" },
+                  { label: "Hogar / Trabajo", value: "Avería vital del auto o techo" },
+                ],
+                summary: "Usa el fondo con tranquilidad; para eso lo construiste. Después prioriza reponerlo gradualmente.",
+              },
+              {
+                label: "NO es una emergencia",
+                badge: "Planificar con Sinking Fund",
+                tone: "rose",
+                metrics: [
+                  { label: "Consumo", value: "Rebajas de ropa o móvil nuevo" },
+                  { label: "Calendario", value: "Navidad o regalos olvidados" },
+                  { label: "Ocio", value: "Vacaciones o escapadas" },
+                ],
+                summary: "Todos estos gastos son previsibles o discrecionales; se financian con ahorro por metas, nunca tocando la red de seguridad.",
+              },
+            ]}
+            takeaway="Si un gasto ocurre todos los años en la misma fecha, no es una emergencia: es falta de prorrateo mensual."
           />
-          <MistakeCard
-            title="Invertir tu fondo de emergencia en bolsa o criptomonedas buscando más rendimiento"
-            language="bash"
-            wrongCode={`# Meter tu único colchón de seguridad en acciones volátiles`}
-            errorText="Si pierdes empleo justo durante una caída de mercado del 30 %, vendes en pérdidas forzadas."
-            fixedCode={`# El fondo de emergencia prioriza liquidez y estabilidad 100%, nunca riesgo de precio`}
-            explanation="Su trabajo es protegerte como seguro, no hacerse rico."
+
+          <MythVsEvidenceCard
+            title="Invertir tu fondo de emergencia en bolsa o criptomonedas"
+            mythLabel="Riesgo mal ubicado"
+            myth="Colocar tu único colchón de seguridad en acciones volátiles o criptoactivos porque 'en una cuenta bancaria renta poco'."
+            consequence="Las crisis laborales suelen coincidir con caídas bursátiles del 25–40 %; si necesitas el dinero en ese momento, vendes a la fuerza consolidando pérdidas graves."
+            evidenceLabel="Práctica recomendada"
+            evidence="El fondo de emergencia prioriza liquidez inmediata y estabilidad de capital al 100 %. La búsqueda de rentabilidad alta corresponde exclusivamente al dinero que sobra por encima del colchón."
+            explanation="El fondo de emergencia actúa como seguro financiero de tu patrimonio: su éxito se mide por estar íntegro y disponible el día que ocurre un imprevisto."
+            source="Bogleheads Wiki — Principios de reserva líquida y asignación de activos."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Calcula tu cifra mensual mínima de supervivencia y multiplícala por 3 para fijar tu primer gran hito."
+              "Suma únicamente tus gastos indispensables de supervivencia mensual (sin ocio ni suscripciones opcionales).",
+              "Multiplica esa cifra por 3 y por 6, y calcula cuántos meses tardarías en llegar al primer hito con tu ahorro mensual actual."
             ]}
-            solutionCode={`// Usa la Calculadora de Fondo de Emergencia de AldiaDeTodo para validar exactamente cuántos meses te faltan al ritmo actual.`}
-            language="javascript"
-            solutionExplanation="Tener una meta numérica concreta mantiene alta la motivación."
+            solutionText={`Ejemplo de cálculo rápido:\n• Gastos básicos mensuales: $900.\n• Primer mini-hito (1 mes): $900 → elimina el riesgo de volver a usar tarjeta por imprevistos menores.\n• Meta 3 meses: $2,700 | Meta 6 meses: $5,400.\n• Si apartas $225/mes: completas el primer mes en 4 meses y los 3 meses en 12 meses.`}
+            solutionExplanation="Dividir la meta grande en hitos visibles (1 mes → 3 meses → 6 meses) mantiene alta la motivación."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-07" accentColor="teal" objective="Dimensionas tu fondo de emergencia sobre gastos básicos reales." />
 
@@ -568,42 +843,103 @@ console.log({ metaMinima3Meses, metaSolida6Meses });`}
             <Wallet className="w-8 h-8 text-teal-600 shrink-0" /> 8. Dónde guardar el colchón: liquidez inmediata vs cuentas remuneradas
           </h2>
           <p>
-            <strong>Introducción:</strong> Tener el colchón bajo el colchón físico pierde valor cada año por inflación; tenerlo bloqueado a 2 años sin cancelación no sirve en una urgencia. Busca cuentas remuneradas a la vista o depósitos flexibles en bancos cubiertos por el fondo de garantía de depósitos de tu país.
+            Guardar tu fondo de emergencia en efectivo dentro de casa lo expone a robos, incendios y pérdida segura frente a la inflación cada año. En el extremo opuesto, encerrarlo en un depósito a plazo fijo de veinticuatro meses con penalización por rescate o en un inmueble ilíquido anula por completo su propósito cuando necesitas pagar una reparación el lunes por la mañana.
           </p>
-          <CodeBlock
-            code={`// Checklist de cuenta ideal para el fondo de emergencia:
-// 1. Disponibilidad en 0-48 horas sin penalización de retiro
-// 2. Cero comisiones de mantenimiento ni obligación de compras
-// 3. Cubierta por garantía bancaria oficial / entidad regulada
-// 4. Tasa de interés que amortigüe parte de la inflación`}
-            language="javascript"
-            title="checklist_cuenta_remunerada.js"
+          <p>
+            El hogar ideal para tu colchón combina tres cualidades: <strong>liquidez en 0 a 48 horas</strong> sin penalizaciones, <strong>seguridad regulatoria</strong> en una entidad supervisada y cubierta por el fondo de garantía de depósitos de tu país, y una <strong>remuneración razonable</strong> que amortigüe parte de la inflación sin introducir sobresaltos de mercado. Las cuentas remuneradas a la vista y los fondos monetarios gubernamentales de muy corto plazo suelen cumplir muy bien este equilibrio.
+          </p>
+          <p>
+            Antes de abrir una cuenta remunerada, lee dos detalles en la letra pequeña: comprueba que no existan comisiones de mantenimiento ocultas ni requisitos absurdos de gasto mínimo con tarjeta, y verifica si la tasa anunciada es permanente o una promoción temporal de tres meses que luego cae cerca del 0 %.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Vehículo de custodia</th>
+                  <th className="px-4 py-3 font-bold">Disponibilidad</th>
+                  <th className="px-4 py-3 font-bold">Riesgo de precio</th>
+                  <th className="px-4 py-3 font-bold">Adecuado para colchón</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Efectivo físico en casa</td>
+                  <td className="px-4 py-3 text-slate-700">Inmediata</td>
+                  <td className="px-4 py-3 text-rose-700 font-semibold">Alto (robo + 100 % inflación)</td>
+                  <td className="px-4 py-3 text-slate-600">Solo pequeña caja menor (1–2 semanas)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Cuenta corriente al 0 % con comisión</td>
+                  <td className="px-4 py-3 text-slate-700">Inmediata</td>
+                  <td className="px-4 py-3 text-amber-700 font-semibold">Erosión doble (inflación + comisiones)</td>
+                  <td className="px-4 py-3 text-slate-600">No recomendable</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Cuenta remunerada regulada sin comisiones</td>
+                  <td className="px-4 py-3 text-emerald-700 font-semibold">0–24 horas</td>
+                  <td className="px-4 py-3 text-emerald-700 font-semibold">Muy bajo (garantía oficial)</td>
+                  <td className="px-4 py-3 text-emerald-700 font-semibold">Ideal para la mayoría</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-bold text-slate-900">Fondo monetario / Letras corto plazo</td>
+                  <td className="px-4 py-3 text-slate-700">24–48 horas hábiles</td>
+                  <td className="px-4 py-3 text-emerald-700 font-semibold">Muy bajo</td>
+                  <td className="px-4 py-3 text-emerald-700 font-semibold">Excelente complemento para tramo 2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ProtocolCard
+            title="Checklist para elegir cuenta remunerada segura"
+            subtitle="Valida estos 4 criterios antes de transferir tu reserva de emergencia"
+            duration="15 min"
+            intensity="Filtro de seguridad"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Disponibilidad total en 0–48 horas sin penalización",
+                detail: "Comprueba que puedes transferir de vuelta a tu cuenta principal cualquier día laborable sin perder los intereses ya devengados.",
+              },
+              {
+                label: "Cero comisiones de mantenimiento ni vinculaciones forzadas",
+                detail: "Evita cuentas que exijan contratar seguros caros o gastar un mínimo mensual con tarjeta para mantener la tasa.",
+              },
+              {
+                label: "Entidad supervisada y cobertura de garantía de depósitos",
+                detail: "Verifica en el regulador bancario oficial de tu país que la entidad está autorizada y protegida hasta el límite legal vigente.",
+                cue: "Desconfía de apps no reguladas que prometen rentabilidades garantizadas muy por encima de los bonos del Estado.",
+              },
+              {
+                label: "Separación visual respecto a tu cuenta diaria",
+                detail: "Mantén la reserva en una cuenta o entidad diferente para no confundirla con el presupuesto mensual.",
+              },
+            ]}
+            note="Ejemplo orientativo: un colchón de $3,600 al 4 % anual bruto genera $144 al año con disponibilidad inmediata y sin asumir volatilidad bursátil."
           />
-          <CodeBlock
-            code={`// Rentabilidad simple neta anual aproximada sobre un colchón líquido de $3,600:
-const colchon = 3600;
-const tasaRemunerada = 0.04;
-console.log("Interés bruto anual:", colchon * tasaRemunerada);`}
-            language="javascript"
-            title="calculo_interes_colchon.js"
-            output="Interés bruto anual: 144"
+
+          <MythVsEvidenceCard
+            title="Dejar el fondo parado al 0 % pagando comisiones de mantenimiento"
+            mythLabel="Inercia costosa"
+            myth="Mantener $3,000 o $5,000 en la cuenta tradicional de toda la vida que paga 0 % de interés y cobra $8 al mes de mantenimiento."
+            consequence="Pierdes dinero por partida doble cada año: $96 en comisiones evitables más el poder adquisitivo que se lleva la inflación."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mueve tu fondo a una cuenta remunerada gratuita o instrumento líquido de bajo riesgo en entidad regulada: mantienes la misma liquidez y compensas parte de la inflación."
+            explanation="Optimizar la custodia del colchón es una mejora de diez minutos que trabaja todos los días del año sin añadir riesgo de mercado."
+            source="Educación financiera sobre productos de ahorro líquidos — Banco de España / CNMV."
           />
-          <MistakeCard
-            title="Dejar el colchón en una cuenta corriente al 0 % de interés pagando comisiones mensuales"
-            language="bash"
-            wrongCode={`# Pagar $8/mes de mantenimiento bancario con rendimiento 0 %`}
-            errorText="Pierdes dinero por partida doble: inflación + comisiones."
-            fixedCode={`# Mueve la reserva a una cuenta remunerada gratuita o instrumentos líquidos de bajo riesgo`}
-            explanation="Hacer que el colchón genere algo sin perder liquidez no requiere asumir riesgo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Compara cuánta rentabilidad anual produce $3,000 en una cuenta al 0 % vs una cuenta remunerada al 3.5 %."
+              "Calcula la diferencia anual entre mantener $3,000 en una cuenta al 0 % (con $6/mes de comisión) frente a una cuenta remunerada gratuita al 3.5 %.",
+              "Compara hoy dos cuentas remuneradas reguladas disponibles en tu país revisando liquidez, comisiones y límite de cobertura oficial."
             ]}
-            solutionCode={`// $3,000 * 3.5 % = $105 extras al año con disponibilidad inmediata.`}
-            language="javascript"
-            solutionExplanation="Sin riesgo extra mantienes liquidez y amortiguas la inflación."
+            solutionText={`Cálculo comparativo sobre $3,000:\n• Cuenta tradicional al 0 % con comisión de $6/mes → −$72 al año.\n• Cuenta remunerada gratuita al 3.5 % bruto → +$105 al año antes de impuestos.\n• Brecha total anual: $177 de mejora real con exactamente la misma disponibilidad inmediata.`}
+            solutionExplanation="Sin asumir riesgo extra, cuidar dónde duerme tu colchón evita fugas silenciosas año tras año."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-08" accentColor="teal" objective="Eliges vehículos líquidos y regulados para custodiar tu colchón." />
 
@@ -612,8 +948,15 @@ console.log("Interés bruto anual:", colchon * tasaRemunerada);`}
             <TrendingUp className="w-8 h-8 text-teal-600 shrink-0" /> 9. Salir de deudas caras: método Bola de Nieve vs Avalancha
           </h2>
           <p>
-            <strong>Introducción:</strong> Pagar el pago mínimo de una tarjeta al 40 % anual mientras ahorras en una cuenta al 4 % es como llenar un balde agujereado. Tras juntar un mini colchón base, dirige todo esfuerzo extra usando uno de estos dos sistemas probados.
+            Pagar únicamente el mínimo de una tarjeta de crédito al 40 % anual mientras guardas dinero en una cuenta al 4 % equivale a llenar un balde con un agujero enorme en el fondo. Cada mes que arrastras deuda de consumo cara, el interés compuesto trabaja activamente en tu contra. Por eso, tras reunir un mini colchón inicial equivalente a un mes básico para evitar recaídas, tu máxima prioridad financiera es liquidar las deudas con tasas superiores al 12–15 % anual.
           </p>
+          <p>
+            Existen dos estrategias estructuradas y probadas para lograrlo: el <strong>método Avalancha</strong> y el <strong>método Bola de Nieve</strong>. En ambos sistemas pagas puntualmente el mínimo en todas tus deudas para evitar recargos por mora y concentras el 100 % de tu capacidad extra de pago sobre una única deuda objetivo. Cuando esa deuda queda en cero, sumas toda su cuota liberada al pago de la siguiente, creando un efecto cascada cada vez más rápido.
+          </p>
+          <p>
+            La diferencia está en el criterio de ordenación: <strong>Avalancha</strong> ataca primero la deuda con la tasa de interés (CAT/TAE) más alta, logrando el máximo ahorro matemático en intereses; <strong>Bola de Nieve</strong> ataca primero el saldo pendiente más pequeño para cerrar cuentas rápido y generar victorias psicológicas visibles. Elegir el método que te mantenga constante hasta la última cuota importa más que la discusión teórica.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
@@ -637,33 +980,58 @@ console.log("Interés bruto anual:", colchon * tasaRemunerada);`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// En ambos métodos: pagas el MÍNIMO en todas las deudas para evitar moras
-// y vuelcas 100 % del dinero extra sobre UNA sola deuda objetivo hasta liquidarla.
-const deudas = [
-  { nombre: 'Tarjeta A', saldo: 1200, tasaAnual: 42 },
-  { nombre: 'Préstamo B', saldo: 450, tasaAnual: 18 }
-];
-// Avalancha ataca primero Tarjeta A (42%); Bola de Nieve ataca Préstamo B ($450).`}
-            language="javascript"
-            title="avalancha_vs_bola_nieve.js"
+
+          <ScenarioCompareCard
+            title="Ejemplo Práctico: Tarjeta A ($1,200 al 42 %) y Préstamo B ($450 al 18 %)"
+            subtitle="Suponiendo que pagas los mínimos en ambas y destinas $250 extra cada mes a una sola deuda objetivo"
+            accentColor="teal"
+            scenarios={[
+              {
+                label: "Estrategia Avalancha",
+                badge: "Menor coste total",
+                tone: "emerald",
+                metrics: [
+                  { label: "Objetivo #1", value: "Tarjeta A ($1,200 al 42 %)" },
+                  { label: "Ventaja principal", value: "Corta intereses caros rápido" },
+                  { label: "Ahorro en intereses", value: "Máximo matemático" },
+                ],
+                summary: "Destinas los $250 extra a la tarjeta del 42 % hasta dejarla en $0; luego vuelcas toda su cuota sobre el préstamo del 18 %.",
+              },
+              {
+                label: "Estrategia Bola de Nieve",
+                badge: "Victoria rápida",
+                tone: "indigo",
+                metrics: [
+                  { label: "Objetivo #1", value: "Préstamo B ($450 al 18 %)" },
+                  { label: "Primera deuda en $0", value: "En menos de 2 meses" },
+                  { label: "Ventaja principal", value: "Impulso psicológico inmediato" },
+                ],
+                summary: "Eliminas el préstamo pequeño casi de inmediato, reduces a la mitad tus recibos y atacas la tarjeta con flujo reforzado.",
+              },
+            ]}
+            takeaway="Ambas estrategias vencen con creces a repartir pagos pequeños al azar; cancelar una deuda al 42 % equivale a ganar un 42 % garantizado y libre de impuestos."
           />
-          <MistakeCard
-            title="Repartir pequeños abonos extras entre 4 deudas a la vez o pagar solo el mínimo de la tarjeta"
-            language="javascript"
-            wrongCode={`// Abonar +$25 a cada una de las 4 deudas -> sientes que ninguna desaparece nunca`}
-            errorText="Diluye el impacto y prolonga años de intereses compuestos en contra."
-            fixedCode={`// Concentra todo abono extra sobre 1 deuda objetivo y suma su cuota liberada al siguiente objetivo`}
-            explanation="Ese efecto cascada acelera exponencialmente la liberación de flujo."
+
+          <MythVsEvidenceCard
+            title="Repartir abonos pequeños entre cuatro deudas a la vez"
+            mythLabel="Esfuerzo diluido"
+            myth="Abonar $25 extra a cada una de tus cuatro deudas en paralelo —o limitarte al pago mínimo— intentando avanzar en todas simultáneamente."
+            consequence="Ninguna deuda desaparece durante años, el pago mensual obligatorio no baja y el desánimo hace que abandones el plan."
+            evidenceLabel="Práctica recomendada"
+            evidence="Paga el mínimo en todas menos en una sola deuda objetivo, donde concentras el 100 % de tu abono extra. Al liquidarla, suma toda su cuota liberada a la siguiente."
+            explanation="Concentrar el flujo genera un efecto cascada que acorta drásticamente el plazo total y libera liquidez mensual visible."
+            source="Metodologías de amortización acelerada de deudas de consumo — CFPB."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Ordena tus deudas actuales (si las tienes) en papel poniendo Nombre, Saldo pendiente y Tasa anual (CAT/TAE)."
+              "Haz una lista en una sola hoja con todas tus deudas actuales anotando: Acreedor, Saldo pendiente, Tasa anual (CAT/TAE) y Cuota mínima mensual.",
+              "Ordénalas según Avalancha y según Bola de Nieve, y elige cuál aplicarás desde tu próximo cobro."
             ]}
-            solutionCode={`// Enlistar saldos y tasas te permite elegir Avalancha (ahorro matemático) o Bola de Nieve (motivación).`}
-            language="javascript"
-            solutionExplanation="Salir de deudas al 30-50 % equivale a lograr una rentabilidad garantizada libre de impuestos de ese mismo porcentaje."
+            solutionText={`Modelo de tabla personal:\n1. Tarjeta A | Saldo: $1,200 | TAE: 42 % | Mínimo: $60\n2. Préstamo B | Saldo: $450 | TAE: 18 % | Mínimo: $45\n\nDecisión: si la brecha de intereses es muy grande (42 % vs 18 %) y te motiva ahorrar cada dólar, elige Avalancha. Si tienes 4–5 deudas chicas que te saturan mentalmente, usa Bola de Nieve para cerrar las dos más pequeñas en los primeros 90 días.`}
+            solutionExplanation="Ver las tasas reales escritas en papel hace evidente por qué cancelar deuda cara es tu mejor inversión inmediata."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-09" accentColor="teal" objective="Aplicas estrategias estructuradas para eliminar deudas de alto interés." />
 
@@ -672,34 +1040,53 @@ const deudas = [
             <TrendingUp className="w-8 h-8 text-teal-600 shrink-0" /> 10. Inflación del estilo de vida: qué hacer cuando sube tu ingreso
           </h2>
           <p>
-            <strong>Introducción:</strong> Muchas personas que ganan tres veces más que hace cinco años siguen sin ahorros porque cada ascenso trajo coche más caro, casa más costosa y más entregas. Aplicar la regla de <strong>guardar al menos el 50 % de cualquier ingreso extra</strong> dispara tu patrimonio sin privarte de mejorar tu nivel de vida.
+            Resulta sorprendente ver cuántas personas que hoy ganan el doble o el triple que hace cinco años siguen sintiendo exactamente la misma tensión antes de fin de mes. El fenómeno se llama <strong>inflación del estilo de vida</strong>: cada ascenso, cambio de empleo o cliente nuevo viene acompañado de un alquiler más alto, un coche financiado nuevo y cenas más frecuentes que absorben el 100 % de la mejora salarial.
           </p>
-          <CodeBlock
-            code={`// Regla 50/50 ante aumentos salariales o bonos:
-const aumentoMensual = 300;
-const mejoraEstiloVida = aumentoMensual * 0.5; // +$150 para disfrutar hoy
-const incrementoAhorro = aumentoMensual * 0.5; // +$150 directo a ahorro automático
-console.log({ mejoraEstiloVida, incrementoAhorro });`}
-            language="javascript"
-            title="regla_aumento_50_50.js"
-            output="{ mejoraEstiloVida: 150, incrementoAhorro: 150 }"
+          <p>
+            El truco para romper ese ciclo sin vivir como un asceta es preacordar la <strong>regla 50/50 para aumentos e ingresos extra</strong>. Cada vez que sube tu salario neto o recibes un bono, destinas automáticamente al menos la mitad del incremento a reforzar tu transferencia de ahorro o amortizar deuda, y disfrutas la otra mitad mejorando tu calidad de vida hoy.
+          </p>
+          <p>
+            Este enfoque funciona porque nunca llegas a acostumbrarte a gastar el 100 % del dinero nuevo. Mejoras tu día a día de forma real, celebras tu esfuerzo profesional sin resentimiento y, al mismo tiempo, tu tasa de ahorro escala del 10 % al 20 % o 30 % en pocos años casi sin esfuerzo consciente.
+          </p>
+
+          <FormulaCard
+            title="Regla 50/50 ante Aumentos Salariales y Bonos"
+            formula="Incremento de Ahorro = Aumento Neto × 50 %   |   Mejora de Vida = Aumento Neto × 50 %"
+            variables={[
+              { symbol: "Aumento Neto", label: "Subida mensual líquida real tras impuestos o importe neto de un bono/devolución." },
+              { symbol: "50 % Ahorro", label: "Se añade el mismo primer mes a tu transferencia automática de ahorro o pago de deuda." },
+              { symbol: "50 % Disfrute", label: "Se incorpora a tu presupuesto de calidad de vida evitando compromisos fijos rígidos." },
+            ]}
+            example={{
+              title: "Ascenso de +$300 netos mensuales",
+              inputs: ["Aumento neto mensual: +$300", "Ahorro previo: $200/mes"],
+              calculation: "Nuevo ahorro adicional = $300 × 50 % = +$150/mes → total $350/mes\nMejora de estilo de vida = $300 × 50 % = +$150/mes",
+              result: "Ahorras +$1,800 extras al año mientras mejoras tu mes a mes en $150",
+            }}
+            takeaway="Capturar la mitad de cada subida salarial acelera tu libertad financiera sin sentir ningún recorte."
+            accentColor="teal"
           />
-          <MistakeCard
-            title="Asumir nuevos gastos fijos mensuales largos el mismo mes que recibes un ingreso puntual"
-            language="bash"
-            wrongCode={`# Subir tu alquiler o financiar auto de lujo a 5 años por un bono anual único`}
-            errorText="El bono ocurre una vez; la cuota fija se queda 60 meses."
-            fixedCode={`# Mantén tus compromisos fijos bajos y celebra con mejoras pagadas al contado`}
-            explanation="Bajos gastos fijos mensuales equivalen a libertad de maniobra si cambias de empleo."
+
+          <MythVsEvidenceCard
+            title="Comprometer cuotas fijas plurianuales tras un ingreso puntual"
+            mythLabel="Trampa del bono"
+            myth="Recibir un bono anual o un proyecto extraordinario y celebrar financiando un coche de gama superior o mudándote a un alquiler mucho más caro."
+            consequence="El bono entra una sola vez, pero las cuotas fijas se quedan sesenta meses reduciendo tu margen de maniobra si cambian tus ingresos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mantén tus gastos fijos estructurales contenidos y celebra los ingresos puntuales con experiencias o mejoras pagadas al contado tras apartar tu 50 % hacia metas."
+            explanation="Unos costes fijos bajos equivalen a libertad real para cambiar de trabajo, emprender o superar un bache sin pánico."
+            source="Gestión de ingresos marginales y prevención de lifestyle creep — Finanzas conductuales."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Si recibes una devolución fiscal o bono de $1,000, ¿cómo lo dividirías con criterio 50/50?"
+              "Si recibieras mañana una devolución fiscal o un bono neto de $1,000, escribe exactamente a qué dos destinos lo repartirías con la regla 50/50.",
+              "Define qué ajuste harás en tu transferencia automática la próxima vez que suba tu salario neto."
             ]}
-            solutionCode={`// $500 hacia tu fondo de emergencia o amortización de deuda cara + $500 para un capricho o viaje sin culpa.`}
-            language="javascript"
-            solutionExplanation="Previene resentimiento financiero y acelera metas."
+            solutionText={`Ejemplo de reparto de un bono de $1,000:\n• $500 (50 %) → directo al fondo de emergencia o amortización de la deuda más cara el mismo día del cobro.\n• $500 (50 %) → un viaje breve, renovar una herramienta útil o cena especial pagada al contado sin culpa.\n• Regla ante aumento mensual: actualizar la transferencia automática antes de cobrar la primera nómina nueva.`}
+            solutionExplanation="Decidir el reparto antes de recibir el dinero impide que la emoción del momento lo convierta en nuevas cuotas fijas."
           />
 
           <QuickCheckQuiz
@@ -730,44 +1117,53 @@ console.log({ mejoraEstiloVida, incrementoAhorro });`}
             <Calculator className="w-8 h-8 text-teal-600 shrink-0" /> 11. Ahorro por metas con fecha (Sinking Funds: viajes, salud, impuestos)
           </h2>
           <p>
-            <strong>Introducción:</strong> Diciembre, el seguro del vehículo y las revisiones médicas no son "emergencias": ocurren todos los años. Crear <strong>Sinking Funds</strong> (apartar 1/12 cada mes) evita que esos gastos previsibles rompan tu presupuesto o toquen tu fondo de emergencia.
+            Cada año llegan gastos grandes que descolocan a millones de presupuestos: el seguro del automóvil, los regalos de diciembre, la matrícula escolar, el mantenimiento dental o la sustitución de un ordenador cada cuatro años. Aunque muchos los viven como sobresaltos, ninguno es realmente inesperado: todos tienen fecha conocida en el calendario y pueden planificarse con calma.
           </p>
-          <CodeBlock
-            code={`// Prorrateo mensual de gastos previsibles no mensuales:
-const metasAnuales = [
-  { nombre: 'Seguro anual + mantenimiento', total: 600 },
-  { nombre: 'Regalos / Fiestas fin de año', total: 360 },
-  { nombre: 'Vacaciones planeadas', total: 960 }
-];
-const apartadoMensual = metasAnuales.reduce((s, m) => s + m.total / 12, 0);
-console.log("Apartar al mes para Sinking Funds:", apartadoMensual);`}
-            language="javascript"
-            title="sinking_funds_mensual.js"
-            output="Apartar al mes para Sinking Funds: 160"
+          <p>
+            La herramienta para neutralizar esos picos se llama <strong>Sinking Fund</strong> (fondo de meta con fecha). Funciona de manera tan simple como eficaz: calculas cuánto costará ese gasto futuro, lo divides entre el número de meses que faltan y apartas esa fracción cada mes en una subcuenta dedicada llamada "Metas y Gastos Anuales". Cuando llega el recibo de $600 del seguro, el dinero ya lleva doce meses esperándote.
+          </p>
+          <p>
+            Este método también protege tu fondo de emergencia de sufrir retiros constantes. Al separar en dos cajas distintas lo <em>imprevisible</em> (emergencias reales) y lo <em>previsible no mensual</em> (Sinking Funds), tus doce meses del año se vuelven estables, predecibles y libres de deudas estacionales.
+          </p>
+
+          <FormulaCard
+            title="Prorrateo Mensual de Sinking Funds"
+            formula="Cuota Mensual de Meta = Coste Total Estimado ÷ Meses Hasta la Fecha Objetivo"
+            variables={[
+              { symbol: "Coste Estimado", label: "Importe anual o plurianual del gasto previsible (seguro, viaje, equipo, impuestos)." },
+              { symbol: "Meses Restantes", label: "Número de cobros disponibles antes de que llegue la fecha de pago (12, 24 o 48 meses)." },
+              { symbol: "Subcuenta Metas", label: "Apartado separado del fondo de emergencia donde se acumulan estas cuotas." },
+            ]}
+            example={{
+              title: "Plan anual combinado + renovación tecnológica a 4 años",
+              inputs: ["Seguro + mantenimiento: $600/año", "Fiestas y regalos: $360/año", "Vacaciones: $960/año", "Ordenador cada 4 años: $1,200"],
+              calculation: "Metas anuales = ($600 + $360 + $960) ÷ 12 = $160/mes\nRenovación tecnológica = $1,200 ÷ 48 meses = $25/mes",
+              result: "$185/mes en Sinking Funds eliminan sobresaltos todo el año",
+            }}
+            takeaway="Convertir un golpe anual de $1,920 en cuotas planificadas de $160 evita endeudarte cada diciembre."
+            accentColor="teal"
           />
-          <CodeBlock
-            code={`// Sinking fund para reemplazo futuro de computadora / electrodoméstico cada 4 años ($1,200 / 48 meses):
-console.log("Cuota preventiva mensual:", 1200 / 48);`}
-            language="javascript"
-            title="fondo_tecnologia_48m.js"
-            output="Cuota preventiva mensual: 25"
+
+          <MythVsEvidenceCard
+            title="Vaciar el fondo de emergencia por gastos anuales previsibles"
+            mythLabel="Confusión frecuente"
+            myth="Tratar el seguro anual del coche, la vuelta al colegio o Navidad como 'emergencias inesperadas' y pagarlas sacando dinero de tu colchón principal."
+            consequence="El fondo de emergencia nunca llega a consolidarse y te quedas vulnerable si en febrero aparece una avería o baja laboral real."
+            evidenceLabel="Práctica recomendada"
+            evidence="Abre una subcuenta separada llamada 'Gastos Anuales / Metas' y automatiza cada mes 1/12 de la suma de tus compromisos previsibles."
+            explanation="Suavizar los picos del calendario convierte meses caóticos en meses idénticos y tranquilos."
+            source="Planificación de gastos irregulares del hogar — CFPB Consumer Tools."
           />
-          <MistakeCard
-            title="Llamar 'emergencia inesperada' a gastos anuales sabidos como Navidad, matrícula o seguro"
-            language="bash"
-            wrongCode={`# Vaciar el fondo de emergencia en diciembre o enero cada año`}
-            errorText="Te deja desprotegido ante verdaderas urgencias en febrero."
-            fixedCode={`# Separa una subcuenta llamada 'Gastos Anuales / Metas' y deposita ahí la doceava parte cada mes`}
-            explanation="Suavizar picos anuales vuelve estable todos tus meses del año."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Lista 3 gastos fuertes que sabes que llegarán en los próximos 12 meses y divide su suma entre 12."
+              "Anota 3 gastos grandes que sabes con certeza que llegarán en los próximos 12 meses (seguros, salud, viajes, regalos o impuestos).",
+              "Suma los tres importes y divide el resultado entre 12 para conocer tu cuota mensual de Sinking Fund."
             ]}
-            solutionCode={`// Ejemplo: ($480 seguro + $240 dentista + $600 vacaciones) / 12 = $110/mes en Sinking Fund.`}
-            language="javascript"
-            solutionExplanation="Cuando llega el recibo anual, el dinero ya espera completo."
+            solutionText={`Ejemplo resuelto:\n• Seguro anual del vehículo: $480\n• Revisión dental y gafas: $240\n• Vacaciones de verano: $600\n• Suma anual = $1,320 ÷ 12 meses = $110/mes.\n• Resultado: apartando $110 cada día 2 en tu subcuenta de metas, cubres los tres eventos al contado sin tocar tu colchón.`}
+            solutionExplanation="Anticipar lo previsible es una de las formas más rápidas de reducir el estrés financiero durante el año."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-11" accentColor="teal" objective="Aplanas picos previsibles del año usando Sinking Funds." />
 
@@ -776,40 +1172,64 @@ console.log("Cuota preventiva mensual:", 1200 / 48);`}
             <Wrench className="w-8 h-8 text-teal-600 shrink-0" /> 12. Presupuesto con ingresos variables o trabajo freelance
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando no tienes nómina fija el error clásico es gastar según tu mejor mes y ahogarte en tu peor mes. Trabaja calculando tu <strong>suelo básico mensual</strong> e implementando una cuenta puente de "Auto-Sueldo" (además de apartar impuestos el mismo día que cobra el cliente).
+            Si trabajas por cuenta propia, cobras comisiones o tienes ingresos estacionales, el mayor peligro consiste en adaptar tu estilo de vida a tu mejor mes del año y sufrir angustia cada vez que llega un trimestre flojo. Cuando facturas $2,600 en marzo y $800 en abril, un presupuesto pensado para nóminas fijas fracasa a menos que añadas una capa intermedia que estabilice el flujo.
           </p>
-          <CodeBlock
-            code={`// Flujo sano para ingresos freelance al recibir cada factura pagada ($1,000):
-// 1. Separar al instante 20-30 % hacia subcuenta exclusiva de IMPUESTOS
-// 2. Pasar el resto a la 'Cuenta Puente Empresarial / Reserva Variable'
-// 3. Transferirte los días 1 de cada mes siempre el mismo sueldo fijo hacia tu cuenta personal`}
-            language="javascript"
-            title="auto_sueldo_freelance.js"
+          <p>
+            Esa capa se construye con dos reglas sencillas: primero, definir tu <strong>suelo básico mensual</strong> (lo mínimo imprescindible para cubrir vivienda, comida, suministros y compromisos esenciales); segundo, operar una <strong>cuenta puente de Auto-Sueldo</strong>. Todos los pagos de clientes aterrizan en esa cuenta profesional, de la cual separas al instante tu provisión de impuestos y solo te transfieres a ti mismo el mismo sueldo fijo cada día 1.
+          </p>
+          <p>
+            En los meses de facturación alta, el excedente permanece en la cuenta puente hasta acumular dos o tres meses completos de tu auto-sueldo fijo. Desde ese momento, aunque un cliente se retrase tres semanas o agosto sea más lento, tu economía personal funciona con la misma calma que la de alguien con nómina estable.
+          </p>
+
+          <ProtocolCard
+            title="Sistema de Auto-Sueldo para Ingresos Variables"
+            subtitle="Convierte facturas irregulares en un salario mensual estable sin sustos fiscales"
+            duration="20 min"
+            intensity="Arquitectura freelance"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Calcula tu suelo mínimo mensual de supervivencia",
+                detail: "Suma vivienda, alimentación básica, suministros y gastos esenciales (ejemplo: $850 + $300 + $120 = $1,270/mes).",
+              },
+              {
+                label: "Separa impuestos el mismo día que cobra cada factura",
+                detail: "Aparta de inmediato entre un 20 % y un 30 % (según tu tramo y país) hacia una subcuenta exclusiva para impuestos.",
+                cue: "Ese dinero nunca fue ingreso disponible; tratarlo como intocable evita crisis en la declaración anual.",
+              },
+              {
+                label: "Deposita el neto restante en tu Cuenta Puente",
+                detail: "Acumula allí los excedentes de los meses fuertes hasta reunir un colchón operativo de 2–3 meses de sueldo base.",
+              },
+              {
+                label: "Transfiérete un auto-sueldo fijo el día 1 de cada mes",
+                detail: "Págate siempre la misma cifra hacia tu cuenta personal; solo reparte un bono extra cuando tu cuenta puente supere su techo.",
+              },
+            ]}
+            note="Recuerda que un trabajador independiente necesita idealmente un fondo de emergencia personal de 6 meses además de su cuenta puente operativa."
           />
-          <CodeBlock
-            code={`// Calcular suelo mínimo mensual imprescindible antes de fijar tu auto-sueldo:
-const sueldoMinimoBase = 850 + 300 + 120; // alquiler + comida + servicios
-console.log("Suelo mensual freelance:", sueldoMinimoBase);`}
-            language="javascript"
-            title="suelo_supervivencia_freelance.js"
-            output="Suelo mensual freelance: 1270"
+
+          <MythVsEvidenceCard
+            title="Gastar el 100 % de una factura cobrada olvidando impuestos"
+            mythLabel="Error clásico freelance"
+            myth="Cobrar $3,000 por un proyecto grande y usarlo entero para gastos personales sin apartar la porción correspondiente a impuestos y cuotas sociales."
+            consequence="Al llegar el trimestre o la declaración anual no hay liquidez disponible, obligando a pedir préstamos caros o pagar recargos fiscales."
+            evidenceLabel="Práctica recomendada"
+            evidence="Cada vez que entra un pago de cliente, transfiere ese mismo día el porcentaje fiscal estimado a una subcuenta separada que nunca utilizas para gastos cotidianos."
+            explanation="Automatizar la provisión fiscal desde el primer cobro convierte el pago de impuestos en un trámite sin sobresaltos."
+            source="Buenas prácticas de gestión de tesorería para autónomos y profesionales independientes."
           />
-          <MistakeCard
-            title="Gastar el 100 % de una factura cobrada olvidando el pago anual de impuestos"
-            language="bash"
-            wrongCode={`# Cobrar $3,000 como freelance y usar todo antes de la declaración fiscal`}
-            errorText="Llega la obligación fiscal sin liquidez y fuerza préstamos caros."
-            fixedCode={`# Aparta automáticamente el porcentaje fiscal el mismo día que entra cada cobro`}
-            explanation="El dinero de impuestos nunca fue tuyo; separarlo evita crisis anuales."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Si tus gastos básicos mensuales suman $1,100, ¿cuánto debes juntar en la cuenta puente antes de pagarte un bono extra?"
+              "Calcula tu suelo básico mensual si trabajas con ingresos variables (o el de tus últimos 3 meses si recibes comisiones).",
+              "Si tus gastos básicos suman $1,100 al mes, determina cuánto debe acumular tu cuenta puente antes de repartirte un bono discrecional."
             ]}
-            solutionCode={`// Idealmente al menos 2-3 meses ($2,200-$3,300) de sueldo fijo acumulado para absorber meses flojos sin estrés.`}
-            language="javascript"
-            solutionExplanation="Estabilizar tu flujo convierte ingresos irregulares en tranquilidad mensual."
+            solutionText={`Referencia práctica:\n• Suelo mensual esencial: $1,100.\n• Meta inicial de Cuenta Puente (2–3 meses): entre $2,200 y $3,300 netos (ya descontada la provisión de impuestos).\n• Regla de bono: cuando la cuenta puente supere $3,300 tras un trimestre fuerte, puedes aplicar la regla 50/50 sobre el excedente (mitad a inversión/ahorro largo plazo y mitad a mejora personal).`}
+            solutionExplanation="Estabilizar tu flujo mensual elimina la montaña rusa emocional típica del trabajo independiente."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-12" accentColor="teal" objective="Estabilizas ingresos variables separando impuestos y auto-sueldo." />
 
@@ -818,38 +1238,55 @@ console.log("Suelo mensual freelance:", sueldoMinimoBase);`}
             <Wallet className="w-8 h-8 text-teal-600 shrink-0" /> 13. Negociar facturas fijas grandes (seguros, telefonía, alquiler)
           </h2>
           <p>
-            <strong>Introducción:</strong> Renunciar a dos cafés ahorra $25 al mes con esfuerzo diario; llamar 15 minutos al año para ajustar tarifa de internet, seguro de auto y comisiones bancarias ahorra $30–80 todos los meses sin privarte de nada.
+            Privarte de un café pequeño varias veces por semana exige disciplina constante para ahorrar quizá $25 al mes. En cambio, dedicar quince minutos una vez al año a comparar y renegociar tu tarifa de internet, tu plan móvil, el seguro del automóvil o las comisiones bancarias suele ahorrar entre $30 y $80 todos los meses de forma automática y sin reducir en absoluto tu comodidad diaria.
           </p>
-          <CodeBlock
-            code={`// Guion corto respetuoso y efectivo para bajar tarifas fijas recurrentes:
-// "Hola, llevo X años con ustedes y valoro el servicio, pero la competencia me ofrece lo mismo por $Y.
-// ¿Tienen alguna tarifa vigente de retención o descuento para no tener que cambiarme esta semana?"`}
-            language="bash"
-            title="guion_negociar_tarifa.txt"
+          <p>
+            En telecomunicaciones, seguros y energía existe una asimetría muy conocida: las empresas reservan sus tarifas más competitivas para captar clientes nuevos mientras aplican subidas silenciosas del 8 % al 15 % a quienes renuevan por inercia. Antes de llamar, busca dos ofertas reales de la competencia con prestaciones equivalentes y anota sus precios exactos para hablar con serenidad y datos en la mano.
+          </p>
+          <p>
+            Un ajuste aparentemente modesto —por ejemplo, bajar $22 al mes tu paquete de fibra y móvil y reducir $18 mensuales en el seguro manteniendo coberturas— equivale a <strong>$480 netos ahorrados al año</strong>. Repetido durante cinco años y sumado a tu cuenta de ahorro, supera con facilidad los $2,400 por apenas una hora anual de llamadas amables.
+          </p>
+
+          <EditorialTemplateCard
+            title="Guion Educado y Efectivo para Renegociar Tarifas Fijas"
+            category="Negociación de Contratos"
+            accentColor="teal"
+            template={`PREPARACIÓN PREVIA (5 minutos):
+• Mi tarifa actual: $______ / mes (permanencia: Sí / No)
+• Oferta competidor A: $______ / mes con las mismas prestaciones
+• Oferta competidor B: $______ / mes
+
+GUION DE LLAMADA (Departamento de Retención / Bajas):
+"Hola, buenos días. Llevo ____ años como cliente con ustedes y estoy satisfecho con el servicio, pero revisando mis gastos anuales veo que [Competidor A] ofrece exactamente el mismo plan por $______ al mes. Antes de iniciar la portabilidad esta semana, quería consultar si disponen de alguna tarifa vigente de fidelización o descuento que iguale esa oferta para poder quedarme con ustedes."
+
+SI LA PRIMERA RESPUESTA ES NEGATIVA:
+"Entiendo perfectamente que desde su área no puedan aplicarlo. ¿Podría transferirme por favor con el departamento de retención o indicarme el procedimiento para solicitar la baja al finalizar este ciclo?"
+
+REGISTRO DE AHORRO LOGRADO:
+• Ahorro mensual conseguido: $______ × 12 = $______ al año.`}
+            usageTip="Mantén siempre un tono cordial y tranquilo: la persona al teléfono suele tener incentivos para retenerte si demuestras que conoces la oferta vigente de la competencia."
           />
-          <CodeBlock
-            code={`// Impacto anual de renegociar apenas 2 contratos fijos (-$22 en internet/móvil y -$18 en seguro):
-console.log("Ahorro anual garantizado:", (22 + 18) * 12);`}
-            language="javascript"
-            title="ahorro_renegociacion.js"
-            output="Ahorro anual garantizado: 480"
+
+          <MythVsEvidenceCard
+            title="Renovar seguros y telecomunicaciones por inercia año tras año"
+            mythLabel="Impuesto a la lealtad"
+            myth="Aceptar automáticamente cada subida anual del 10–15 % en internet, telefonía, electricidad o seguros asumiendo que cambiar da demasiado trabajo."
+            consequence="Acabas pagando cientos de dólares más al año que un cliente nuevo por exactamente el mismo servicio."
+            evidenceLabel="Práctica recomendada"
+            evidence="Agenda un recordatorio anual 30 días antes del vencimiento de tus pólizas y contratos fijos para comparar dos alternativas y pedir mejora de tarifa."
+            explanation="Optimizar gastos fijos recurrentes ofrece uno de los mayores retornos por hora invertida de todas las finanzas personales."
+            source="Guía de comparación de servicios y contratos recurrentes — Finanzas para Todos."
           />
-          <MistakeCard
-            title="Renovar automáticamente seguros y planes de internet años seguidos a precio antiguo inflado"
-            language="bash"
-            wrongCode={`# Aceptar subidas automáticas anuales del 12 % sin revisar ofertas vigentes`}
-            errorText="Muchas empresas ofrecen mejores precios a clientes nuevos que a clientes fieles."
-            fixedCode={`# Revisa una vez al año internet, móvil, electricidad y seguros comparando al menos 2 alternativas`}
-            explanation="Una llamada anual suele rendir cientos de dólares por hora invertida."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Elige tu servicio fijo más fácil de comparar (móvil o internet) y revisa hoy qué cuesta el mismo ancho de banda para clientes nuevos."
+              "Elige tu servicio fijo más fácil de comparar hoy (telefonía móvil o internet en casa) y consulta qué precio pagan los clientes nuevos por el mismo paquete.",
+              "Si existe una brecha ≥ $8 al mes, usa el guion anterior esta misma semana para igualar tarifa o cambiar de proveedor."
             ]}
-            solutionCode={`// Si hay brecha > $8/mes, llama con el guion para igualar plan o portar.`}
-            language="javascript"
-            solutionExplanation="Impacta inmediatamente los 12 meses siguientes."
+            solutionText={`Ejemplo de impacto real:\n• Plan actual de fibra + móvil: $68/mes.\n• Tarifa equivalente vigente: $46/mes → diferencia de $22/mes.\n• Resultado tras 15 minutos de llamada: $264 ahorrados en los próximos 12 meses sin cambiar de velocidad ni perder calidad.`}
+            solutionExplanation="Cada dólar que reduces de un gasto fijo te genera ahorro automático los doce meses siguientes sin volver a esforzarte."
           />
 
           <QuickCheckQuiz
@@ -871,8 +1308,15 @@ console.log("Ahorro anual garantizado:", (22 + 18) * 12);`}
             <ShieldCheck className="w-8 h-8 text-teal-600 shrink-0" /> 14. Trampas habituales: meses sin intereses mal usados y préstamos rápidos
           </h2>
           <p>
-            <strong>Introducción:</strong> El marketing financiero vende cuotas minúsculas ("solo $25 al mes") escondiendo intereses altos o atando tu sueldo futuro por docenas de microcréditos <em>Buy Now Pay Later</em>. Mira siempre el <strong>precio total pagado</strong> y el <strong>CAT/TAE anual</strong>.
+            El marketing financiero rara vez destaca el coste total de una compra financiada; en su lugar repite una cuota pequeña ("solo $29 al mes") diseñada para anestesiar el dolor de pagar. Bajo esa misma lógica han crecido los servicios de pago fraccionado (<em>Buy Now, Pay Later</em>), las tarjetas <em>revolving</em> y los microcréditos instantáneos desde el teléfono, cuyas tasas efectivas anuales (CAT/TAE) pueden dispararse por encima del 40 % o incluso superar el 100 %.
           </p>
+          <p>
+            Usada con disciplina, una tarjeta de crédito puede ser una herramienta práctica que te protege frente a fraudes, construye historial y ofrece devoluciones modestas —pero únicamente bajo la <strong>regla del totalero</strong>: pagar automáticamente el 100 % del saldo cada mes en la fecha límite para generar exactamente 0 % de intereses—. En el instante en que pasas a pagar cerca del mínimo, la deuda puede tardar años en cerrarse y costarte casi el doble del importe original.
+          </p>
+          <p>
+            Incluso los conocidos "meses sin intereses" esconden una trampa frecuente: acumular seis o siete cuotas pequeñas a la vez que terminan hipotecando $350 o $450 de tu salario futuro cada mes. Si un mes necesitas recortar gastos, esas cuotas siguen llegando puntuales. Fija un límite sano: como máximo una sola compra planificada a cuotas sin intereses para un bien durable necesario, y solo cuando ya cuentes con el respaldo en cuenta.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
@@ -897,29 +1341,58 @@ console.log("Ahorro anual garantizado:", (22 + 18) * 12);`}
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Comparativa real al financiar $1,000 en tarjeta rotativa al 45 % anual pagando cerca del mínimo:
-// Puedes terminar pagando más de $1,900 en total y tardar años en salir.
-// Regla sana: usa tarjeta de crédito SOLO como débito diferido pagando 100 % del saldo cada mes.`}
-            language="javascript"
-            title="regla_totalero_tarjeta.js"
+
+          <ScenarioCompareCard
+            title="Financiar $1,000 con Tarjeta: Totalero vs. Pago Mínimo (45 % TAE)"
+            subtitle="Cómo cambia el coste final de exactamente la misma compra según la modalidad de pago"
+            accentColor="teal"
+            scenarios={[
+              {
+                label: "Modalidad Totalero (100 % al cierre)",
+                badge: "Uso saludable",
+                tone: "emerald",
+                metrics: [
+                  { label: "Total pagado", value: "$1,000" },
+                  { label: "Intereses pagados", value: "$0" },
+                  { label: "Tiempo atado", value: "1 mes" },
+                ],
+                summary: "La tarjeta funciona como un débito diferido: proteges tu cuenta corriente, mantienes flexibilidad y nunca pagas intereses.",
+              },
+              {
+                label: "Pago Mínimo / Revolving (45 % TAE)",
+                badge: "Trampa de deuda",
+                tone: "rose",
+                metrics: [
+                  { label: "Total pagado aprox.", value: "≥ $1,900" },
+                  { label: "Intereses perdidos", value: "≥ $900" },
+                  { label: "Tiempo atado", value: "Más de 3 años" },
+                ],
+                summary: "La mayor parte de cada cuota se va solo en intereses y el capital baja a paso de tortuga mientras bloquea tu ahorro.",
+              },
+            ]}
+            takeaway="Antes de aceptar cualquier financiamiento, mira siempre dos cifras: el CAT/TAE anual y el importe total acumulado que pagarás al final."
           />
-          <MistakeCard
-            title="Acumular 7 compras distintas a '12 cuotas sin intereses' que ya suman $420 mensuales fijos"
-            language="bash"
-            wrongCode={`# "Solo son $35 más al mes..." repetido siete veces`}
-            errorText="Compromete tu ingreso futuro entero: si un mes bajan tus ingresos no puedes recortar esos fijos."
-            fixedCode={`# Regla tope: máximo 1 sola compra planificada a cuotas sin intereses (y solo para bienes durables)`}
-            explanation="Pagar al contado tras ahorrar con Sinking Fund te da 100 % flexibilidad."
+
+          <MythVsEvidenceCard
+            title="Encadenar siete compras distintas a '12 cuotas sin intereses'"
+            mythLabel="Ilusión de cuota baja"
+            myth="Aprobar varias compras al año pensando 'solo son $35 más al mes' hasta acumular siete planes simultáneos que restan $420 fijos de tu sueldo."
+            consequence="Comprometes tu ingreso futuro entero: si bajan tus ingresos o aparece un imprevisto, no puedes pausar esas cuotas sin incurrir en intereses moratorios altísimos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Limítate a un máximo de una compra planificada a cuotas sin intereses (para bienes durables necesarios) y financia el resto al contado mediante tus Sinking Funds."
+            explanation="Pagar al contado tras ahorrar previamente preserva el 100 % de tu flexibilidad mensual y te impide gastar dinero que aún no has ganado."
+            source="Educación sobre crédito al consumo y modalidades BNPL — CFPB."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Revisa tu próximo estado de cuenta y localiza dos cifras exactas: 'Pago para no generar intereses' vs 'Pago mínimo'."
+              "Abre tu próximo estado de cuenta de tarjeta y localiza las dos cifras clave: 'Pago para no generar intereses' frente a 'Pago mínimo'.",
+              "Configura el débito automático sobre el pago total mensual (si hoy no arrastras deuda rotativa) para evitar recargos por despiste."
             ]}
-            solutionCode={`// Automatiza siempre débito directo sobre 'Pago total / para no generar intereses'.`}
-            language="javascript"
-            solutionExplanation="Nunca regales intereses evitando recargos por olvido."
+            solutionText={`Regla operativa de higiene crediticia:\n• Si estás al día: activa cargo automático por el 100 % ('Pago para no generar intereses').\n• Si arrastras saldo antiguo: deja de usar la tarjeta para gastos nuevos, cambia tus compras cotidianas a débito y aplica Avalancha o Bola de Nieve (Capítulo 9) hasta dejarla en $0.`}
+            solutionExplanation="Un solo olvido de fecha de vencimiento puede borrar en comisiones e intereses el ahorro de dos meses."
           />
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-14" accentColor="teal" objective="Evitas deudas rotativas y proteges tu flujo mensual futuro." />
 
@@ -937,33 +1410,66 @@ console.log("Ahorro anual garantizado:", (22 + 18) * 12);`}
             <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 15. Revisión mensual en 15 minutos y siguiente paso hacia inversión
           </h2>
           <p>
-            <strong>Introducción:</strong> Las finanzas personales no requieren obsesión diaria. Basta una cita de 15 minutos el último domingo del mes con café en mano: actualizar tu patrimonio neto, revisar si subió alguna suscripción y confirmar cuánto avanzó tu fondo de emergencia.
+            Un buen sistema financiero no exige pasar horas cada semana peleando con recibos ni vivir pendiente de tus cuentas. Una vez que tus transferencias automáticas, tu fondo de emergencia y tus Sinking Funds están en marcha, basta una <strong>cita mensual de 15 minutos</strong> —por ejemplo el último domingo del mes con un café— para comprobar que el barco mantiene el rumbo.
           </p>
-          <CodeBlock
-            code={`// Rutina de 15 minutos al cierre de mes:
-// 1. Anotar saldos actuales (Ahorro + Inversiones - Deudas = Patrimonio Neto)
-// 2. Detectar 1 categoría que se pasó del plan sin sermonearte, solo ajustar el mes siguiente
-// 3. Si tu Fondo de Emergencia ya completó 3-6 meses -> derivar exceso hacia inversión diversificada`}
-            language="javascript"
-            title="cierre_mes_15_minutos.js"
+          <p>
+            En esa breve revisión te enfocas en una sola brújula maestra: tu <strong>Patrimonio Neto</strong> (todo lo que tienes en cuentas, efectivo e inversiones menos todo lo que debes). Ver cómo esa cifra sube poco a poco —ya sea porque crece tu ahorro o porque bajan tus deudas— te demuestra que tu esfuerzo real está funcionando, incluso en meses en los que hubo algún gasto extraordinario.
+          </p>
+          <p>
+            Cuando hayas cumplido dos hitos —cero deudas de consumo de alto interés y un fondo de emergencia completo de 3 a 6 meses en cuenta líquida— estarás listo para el siguiente escalón natural: derivar automáticamente cada nuevo excedente mensual hacia inversión diversificada de largo plazo (como fondos indexados o ETFs de bajo coste), dejando que el tiempo multiplique tu esfuerzo.
+          </p>
+
+          <ProtocolCard
+            title="Ritual de Cierre de Mes en 15 Minutos"
+            subtitle="Agenda esta rutina el último domingo de cada mes para mantener el control sin obsesión"
+            duration="15 min"
+            intensity="Mantenimiento mensual"
+            accentColor="teal"
+            interactive={true}
+            steps={[
+              {
+                label: "Actualiza tu Patrimonio Neto en 4 minutos",
+                detail: "Suma los saldos de tus cuentas de ahorro, colchón e inversiones, y réstales el total de tus deudas pendientes.",
+              },
+              {
+                label: "Detecta 1 sola desviación sin sermonearte",
+                detail: "Observa qué categoría se pasó del plan este mes y decide un ajuste pequeño para el siguiente, sin culpa ni dramatismo.",
+              },
+              {
+                label: "Verifica que no apareció ningún cargo fantasma nuevo",
+                detail: "Echa un vistazo rápido a los cobros recurrentes para confirmar que todas las domiciliaciones siguen siendo deseadas.",
+              },
+              {
+                label: "Evalúa el salto hacia inversión a largo plazo",
+                detail: "Si tu fondo de emergencia ya alcanzó los 3–6 meses y estás libre de deuda cara, redirige el excedente automático a tu plan de inversión.",
+                cue: "Mantén el fondo de emergencia intacto y separado de tus inversiones volátiles.",
+              },
+            ]}
+            note="La constancia imperfecta durante cinco años construye infinitamente más patrimonio que la perfección estricta durante tres semanas."
           />
-          <MistakeCard
-            title="Tirar todo el presupuesto por la ventana tras un mes malo con un gasto imprevisto"
-            language="bash"
-            wrongCode={`# "Este mes tuve un arreglo del auto y no ahorré nada -> ya fallé"`}
-            errorText="Un mes atípico es precisamente para lo que existe el fondo de emergencia."
-            fixedCode={`# Repones gradualmente el colchón en los meses siguientes y sigues adelante`}
-            explanation="La constancia imperfecta durante 5 años gana siempre a la perfección de 3 semanas."
+
+          <MythVsEvidenceCard
+            title="Abandonar todo el sistema tras un mes atípico con imprevistos"
+            mythLabel="Efecto descarrilamiento"
+            myth="Pensar 'este mes tuve que reparar el coche y no ahorré nada, así que mi presupuesto no sirve' y dejar de revisar las cuentas durante meses."
+            consequence="Un bache puntual y normal se convierte en medio año de descontrol financiero por puro abandono."
+            evidenceLabel="Práctica recomendada"
+            evidence="Acepta que habrá meses irregulares —precisamente para eso existe el fondo de emergencia—, repón gradualmente el colchón y retoma tu transferencia habitual al mes siguiente."
+            explanation="El ahorro sostenible funciona como la salud física: una comida fuera de plan no arruina un año de buenos hábitos si retomas la rutina al día siguiente."
+            source="Adherencia a largo plazo en hábitos financieros — Economía conductual."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Elige uno de los 6 planes prácticos siguientes y ejecuta hoy el paso #1."
+              "Bloquea ahora en tu calendario una cita recurrente de 15 minutos el último domingo de cada mes llamada 'Cierre financiero'.",
+              "Elige uno de los 6 planes copiables de la sección siguiente y completa hoy el paso #1."
             ]}
-            solutionCode={`// Empieza por el Plan 1 (Plantilla 50/30/20 ajustada a tu salario) y usa nuestras calculadoras de presupuesto y emergencia.`}
-            language="javascript"
-            solutionExplanation="Pasar de lectura a acción hoy consolida el cambio."
+            solutionText={`Plan de arranque inmediato en 3 pasos:\n1. Copia el Modelo 1 (Presupuesto 50/30/20 adaptado) en tus notas u hoja de cálculo.\n2. Ejecuta el Modelo 2 (Auditoría anti-fugas) para liberar liquidez hoy mismo.\n3. Programa tu primera transferencia automática de ahorro para el próximo día de cobro.`}
+            solutionExplanation="Pasar de la lectura a una acción concreta en las primeras 24 horas multiplica la probabilidad de mantener el hábito todo el año."
           />
+
           <QuickCheckQuiz
             title="Comprobación Final — Nivel 4"
             question="¿Cuál es el indicador financiero más sano para comprobar si realmente estás progresando año tras año?"
@@ -979,113 +1485,153 @@ console.log("Ahorro anual garantizado:", (22 + 18) * 12);`}
           <ChapterCompleteButton guideSlug="como-ahorrar-dinero" chapterId="ah-15" accentColor="teal" objective="Mantienes finanzas tranquilas con revisiones mensuales de 15 minutos." />
 
           {/* 6 PROYECTOS */}
-          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
+          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <Rocket className="w-8 h-8 text-teal-600 shrink-0" /> 6 Planes y Modelos Prácticos de Ahorro
           </h2>
+          <p className="text-slate-600 mb-8">
+            Plantillas editoriales listas para copiar en tus notas, cuaderno o hoja de cálculo y poner en marcha tu sistema de ahorro desde hoy mismo.
+          </p>
 
-          <div className="not-prose mt-10 mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Plantilla personal de presupuesto 50/30/20 o adaptado</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "ingresoNeto": 1500,
-  "necesidades_55": 825,
-  "deseos_25": 375,
-  "ahorro_automatico_20": 300
-}`}
-              language="json"
-              title="proyecto_1_presupuesto_mensual.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Plantilla personal de presupuesto 50/30/20 o adaptado"
+            category="Nivel: Principiante"
+            accentColor="teal"
+            template={`PRESUPUESTO MENSUAL ADAPTADO (Mes: ____________)
+Ingreso Neto Real en Banco: $1,500
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Checklist semanal de auditoría anti-fugas y suscripciones</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`[ ] Listar todos los débitos automáticos de los últimos 30 días
-[ ] Cancelar al menos 1 servicio sin uso reciente
-[ ] Revisar tarifas vigentes de internet y plan móvil
-[ ] Borrar tarjetas guardadas de apps de compras impulsivas`}
-              language="bash"
-              title="proyecto_2_auditoria_fugas.txt"
-            />
-          </div>
+BLOQUE 1 — NECESIDADES BÁSICAS (55 % = $825)
+• Vivienda / Alquiler: $520
+• Suministros (luz, agua, internet): $105
+• Supermercado esencial: $140
+• Transporte básico: $60
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Calculadora de meta para Fondo de Emergencia en 3 y 6 meses</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function planFondo(gastosBasicosMes, ahorroMensual, meses = 6) {
-  const meta = gastosBasicosMes * meses;
-  return { meta, mesesParaCompletar: Math.ceil(meta / ahorroMensual) };
-}
-console.log(planFondo(900, 250, 6));`}
-              language="javascript"
-              title="proyecto_3_meta_emergencia.js"
-            />
-          </div>
+BLOQUE 2 — DESEOS Y OCIO CONSCIENTE (25 % = $375)
+• Salidas, cafés y restaurantes: $200
+• Suscripción rotativa + hobbies: $75
+• Compras personales planificadas: $100
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Planificador de salida de deudas (Avalancha vs Bola de Nieve)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`const deudas = [
-  { nombre: 'Tarjeta', saldo: 900, tasa: 42 },
-  { nombre: 'Tienda', saldo: 300, tasa: 28 }
-];
-const ordenAvalancha = [...deudas].sort((a, b) => b.tasa - a.tasa);
-const ordenNieve = [...deudas].sort((a, b) => a.saldo - b.saldo);`}
-              language="javascript"
-              title="proyecto_4_orden_deudas.js"
-            />
-          </div>
+BLOQUE 3 — AHORRO AUTOMÁTICO Y METAS (20 % = $300)
+• Fondo de emergencia (transferencia día 2): $200
+• Sinking Funds (gastos anuales previsibles): $100
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Tabla de Sinking Funds anuales sin sobresaltos</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "seguroAnual": { "meta": 480, "mensual": 40 },
-  "saludPreventiva": { "meta": 360, "mensual": 30 },
-  "tecnologia": { "meta": 600, "mensual": 50 }
-}`}
-              language="json"
-              title="proyecto_5_sinking_funds.json"
-            />
-          </div>
+Verificación Base Cero: $1,500 − ($825 + $375 + $300) = $0 sin asignar.`}
+            usageTip="Sustituye $1,500 por tu ingreso neto exacto y ajusta los porcentajes (50/30/20, 60/25/15 o 65/25/10) según el coste de vivienda en tu ciudad."
+          />
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Hoja de seguimiento mensual de Patrimonio Neto</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`function calcularPatrimonio(activos, deudas) {
-  const totAct = activos.reduce((a, b) => a + b, 0);
-  const totDeu = deudas.reduce((a, b) => a + b, 0);
-  return { activos: totAct, deudas: totDeu, patrimonioNeto: totAct - totDeu };
-}
-console.log(calcularPatrimonio([3200, 1400], [900]));`}
-              language="javascript"
-              title="proyecto_6_patrimonio_neto.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Checklist semanal de auditoría anti-fugas y suscripciones"
+            category="Nivel: Principiante"
+            accentColor="teal"
+            template={`CHECKLIST ANTI-FUGAS (Ejecución rápida: 20 minutos)
+
+[ ] Listar todos los débitos automáticos y suscripciones de los últimos 30 días.
+[ ] Cancelar hoy al menos 1 servicio o app que no hayas usado en el último mes.
+[ ] Revisar tarifas vigentes de internet y móvil comparando 2 competidores.
+[ ] Borrar tarjetas guardadas en navegadores y apps de compras impulsivas.
+[ ] Activar la regla de espera de 48 horas en notas para compras ≥ $40.
+[ ] Transferir el ahorro recuperado directo a la cuenta de ahorro automático.`}
+            usageTip="Realiza este chequeo completo la primera semana y repítelo de forma ligera al inicio de cada trimestre."
+          />
+
+          <EditorialTemplateCard
+            title="3. Hoja de meta para Fondo de Emergencia en 3 y 6 meses"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`PLAN DE FONDO DE EMERGENCIA
+1. Gastos esenciales mensuales (mínimo vital): $900
+   - Vivienda + suministros: $550
+   - Alimentación básica: $230
+   - Transporte y mínimos obligatorios: $120
+
+2. Hitos objetivos:
+   - Hito 1 (Mini-colchón 1 mes): $900
+   - Hito 2 (Base estable 3 meses): $2,700
+   - Hito 3 (Protección sólida 6 meses): $5,400
+
+3. Ritmo actual de aporte automático: $250 / mes
+   - Tiempo al Hito 1: 4 meses
+   - Tiempo al Hito 2 (3 meses): 11 meses
+   - Tiempo al Hito 3 (6 meses): 22 meses
+
+4. Cuenta de custodia: Cuenta remunerada regulada sin comisiones (liquidez 0–24 h).`}
+            usageTip="Si recibes devoluciones fiscales, bonos o ventas de objetos sin uso, destina el 50 % a acortar meses hasta tu Hito 2."
+          />
+
+          <EditorialTemplateCard
+            title="4. Planificador de salida de deudas (Avalancha vs. Bola de Nieve)"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`MAPA DE SALIDA DE DEUDAS
+Presupuesto mensual extra dedicado a amortización: $______
+
+INVENTARIO ACTUAL:
+• Deuda 1: Tarjeta A | Saldo: $900 | Tasa anual: 42 % | Mínimo: $45
+• Deuda 2: Tienda B  | Saldo: $300 | Tasa anual: 28 % | Mínimo: $25
+
+ORDEN SEGÚN MÉTODO ELEGIDO:
+→ Si eliges AVALANCHA (máximo ahorro en intereses):
+  1.ª Tarjeta A (42 %) → 2.ª Tienda B (28 %)
+
+→ Si eliges BOLA DE NIEVE (victoria psicológica rápida):
+  1.ª Tienda B ($300) → 2.ª Tarjeta A ($900)
+
+REGLA DE CASCADA:
+Pago el mínimo en todas las deudas y vuelco el 100 % del dinero extra sobre la 1.ª. Cuando llega a $0, sumo su cuota mínima + el dinero extra sobre la 2.ª.`}
+            usageTip="Tacha visualmente cada deuda liquidada y evita abrir nuevas cuotas mientras ejecutas el plan."
+          />
+
+          <EditorialTemplateCard
+            title="5. Tabla de Sinking Funds anuales sin sobresaltos"
+            category="Nivel: Intermedio"
+            accentColor="teal"
+            template={`SUBCUENTA DE METAS CON FECHA (SINKING FUNDS)
+
+1. Seguro anual y mantenimiento
+   - Meta anual: $480 | Fecha: Octubre | Cuota mensual (÷12): $40
+
+2. Salud preventiva (dentista, óptica, revisiones)
+   - Meta anual: $360 | Fecha: Variable | Cuota mensual (÷12): $30
+
+3. Renovación tecnológica / electrodomésticos
+   - Meta 12 meses: $600 | Fecha: Próximo año | Cuota mensual (÷12): $50
+
+4. Regalos y celebraciones de fin de año
+   - Meta anual: $360 | Fecha: Diciembre | Cuota mensual (÷12): $30
+
+TOTAL TRANSFERENCIA AUTOMÁTICA A SINKING FUNDS: $150 / mes`}
+            usageTip="Guarda todas estas partidas sumadas en una única subcuenta de metas y lleva el desglose en esta simple lista para no abrir diez cuentas bancarias."
+          />
+
+          <EditorialTemplateCard
+            title="6. Hoja de seguimiento mensual de Patrimonio Neto"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="teal"
+            template={`CIERRE MENSUAL DE PATRIMONIO NETO (Fecha: ____ / ____ / 2026)
+
+ACTIVOS (Lo que posees):
+• Cuenta de ahorro / Fondo de emergencia: $3,200
+• Sinking Funds y liquidez disponible: $600
+• Inversiones largo plazo (ETFs / Fondos): $1,400
+= TOTAL ACTIVOS: $5,200
+
+PASIVOS (Lo que debes):
+• Saldo pendiente tarjetas de crédito: $0
+• Préstamos personales / consumo: $900
+= TOTAL PASIVOS: $900
+
+PATRIMONIO NETO = Activos ($5,200) − Pasivos ($900) = $4,300
+Variación frente al mes anterior: +$______
+
+NOTA DEL MES (1 ajuste sin culpa para el próximo mes):
+_____________________________________________________________`}
+            usageTip="Actualiza esta ficha en 5 minutos el último domingo del mes; observar la tendencia de 6 a 12 meses vale más que cualquier variación puntual."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-teal-600 shrink-0" /> Glosario de Ahorro y Finanzas Personales (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="teal" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1128,7 +1674,7 @@ console.log(calcularPatrimonio([3200, 1400], [900]));`}
             </div>
           </section>
 
-          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="como-ahorrar-dinero" />
 
           <div className="bg-teal-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

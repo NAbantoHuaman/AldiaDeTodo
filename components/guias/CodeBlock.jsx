@@ -25,7 +25,34 @@ const KEYWORDS = new Set([
   'HEALTHCHECK', 'apiVersion', 'kind', 'metadata', 'spec', 'containers', 'replicas',
   'selector', 'ports', 'services', 'volumes', 'jobs', 'steps', 'uses', 'needs',
   'permissions', 'strategy', 'matrix', 'POST', 'PUT', 'PATCH', 'HGET', 'HGETALL',
-  'RPOP', 'SADD', 'INCR', 'DEL', 'SETEX'
+  'RPOP', 'SADD', 'INCR', 'DEL', 'SETEX',
+  // GDScript & C# / Unity keywords
+  'signal', 'onready', 'class_name', 'preload',
+  'using', 'namespace', 'override', 'virtual', 'sealed', 'foreach', 'delegate'
+]);
+
+const GDSCRIPT_KEYWORDS = new Set([
+  'extends', 'func', 'signal', 'var', 'const', 'export', 'onready',
+  'class_name', 'preload', 'load', 'pass', 'match', 'self', 'tool', 'enum',
+  'if', 'elif', 'else', 'for', 'while', 'break', 'continue', 'return',
+  'and', 'or', 'not', 'in', 'is', 'as', 'await', 'static', 'super', 'void',
+  'true', 'false', 'null'
+]);
+
+const CSHARP_KEYWORDS = new Set([
+  'using', 'namespace', 'public', 'private', 'protected', 'internal',
+  'class', 'struct', 'interface', 'enum', 'void', 'float', 'int', 'bool',
+  'string', 'double', 'decimal', 'char', 'byte', 'short', 'long', 'object',
+  'override', 'virtual', 'abstract', 'sealed', 'static', 'readonly', 'const',
+  'new', 'return', 'var', 'event', 'delegate', 'ref', 'out', 'in', 'params',
+  'if', 'else', 'switch', 'case', 'default', 'for', 'foreach', 'while', 'do',
+  'break', 'continue', 'try', 'catch', 'finally', 'throw', 'async', 'await',
+  'this', 'base', 'null', 'true', 'false', 'typeof', 'nameof', 'sizeof', 'is', 'as'
+]);
+
+const CSHARP_ATTRIBUTES = new Set([
+  'SerializeField', 'Header', 'Range', 'RequireComponent', 'Tooltip',
+  'HideInInspector', 'CreateAssetMenu', 'ContextMenu'
 ]);
 
 const BUILTINS = new Set([
@@ -46,15 +73,64 @@ const BUILTINS = new Set([
   'updateOne', 'deleteOne', 'aggregate', 'createIndex', 'explain', 'GET', 'EXPIRE',
   'HSET', 'LPUSH', 'ZADD', 'TTL',
   'np', 'pd', 'DataFrame', 'Pipeline', 'StandardScaler', 'train_test_split',
-  'torch', 'nn', 'AsyncOpenAI', 'OpenAI', 'zod'
+  'torch', 'nn', 'AsyncOpenAI', 'OpenAI', 'zod',
+  // GDScript / Godot 4 & C# / Unity core types and APIs
+  'Vector2', 'Vector3', 'CharacterBody2D', 'Area2D', 'Node2D', 'Sprite2D',
+  'RigidBody2D', 'CollisionShape2D', 'Camera2D', 'AudioStreamPlayer',
+  'TileMapLayer', 'CanvasLayer', 'FileAccess', 'move_and_slide', 'is_on_floor',
+  'get_node', 'queue_free', 'SerializeField', 'MonoBehaviour', 'GameObject',
+  'Transform', 'Rigidbody2D', 'Collider2D', 'Quaternion', 'Mathf',
+  'GetComponent', 'Instantiate', 'Destroy', 'FixedUpdate', 'Awake'
+]);
+
+const GDSCRIPT_BUILTINS = new Set([
+  'Vector2', 'Vector3', 'Vector2i', 'Vector3i', 'Color', 'Rect2', 'Transform2D', 'Transform3D',
+  'CharacterBody2D', 'CharacterBody3D', 'Area2D', 'Area3D', 'Node', 'Node2D', 'Node3D',
+  'Sprite2D', 'Sprite3D', 'RigidBody2D', 'RigidBody3D', 'StaticBody2D', 'CollisionShape2D',
+  'Camera2D', 'AudioStreamPlayer', 'AudioStreamPlayer2D', 'TileMapLayer', 'CanvasLayer',
+  'Control', 'Tween', 'Timer', 'PackedScene', 'FileAccess', 'Dictionary', 'Array', 'String',
+  'Input', 'Engine', 'OS', 'Time', 'JSON',
+  'move_and_slide', 'move_toward', 'is_on_floor', 'is_on_wall', 'is_on_ceiling',
+  'get_node', 'get_tree', 'get_parent', 'add_child', 'queue_free', 'instantiate',
+  'emit', 'connect', 'lerp', 'clamp', 'randf', 'randf_range', 'randi_range',
+  'create_tween', 'tween_property', 'get_vector', 'get_axis',
+  'is_action_pressed', 'is_action_just_pressed', 'is_action_just_released',
+  'normalized', 'stringify', 'parse_string', 'file_exists', 'get_file_as_string', 'store_string',
+  '_ready', '_process', '_physics_process', '_input', '_unhandled_input',
+  'delta', 'velocity', 'position', 'global_position', 'TYPE_DICTIONARY'
+]);
+
+const CSHARP_BUILTINS = new Set([
+  'SerializeField', 'MonoBehaviour', 'ScriptableObject', 'GameObject', 'Transform',
+  'Rigidbody', 'Rigidbody2D', 'Collider', 'Collider2D', 'BoxCollider2D', 'SpriteRenderer',
+  'Animator', 'AudioSource', 'Camera', 'Vector2', 'Vector3', 'Quaternion', 'Color',
+  'Mathf', 'Time', 'Input', 'Debug', 'Action', 'Func', 'List', 'Dictionary',
+  'IEnumerator', 'Coroutine', 'Application', 'SceneManager', 'Physics', 'Physics2D',
+  'GetComponent', 'TryGetComponent', 'AddComponent', 'FindWithTag', 'Instantiate', 'Destroy',
+  'Translate', 'Rotate', 'Normalize', 'GetAxis', 'GetAxisRaw', 'GetKey', 'GetKeyDown',
+  'GetButtonDown', 'Log', 'LogWarning', 'LogError', 'Invoke', 'StartCoroutine',
+  'Start', 'Update', 'FixedUpdate', 'LateUpdate', 'Awake', 'OnEnable', 'OnDisable', 'OnDestroy',
+  'OnTriggerEnter2D', 'OnCollisionEnter2D', 'deltaTime', 'fixedDeltaTime', 'unscaledDeltaTime',
+  'transform', 'gameObject'
 ]);
 
 // Single-pass tokenizer returning React spans (no dangerouslySetInnerHTML)
 function tokenizeLine(line, language) {
-  const isShell = language === 'bash' || language === 'shell' || language === 'terminal';
-  const tokenRegex = isShell
-    ? /(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b)/g
-    : /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|--[^\n]*|#[^\n]*|\/\/[^\n]*|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  const lang = (language || '').toLowerCase();
+  const isShell = lang === 'bash' || lang === 'shell' || lang === 'terminal';
+  const isGDScript = lang === 'gdscript' || lang === 'gd';
+  const isCSharp = lang === 'csharp' || lang === 'cs' || lang === 'c#';
+
+  let tokenRegex;
+  if (isShell) {
+    tokenRegex = /(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b)/g;
+  } else if (isCSharp) {
+    tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|[@$]?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[A-Za-z_]\w*|\b\d+(?:\.\d+)?[fFdDmMuUlL]?\b|\b[A-Za-z_]\w*\b)/g;
+  } else if (isGDScript) {
+    tokenRegex = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*|\/\/[^\n]*|@[A-Za-z_]\w*|\$[A-Za-z_][\w/]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  } else {
+    tokenRegex = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|--[^\n]*|#[^\n]*|\/\/[^\n]*|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  }
 
   const nodes = [];
   let lastIndex = 0;
@@ -68,20 +144,42 @@ function tokenizeLine(line, language) {
     const token = match[0];
     let cls = null;
 
-    if (token.startsWith('#') || token.startsWith('//') || token.startsWith('--')) {
+    if (
+      token.startsWith('//') ||
+      token.startsWith('/*') ||
+      (!isCSharp && (token.startsWith('#') || token.startsWith('--')))
+    ) {
       cls = 'text-slate-400 italic';
     } else if (
       token.startsWith('"') ||
       token.startsWith("'") ||
       token.startsWith('`') ||
       token.startsWith('"""') ||
-      token.startsWith("'''")
+      token.startsWith("'''") ||
+      (isCSharp && (token.startsWith('@"') || token.startsWith('$"')))
     ) {
       cls = 'text-amber-300';
-    } else if (token.startsWith('@')) {
+    } else if (
+      token.startsWith('@') ||
+      (isCSharp && (token.startsWith('#') || CSHARP_ATTRIBUTES.has(token)))
+    ) {
       cls = 'text-pink-400';
+    } else if (isGDScript && token.startsWith('$')) {
+      cls = 'text-emerald-300';
     } else if (/^\d/.test(token)) {
       cls = 'text-orange-300';
+    } else if (isCSharp) {
+      if (CSHARP_KEYWORDS.has(token)) {
+        cls = 'text-violet-300 font-semibold';
+      } else if (CSHARP_BUILTINS.has(token)) {
+        cls = 'text-sky-300';
+      }
+    } else if (isGDScript) {
+      if (GDSCRIPT_KEYWORDS.has(token)) {
+        cls = 'text-violet-300 font-semibold';
+      } else if (GDSCRIPT_BUILTINS.has(token) || BUILTINS.has(token)) {
+        cls = 'text-sky-300';
+      }
     } else if (KEYWORDS.has(token)) {
       cls = 'text-violet-300 font-semibold';
     } else if (BUILTINS.has(token)) {

@@ -7,12 +7,14 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
+import FormulaCard from '@/components/guias/FormulaCard';
 
 export const metadata = {
   title: "Biohacking y Longevidad con Evidencia: Hábitos Clave y Salud Funcional (2026)",
@@ -156,7 +158,7 @@ export default function GuiaBiohackingLongevidad() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-06',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/biohacking-longevidad',
   };
 
@@ -202,7 +204,7 @@ export default function GuiaBiohackingLongevidad() {
           </div>
 
           <p className="text-xl text-slate-700 leading-relaxed mb-8 font-medium italic border-l-4 border-emerald-500 pl-6 bg-emerald-50/70 py-6 rounded-r-3xl pr-6">
-            El mejor "biohacking" no vive en frascos caros de suplementos exóticos ni en protocolos imposibles que generan estrés crónico: reside en construir capacidad aeróbica, masa muscular, descanso nocturno sólido, comida real y chequeos preventivos simples a lo largo de décadas.
+            El mejor &quot;biohacking&quot; no vive en frascos caros de suplementos exóticos ni en protocolos imposibles que generan estrés crónico: reside en construir capacidad aeróbica, masa muscular, descanso nocturno sólido, comida real y chequeos preventivos simples a lo largo de décadas.
           </p>
 
           <GuideProgressIndex guideSlug="biohacking-longevidad" levels={levels} accentColor="emerald" />
@@ -221,44 +223,60 @@ export default function GuiaBiohackingLongevidad() {
             <Heart className="w-8 h-8 text-emerald-600 shrink-0" /> 1. Healthspan frente a Lifespan: añadir vida funcional a los años
           </h2>
           <p>
-            <strong>Introducción:</strong> De poco sirve alargar cinco años el calendario si los últimos diez transcurren sin fuerza para levantarte de una silla o recordar nombres cercanos. La meta práctica de la salud funcional es maximizar tu <strong>healthspan</strong>: mantener margen físico y mental suficiente durante toda la vida.
+            Durante el último siglo la medicina moderna logró un triunfo extraordinario: duplicar casi la esperanza de vida cronológica (<strong>lifespan</strong>). Sin embargo, en muchos países los últimos diez o doce años de vida transcurren acompañados de fragilidad muscular, pérdida de autonomía, polimedicación o deterioro cognitivo. El enfoque moderno de la medicina preventiva busca estrechar esa brecha ampliando tu <strong>healthspan</strong>: el número de años vividos con fuerza, claridad mental y libertad de movimiento.
           </p>
-          <CodeBlock
-            code={`// Comparativa de enfoque: objetivo funcional concreto a los 75-85 anos
-const metasFuncionales = [
-  "Levantar del suelo una compra de 12 kg sin dolor lumbar",
-  "Subir 3 pisos por escaleras conversando sin ahogo severo",
-  "Mantener equilibrio sobre una pierna 20+ segundos (prevencion caidas)",
-  "Recordar rutinas, conversar fluido y dormir con autonomia"
-];
-console.log("Metas concretas Healthspan:", metasFuncionales.length);`}
-            language="javascript"
-            title="metas_healthspan_real.js"
-            output="Metas concretas Healthspan: 4"
+          <p>
+            Pensar la longevidad en términos de <strong>margen de reserva funcional</strong> cambia por completo cómo entrenas hoy. A partir de los 30–35 años, si no existe estímulo físico deliberado, la potencia muscular, la masa ósea y la capacidad cardiorrespiratoria descienden de manera progresiva cada década. Cuanto más alto construyas y conserves tu techo funcional hoy, más lejos quedarás del umbral de dependencia cuando llegues a los 75 u 85 años → incluso después de un imprevisto como una gripe fuerte o una intervención quirúrgica.
+          </p>
+          <p>
+            Por eso los especialistas en envejecimiento saludable proponen traducir el concepto abstracto de &quot;envejecer bien&quot; en objetivos físicos tangibles que guíen tu semana actual: levantarte del suelo sin ayuda, subir varios tramos de escalera manteniendo una conversación, cargar tus propias bolsas de la compra y sostener el equilibrio sobre una pierna para prevenir caídas.
+          </p>
+          <ProtocolCard
+            title="Cuatro objetivos medibles de healthspan para orientar tu entrenamiento"
+            subtitle="Metas funcionales concretas que dan sentido práctico a tus hábitos de hoy."
+            duration="Revisión anual"
+            intensity="Brújula funcional"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Fuerza útil de tren inferior y espalda",
+                detail: "Poder levantarte de una silla baja sin impulsarte con las manos y recoger del suelo una compra de 10–12 kg con la espalda neutra.",
+                cue: "Se construye con sentadillas adaptadas, bisagras de cadera y porte de cargas."
+              },
+              {
+                label: "Capacidad aeróbica cotidiana sin ahogo",
+                detail: "Subir tres pisos de escaleras o caminar a paso vivo cuesta arriba pudiendo pronunciar frases cortas sin fatiga extrema."
+              },
+              {
+                label: "Equilibrio monopodal y prevención de caídas",
+                detail: "Mantenerte estable sobre una pierna durante ≥ 20 segundos con seguridad, entrenando pies, tobillos y estabilidad de cadera."
+              },
+              {
+                label: "Autonomía cognitiva y energía estable",
+                detail: "Conservar memoria de trabajo, fluidez conversacional, audición revisada y descanso nocturno reparador."
+              }
+            ]}
+            note="Estas cuatro metas son igual de válidas a los 30 que a los 70 años: simplemente se adapta la carga y la progresión al punto de partida de cada persona."
           />
-          <CodeBlock
-            code={`// Por que entrenar ahora ("margen de reserva"):
-// La fuerza y capacidad aerobica descienden con las decadas si no se entrenan; cuanto mas alto tu pico/base hoy,
-// mas lejos quedas del umbral de dependencia en la vejez.`}
-            language="javascript"
-            title="margen_reserva_funcional.js"
-          />
-          <MistakeCard
-            title="Pensar en prevenir sarcopenia o salud metabólica recién al jubilarse a los 65 años"
-            language="javascript"
-            wrongCode={`// Pasar de los 28 a los 58 en sedentarismo total esperando empezar "cuando tenga tiempo libre"`}
-            errorText="Es mucho más fácil conservar músculo, hueso y sensibilidad a la insulina desde hoy que reconstruirlos tras 30 años quieto."
-            fixedCode={`// Construir reserva minima desde cualquier edad con progresion gradual segura`}
-            explanation="Nunca es demasiado pronto ni demasiado tarde para entrenar capacidad funcional."
+          <MythVsEvidenceCard
+            title="Esperar a la jubilación para empezar a cuidar músculo y metabolismo"
+            mythLabel="Postergación habitual"
+            myth="«Pasaré de los 28 a los 58 años sin entrenar porque ahora tengo mucho trabajo; cuando me jubile ya empezaré a caminar y a cuidarme.»"
+            consequence="Tras tres décadas de sedentarismo se acumulan pérdida silenciosa de masa muscular, rigidez vascular y menor densidad ósea, mucho más lentas de revertir que de prevenir."
+            evidenceLabel="Evidencia fisiológica"
+            evidence="Construir y mantener una reserva mínima de fuerza y capacidad aeróbica desde cualquier década resulta muchísimo más fácil que reconstruirla desde la fragilidad. Al mismo tiempo, nunca es tarde: personas de 70 y 80 años siguen ganando fuerza y autonomía al empezar entrenamiento adaptado."
+            explanation="El tejido muscular y el sistema cardiovascular responden al estímulo a cualquier edad, pero el efecto compuesto de empezar pronto multiplica tu margen de seguridad."
+            source="National Institute on Aging (NIH) y OMS sobre envejecimiento saludable y función física."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 1"
             tasks={[
-              "Define dos tareas físicas cotidianas concretas que quieres seguir haciendo con total soltura dentro de treinta años."
+              "Define por escrito dos actividades cotidianas concretas que deseas seguir realizando con total independencia dentro de treinta años."
             ]}
-            solutionCode={`// Ejemplo: viajar cargando tu maleta sin ayuda y jugar en el suelo con nietos levantándote sin apoyar las manos.`}
-            language="javascript"
-            solutionExplanation="Tener metas tangibles da sentido claro a cada sesión de ejercicio semanal."
+            solutionText="Ejemplo concreto: viajar cargando mi maleta de mano hasta el compartimento superior del avión sin pedir ayuda, y sentarme y levantarme del suelo para jugar con mis nietos o arreglar el jardín sin dolor lumbar."
+            solutionExplanation="Traducir la longevidad a escenas reales de tu vida futura da propósito claro a cada sesión semanal de fuerza y caminata."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-01" accentColor="emerald" objective="Orientas tus hábitos hacia autonomía física y cognitiva medible." />
 
@@ -267,7 +285,13 @@ console.log("Metas concretas Healthspan:", metasFuncionales.length);`}
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 2. La pirámide real de evidencia en longevidad: fundamentos antes de modas
           </h2>
           <p>
-            <strong>Introducción:</strong> El mercado de la longevidad invierte la pirámide: vende primero cápsulas de $90 y gadgets luminosos mientras ignora que el 90 % del efecto comprobado en humanos proviene del sueño, ejercicio regular, alimentación íntegra, chequeos médicos básicos y ausencia de tóxicos.
+            El sector comercial del biohacking tiende a invertir la pirámide científica por una razón económica muy simple: nadie gana grandes márgenes vendiéndote ocho horas de sueño, caminatas rápidas a mediodía, lentejas o dejar de fumar. En cambio, las cápsulas &quot;antiedad&quot; de 90 dólares, las luces especiales y los análisis epigenéticos frecuentes generan suscripciones muy rentables aunque su respaldo en humanos sanos sea todavía débil o inexistente.
+          </p>
+          <p>
+            Cuando ordenamos todas las intervenciones disponibles según la solidez de los ensayos clínicos y las cohortes humanas de larga duración, aparece una distribución contundente: alrededor del <strong>85 % del beneficio real comprobado</strong> proviene de seis hábitos accesibles (entrenamiento de fuerza, capacidad aeróbica, sueño regular de 7–8 horas, alimentación rica en comida entera, ausencia de tabaco/exceso de alcohol y medicina preventiva básica). Un segundo escalón (~12 %) agrupa optimizadores útiles en casos concretos —como corregir un déficit analítico de vitamina D o B12, usar creatina monohidrato o practicar sauna moderada si eres apto—.
+          </p>
+          <p>
+            La regla de oro para tu presupuesto y tu atención es directa: <strong>domina la base antes de financiar la punta</strong>. Invertir tiempo y dinero en el 3 % experimental mientras descuidas el sueño o el entrenamiento semanal no solo desperdicia recursos, sino que con frecuencia alimenta ansiedad por los datos sin mejorar un solo marcador clínico importante.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -282,56 +306,64 @@ console.log("Metas concretas Healthspan:", metasFuncionales.length);`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="p-4 font-bold text-slate-900">1. Base obligatoria (~85 %)</td>
-                  <td className="p-4 text-slate-700">Fuerza, aeróbico, sueño 7–8h, comida real, no fumar, prevención</td>
+                  <td className="p-4 text-slate-700">Fuerza, aeróbico, sueño 7–8 h, comida real, no fumar, prevención médica</td>
                   <td className="p-4 text-emerald-700 font-semibold">Muy alta (décadas de ensayos y cohortes)</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">2. Optimizadores útiles (~12 %)</td>
-                  <td className="p-4 text-slate-700">Sauna moderada, vitamina D/B12 si déficit, creatina, gestión estrés</td>
+                  <td className="p-4 text-slate-700">Sauna moderada, vitamina D/B12 si déficit, creatina, gestión del estrés</td>
                   <td className="p-4 text-slate-700">Moderada a alta en contextos definidos</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">3. Experimental / Ruido (~3 %)</td>
-                  <td className="p-4 text-slate-700">Suplementos 'antiedad' en ratones, péptidos no aprobados, tests varios</td>
+                  <td className="p-4 text-slate-700">Suplementos &apos;antiedad&apos; en ratones, péptidos no aprobados, tests varios</td>
                   <td className="p-4 text-rose-700 font-semibold">Baja, preliminar o con riesgos sin evaluar</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla de asignacion de presupuesto salud mensual:
-// Gasta primero en comida fresca, zapatillas/gimnasio, chequeos medicos y descanso;
-// solo al final evalua suplementos con deficit real comprobado.`}
-            language="javascript"
-            title="prioridad_presupuesto_salud.js"
+          <ProtocolCard
+            title="Regla de asignación inteligente de presupuesto y tiempo en salud"
+            subtitle="Ordena tus recursos según el retorno clínico real demostrado en humanos."
+            duration="15 min de auditoría"
+            intensity="Criterio práctico"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Prioridad 1: financia primero el Nivel 1",
+                detail: "Comida fresca de calidad, calzado cómodo o acceso a entrenamiento de fuerza, descanso adecuado (cortinas opacas, buen colchón) y revisión médica periódica."
+              },
+              {
+                label: "Prioridad 2: audita los datos que realmente accionas",
+                detail: "Un reloj o anillo inteligente solo aporta valor si te ayuda a ajustar hábitos básicos; si revisar puntuaciones de sueño cada mañana te genera ansiedad, desactiva alertas innecesarias."
+              },
+              {
+                label: "Prioridad 3: evalúa el Nivel 2 solo tras 6 meses de constancia",
+                detail: "Cuando duermes bien y entrenas de forma regular, tiene sentido revisar con tu médico posibles déficits analíticos o complementos seguros como la creatina."
+              }
+            ]}
+            note="La pregunta filtro ante cualquier compra de longevidad es sencilla: ¿qué ensayo controlado en humanos demuestra que esto supera a dormir una hora más o entrenar fuerza dos veces por semana?"
           />
-          <CodeBlock
-            code={`// Comparativa de retorno por esfuerzo:
-const impactoHabitos = [
-  { habito: "Sueno + Fuerza + Zona 2", impacto: "Alto (base 85%)" },
-  { habito: "Test epigenetico mensual", impacto: "Bajo sin accion previa" }
-];
-console.table(impactoHabitos);`}
-            language="javascript"
-            title="retorno_piramide_salud.js"
-          />
-          <MistakeCard
-            title="Dormir cinco horas y media confiando en un suplemento 'mitocondrial' o reloj inteligente caro para compensarlo"
-            language="bash"
-            wrongCode={`# Gastar $200/mes en pastillas y wearables mientras mantienes sedentarismo y sueno roto`}
-            errorText="La medición obsesiva sin corregir los pilares básicos genera ansiedad ortoréxica sin mejora real."
-            fixedCode={`# Dominar primero los 5 habitos gratuitos de la base durante 6 meses constantes`}
-            explanation="Ningún compuesto compensa el daño sistémico de la falta crónica de sueño e inactividad."
+          <MythVsEvidenceCard
+            title="Compensar cinco horas de sueño con suplementos 'mitocondriales' y wearables"
+            mythLabel="Inversión de la pirámide"
+            myth="«Gasto 200 dólares al mes en suplementos mitocondriales y dispositivos de medición mientras duermo 5,5 horas y paso toda la semana sentado.»"
+            consequence="Medir compulsivamente sin corregir los pilares básicos genera fatiga mental y ortorexia tecnológica, mientras el déficit crónico de sueño y el sedentarismo siguen dañando el sistema cardiovascular."
+            evidenceLabel="Evidencia clínica sólida"
+            evidence="Dominar los cinco hábitos gratuitos o asequibles de la base durante seis meses continuos mejora la presión arterial, la sensibilidad a la insulina, el estado de ánimo y la energía mucho más que cualquier combinación de cápsulas."
+            explanation="Ningún compuesto comercial puede replicar la cascada hormonal, neurológica y reparadora del sueño profundo ni de la contracción muscular regular."
+            source="Consenso de medicina del estilo de vida y prevención cardiovascular (AHA / OMS)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 2"
             tasks={[
-              "Haz inventario de tus gastos actuales en suplementos o gadgets de salud y evalúa qué porcentaje va realmente al Nivel 1 frente al Nivel 3."
+              "Haz inventario de lo que gastaste el último trimestre en suplementos, apps o gadgets de salud y clasifica qué porcentaje correspondió al Nivel 1 frente al Nivel 3."
             ]}
-            solutionCode={`// Redirige cualquier gasto de Nivel 3 sin respaldo claro hacia alimentos frescos, actividad física o revisión médica anual.`}
-            language="javascript"
-            solutionExplanation="Alinear dinero y atención con la pirámide da resultados reales inmediatos."
+            solutionText="Si descubres que dedicas más dinero a botes experimentales sin déficit comprobado que a alimentos frescos, entrenamiento de fuerza o chequeo médico anual, redirige ese presupuesto hoy hacia la base de la pirámide."
+            solutionExplanation="Alinear tu dinero y tu atención con la evidencia elimina ruido comercial y acelera resultados tangibles."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-02" accentColor="emerald" objective="Priorizas intervenciones con evidencia clínica sólida en humanos." />
 
@@ -340,41 +372,56 @@ console.table(impactoHabitos);`}
             <Microscope className="w-8 h-8 text-emerald-600 shrink-0" /> 3. Biología del envejecimiento: inflamación crónica, mitocondrias e insulina
           </h2>
           <p>
-            <strong>Introducción:</strong> Aunque la biogerontología estudia múltiples mecanismos celulares (acortamiento telomérico, senescencia, disfunción mitocondrial), tres palancas cotidianas convergen en casi todos ellos: mantener buena eficiencia mitocondrial con movimiento, alta sensibilidad a la insulina y baja inflamación crónica.
+            La biogerontología moderna describe una docena de &quot;sellos biológicos del envejecimiento&quot; —desde la inestabilidad genómica y el acortamiento telomérico hasta la senescencia celular y la alteración de la autofagia—. Aunque en laboratorio parezcan procesos lejanos y complejos, en la práctica clínica cotidiana casi todos convergen en <strong>tres ejes fisiológicos altamente modulables</strong> mediante hábitos seguros.
           </p>
-          <CodeBlock
-            code={`// Ejes cotidianos modulables sin farmacos experimentales:
-const ejesBiologicos = {
-  mitocondrias: "Estimuladas directamente por ejercicio aerobico regular (Zona 2 + fuerza)",
-  sensibilidadInsulina: "Protegida por masa muscular activa, caminatas post-comida y menos azucar libre",
-  bajaInflamacion: "Favorecida por sueno suficiente, fibra vegetal, omega-3 y cero tabaco"
-};
-console.log(ejesBiologicos);`}
-            language="javascript"
-            title="ejes_biologicos_cotidianos.js"
+          <p>
+            El primer eje es la <strong>salud mitocondrial</strong>: tus mitocondrias son las centrales que convierten sustratos en energía usable (ATP). La inactividad física reduce su número y eficiencia, mientras que el ejercicio aeróbico sostenido estimula directamente la biogénesis mitocondrial y el reciclaje de orgánulos envejecidos (mitofagia). El segundo eje es la <strong>sensibilidad a la insulina</strong>: el músculo esquelético es el mayor reservorio captador de glucosa del cuerpo; mantenerlo activo y caminar 10–15 minutos tras las comidas principales permite captar glucosa incluso con menor demanda de insulina pancreática.
+          </p>
+          <p>
+            El tercer eje es el <strong>inflammaging</strong>, ese aumento progresivo de inflamación crónica de bajo grado ligado a la adiposidad visceral, el sueño fragmentado, el tabaquismo y las dietas bajas en fibra. Cuando mejoras estos tres ejes a la vez mediante movimiento, comida entera y descanso, actúas simultáneamente sobre docenas de vías celulares sin necesidad de exponerte a fármacos experimentales.
+          </p>
+          <ProtocolCard
+            title="Tres palancas biológicas cotidianas sin fármacos experimentales"
+            subtitle="Cómo activar mitocondrias, sensibilidad a la insulina y control inflamatorio cada día."
+            duration="Integrado en tu rutina"
+            intensity="Base fisiológica"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Estímulo mitocondrial: aeróbico regular + fuerza",
+                detail: "Acumular ≥ 150 minutos semanales a ritmo moderado más 2–3 sesiones de fuerza estimula la creación y renovación de mitocondrias musculares."
+              },
+              {
+                label: "Sensibilidad a la insulina: paseo postprandial de 10–15 minutos",
+                detail: "Caminar suavemente después de la comida más abundante del día activa transportadores musculares GLUT4 y amortigua el pico de glucosa.",
+                cue: "Incluso recoger la mesa de pie y dar una vuelta a la manzana produce un efecto medible."
+              },
+              {
+                label: "Control de inflammaging: fibra, omega-3, sueño y cero tabaco",
+                detail: "Sostener 25–35 g de fibra diaria, pescado azul o frutos secos, 7–8 horas de sueño y evitar el humo del tabaco calma la inflamación basal."
+              }
+            ]}
+            note="La autofagia fisiológica no requiere ayunos extremos peligrosos: el ejercicio físico regular y el descanso nocturno adecuado ya son potentes inductores seguros."
           />
-          <CodeBlock
-            code={`// El musculo es el mayor organo captador de glucosa del cuerpo sin depender tanto de insulina durante contraccion:
-// Caminar 10-15 minutos tras una comida abundante reduce notablemente el pico glucemico postprandial.`}
-            language="javascript"
-            title="paseo_post_comida.js"
-          />
-          <MistakeCard
-            title="Buscar atajos farmacológicos complejos fuera de indicación médica para simular ejercicio"
-            language="bash"
-            wrongCode={`# Automedicarse farmacos metabolicos o compuestos de investigacion sin diagnostico`}
-            errorText="Expones tu organismo a efectos secundarios reales sin replicar jamás los beneficios sistémicos del movimiento."
-            fixedCode={`# Usar movimiento diario, nutricion equilibrada y supervision medica ante patologias reales`}
-            explanation="El ejercicio físico actúa simultáneamente sobre docenas de vías protectoras sin sustituto químico."
+          <MythVsEvidenceCard
+            title="Buscar atajos farmacológicos fuera de indicación para 'simular' ejercicio"
+            mythLabel="Atajo arriesgado"
+            myth="«Prefiero conseguir fármacos metabólicos o compuestos experimentales sin diagnóstico médico para imitar las vías celulares del ejercicio sin entrenar.»"
+            consequence="Te expones a efectos adversos reales, interacciones y pérdida de masa muscular sin replicar jamás las adaptaciones cardiovasculares, óseas, neurológicas y anímicas del movimiento."
+            evidenceLabel="Evidencia en biología humana"
+            evidence="El ejercicio físico regular actúa simultáneamente sobre el corazón, el cerebro, el hueso, el músculo, la microbiota y la sensibilidad a la insulina; no existe ninguna molécula capaz de sustituirlo. Cualquier fármaco metabólico debe reservarse para indicaciones médicas claras bajo prescripción."
+            explanation="En fisiología humana el movimiento es una señal sistémica irremplazable que coordina todos los órganos a la vez."
+            source="Cell / Hallmarks of Aging (López-Otín et al.) y revisiones sobre ejercicio como intervención geroprotectora."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 3"
             tasks={[
-              "Incorpora esta semana un paseo ligero de 10 minutos después de tu comida principal más abundante del día."
+              "Incorpora durante cinco días de esta semana un paseo tranquilo de 10 a 15 minutos justo después de tu comida principal más abundante."
             ]}
-            solutionCode={`// Incluso recoger la mesa, fregar de pie y dar una vuelta a la manzana activa la captación muscular de glucosa.`}
-            language="javascript"
-            solutionExplanation="Hábito mínimo de coste cero con enorme retorno metabólico."
+            solutionText="Si trabajas en oficina o en casa, agenda un bloque de 12 minutos tras comer para salir a caminar por la manzana o hacer llamadas de pie caminando antes de volver a sentarte."
+            solutionExplanation="Es uno de los hábitos de coste cero con mejor relación entre mínimo esfuerzo y mejora del control glucémico postprandial."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-03" accentColor="emerald" objective="Conectas mecanismos celulares básicos con palancas cotidianas seguras." />
 
@@ -383,40 +430,78 @@ console.log(ejesBiologicos);`}
             <Activity className="w-8 h-8 text-emerald-600 shrink-0" /> 4. Capacidad cardiorrespiratoria (VO2 Max y Zona 2) como predictor clínico
           </h2>
           <p>
-            <strong>Introducción:</strong> Estudios clínicos amplios muestran que tener buena capacidad cardiorrespiratoria (VO2 Max) se asocia con reducciones muy marcadas de mortalidad por cualquier causa. La fórmula más sostenible combina un volumen semanal de base en <strong>Zona 2</strong> (ritmo conversacional cómodo) con dosis breves de esfuerzo mayor si estás sano y apto.
+            Si tuvieras que elegir un único marcador físico que prediga con mayor fuerza la supervivencia a largo plazo y la autonomía en la vejez, la evidencia clínica apunta de forma reiterada a la <strong>capacidad cardiorrespiratoria (VO2 Max)</strong>. En grandes cohortes médicas (incluidos estudios sobre más de 120.000 pacientes evaluados en prueba de esfuerzo), pasar simplemente del cuartil más bajo de forma aeróbica a un nivel medio-alto se asocia con reducciones muy marcadas de mortalidad por cualquier causa, superiores en magnitud a muchos factores tradicionales aislados.
           </p>
-          <CodeBlock
-            code={`// Test practico gratuito para estimar Zona 2 ("Talk Test"):
-// Intensidad donde puedes mantener una conversacion en frases cortas algo entrecortadas,
-// pero NO podrias cantar comodo ni vas completamente sin aliento.
-const semanaAerobicaIdeal = { zona2Minutos: 150, intervaloCortoSemanal: "1 sesion suave-moderada adaptada" };
-console.log("Minutos recomendados OMS base:", semanaAerobicaIdeal.zona2Minutos);`}
-            language="javascript"
-            title="talk_test_zona_2.js"
-            output="Minutos recomendados OMS base: 150"
+          <p>
+            La manera más sostenible y segura de elevar y mantener tu VO2 Max durante décadas sigue un principio conocido en fisiología del entrenamiento como distribución <strong>80/20</strong>: alrededor del 80 % de tu tiempo cardiovascular semanal en <strong>Zona 2</strong> —un ritmo aeróbico continuo, moderado y sostenible donde mejoras la eficiencia mitocondrial y la densidad capilar sin lesionarte— complementado con dosis breves y progresivas de intensidad algo mayor (1 sesión semanal adaptada) una vez construida la base y siempre que seas apto médicamente.
+          </p>
+          <p>
+            No hace falta comprar un laboratorio de lactato ni obsesionarse con un pulsómetro para encontrar tu Zona 2. La prueba más práctica y gratuita es el <strong>Talk Test (prueba del habla)</strong>: vas al ritmo adecuado cuando puedes mantener una conversación en frases cortas ligeramente entrecortadas por la respiración, pero no podrías cantar cómodamente ni te quedas sin aliento tras tres palabras.
+          </p>
+          <FormulaCard
+            title="Estimación orientativa de pulso en Zona 2 (Tanaka + Karvonen)"
+            accentColor="emerald"
+            formula="FC máx ≈ 208 − (0,7 × edad)   →   Zona 2 ≈ FC reposo + (FC máx − FC reposo) × 0,60 a 0,70"
+            variables={[
+              { symbol: "FC máx", label: "Frecuencia cardíaca máxima estimada según la fórmula de Tanaka (más precisa que 220 − edad)." },
+              { symbol: "FC reposo", label: "Pulsaciones por minuto medidas al despertar, tranquilo y antes de levantarte." },
+              { symbol: "Reserva FC", label: "Diferencia entre FC máx y FC reposo; refleja tu margen cardíaco usable." },
+              { symbol: "Talk Test", label: "Valida siempre la cifra con sensaciones: respiración nasal o frases cortas fluidas." }
+            ]}
+            example={{
+              title: "Ejemplo resuelto: adulto sano de 38 años con 60 ppm en reposo",
+              inputs: ["Edad: 38 años", "FC reposo: 60 ppm", "Rango: 60 % – 70 % de reserva"],
+              calculation: "FC máx = 208 − (0,7 × 38) = 181,4 ppm.\nReserva = 181,4 − 60 = 121,4 ppm.\nLímite inferior = 60 + (121,4 × 0,60) ≈ 133 ppm.\nLímite superior = 60 + (121,4 × 0,70) ≈ 145 ppm.",
+              result: "Rango orientativo Zona 2: 133 – 145 ppm (confirmar con Talk Test)"
+            }}
+            takeaway="Si tomas betabloqueantes u otra medicación que altere la frecuencia cardíaca, guíate por el Talk Test y la escala de esfuerzo percibido junto a tu médico."
           />
-          <CodeBlock
-            code={`// Progresion segura si partes desde cero absoluto:
-// Semanas 1-3: caminar a paso vivo 20 min x 4 dias -> subir gradualmente a 35-45 min sin dolor articular.`}
-            language="javascript"
-            title="progresion_aerobica_cero.js"
+          <ProtocolCard
+            title="Progresión aeróbica segura en 6 semanas si partes desde cero"
+            subtitle="Cómo llegar a los 150 minutos semanales recomendados por la OMS sin molestias articulares."
+            duration="6 semanas"
+            intensity="Progresión gradual"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Semanas 1–2: caminata a paso vivo 20 minutos, 4 días/semana",
+                detail: "Total 80 min/semana. Elige terreno llano, calzado cómodo y mantén ritmo en el que puedas hablar en frases cortas.",
+                cue: "Si prefieres bici estática, elíptica o natación suave, sirven exactamente igual."
+              },
+              {
+                label: "Semanas 3–4: amplía a 30 minutos, 4 días/semana",
+                detail: "Total 120 min/semana. Mantén constancia antes de subir velocidad; busca terminar con sensación de energía, no agotado."
+              },
+              {
+                label: "Semanas 5–6: consolida 35–40 minutos, 4 días/semana (≥ 150 min)",
+                detail: "Alcanzas la base cardiovascular recomendada. Puedes distribuirlo en 3 sesiones entre semana + 1 caminata más larga el fin de semana."
+              },
+              {
+                label: "Desde el mes 3 (opcional si eres apto): añade 1 sesión breve más exigente",
+                detail: "Por ejemplo, 4 repeticiones de 2–3 minutos caminando rápido cuesta arriba o en bici a ritmo intenso recuperando 2–3 minutos suaves entre cada bloque."
+              }
+            ]}
+            note="Consulta previamente con tu médico antes de iniciar intervalos intensos si llevas años sedentario, superas los 45–50 años con factores de riesgo o presentas síntomas torácicos."
           />
-          <MistakeCard
-            title="Entrenar siempre al máximo esfuerzo todos los días ('no pain no gain') abandonando al mes por lesión o fatiga"
-            language="bash"
-            wrongCode={`# Pasar de 0 a correr 5 dias al limite de pulsaciones`}
-            errorText="Sobrecarga tendones, eleva fatiga residual e impide acumular volumen base."
-            fixedCode={`# 80 % de tiempo cardiovascular en ritmo conversacional agradable + 20 % mas exigente solo tras base`}
-            explanation="Construir base aeróbica cómoda permite entrenar durante décadas sin lesiones."
+          <MythVsEvidenceCard
+            title="Entrenar todos los días al límite de pulsaciones ('sin dolor no hay mejora')"
+            mythLabel="Exceso habitual de inicio"
+            myth="«Paso de no hacer nada a salir a correr cinco días por semana al máximo de pulsaciones hasta quedar exhausto cada vez.»"
+            consequence="Sobrecarga tendones y rodillas, acumula fatiga nerviosa y suele terminar en lesión o abandono total al cabo de tres o cuatro semanas."
+            evidenceLabel="Fisiología del entrenamiento aeróbico"
+            evidence="Acumular alrededor del 80 % del volumen semanal en intensidad moderada conversacional (Zona 2) y reservar solo un pequeño porcentaje a esfuerzos más intensos construye mejor base mitocondrial y permite entrenar de forma continua durante décadas."
+            explanation="La consistencia a lo largo de cientos de semanas genera adaptaciones cardiovasculares muy superiores a los picos breves seguidos de lesiones."
+            source="Directrices de la OMS sobre actividad física y estudios clínicos de VO2 Max (JAMA Network Open, Mandsager et al.)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 4"
             tasks={[
-              "Suma los minutos de actividad aeróbica moderada real que acumulaste los últimos 7 días (caminata rápida, bici, natación) y traza un incremento modesto del 15–20 % si quedaste bajo 150 min."
+              "Suma los minutos reales de actividad aeróbica moderada que acumulaste los últimos 7 días y diseña un incremento manejable del 15–20 % si quedaste por debajo de 150 minutos."
             ]}
-            solutionCode={`// Tres caminatas rápidas de 35 min + un paseo largo el fin de semana de 45 min suman exactamente 150 minutos.`}
-            language="javascript"
-            solutionExplanation="Dividirlo en sesiones cortas lo vuelve compatible con cualquier horario laboral."
+            solutionText="Distribución muy fácil de encajar en cualquier agenda laboral: tres caminatas rápidas o sesiones de bici de 35 minutos (lunes, miércoles y viernes) más un paseo largo de 45 minutos el sábado suman exactamente 150 minutos."
+            solutionExplanation="Dividir el objetivo semanal en bloques de 30–40 minutos elimina la excusa de la falta de tiempo."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-04" accentColor="emerald" objective="Construyes capacidad aeróbica sostenible mediante Zona 2 y progresión prudente." />
 
@@ -425,44 +510,64 @@ console.log("Minutos recomendados OMS base:", semanaAerobicaIdeal.zona2Minutos);
             <Dumbbell className="w-8 h-8 text-emerald-600 shrink-0" /> 5. Masa muscular, fuerza de agarre y densidad ósea para autonomía futura
           </h2>
           <p>
-            <strong>Introducción:</strong> El cardio solo no previene la pérdida progresiva de fuerza en piernas, espalda ni cadera. Dos o tres sesiones semanales de fuerza de 35–45 minutos cubriendo patrones básicos (empuje, tracción, sentadilla/bisagra y porte de cargas) protegen hueso, postura y metabolismo.
+            Aunque caminar y mejorar tu capacidad aeróbica resultan esenciales, el cardio suave por sí solo no detiene la <strong>sarcopenia</strong> (pérdida progresiva de masa y potencia muscular) ni ofrece suficiente carga mecánica para frenar la <strong>osteopenia</strong> en caderas y columna vertebral. El hueso es un tejido vivo que se remodela en respuesta a la tensión muscular y a cargas controladas; sin ese estímulo, se debilita con el paso de las décadas y eleva el riesgo de fracturas incapacitantes.
           </p>
-          <CodeBlock
-            code={`// Rutina minima funcional de 2 dias/semana (cuerpo completo, peso corporal o mancuernas):
-const patronesBasicos = [
-  "1. Empuje: flexiones inclinadas o press",
-  "2. Traccion: remo con banda/mancuerna o dominada asistida",
-  "3. Pierna rodilla: sentadilla a silla o zancadas controladas",
-  "4. Bisagra cadera: puente gluteo o peso muerto rumano ligero",
-  "5. Estabilidad y agarre: plancha + caminar llevando cargas en manos"
-];
-console.log("Patrones de movimiento cubiertos:", patronesBasicos.length);`}
-            language="javascript"
-            title="patrones_fuerza_longevidad.js"
-            output="Patrones de movimiento cubiertos: 5"
+          <p>
+            En epidemiología clínica, indicadores tan simples como la <strong>fuerza de agarre</strong> medida con dinamómetro o la velocidad al levantarse cinco veces de una silla se correlacionan estrechamente con menor riesgo de hospitalización y mayor supervivencia funcional. No porque apretar una mano sea mágico en sí mismo, sino porque refleja el estado global de tu musculatura y de tu sistema neuromuscular.
+          </p>
+          <p>
+            La buena noticia es que no necesitas vivir en el gimnasio ni levantar cargas extremas para obtener la mayor parte del beneficio protector: <strong>dos o tres sesiones semanales de 35–45 minutos</strong> trabajando los cinco patrones humanos fundamentales (empuje, tracción, rodilla/sentadilla, bisagra de cadera y estabilidad/porte de cargas) con técnica limpia y progresión gradual bastan para transformar tu salud osteomuscular.
+          </p>
+          <ProtocolCard
+            title="Rutina mínima funcional de fuerza (2 días/semana, cuerpo completo)"
+            subtitle="Cubre los 5 patrones esenciales en 35–40 minutos en casa o en gimnasio."
+            duration="35–40 min • 2 veces/sem"
+            intensity="Moderada con técnica limpia"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "1. Dominante de rodilla (Sentadilla)",
+                detail: "3 series de 8–12 repeticiones de sentadilla a silla, sentadilla goblet con mancuerna o zancadas controladas.",
+                cue: "Baja despacio en 2–3 segundos manteniendo las rodillas alineadas con los pies."
+              },
+              {
+                label: "2. Empuje de tren superior",
+                detail: "3 series de 8–12 repeticiones de flexiones inclinadas apoyando manos en encimera/banco o press con mancuernas."
+              },
+              {
+                label: "3. Bisagra de cadera (Cadena posterior)",
+                detail: "3 series de 10–12 repeticiones de puente de glúteo en suelo o peso muerto rumano ligero con mancuernas."
+              },
+              {
+                label: "4. Tracción de espalda",
+                detail: "3 series de 8–12 repeticiones de remo con banda elástica, remo con mancuerna apoyado en banco o jalón."
+              },
+              {
+                label: "5. Estabilidad de tronco y fuerza de agarre",
+                detail: "2–3 series de plancha frontal controlada (20–40 seg) + caminata de granjero cargando una bolsa o mancuerna firme en cada mano durante 30–40 segundos."
+              }
+            ]}
+            note="Deja siempre 2–3 repeticiones en reserva (sensación de esfuerzo claro pero con técnica impecable) y descansa 60–90 segundos entre series."
           />
-          <CodeBlock
-            code={`// Regla de tecnica y progresion segura:
-// Prioriza siempre rango de movimiento limpio y control al bajar antes que sumar peso por ego.`}
-            language="javascript"
-            title="tecnica_antes_peso.js"
-          />
-          <MistakeCard
-            title="Hacer únicamente cardio suave durante años olvidando por completo el entrenamiento de fuerza"
-            language="javascript"
-            wrongCode={`// Solo caminar despacio sin ningun estimulo de carga para piernas, espalda y agarre`}
-            errorText="Con los años avanza la pérdida de masa muscular (sarcopenia) y fragilidad ósea ante caídas."
-            fixedCode={`// Combinar caminata/Zona 2 + 2 sesiones semanales de fuerza adaptada a tu nivel`}
-            explanation="Fuerza más capacidad aeróbica forman el dúo inseparable de la longevidad física."
+          <MythVsEvidenceCard
+            title="Hacer solo cardio suave durante años olvidando el entrenamiento de fuerza"
+            mythLabel="Rutina incompleta"
+            myth="«Camino todos los días cuarenta minutos despacio, así que ya cubro todo el ejercicio necesario y no necesito levantar pesas ni hacer fuerza.»"
+            consequence="Sin estímulo de resistencia progresiva para piernas, glúteos, espalda y agarre, la pérdida de masa muscular y densidad mineral ósea sigue avanzando silenciosamente año tras año."
+            evidenceLabel="Consenso OMS y medicina deportiva"
+            evidence="Las guías internacionales recomiendan explícitamente combinar ≥ 150 minutos de actividad aeróbica con al menos 2 días semanales de fortalecimiento muscular de grandes grupos para proteger independencia, hueso y metabolismo."
+            explanation="Fuerza más capacidad aeróbica forman una pareja insustituible: el cardio cuida el motor y los vasos; la fuerza protege el chasis, el hueso y la glucosa."
+            source="Organización Mundial de la Salud — Directrices de actividad física y comportamiento sedentario."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 5"
             tasks={[
-              "Bloquea dos huecos fijos de 35 minutos esta semana para ejecutar los cinco patrones básicos con técnica limpia."
+              "Bloquea ahora en tu calendario dos huecos fijos de 35 minutos esta semana (por ejemplo martes y viernes) para ejecutar los cinco patrones básicos con una carga que controles con soltura."
             ]}
-            solutionCode={`// Empieza con 2–3 series cómodas de 8–12 repeticiones manteniendo 2–3 repeticiones en reserva sin llegar al fallo doloroso.`}
-            language="javascript"
-            solutionExplanation="Entrenar lejos de lesiones permite sumar cientos de sesiones a lo largo del año."
+            solutionText="Si empiezas desde cero, realiza solo 2 series por ejercicio la primera semana priorizando control al bajar y respiración fluida; a partir de la segunda semana sube a 3 series y aumenta ligeramente la resistencia solo cuando hagas 12 repeticiones limpias."
+            solutionExplanation="Entrenar lejos de lesiones te permite sumar más de cien sesiones al año, que es donde sucede la verdadera remodelación muscular y ósea."
           />
 
           <QuickCheckQuiz
@@ -493,42 +598,60 @@ console.log("Patrones de movimiento cubiertos:", patronesBasicos.length);`}
             <Moon className="w-8 h-8 text-emerald-600 shrink-0" /> 6. Arquitectura circadiana, luz matinal y sueño profundo reparador
           </h2>
           <p>
-            <strong>Introducción:</strong> Durante el sueño profundo y REM el cerebro activa la depuración metabólica (sistema glinfático), consolida memoria y regula hormonas anabólicas e inmunidad. Ninguna técnica de recuperación diurna reemplaza dormir entre siete y nueve horas en horario estable.
+            El sueño no es tiempo pasivo perdido, sino el turno nocturno de mantenimiento biológico más complejo de tu cuerpo. Durante el <strong>sueño profundo de ondas lentas</strong> se libera gran parte de la hormona de crecimiento implicada en la reparación tisular y se activa el <strong>sistema glinfático</strong>, que limpia desechos metabólicos acumulados en el tejido cerebral durante la vigilia; durante la fase <strong>REM</strong> se consolidan recuerdos complejos y se calibra la regulación emocional.
           </p>
-          <CodeBlock
-            code={`// Cuatro palancas de higiene circadiana de alto impacto y coste cero:
-const suenoBase = {
-  horaDespertarFija: "Variacion <= 45 min incluso fines de semana",
-  luzExteriorTemprana: "10-20 min de luz natural por la manana",
-  temperaturaDormitorio: "Fresco (~18-20 °C) y oscuridad total",
-  cortePantallasYCafe: "Cafeina <= mediodia y luz tenue 60 min antes de dormir"
-};
-console.log(suenoBase);`}
-            language="javascript"
-            title="higiene_circadiana_4_palancas.js"
+          <p>
+            Tu reloj circadiano central (ubicado en el núcleo supraquiasmático del hipotálamo) se sincroniza principalmente mediante dos señales ambientales: la <strong>luz natural intensa por la mañana</strong> y una <strong>hora de despertar consistente</strong>. Salir al exterior durante 10 a 20 minutos poco después de levantarte —incluso en días nublados, cuando la luz exterior supera varias veces la intensidad de una bombilla doméstica— frena la melatonina matinal y programa su liberación de forma natural unas 14–16 horas más tarde.
+          </p>
+          <p>
+            Por la noche, el organismo necesita una pista de aterrizaje fisiológica para descender ligeramente su temperatura central y reducir la activación simpática. Aplicar una <strong>regla sencilla 3-2-1</strong> (terminar cenas copiosas ≥ 3 horas antes, cerrar temas laborales ≥ 2 horas antes y atenuar luces y pantallas brillantes ≥ 1 hora antes) junto con un dormitorio fresco (~18–20 °C) y oscuro mejora tanto la latencia como la continuidad del descanso sin depender de medicación.
+          </p>
+          <ProtocolCard
+            title="Protocolo circadiano en 4 anclas de coste cero"
+            subtitle="Sincroniza tu reloj biológico para consolidar 7–8 horas de sueño reparador."
+            duration="Rutina diaria 24 h"
+            intensity="Alto impacto"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Ancla 1: hora de despertar estable (variación ≤ 45 min)",
+                detail: "Mantén un horario de despertar parecido entre semana y fines de semana para evitar el desfase circadiano del domingo por la noche."
+              },
+              {
+                label: "Ancla 2: luz natural exterior temprana (10–20 minutos)",
+                detail: "Sal a la calle, terraza o ventana abierta en la primera hora tras despertar (sin mirar directamente al sol).",
+                cue: "Combinarlo con una caminata breve matinal ancla el reloj biológico con mayor fuerza."
+              },
+              {
+                label: "Ancla 3: ventana de corte de cafeína y cenas ligeras",
+                detail: "Evita cafeína en las 8–10 horas previas a dormir (para muchos, última taza al mediodía) y termina la cena al menos 2–3 horas antes de acostarte."
+              },
+              {
+                label: "Ancla 4: dormitorio fresco (~18–20 °C), oscuro y sin pantallas",
+                detail: "Usa luces cálidas tenues durante los últimos 60 minutos y deja el teléfono cargando fuera del alcance de la cama."
+              }
+            ]}
+            note="Si sufres ronquidos intensos con pausas respiratorias, somnolencia diurna severa o insomnio crónico persistente, acude a valoración médica o unidad del sueño."
           />
-          <CodeBlock
-            code={`// Regla 3-2-1 nocturna para descanso profundo sin medicacion:
-// 3h antes: ultima comida pesada | 2h antes: dejar trabajo | 1h antes: apagar pantallas brillantes.`}
-            language="javascript"
-            title="regla_321_sueno.js"
-          />
-          <MistakeCard
-            title="Dormir cinco horas entre semana confiando en 'recuperar el sábado durmiendo hasta el mediodía'"
-            language="bash"
-            wrongCode={`# Despertar a las 06:30 de lunes a viernes y a las 11:30 sabado y domingo ("jet lag social")`}
-            errorText="Descoordina el reloj circadiano cada domingo por la noche provocando insomnio de domingo y fatiga crónica."
-            fixedCode={`# Mantener ventana de despertar consistente y usar siesta corta (<25 min) temprano si un dia dormiste mal`}
-            explanation="La regularidad al despertar es el ancla más fuerte de todo tu ciclo de descanso."
+          <MythVsEvidenceCard
+            title="Dormir cinco horas entre semana y 'recuperar' el sábado hasta mediodía"
+            mythLabel="Jet lag social habitual"
+            myth="«De lunes a viernes me levanto a las 06:30 durmiendo cinco horas y media, y luego el sábado y el domingo duermo hasta las 11:30 para compensar la deuda.»"
+            consequence="Desplazar cinco horas el despertar cada fin de semana descoordina el reloj circadiano igual que volar a otro huso horario cada viernes, provocando insomnio el domingo por la noche y cansancio el lunes."
+            evidenceLabel="Evidencia en cronobiología"
+            evidence="Mantener una hora de despertar estable (variación ≤ 45–60 minutos) y proteger ≥ 7 horas entre semana preserva la arquitectura del sueño. Tras una noche puntual mala, conviene más una siesta corta temprana (≤ 25 minutos antes de las 15:00) y acostarse algo antes la noche siguiente."
+            explanation="El reloj biológico se regula por regularidad de señales de luz y despertar, no como una cuenta bancaria que se compensa en bloque cada siete días."
+            source="American Academy of Sleep Medicine (AASM) y revisiones sobre regularidad del sueño y riesgo cardiometabólico."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 6"
             tasks={[
-              "Fija una alarma suave 45 minutos antes de tu hora objetivo de dormir para bajar luces, dejar pantallas y preparar el descanso."
+              "Configura hoy una alarma suave 45 minutos antes de tu hora objetivo de dormir como señal fija para bajar luces, cerrar pantallas laborales y preparar el descanso."
             ]}
-            solutionCode={`// Convertir la transición nocturna en ritual tranquilo mejora la latencia para conciliar sueño.`}
-            language="javascript"
-            solutionExplanation="El sueño necesita pista de aterrizaje; no se apaga como un interruptor instantáneo."
+            solutionText="Ejemplo: si buscas dormir a las 23:00, pon un recordatorio a las 22:15 llamado 'Pista de aterrizaje' para dejar el portátil, poner luz cálida y leer en papel o preparar la ropa del día siguiente."
+            solutionExplanation="El sueño no se activa como un interruptor instantáneo; necesita una transición tranquila y repetible cada noche."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-06" accentColor="emerald" objective="Alineas reloj biológico con luz diurna, frescor y horarios estables." />
 
@@ -537,42 +660,60 @@ console.log(suenoBase);`}
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 7. Nutrición para salud metabólica, proteína adecuada y fibra protectora
           </h2>
           <p>
-            <strong>Introducción:</strong> Sin necesidad de dietas extremas ni contar macros de por vida, mantener salud metabólica durante décadas se apoya en cuatro pilares simples: proteína suficiente para preservar músculo, fibra alta para microbiota y lípidos, grasas insaturadas virgen y limitar azúcares líquidos y ultraprocesados.
+            En longevidad abundan dos extremos igual de poco prácticos: vivir contando cada caloría en una aplicación o abrazar dietas restrictivas de moda que prometen activar genes de longevidad a base de pasar hambre continua. En humanos adultos, una nutrición orientada a salud funcional durante décadas se apoya en cuatro columnas simples que protegen a la vez el metabolismo y la estructura muscular.
           </p>
-          <CodeBlock
-            code={`// Indicadores sencillos de alimentacion pro-longevidad:
-const dietaFuncional = {
-  proteinaSuficiente: "1.2-1.6 g/kg repartida en comidas principales (adultos activos sanos)",
-  fibraDiaria: "25-35 g/dia mediante legumbres, verduras, fruta entera y granos",
-  grasaPrincipal: "Aceite de oliva virgen extra, frutos secos, pescado azul",
-  minimoUltraprocesados: "Evitar azucares liquidos y carnes muy procesadas frecuentes"
-};
-console.log(dietaFuncional);`}
-            language="javascript"
-            title="resumen_nutricion_longevidad.js"
+          <p>
+            Primera columna: <strong>proteína suficiente y repartida</strong> (en torno a 1,2–1,6 g por kilo de peso corporal de referencia al día en adultos sanos activos, ajustando con tu médico si existe enfermedad renal), fundamental para contrarrestar la resistencia anabólica asociada a la edad. Segunda columna: <strong>fibra abundante (25–35 g/día)</strong> procedente de legumbres, verduras, fruta entera y granos integrales, que mejora el perfil lipídico, nutre la microbiota y modula la inflamación.
+          </p>
+          <p>
+            Tercera columna: <strong>grasas insaturadas de alta calidad</strong> (aceite de oliva virgen extra, frutos secos al natural y pescado azul pequeño). Cuarta columna: <strong>evitar la sobrealimentación crónica de ultraprocesados y azúcares líquidos</strong>, sin necesidad de caer en déficits calóricos extremos que destruyan músculo y hueso. El modelo visual del plato —medio plato de vegetales variados, un cuarto de proteína limpia y un cuarto de carbohidrato entero o legumbre con AOVE— resuelve el 90 % de las decisiones diarias sin estrés matemático.
+          </p>
+          <ProtocolCard
+            title="Cuatro pilares diarios de nutrición para salud metabólica y muscular"
+            subtitle="Una pauta clara y sostenible para cuidar masa magra, glucosa y lípidos durante décadas."
+            duration="En tus comidas diarias"
+            intensity="Base metabólica"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Asegura proteína visible en las tres comidas principales",
+                detail: "Repartir 25–35 g de proteína de calidad por comida (legumbres, pescado, huevos, tofu, yogur natural o aves frescas) favorece la síntesis muscular mucho mejor que concentrarla solo en la cena."
+              },
+              {
+                label: "Llega a 25–35 g de fibra diaria mediante plantas enteras",
+                detail: "Incluye verduras en comida y cena, 3–4 raciones semanales de legumbres, 2–3 piezas de fruta entera y granos integrales.",
+                cue: "Sube la fibra de forma progresiva con buena hidratación."
+              },
+              {
+                label: "Usa grasas vírgenes como base cotidiana",
+                detail: "Aceite de oliva virgen extra para aliñar y cocinar a fuego medio, un puñado diario de nueces o almendras y pescado azul pequeño 2–3 veces por semana."
+              },
+              {
+                label: "Aplica la proporción visual del plato metabólico",
+                detail: "50 % verduras variadas + 25 % proteína de calidad + 25 % grano entero, legumbre o tubérculo, minimizando refrescos azucarados y carnes procesadas."
+              }
+            ]}
+            note="Si deseas profundizar en recetas y compras prácticas, revisa nuestras guías complementarias de Alimentación Saludable y Nutrición Anti-inflamatoria."
           />
-          <CodeBlock
-            code={`// Regla simple de composicion del plato metabólico:
-// 50% vegetales variados + 25% proteina de calidad + 25% grano entero o tuberculo + AOVE.`}
-            language="javascript"
-            title="plato_metabolico_simple.js"
-          />
-          <MistakeCard
-            title="Hacer restricciones calóricas agresivas continuas buscando 'activar longevidad' perdiendo masa muscular y ósea"
-            language="javascript"
-            wrongCode={`// Dietas extremas muy bajas en proteina y energia perdiendo fuerza y densidad osea`}
-            errorText="La pérdida de masa magra y fragilidad resultante empeora drásticamente el pronóstico funcional a largo plazo."
-            fixedCode={`// Evitar sobrealimentacion cronica de ultraprocesados manteniendo siempre proteina, fuerza y micronutrientes cubiertos`}
-            explanation="El equilibrio metabólico nunca debe lograrse a costa de debilitar tu estructura muscular."
+          <MythVsEvidenceCard
+            title="Aplicar restricción calórica agresiva continua para 'vivir más años'"
+            mythLabel="Extrapolar estudios en roedores"
+            myth="«Mantengo dietas muy bajas en calorías y proteína durante meses porque en ratones de laboratorio comer mucho menos alargó la vida.»"
+            consequence="En humanos adultos, especialmente a partir de los 45–50 años, el déficit energético agresivo y pobre en proteína acelera la pérdida de masa muscular, debilita la densidad ósea, altera hormonas tiroideas y empeora la recuperación ante infecciones o caídas."
+            evidenceLabel="Evidencia en longevidad humana"
+            evidence="Evitar el exceso crónico de ultraprocesados y mantener un peso saludable preservando siempre la masa muscular, la fuerza y todos los micronutrientes ofrece mucho mejor pronóstico funcional que la restricción severa."
+            explanation="Un cuerpo frágil con poca reserva muscular y ósea envejece peor, incluso si su peso en la báscula es bajo."
+            source="Revisiones clínicas sobre restricción calórica, proteína en envejecimiento y prevención de fragilidad (AJCN / ESPEN)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 7"
             tasks={[
-              "Revisa nuestra guía específica de Alimentación Saludable y añade esta semana una ración extra de legumbres o pescado azul."
+              "Revisa tus últimos tres desayunos y comidas principales: comprueba si incluyeron una fuente clara de proteína real y al menos una porción generosa de verdura o legumbre, y planifica una mejora sencilla para mañana."
             ]}
-            solutionCode={`// Ver /guias/alimentacion-saludable para el modelo completo del Plato Equilibrado.`}
-            language="javascript"
-            solutionExplanation="Los patrones mediterráneo-atlánticos ricos en vegetales y aceite virgen acumulan décadas de respaldo."
+            solutionText="Ajuste frecuente de alto impacto: pasar de un desayuno solo de café y pan blanco a huevos revueltos con espinacas y pan integral, o a yogur natural/proteico con avena, fruta entera y nueces."
+            solutionExplanation="Empezar el día con proteína y fibra mejora la saciedad durante horas y facilita llegar a tu objetivo diario sin esfuerzo."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-07" accentColor="emerald" objective="Aplicas nutrición protectora que conserva músculo sin restricciones extremas." />
 
@@ -581,42 +722,60 @@ console.log(dietaFuncional);`}
             <Activity className="w-8 h-8 text-emerald-600 shrink-0" /> 8. Hormesis moderada y segura: calor (sauna), frío controlado y límites
           </h2>
           <p>
-            <strong>Introducción:</strong> La hormesis funciona solo dentro de una ventana moderada y cuando estás descansado: el ejercicio físico ya es el mejor estímulo hormético del mundo. El calor (sauna) o el frío moderado (ducha fresca) pueden complementar el bienestar si no existen contraindicaciones cardiovasculares, pero nunca si sobrecargan un cuerpo agotado.
+            El concepto de <strong>hormesis</strong> describe un fenómeno biológico real: una dosis breve, moderada y controlada de estrés físico —seguida de recuperación suficiente— induce una adaptación que deja al organismo ligeramente más resistente. El ejemplo más potente y seguro de hormesis no es un baño de hielo, sino el propio <strong>ejercicio físico regular</strong>.
           </p>
-          <CodeBlock
-            code={`// Reglas de seguridad para calor / frio (solo personas sanas sin contraindicacion medica):
-const seguridadHormesis = [
-  "Sauna moderada: empezar 8-10 min, hidratacion + electrolitos antes/despues, CERO alcohol previo",
-  "Frio moderado: ducha fresca 30-90s suficiente; evitar inmersiones heladas extremas en solitario o tras fuerza",
-  "Detener de inmediato ante mareo, opresion toracica o escalofrios prolongados"
-];
-console.log("Pautas seguridad:", seguridadHormesis.length);`}
-            language="javascript"
-            title="pautas_seguridad_hormesis.js"
-            output="Pautas seguridad: 3"
+          <p>
+            En torno al calor pasivo, varias cohortes observacionales finlandesas han asociado el uso frecuente de <strong>sauna moderada</strong> (2 a 4 sesiones semanales de 15–20 minutos en adultos sanos bien hidratados) con mejor salud vascular y menor mortalidad cardiovascular. Aunque parte de esa asociación puede reflejar otros hábitos saludables y descanso social, es un complemento agradable si cuentas con buena salud cardiovascular y nunca se combina con alcohol.
+          </p>
+          <p>
+            Con el <strong>frío controlado</strong> conviene separar los datos del espectáculo viral. Terminar la ducha con 30–60 segundos de agua fresca puede aportar una sensación temporal de alerta y vigor sin necesidad de sumergirse en tinas heladas extremas. Sin embargo, los ensayos muestran un matiz importante: la inmersión en agua muy fría inmediatamente después de entrenar fuerza puede atenuar ligeramente las señales celulares de hipertrofia muscular, por lo que conviene separarla al menos cuatro horas o dejarla para otro día. Además, tanto el calor intenso como el choque térmico frío requieren precaución o consulta médica previa ante hipertensión no controlada, arritmias, cardiopatías o embarazo.
+          </p>
+          <ProtocolCard
+            title="Pautas prudentes para sauna y exposición moderada al frío"
+            subtitle="Solo para personas sanas sin contraindicaciones médicas y siempre sobre una base descansada."
+            duration="10–20 min (calor) / 30–90 s (frío)"
+            intensity="Opcional • Nivel 2"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Sauna moderada: empieza suave e hidrátate bien",
+                detail: "Comienza con 8–10 minutos y progresa gradualmente hacia 15–20 minutos según tolerancia; bebe agua con electrolitos antes y después.",
+                cue: "Regla innegociable: cero alcohol antes o durante la sauna."
+              },
+              {
+                label: "Frío moderado: ducha fresca antes que inmersiones extremas",
+                detail: "30 a 90 segundos de agua fresca controlando una exhalación lenta bastan para entrenar tolerancia sin el riesgo del choque térmico helado en solitario."
+              },
+              {
+                label: "Separa el agua muy fría del entrenamiento de fuerza",
+                detail: "Si tu objetivo es ganar o preservar masa muscular, deja pasar ≥ 4 horas tras las pesas antes de una inmersión fría intensa o hazla en días de descanso."
+              },
+              {
+                label: "Detente de inmediato ante cualquier señal de alerta",
+                detail: "Sal de la sauna o del agua fría ante mareo, opresión torácica, palpitaciones anómalas o escalofríos prolongados."
+              }
+            ]}
+            note="Recuerda que la exposición térmica pertenece al Nivel 2 de la pirámide: suma solo cuando el sueño, la fuerza y la alimentación ya están cuidados."
           />
-          <CodeBlock
-            code={`// Separacion clave entre fuerza e inmersion en agua helada:
-// Si entrenas hipertrofia/fuerza, deja pasar al menos 4 horas o haz frio otro dia distinto.`}
-            language="javascript"
-            title="timing_frio_y_fuerza.js"
-          />
-          <MistakeCard
-            title="Sumar baños helados largos tras noches sin dormir creyendo que 'más estrés es mejor'"
-            language="bash"
-            wrongCode={`# Sumar ayuno extremo + entreno duro + agua helada durmiendo 5 horas`}
-            errorText="La suma de estresores sin recuperación pasa el umbral saludable y genera agotamiento."
-            fixedCode={`# Aplicar exposicion moderada solo sobre base descansada y escuchando senales del cuerpo`}
-            explanation="En hormesis, la dosis justa adapta; el exceso agota o lesiona."
+          <MythVsEvidenceCard
+            title="Apilar baños helados largos tras noches de insomnio pensando que 'más estrés es mejor'"
+            mythLabel="Falsa hormesis"
+            myth="«He dormido cinco horas, voy en ayunas largas y después de un entrenamiento duro me meto diez minutos en agua a 4 °C para volverme más fuerte.»"
+            consequence="La curva hormética es bifásica: sumar múltiples estresores intensos sin recuperación rebasa la capacidad adaptativa, eleva fatiga crónica, debilita la inmunidad y aumenta el riesgo cardiovascular."
+            evidenceLabel="Fisiología de la adaptación"
+            evidence="Un estímulo hormético solo produce beneficio cuando la dosis es moderada y el organismo está descansado para recuperarse después. Tras una noche mala, la intervención más inteligente es dormir, hidratarse y moverse suave."
+            explanation="El cuerpo no se fortalece durante el estrés, sino durante la recuperación posterior a un estímulo bien dosificado."
+            source="Revisiones sobre inmersión en frío e hipertrofia (Journal of Physiology, Roberts et al.) y cohortes de sauna finlandesas (JAMA Internal Medicine)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 8"
             tasks={[
-              "Si estás sano y te apetece probar exposición térmica suave, termina tu ducha habitual con 20–30 segundos de agua fresca controlando exhalación calmada."
+              "Si estás sano y te apetece probar una exposición térmica segura, finaliza tu ducha habitual con 20–30 segundos de agua fresca manteniendo respiraciones nasales tranquilas con exhalación lenta."
             ]}
-            solutionCode={`// Si notas mareo o cualquier molestia cardiovascular, consulta antes con tu médico.`}
-            language="javascript"
-            solutionExplanation="Lo suave y progresivo mejora tolerancia sin riesgo de choque térmico."
+            solutionText="No hace falta sufrir ni temblar: busca una temperatura fresca que te obligue a controlar la respiración sin jadeo brusco, y consulta primero con tu médico si tienes cualquier antecedente cardiovascular."
+            solutionExplanation="La exposición suave y controlada respeta el principio de progresión sin exponerte a riesgos innecesarios."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-08" accentColor="emerald" objective="Aplicas estímulos térmicos con prudencia y respeto por contraindicaciones." />
 
@@ -625,7 +784,13 @@ console.log("Pautas seguridad:", seguridadHormesis.length);`}
             <Microscope className="w-8 h-8 text-emerald-600 shrink-0" /> 9. Prevención médica y biomarcadores básicos que sí aportan valor real
           </h2>
           <p>
-            <strong>Introducción:</strong> La medicina preventiva clásica salva muchísimas más vidas que los gadgets experimentales porque detecta a tiempo factores silenciosos tratables (hipertensión arterial, dislipidemia/ApoB elevada, prediabetes, déficit nutricionales o cribados oncológicos por edad).
+            En el ecosistema de la longevidad es frecuente ver anuncios de paneles privados con cien biomarcadores exóticos que cuestan varios cientos de euros, mientras mucha gente desconoce su propia tensión arterial en reposo o lleva tres años sin una analítica preventiva estándar. La realidad epidemiológica es contundente: la <strong>medicina preventiva clásica bien ejecutada</strong> salva infinitamente más años de vida saludable que los tests comerciales experimentales.
+          </p>
+          <p>
+            Cuatro bloques sencillos y asequibles concentran el mayor valor clínico temprano porque detectan procesos silenciosos que avanzan durante décadas sin dar síntomas: la <strong>presión arterial medida en calma</strong>, el <strong>perfil lipídico completo junto con ApoB</strong> (que cuenta el número total de partículas potencialmente aterogénicas), el <strong>control glucémico mediante glucosa en ayunas y HbA1c</strong>, y las medidas básicas de adiposidad visceral junto con los <strong>cribados oncológicos indicados por edad y sexo</strong>.
+          </p>
+          <p>
+            Una ventaja enorme de estos marcadores es que permiten observar <strong>tendencias longitudinales</strong> a lo largo de los años con tu médico de cabecera. Detectar a los 40 años que tu HbA1c, tu presión arterial o tu índice cintura-estatura están subiendo poco a poco te otorga margen sobrado para corregir el rumbo con hábitos —y con tratamiento médico cuando esté indicado— mucho antes de que aparezca un evento clínico.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -650,11 +815,11 @@ console.log("Pautas seguridad:", seguridadHormesis.length);`}
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Glucosa ayunas + HbA1c</td>
-                  <td className="p-4 text-slate-700">Control glucémico de 3 meses</td>
-                  <td className="p-4 text-slate-700">Detecta resistencia a insulina años antes de diabetes</td>
+                  <td className="p-4 text-slate-700">Control glucémico de 2–3 meses</td>
+                  <td className="p-4 text-slate-700">Detecta resistencia a la insulina años antes de diabetes</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-900">Circunferencia cintura + cribados</td>
+                  <td className="p-4 font-bold text-slate-900">Índice cintura/estatura + cribados</td>
                   <td className="p-4 text-slate-700">Grasa visceral + revisiones por edad</td>
                   <td className="p-4 text-emerald-700 font-semibold">Prevención y detección precoz altamente eficaz</td>
                 </tr>
@@ -662,35 +827,67 @@ console.log("Pautas seguridad:", seguridadHormesis.length);`}
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Principio de medicina preventiva inteligente:
-// Medir presion arterial en calma en casa (promedio de varias tomas) + analitica periodica pautada con tu medico de cabecera
-// aporta informacion clinica accionable por una fraccion minima del coste de tests comerciales exoticos.`}
-            language="javascript"
-            title="chequeo_preventivo_esencial.js"
+          <FormulaCard
+            title="Índice Cintura-Estatura (ICE) para estimar adiposidad visceral"
+            accentColor="emerald"
+            formula="Índice Cintura-Estatura (ICE) = Perímetro de cintura (cm) / Estatura (cm)"
+            variables={[
+              { symbol: "Cintura (cm)", label: "Medida con cinta flexible tras una exhalación suave, a la altura media entre última costilla y cresta ilíaca." },
+              { symbol: "Estatura (cm)", label: "Tu altura total en centímetros (ejemplo: 175 cm)." },
+              { symbol: "ICE < 0,50", label: "Referencia general saludable usada por guías clínicas como NICE (mantener la cintura por debajo de la mitad de la estatura)." },
+              { symbol: "ICE ≥ 0,50", label: "Señal temprana de mayor grasa visceral y riesgo cardiometabólico; útil comentarlo en revisión médica." }
+            ]}
+            example={{
+              title: "Ejemplo resuelto: persona de 174 cm con 82 cm de cintura",
+              inputs: ["Cintura: 82 cm", "Estatura: 174 cm"],
+              calculation: "ICE = 82 / 174 = 0,471",
+              result: "ICE = 0,47 (dentro del rango orientativo saludable < 0,50)"
+            }}
+            takeaway="A diferencia del IMC clásico, el índice cintura-estatura no penaliza tener más masa muscular y detecta antes la acumulación de grasa abdominal."
           />
-          <CodeBlock
-            code={`// Frecuencia orientativa general en adultos sanos (ajustar segun criterio medico individual):
-// Tension arterial: cada 3-6 meses | Analitica preventiva + cribados por edad: cada 12-24 meses.`}
-            language="javascript"
-            title="frecuencia_preventiva.js"
+
+          <EditorialTemplateCard
+            title="Panel anual de analítica y chequeo preventivo para comentar con tu médico"
+            category="Prevención médica anual"
+            accentColor="emerald"
+            template={`GUÍA PARA MI REVISIÓN MÉDICA PREVENTIVA (AÑO: _____)
+
+1. MEDIDAS EN CONSULTA O EN CASA:
+   • Promedio de presión arterial en reposo (3 días, sentado 5 min en calma): ____ / ____ mmHg
+   • Frecuencia cardíaca en reposo: ____ ppm
+   • Perímetro de cintura / Estatura (ICE): ____ cm / ____ cm = ____
+
+2. ANALÍTICA BÁSICA A VALORAR CON MI MÉDICO (frecuencia orientativa 12–24 meses):
+   [ ] Hemograma completo y función renal / hepática (creatinina, transaminasas)
+   [ ] Perfil lipídico completo (colesterol total, LDL, HDL, triglicéridos) + valorar ApoB y Lp(a) una vez
+   [ ] Glucosa en ayunas y Hemoglobina Glicosilada (HbA1c)
+   [ ] Vitamina B12, vitamina D, ferritina o TSH según dieta, edad y síntomas clínicos
+
+3. CRIBADOS Y REVISIONES POR EDAD:
+   [ ] Revisión odontológica anual (salud periodontal)
+   [ ] Revisión visual y auditiva periódica
+   [ ] Cribados oncológicos vigentes según edad, sexo e historial familiar`}
+            usageTip="Lleva esta hoja a tu médico de atención primaria para decidir juntos qué parámetros tienen verdadero sentido clínico según tu edad, sexo y antecedentes."
           />
-          <MistakeCard
-            title="Auto-interpretar valores aislados de laboratorio con foros de internet o cambiar medicación por cuenta propia"
-            language="bash"
-            wrongCode={`# Pedir 40 biomarcadores caros sin medico y angustiarse por una variacion fisiologica puntual`}
-            errorText="Los análisis dependen de hidratación, ejercicio previo, hora del día e historial personal."
-            fixedCode={`# Revisar siempre tendencias longitudinales junto a un profesional medico que conozca tu historial`}
-            explanation="El contexto clínico completo vale mucho más que una cifra suelta fuera de contexto."
+
+          <MythVsEvidenceCard
+            title="Autointerpretar analíticas complejas en foros y cambiar pautas sin médico"
+            mythLabel="Autodiagnóstico arriesgado"
+            myth="«He pagado por un panel privado de 45 biomarcadores y, como dos valores salen un punto fuera de rango, voy a comprar suplementos y ajustar mi medicación según un foro.»"
+            consequence="Muchos marcadores oscilan por hidratación, ejercicio intenso el día previo, hora de la extracción o una infección leve; interpretar cifras aisladas sin historial provoca angustia o decisiones peligrosas."
+            evidenceLabel="Medicina preventiva inteligente"
+            evidence="Guarda tus analíticas ordenadas por fecha para evaluar tendencias a lo largo del tiempo junto a un médico que conozca tu historia clínica, síntomas y medicación actual."
+            explanation="El valor diagnóstico no está en acumular cien cifras sueltas, sino en interpretar correctamente las diez que guían decisiones clínicas reales."
+            source="U.S. Preventive Services Task Force (USPSTF) y guías NICE sobre cribado y riesgo cardiometabólico."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 9"
             tasks={[
-              "Comprueba la fecha de tu último chequeo médico preventivo general y mide tu presión arterial en reposo (o agenda revisión si llevas > 1–2 años sin hacerlo)."
+              "Comprueba la fecha de tu último chequeo médico preventivo general, calcula tu índice cintura-estatura y agenda revisión con tu médico si llevas más de 1–2 años sin realizarla."
             ]}
-            solutionCode={`// Guarda una carpeta digital con tus analíticas por año para ver tendencias en lugar de fotos aisladas.`}
-            language="javascript"
-            solutionExplanation="Detectar cambios discretos con años de antelación es la ventaja real de la prevención."
+            solutionText="Crea hoy una carpeta digital simple llamada 'Salud Preventiva' ordenada por año (2024, 2025, 2026) donde guardes tus informes de laboratorio y tus tomas de tensión arterial en calma."
+            solutionExplanation="Ver tus tendencias en una sola carpeta convierte los chequeos rutinarios en prevención verdaderamente personalizada."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-09" accentColor="emerald" objective="Usas marcadores médicos validados y cribados preventivos reales." />
 
@@ -699,44 +896,64 @@ console.log("Pautas seguridad:", seguridadHormesis.length);`}
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 10. Salud cerebral, reserva cognitiva y audición/visión en el envejecimiento
           </h2>
           <p>
-            <strong>Introducción:</strong> El cerebro responde a la regla de "úsalo y rétalo": lo que fortalece la reserva cognitiva no son apps repetitivas de "juegos mentales", sino aprender habilidades complejas genuinamente nuevas (idioma, instrumento, baile), cuidar la salud vascular, proteger audición y mantener vida social activa.
+            Lo que protege al corazón protege también al cerebro: el encéfalo consume alrededor del 20 % del oxígeno corporal y depende de una red microvascular íntegra para funcionar con claridad durante ocho o nueve décadas. Controlar la hipertensión en la mediana edad, mantener estable la glucosa, no fumar y sostener actividad aeróbica regular —que eleva el flujo sanguíneo cerebral y factores neurotróficos como el BDNF— forman la primera línea real contra el deterioro cognitivo.
           </p>
-          <CodeBlock
-            code={`// Cinco protectores cognitivos con mayor respaldo epidemiologico (Lancet Commission):
-const proteccionCerebral = [
-  "Control vascular: tension arterial, glucosa y colesterol en rango saludable",
-  "Proteccion sensorial: revisar y corregir perdida auditiva o visual temprana",
-  "Desafios cognitivos reales: aprender habilidades nuevas complejas, no solo pasatiempos mecanicos",
-  "Ejercicio fisico regular + sueno reparador",
-  "Evitar aislamiento social, traumatismos craneales y consumo de tabaco/alcohol alto"
-];
-console.log("Factores protectores:", proteccionCerebral.length);`}
-            language="javascript"
-            title="protectores_reserva_cognitiva.js"
-            output="Factores protectores: 5"
+          <p>
+            Junto a la salud vascular, la investigación neurológica destaca el concepto de <strong>reserva cognitiva</strong>: la riqueza y flexibilidad de las redes neuronales que permiten al cerebro compensar el desgaste natural de los años. Esa reserva no se construye repitiendo mecánicamente la misma aplicación de pasatiempos en el teléfono, sino enfrentando al cerebro a <strong>aprendizajes complejos genuinamente nuevos</strong> —un idioma, un instrumento musical, baile coordinado, lectura analítica o una disciplina técnica distinta a tu profesión—.
+          </p>
+          <p>
+            Además, los informes periódicos de la <strong>Comisión Lancet sobre prevención de demencia</strong> subrayan dos factores modificables que suelen pasarse por alto: la <strong>pérdida auditiva no corregida</strong> y los problemas visuales no tratados. Cuando oír conversaciones en grupo exige un esfuerzo constante, el cerebro sufre sobrecarga cognitiva y la persona empieza a aislarse socialmente; revisar audición y vista a tiempo es una de las intervenciones más eficaces y sencillas para proteger tu mente.
+          </p>
+          <ProtocolCard
+            title="Cinco protectores de reserva cognitiva con mayor respaldo científico"
+            subtitle="Acciones concretas alineadas con los factores modificables de la Comisión Lancet."
+            duration="Hábitos continuos"
+            intensity="Prevención neurovascular"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Cuida la salud vascular desde la mediana edad",
+                detail: "Mantén presión arterial, colesterol/ApoB y glucosa en rangos saludables con tu médico: la salud arterial cerebral empieza décadas antes de la jubilación."
+              },
+              {
+                label: "Revisa y corrige audición y visión sin postergarlo",
+                detail: "Realiza revisiones periódicas y protege tus oídos del ruido excesivo (auriculares a volumen moderado, protección en conciertos)."
+              },
+              {
+                label: "Dedica 2 horas semanales a una habilidad nueva compleja",
+                detail: "Elige algo que exija atención activa, memoria y coordinación (idioma, música, baile, carpintería, ajedrez o deportes de raqueta).",
+                cue: "Cuando una actividad se vuelve completamente automática, añade un nivel nuevo de reto."
+              },
+              {
+                label: "Combina ejercicio físico, sueño profundo y protección craneal",
+                detail: "Usa casco en bicicleta o patinete, entrena fuerza/equilibrio para evitar caídas y protege tus 7–8 horas de sueño."
+              },
+              {
+                label: "Cuida la salud bucodental y la vida social activa",
+                detail: "Tratar la inflamación periodontal y mantener conversaciones frecuentes estimula simultáneamente lenguaje, memoria y regulación emocional."
+              }
+            ]}
+            note="Las actividades que unen reto cognitivo + coordinación física + interacción social (como bailar o practicar deportes de raqueta) ofrecen un estímulo cerebral especialmente completo."
           />
-          <CodeBlock
-            code={`// Por que el ejercicio aerobico apoya la memoria:
-// Aumenta flujo sanguineo cerebral y factores neurotroficos (BDNF) vinculados a plasticidad sinaptica.`}
-            language="javascript"
-            title="ejercicio_y_bdnf.js"
-          />
-          <MistakeCard
-            title="Descuidar una pérdida progresiva de audición durante años por vergüenza a usar audífonos"
-            language="bash"
-            wrongCode={`# Dejar de participar en cenas familiares porque "la gente ya no vocaliza"`}
-            errorText="La privación auditiva no corregida acelera el aislamiento social y sobrecarga el esfuerzo cognitivo."
-            fixedCode={`# Revision auditiva profesional a partir de mediana edad y correccion temprana si hace falta`}
-            explanation="Oír bien protege simultáneamente tu vida social y tu agilidad mental."
+          <MythVsEvidenceCard
+            title="Ignorar la pérdida auditiva durante años por pudor a usar audífonos"
+            mythLabel="Negación muy común"
+            myth="«No necesito revisión auditiva; simplemente la gente ya no vocaliza como antes, así que prefiero ir menos a cenas familiares.»"
+            consequence="La privación auditiva sostenida reduce la estimulación cortical, dispara la fatiga mental en conversaciones y acelera el aislamiento social, uno de los factores de riesgo más claros de deterioro cognitivo."
+            evidenceLabel="Evidencia neurológica (Lancet)"
+            evidence="Evaluar la audición a partir de los 45–50 años o ante los primeros signos y corregirla de forma temprana con audífonos modernos discretos protege tanto la participación social como la agilidad cerebral a largo plazo."
+            explanation="Escuchar con claridad libera recursos mentales para disfrutar las conversaciones y mantener vivas las conexiones neuronales."
+            source="The Lancet Commission on Dementia Prevention, Intervention, and Care (2024)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 10"
             tasks={[
-              "Elige una habilidad genuinamente desafiante (nuevo idioma, programación, música o baile coordinado) para practicar 2 horas a la semana."
+              "Elige una habilidad genuinamente desafiante y ajena a tu rutina automática para practicar dos horas a la semana durante los próximos tres meses."
             ]}
-            solutionCode={`// El esfuerzo coordinado motor + cognitivo + social (como baile o deportes de raqueta) aporta triple beneficio.`}
-            language="javascript"
-            solutionExplanation="La novedad compleja crea nuevas conexiones sinápticas a cualquier edad."
+            solutionText="Ejemplos de alto valor cognitivo: clases semanales de baile en pareja, aprender un idioma practicando conversación en voz alta o empezar guitarra/piano 20 minutos diarios."
+            solutionExplanation="La novedad compleja acompañada de constancia estimula la neuroplasticidad a cualquier edad."
           />
 
           <QuickCheckQuiz
@@ -767,7 +984,13 @@ console.log("Factores protectores:", proteccionCerebral.length);`}
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 11. Suplementación bajo lupa crítica: qué tiene respaldo y qué es marketing
           </h2>
           <p>
-            <strong>Introducción:</strong> La industria de suplementos no exige demostrar eficacia clínica previa como los medicamentos; miles de botes prometen rejuvenecer mitocondrias con estudios preliminares en roedores. Aplica tres filtros: déficit demostrado o dieta específica, calidad verificada por terceros independientes y consulta médica por posibles interacciones.
+            A diferencia de los medicamentos, los suplementos dietéticos no están obligados en la mayoría de países a demostrar eficacia clínica en ensayos humanos ni pureza lote por lote antes de llegar a las estanterías. Por eso el mercado de la longevidad está lleno de frascos costosos respaldados únicamente por estudios en levaduras, gusanos o ratones, o por pequeñas pruebas cortas sin resultados clínicos relevantes en personas sanas.
+          </p>
+          <p>
+            Aplicar escepticismo informado no significa rechazar cualquier suplemento por principio, sino <strong>exigir justificación real</strong>. Corregir una carencia demostrada en analítica (como vitamina D insuficiente o déficit de hierro), cubrir vitamina B12 de forma obligatoria en dietas veganas, valorar omega-3 EPA/DHA si no consumes pescado o utilizar <strong>creatina monohidrato</strong> (3–5 g/día en adultos sanos sin patología renal previa consulta) son ejemplos concretos con respaldo sólido y coste razonable.
+          </p>
+          <p>
+            En el extremo opuesto, moléculas de moda como el resveratrol en megadosis o los precursores caros de NAD+ (NMN/NR) siguen presentando evidencia débil o inconsistente para alargar la vida funcional en humanos sanos. Antes de introducir cualquier cápsula, sométela a cuatro filtros: indicación o déficit real, respaldo en humanos, certificación independiente de pureza (USP, NSF, Informed-Sport) y revisión con tu médico para descartar interacciones hepáticas o farmacológicas.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -783,46 +1006,72 @@ console.log("Factores protectores:", proteccionCerebral.length);`}
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Vitamina B12 / Vitamina D</td>
                   <td className="p-4 text-emerald-700 font-semibold">Alto para corregir carencias</td>
-                  <td className="p-4 text-slate-700">B12 obligatoria en dieta vegana; Vit D si déficit analítico</td>
+                  <td className="p-4 text-slate-700">B12 obligatoria en dieta vegana; Vit D si déficit analítico confirmado</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Creatina Monohidrato</td>
                   <td className="p-4 text-emerald-700 font-semibold">Muy estudiada en adultos sanos</td>
-                  <td className="p-4 text-slate-700">Apoyo a fuerza/masa magra; consultar si hay patología renal</td>
+                  <td className="p-4 text-slate-700">Apoyo a fuerza y masa magra (3–5 g/día); consultar si hay patología renal</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Omega-3 (EPA/DHA)</td>
+                  <td className="p-4 text-slate-700 font-semibold">Útil si baja ingesta de pescado</td>
+                  <td className="p-4 text-slate-700">Priorizar pescado azul pequeño; suplemento purificado si no lo consumes</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Precursores NAD+ / Resveratrol</td>
                   <td className="p-4 text-amber-700 font-semibold">Débil / inconcluso en longevidad humana</td>
-                  <td className="p-4 text-slate-700">Coste alto sin mejora demostrada sobre hábitos base</td>
+                  <td className="p-4 text-slate-700">Coste alto sin mejora clínica demostrada sobre los hábitos base</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla de seguridad antes de tomar cualquier suplemento nuevo:
-// 1. ¿Tengo analitica o indicacion medica que lo justifique?
-// 2. ¿Tiene certificacion independiente de pureza (ej. USP, NSF, Informed-Sport)?
-// 3. Introducir de uno en uno para detectar tolerancia o interacciones con medicacion actual.`}
-            language="javascript"
-            title="filtro_seguridad_suplementos.js"
+          <ProtocolCard
+            title="Filtro de seguridad en 4 pasos antes de añadir un suplemento"
+            subtitle="Evita gastar dinero innecesario y protege tu hígado y tus riñones."
+            duration="5 min antes de comprar"
+            intensity="Criterio de seguridad"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "1. Exige motivo concreto o analítica previa",
+                detail: "Pregúntate qué déficit confirmado o qué objetivo específico con evidencia en humanos justifica ese producto."
+              },
+              {
+                label: "2. Comprueba sello de pureza independiente",
+                detail: "Busca certificaciones de laboratorios terceros (como USP, NSF, Informed-Sport o análisis de metales pesados en aceites de pescado)."
+              },
+              {
+                label: "3. Revisa interacciones con tu médico o farmacéutico",
+                detail: "Indispensable si tomas anticoagulantes, antihipertensivos, hipoglucemiantes, estatinas o cualquier tratamiento crónico."
+              },
+              {
+                label: "4. Introduce siempre de uno en uno",
+                detail: "Esperar 2–3 semanas antes de añadir otra cosa te permite identificar de inmediato si algo te produce malestar digestivo o no aporta beneficio."
+              }
+            ]}
+            note="Si un bote promete 'rejuvenecer células en 14 días' o esconde las dosis dentro de una 'mezcla patentada', descártalo de inmediato."
           />
-          <MistakeCard
-            title="Tomar 15 cápsulas diarias mezclando hierbas y extractos sin supervisión ni control de pureza"
-            language="bash"
-            wrongCode={`# Comprar "stacks de 20 pastillas" copiando rutinas de internet con posibles interacciones hepaticas`}
-            errorText="Varias hierbas concentradas en exceso causan toxicidad hepática o interfieren con fármacos recetados."
-            fixedCode={`# Lista minima respaldada por analitica/objetivo claro y comunicada siempre a tu medico`}
-            explanation="Menos pastillas con criterio y seguridad verificada supera a cualquier cóctel aleatorio."
+          <MythVsEvidenceCard
+            title="Copiar 'stacks' de quince cápsulas diarias vistos en redes sociales"
+            mythLabel="Polisuplementación sin filtro"
+            myth="«Copio la rutina de un influencer de longevidad tomando quince cápsulas de extractos herbales, hongos y antioxidantes cada mañana por si acaso funcionan.»"
+            consequence="El consumo simultáneo de múltiples extractos concentrados multiplica el riesgo de toxicidad hepática inducida por hierbas (HILI), interacciones con fármacos y gasto mensual elevado sin beneficio medible."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Una lista mínima —muchas veces cero, o uno o dos suplementos bien justificados por analítica u objetivo claro— comunicada siempre a tu médico es más segura, económica y fácil de evaluar."
+            explanation="En biología, añadir compuestos sin necesidad no suma protección infinita; a partir de cierto punto solo añade carga metabólica y ruido."
+            source="NIH Office of Dietary Supplements y registros clínicos de hepatotoxicidad por suplementos herbales (DILIN)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 11"
             tasks={[
-              "Si tomas suplementos ahora mismo, anota en una lista cada uno junto a su motivo médico real y revísalo en tu próxima consulta."
+              "Si tomas suplementos actualmente, apunta cada producto en una hoja junto a la razón clínica concreta por la que lo tomas y lleva esa lista a tu próxima consulta médica."
             ]}
-            solutionCode={`// Elimina todo producto sin justificación clara o duplicado en ingredientes.`}
-            language="javascript"
-            solutionExplanation="Simplificar ahorra dinero y protege tu hígado y riñones."
+            solutionText="Revisa especialmente si existen ingredientes duplicados entre multivitamínicos, proteínas enriquecidas y cápsulas sueltas, y elimina todo aquello que no tenga una justificación clara."
+            solutionExplanation="Simplificar tu despensa de suplementos ahorra dinero cada mes y reduce riesgos innecesarios."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-11" accentColor="emerald" objective="Aplicas escepticismo sano y filtros de seguridad ante suplementos." />
 
@@ -831,32 +1080,62 @@ console.log("Factores protectores:", proteccionCerebral.length);`}
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 12. Terapias experimentales, péptidos y relojes biológicos: riesgos y límites
           </h2>
           <p>
-            <strong>Introducción:</strong> El campo científico del envejecimiento avanza rápido en laboratorios, pero trasladar un ensayo preliminar en ratones a autoadministración humana conlleva riesgos graves. Péptidos comprados en webs "para investigación", infusiones intravenosas no indicadas o fármacos off-label sin supervisión médica no son biohacking seguro.
+            La ciencia básica del envejecimiento atraviesa un momento apasionante en universidades y ensayos clínicos controlados. Sin embargo, existe un abismo enorme entre observar que una molécula prolonga la vida de un ratón de laboratorio en un entorno estéril y demostrar que es segura y eficaz en humanos libres durante diez o veinte años. Más del 85 % de las intervenciones prometedoras en animales fracasan al llegar a ensayos humanos por falta de eficacia o por efectos secundarios imprevistos.
           </p>
-          <CodeBlock
-            code={`// Semaforo de prudencia ante terapias experimentales "antiedad":
-// ROJO: Inyectables o peptidos comprados online sin receta ni control sanitario -> Riesgo contaminacion/efectos graves.
-// AMBAR: Relojes epigeneticos comerciales -> Interes investigacion, alta variabilidad, NO guian tratamiento medico.
-// VERDE: Ensayos clinicos autorizados o intervenciones validadas por sociedades medicas.`}
-            language="javascript"
-            title="semaforo_terapias_experimentales.js"
-          />
-          <MistakeCard
-            title="Usar compuestos experimentales 'research use only' guiándose por anécdotas de foros"
-            language="bash"
-            wrongCode={`# Adquirir viales no regulados sin trazabilidad farmaceutica para autoinyectarse`}
-            errorText="Riesgo real de impurezas bacterianas, dosis falsas y efectos desconocidos a medio plazo."
-            fixedCode={`# Seguir unicamente ciencia consolidada y consultar siempre especialistas colegiados`}
-            explanation="La longevidad consiste en proteger tu salud décadas, no en convertirte en laboratorio sin red."
+          <p>
+            Una de las prácticas más peligrosas que circulan hoy bajo la etiqueta de &quot;biohacking avanzado&quot; es la autoadministración de <strong>péptidos experimentales</strong> vendidos en tiendas online bajo el aviso legal &quot;solo para investigación&quot;, así como el uso sin prescripción de fármacos inmunomoduladores o metabólicos fuera de indicación. Esos viales carecen de trazabilidad farmacéutica: análisis independientes han encontrado impurezas bacterianas, endotoxinas, dosis incorrectas y compuestos distintos a los anunciados en la etiqueta.
+          </p>
+          <p>
+            En un terreno distinto se sitúan los <strong>relojes epigenéticos comerciales</strong> que estiman una &quot;edad biológica&quot; a partir de la metilación del ADN. Aunque son herramientas muy interesantes para la investigación poblacional, todavía presentan variabilidad notable entre laboratorios y entre días, y ningún ensayo clínico ha demostrado que tomar decisiones médicas guiadas por un test epigenético supere a controlar tus factores de riesgo clásicos. La tabla siguiente sintetiza con claridad qué cuenta hoy con evidencia sólida, qué sigue siendo prometedor y qué es puro hype comercial.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-4 font-bold">Categoría de Evidencia</th>
+                  <th className="p-4 font-bold">Intervenciones y Ejemplos</th>
+                  <th className="p-4 font-bold">Estado Clínico en Humanos y Veredicto</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="p-4 font-bold text-emerald-800 bg-emerald-50/60">Evidencia Sólida</td>
+                  <td className="p-4 text-slate-700">Zona 2 (≥ 150 min/sem), fuerza 2–3 días/sem, sueño 7–8 h, dieta rica en plantas y fibra, no fumar, control de TA/ApoB/HbA1c, creatina (fuerza), corrección auditiva</td>
+                  <td className="p-4 text-emerald-800 font-semibold">Aplicar como base prioritaria; beneficio clínico amplio y seguridad demostrada durante décadas.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-amber-800 bg-amber-50/60">Evidencia Prometedora</td>
+                  <td className="p-4 text-slate-700">Sauna regular moderada, alimentación restringida en ventana horaria suave (cenas tempranas), exposición fresca controlada, biomarcadores avanzados en seguimiento médico</td>
+                  <td className="p-4 text-amber-900 font-semibold">Opcional como complemento si encaja en tu vida y no hay contraindicaciones; nunca sustituye la base.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-rose-800 bg-rose-50/60">Hype o Riesgo No Evaluado</td>
+                  <td className="p-4 text-slate-700">Péptidos online &quot;research use only&quot;, infusiones IV &quot;antiedad&quot; sin indicación, megadosis de resveratrol/NAD+ para alargar vida, protocolos extremos sin médico, decisiones clínicas solo por relojes epigenéticos</td>
+                  <td className="p-4 text-rose-800 font-semibold">Evitar: evidencia humana débil o nula, alto coste y posibles riesgos reales de pureza o toxicidad.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <MythVsEvidenceCard
+            title="Autoadministrarse péptidos 'research use only' guiándose por foros"
+            mythLabel="Riesgo sanitario real"
+            myth="«He comprado péptidos inyectables en una web para acelerar la recuperación celular porque en un foro de biohacking dicen que funcionan muy bien.»"
+            consequence="Al carecer de control sanitario farmacéutico, te expones a contaminación bacteriana, errores graves de dosificación, reacciones inmunológicas y efectos a medio plazo completamente desconocidos en humanos."
+            evidenceLabel="Criterio de seguridad médica"
+            evidence="Apuesta únicamente por intervenciones con ensayos clínicos sólidos en humanos y consulta siempre a especialistas colegiados. Participar en investigación avanzada solo es seguro dentro de ensayos clínicos formalmente aprobados y supervisados."
+            explanation="El objetivo de la longevidad es proteger tu organismo durante décadas, no convertir tu cuerpo en un laboratorio sin red de seguridad."
+            source="Alertas de seguridad FDA / EMA sobre péptidos no aprobados y compuestos 'research use only'."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 12"
             tasks={[
-              "Cuando veas un titular espectacular sobre 'fármaco o molécula que rejuvenece células', busca primero si existe un ensayo aleatorizado controlado en humanos publicado y revisado por pares."
+              "La próxima vez que leas un titular llamativo sobre una 'molécula que rejuvenece células', aplica un filtro de tres preguntas: ¿fue en humanos o en ratones?, ¿cuánto duró el estudio?, ¿quién financió o vende el producto?"
             ]}
-            solutionCode={`// Si el estudio fue solo 'in vitro' o en ratones, trata la noticia como ciencia básica preliminar, no recomendación aplicable hoy.`}
-            language="javascript"
-            solutionExplanation="Ese filtro crítico te inmuniza contra titulares exagerados cada semana."
+            solutionText="Si el estudio fue solo 'in vitro' o en animales, archívalo como ciencia básica interesante para dentro de diez años, nunca como una pauta para aplicar mañana."
+            solutionExplanation="Aplicar ese filtro de 30 segundos te inmuniza contra el 95 % de los titulares exagerados que circulan cada semana."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-12" accentColor="emerald" objective="Distingues investigación básica temprana de prácticas médicas seguras en humanos." />
 
@@ -865,37 +1144,59 @@ console.log("Factores protectores:", proteccionCerebral.length);`}
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 13. Reducción de tóxicos cotidianos: alcohol, tabaco, sedentarismo y aire interior
           </h2>
           <p>
-            <strong>Introducción:</strong> Antes de añadir cosas nuevas, restar agresiones diarias evidentes multiplica resultados: abandonar el tabaco y vapeo, reducir al mínimo el alcohol, ventilar bien habitaciones/cocina (extractor encendido al cocinar, reducir humo/partículas PM2.5) y cortar bloques de ocho horas seguidas sentado.
+            Antes de preguntarte qué suplemento o tecnología añadir a tu vida, conviene mirar el orden de magnitud de las agresiones cotidianas que puedes <strong>restar</strong>. En medicina preventiva, eliminar exposiciones dañinas de gran calibre suele ofrecer un retorno mayor —y además ahorra dinero— que añadir optimizaciones marginales.
           </p>
-          <CodeBlock
-            code={`// Cuatro restas simples de altisimo retorno en salud (coste minimo o ahorro neto):
-const restarDanos = [
-  "1. Cero tabaco y vapeo (mayor salto individual en anos de vida saludable)",
-  "2. Reducir alcohol al minimo ocasional (protege sueno REM, higado y tension)",
-  "3. Ventilar casa 15 min al dia + usar campana extractora siempre al cocinar",
-  "4. Levantarse 3 min cada 50-60 min de silla + proteccion solar sensata en horas pico"
-];
-console.log("Restas clave:", restarDanos.length);`}
-            language="javascript"
-            title="restar_toxicos_cotidianos.js"
-            output="Restas clave: 4"
+          <p>
+            El primer lugar indiscutible lo ocupa el <strong>tabaco y el vapeo</strong>: dejar de fumar añade varios años de esperanza de vida saludable y reduce el riesgo cardiovascular y pulmonar casi desde las primeras semanas. En segundo lugar figura <strong>reducir el alcohol al mínimo ocasional</strong>: evitar el consumo diario protege el hígado, la presión arterial, la mucosa intestinal y la arquitectura del sueño REM.
+          </p>
+          <p>
+            Dos factores cotidianos menos comentados pero muy relevantes son el <strong>aire interior</strong> y el <strong>sedentarismo ininterrumpido</strong>. Ventilar tu casa 10–15 minutos diarios y encender siempre la campana extractora al cocinar (especialmente si usas gas o planchas) reduce la exposición crónica a partículas finas PM2.5 y dióxido de nitrógeno. Y levantarte 2–3 minutos cada 50–60 minutos de silla, junto con protección solar sensata en horas de alta radiación UV, completa un escudo ambiental sencillo y realista.
+          </p>
+          <ProtocolCard
+            title="Cuatro restas cotidianas de máximo retorno en salud"
+            subtitle="Elimina primero las agresiones de mayor magnitud antes de preocuparte por detalles menores."
+            duration="Hábitos de entorno"
+            intensity="Ahorro neto y alto impacto"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "1. Cero tabaco y vapeo (con apoyo médico si fumas)",
+                detail: "Es la intervención individual con mayor ganancia en años de vida saludable; existen programas médicos y farmacológicos eficaces para dejarlo."
+              },
+              {
+                label: "2. Minimiza el alcohol habitual",
+                detail: "Elimina la copa automática de entre semana y reserva el alcohol, si eliges tomarlo, a ocasiones poco frecuentes sin interferir con tu sueño."
+              },
+              {
+                label: "3. Mejora el aire interior con gestos gratuitos",
+                detail: "Ventila dormitorio y salón 10–15 minutos al día, usa siempre el extractor al cocinar y evita quemar aceites o inciensos densos en espacios cerrados."
+              },
+              {
+                label: "4. Rompe el sedentarismo continuo y protege tu piel del sol extremo",
+                detail: "Levántate 2–3 minutos cada hora de pantalla (caminar, estirarte o subir un tramo de escaleras) y usa fotoprotección en exposición solar intensa."
+              }
+            ]}
+            note="Para conservar alimentos calientes o recalentar en microondas, preferir vidrio o cerámica en lugar de plástico rayado es un hábito barato y razonable una vez resueltos los cuatro puntos grandes."
           />
-          <MistakeCard
-            title="Preocuparse intensamente por microplásticos puntuales mientras se fuma, se duerme mal o se bebe alcohol semanalmente"
-            language="bash"
-            wrongCode={`# Observar cada detalle microscopico e ignorar el impacto gigante de alcohol, tabaco o sedentarismo`}
-            errorText="Desvía energía hacia detalles menores dejando intactos los riesgos principales demostrados."
-            fixedCode={`# Atacar por orden de magnitud: tabaco/alcohol/sedentarismo primero, luego detalles de entorno limpios`}
-            explanation="Resolver lo grande primero produce el 95 % de la mejora sin paranoia."
+          <MythVsEvidenceCard
+            title="Obsesionarse con detalles microscópicos ignorando tabaco, alcohol o sedentarismo"
+            mythLabel="Pérdida de proporción"
+            myth="«Paso horas preocupado por trazas de microplásticos en una botella mientras bebo alcohol varias noches por semana, fumo socialmente y paso nueve horas seguidas sentado.»"
+            consequence="Gastas energía emocional en riesgos menores o difíciles de controlar al 100 % mientras dejas intactos los factores que explican la inmensa mayoría de enfermedades crónicas evitables."
+            evidenceLabel="Priorización por orden de magnitud"
+            evidence="Ataca siempre los factores por tamaño de impacto demostrado: primero tabaco, alcohol frecuente, inactividad continua y calidad del aire interior al cocinar; después adopta mejoras sencillas como envases de vidrio sin caer en paranoia."
+            explanation="Resolver los riesgos grandes primero captura más del 90 % de la protección ambiental con tranquilidad mental."
+            source="Organización Mundial de la Salud — Carga global de enfermedad por tabaco, alcohol, inactividad y contaminación doméstica."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 13"
             tasks={[
-              "Configura un recordatorio horario suave para levantarte 2–3 minutos y estirar piernas cada hora de trabajo frente a pantalla, y ventila diariamente tu dormitorio."
+              "Activa un recordatorio discreto cada 55 minutos durante tu jornada laboral para ponerte de pie 2–3 minutos, y adquiere la costumbre de encender la campana extractora desde el primer minuto que cocines."
             ]}
-            solutionCode={`// Pequeñas pausas activas mejoran circulación y control glucémico incluso en días de oficina.`}
-            language="javascript"
-            solutionExplanation="Romper el sedentarismo continuo es tan importante como la sesión de ejercicio."
+            solutionText="Aprovecha esas pausas de 2 minutos para beber agua, mirar a un punto lejano por la ventana para descansar la vista y hacer diez sentadillas suaves o caminar por la habitación."
+            solutionExplanation="Romper los bloques largos de silla mejora la circulación periférica y el control glucémico incluso los días que entrenas por la tarde."
           />
           <ChapterCompleteButton guideSlug="biohacking-longevidad" chapterId="bio-13" accentColor="emerald" objective="Priorizas eliminar exposiciones dañinas por orden real de impacto." />
 
@@ -904,30 +1205,60 @@ console.log("Restas clave:", restarDanos.length);`}
             <Heart className="w-8 h-8 text-emerald-600 shrink-0" /> 14. Vínculos sociales, propósito y manejo del estrés en la salud a largo plazo
           </h2>
           <p>
-            <strong>Introducción:</strong> La soledad crónica no deseada muestra en estudios epidemiológicos un impacto comparable al sedentarismo o tabaquismo moderado por su efecto sobre cortisol, sueño y respuesta inmune. Mantener comunidad, risa y propósito cotidiano es medicina preventiva real.
+            Uno de los hallazgos más consistentes de la epidemiología de la longevidad —desde el estudio longitudinal de Harvard con más de ochenta años de seguimiento hasta grandes metaanálisis internacionales— sorprende a quienes ven la salud solo como una hoja de cálculo: la <strong>soledad crónica no deseada</strong> y el aislamiento social muestran un impacto sobre la mortalidad comparable al sedentarismo o al tabaquismo moderado.
           </p>
-          <CodeBlock
-            code={`// La salud fisica y mental forman un solo sistema:
-// Dormir bien + entrenar con amigos/grupo + tener metas cotidianas utiles -> refuerza adherencia y reduce estres cronico.`}
-            language="javascript"
-            title="eje_social_longevidad.js"
+          <p>
+            La explicación no es poética, sino neuroendocrina. El ser humano evolucionó en comunidad; sentirse aislado o bajo amenaza crónica mantiene elevado el tono simpático, altera la curva diaria del cortisol, deteriora la profundidad del sueño y amplifica respuestas inflamatorias. En cambio, contar con relaciones de confianza, pertenecer a grupos con actividades compartidas y mantener un sentido práctico de propósito amortigua la respuesta biológica al estrés cotidiano.
+          </p>
+          <p>
+            Aquí aparece una paradoja frecuente del biohacking extremo: si tus reglas de alimentación, horarios y medición son tan inflexibles que te llevan a rechazar cenas con amigos o vivir en tensión constante cada vez que sales de casa, el remedio acaba perjudicando más que la desviación puntual. La <strong>flexibilidad 85/15</strong> te permite sostener disciplina tranquila los días normales y disfrutar con serenidad los encuentros que realmente dan sentido a vivir más años.
+          </p>
+          <ProtocolCard
+            title="Integrar vínculos y regulación del estrés en tu semana real"
+            subtitle="Cuatro hábitos relacionales con retorno directo sobre salud mental y física."
+            duration="Hábitos semanales"
+            intensity="Base psicosocial"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Apila movimiento y vida social ('Walk & Talk')",
+                detail: "Propón quedar a caminar 45 minutos por un parque o hacer deporte en grupo en lugar de vernos siempre sentados frente a pantallas o mesas largas.",
+                cue: "Cubres Zona 2 y conexión humana en el mismo bloque de tiempo."
+              },
+              {
+                label: "Protege un ritual semanal fijo con personas cercanas",
+                detail: "Una comida familiar sin teléfonos, un club de lectura, un equipo amateur o una llamada larga semanal con alguien de confianza."
+              },
+              {
+                label: "Practica una descarga breve diaria de sistema nervioso",
+                detail: "Cinco minutos de respiración lenta (por ejemplo inhalar 4 segundos y exhalar 6 segundos) o paseo sin auriculares reducen la activación acumulada al terminar el trabajo."
+              },
+              {
+                label: "Aplica flexibilidad 85/15 sin culpa",
+                detail: "Cumple tus pilares con naturalidad el 85 % del tiempo y disfruta una cena tardía o celebración especial sin estrés mental."
+              }
+            ]}
+            note="La salud funcional es el medio para disfrutar plenamente de tus proyectos y de las personas que quieres, nunca una jaula de reglas rígidas."
           />
-          <MistakeCard
-            title="Convertir los hábitos de longevidad en una rutina rígida solitaria que te impide disfrutar cenas con seres queridos"
-            language="javascript"
-            wrongCode={`// Rechazar todo encuentro social para cumplir exactamente horarios estrictos de comida y sueno cada dia`}
-            errorText="Ganas décimas teóricas de control a cambio de perder relaciones humanas, que protegen mucho más."
-            fixedCode={`// Usar flexibilidad 85/15: disciplina en dias normales, disfrute relajado en encuentros valiosos`}
-            explanation="La longevidad saludable existe para disfrutar la vida con los tuyos, no para vivir encerrado midiendo variables."
+          <MythVsEvidenceCard
+            title="Aislarse socialmente para cumplir un protocolo de longevidad al 100 %"
+            mythLabel="Rigidez contraproducente"
+            myth="«Rechazo cenas con familia y amigos porque no puedo pesar mi comida ni acostarme exactamente a las 22:00 todos los días del año.»"
+            consequence="Ganas décimas teóricas de control diario a cambio de deteriorar tus vínculos afectivos y elevar tu rigidez mental, perdiendo uno de los mayores protectores demostrados de la longevidad."
+            evidenceLabel="Evidencia longitudinal"
+            evidence="Las relaciones cercanas satisfactorias y la adherencia flexible (85/15) predicen mejor salud física y felicidad en la madurez y vejez que la perfección solitaria."
+            explanation="Un protocolo que te aísla fracasa tanto biológica como humanamente."
+            source="Harvard Study of Adult Development y Holt-Lunstad et al. (PLOS Medicine) sobre relaciones sociales y supervivencia."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 14"
             tasks={[
-              "Combina esta semana movimiento y vida social: invita a un amigo o familiar a caminar por un parque o hacer deporte juntos en lugar de quedar solo sentado."
+              "Invita esta semana a un amigo, pareja o familiar a una caminata de 40–45 minutos al aire libre para poneros al día mientras acumuláis movimiento en Zona 2."
             ]}
-            solutionCode={`// "Walk & talk": 45 minutos conversando al aire libre cubren Zona 2 y conexión humana a la vez.`}
-            language="javascript"
-            solutionExplanation="Apilar hábitos saludables multiplica constancia y disfrute."
+            solutionText="Enviar ahora mismo un mensaje concreto proponiendo día, hora y parque convierte una intención vaga en una cita real que cuida tu corazón y tu vínculo a la vez."
+            solutionExplanation="Combinar ejercicio moderado con compañía dispara la adherencia a largo plazo."
           />
 
           <QuickCheckQuiz
@@ -958,37 +1289,63 @@ console.log("Restas clave:", restarDanos.length);`}
             <Activity className="w-8 h-8 text-emerald-600 shrink-0" /> 15. Plan anual sostenible de longevidad basado en cinco pilares comprobados
           </h2>
           <p>
-            <strong>Introducción:</strong> Resumir toda la ciencia práctica de la longevidad en una hoja de cinco hábitos claros te permite enfocarte durante años sin distraerte con cada moda pasajera. La constancia aburrida durante diez años derrota a cualquier protocolo intenso de tres semanas.
+            Llegados al final de este recorrido, toda la ciencia práctica de la salud funcional puede resumirse en una única hoja clara con <strong>cinco pilares comprobados</strong>. La diferencia entre quienes llegan a los 75 años con vitalidad y quienes abandonan tras tres semanas de entusiasmo no suele ser el conocimiento técnico, sino la <strong>adherencia</strong>: la capacidad de ejecutar una rutina razonable todos los martes del año sin dramas ni gastos absurdos.
           </p>
-          <CodeBlock
-            code={`// Los 5 Pilares de Longevidad Funcional en 1 hoja:
-const planAnual5Pilares = {
-  pilar1_Movimiento: "150+ min/sem aerobico Zona 2 + 2-3 dias fuerza cuerpo completo",
-  pilar2_Sueno: "7-8h regulares con luz natural temprana y dormitorio fresco/oscuro",
-  pilar3_Nutricion: "Comida real rica en fibra (30g), proteina suficiente y AOVE",
-  pilar4_Prevencion: "Cero tabaco, alcohol minimo + chequeo anual medico (TA, lipidos, HbA1c)",
-  pilar5_MenteYComunidad: "Estres regulado, limites sanos y vinculos cercanos activos"
-};
-console.log(planAnual5Pilares);`}
-            language="javascript"
-            title="plan_anual_5_pilares.js"
+          <p>
+            En lugar de perseguir una tendencia nueva cada mes, comprométete durante doce meses completos con los cinco pilares y realiza una <strong>revisión trimestral de diez minutos</strong>. Cada tres meses evalúas con honestidad cuál de los cinco pilares se ha quedado más rezagado —quizá el sueño en invierno o la fuerza en meses de mucho trabajo— y aplicas un ajuste pequeño y medible para fortalecer ese único eslabón débil.
+          </p>
+          <p>
+            La constancia aparentemente sencilla, repetida durante cinco, diez y veinte años, produce un interés compuesto biológico imposible de igualar con ningún atajo comercial. Empieza hoy por tu eslabón más fácil de mejorar y deja que el tiempo trabaje a tu favor.
+          </p>
+          <ProtocolCard
+            title="Los 5 pilares de longevidad funcional en una hoja anual"
+            subtitle="Tu hoja de ruta sostenible para revisar cada trimestre sin distraerte con modas pasajeras."
+            duration="Compromiso de 12 meses"
+            intensity="Adherencia sostenible"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: "Pilar 1 — Movimiento dual (Aeróbico + Fuerza)",
+                detail: "≥ 150 minutos semanales de aeróbico en Zona 2 + 2–3 sesiones semanales de fuerza de cuerpo completo cubriendo los cinco patrones básicos."
+              },
+              {
+                label: "Pilar 2 — Sueño y ritmo circadiano",
+                detail: "7–8 horas regulares, despertar estable, luz natural matinal y dormitorio fresco y oscuro."
+              },
+              {
+                label: "Pilar 3 — Nutrición protectora",
+                detail: "Comida entera rica en fibra (25–35 g/día), proteína suficiente repartida, AOVE, frutos secos y pescado azul con flexibilidad 85/15."
+              },
+              {
+                label: "Pilar 4 — Prevención médica y cero tóxicos clave",
+                detail: "Cero tabaco, alcohol mínimo, aire interior ventilado y revisión anual con tu médico (tensión, lípidos/ApoB, HbA1c, cribados)."
+              },
+              {
+                label: "Pilar 5 — Mente activa, estrés regulado y vínculos",
+                detail: "Relaciones cercanas cultivadas cada semana, aprendizaje nuevo continuo, audición/visión revisadas y pausas reales de descanso."
+              }
+            ]}
+            note="Reforzar cada trimestre el único pilar con menor puntuación eleva toda tu curva de salud funcional sin abrumarte."
           />
-          <MistakeCard
-            title="Cambiar cada mes de protocolo siguiendo al último gurú en redes sociales"
-            language="bash"
-            wrongCode={`# Mes 1: dieta carnivora | Mes 2: ayuno 24h | Mes 3: baños de hielo diarios sin base fisica`}
-            errorText="Saltar entre extremos desgasta adherencia y no consolida ninguna adaptación útil."
-            fixedCode={`# Comprometerse 12 meses con los 5 pilares simples evaluando progreso cada trimestre`}
-            explanation="La simplicidad ejecutable todos los martes del año produce resultados extraordinarios a cinco y diez años."
+          <MythVsEvidenceCard
+            title="Saltar cada mes de protocolo extremo siguiendo la última tendencia"
+            mythLabel="Volatilidad de hábitos"
+            myth="«En enero hice dieta carnívora estricta, en febrero ayunos de 24 horas y en marzo baños helados diarios sin tener base de fuerza ni sueño regular.»"
+            consequence="Cambiar de extremo cada cuatro semanas agota la fuerza de voluntad, impide consolidar adaptaciones fisiológicas reales y suele acabar en abandono total."
+            evidenceLabel="Ciencia de la adherencia"
+            evidence="Mantener los cinco pilares fundamentales con una consistencia tranquila del 80–85 % durante todo el año genera mejoras profundas y acumulativas en capacidad física, biomarcadores y bienestar."
+            explanation="Los tejidos del cuerpo (corazón, músculo, hueso, vasos) se remodelan con meses y años de señal constante, no con sacudidas de dos semanas."
+            source="Evidencia de cohortes de longevidad saludable (Nurses' Health Study & Health Professionals Follow-Up Study, Circulation)."
           />
           <ExerciseBox
+            variant="editorial"
             title="Ejercicios prácticos — Capítulo 15"
             tasks={[
-              "Elige cuál de los 5 pilares es hoy tu eslabón más débil y define una sola mejora práctica medible para los próximos 30 días."
+              "Puntúa hoy del 1 al 5 cada uno de los cinco pilares de longevidad, identifica tu eslabón más bajo y escribe una sola acción concreta que aplicarás durante los próximos 30 días."
             ]}
-            solutionCode={`// Ejemplo: si ya caminas pero no haces fuerza -> añade 2 sesiones cortas de 30 min martes y viernes.`}
-            language="javascript"
-            solutionExplanation="Reforzar el pilar más atrasado produce siempre el mayor salto global de salud."
+            solutionText="Ejemplo: si ya caminas bastante (Zona 2 = 4/5) pero no haces pesas (Fuerza = 1/5), tu único objetivo de los próximos 30 días es completar dos sesiones cortas de 30 minutos de fuerza cada martes y viernes."
+            solutionExplanation="Elevar tu eslabón más atrasado de 1 a 3 produce un salto global mucho mayor que intentar llevar un pilar que ya está en 4 hasta el 5."
           />
 
           <QuickCheckQuiz
@@ -1007,118 +1364,119 @@ console.log(planAnual5Pilares);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Planes y Evaluadores de Salud Funcional
+            <Wrench className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Planes y Guías Prácticas de Salud Funcional
           </h2>
           <p className="text-slate-600 mb-8">
-            Calculadoras y checklists en JavaScript y JSON para planificar Zona 2, rutina de fuerza mínima, chequeo preventivo y auditoría crítica de hábitos.
+            Plantillas copiables para organizar tu semana combinada de Zona 2 y fuerza, calcular tu pulso orientativo, preparar tu chequeo médico anual, filtrar suplementos y auditar los cinco pilares cada trimestre.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Planificador semanal combinado (Zona 2 + Fuerza)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "lunes": "Fuerza cuerpo completo (35 min)",
-  "martes": "Caminata rapida Zona 2 (40 min)",
-  "miercoles": "Descanso activo + movilidad 10 min",
-  "jueves": "Fuerza cuerpo completo (35 min)",
-  "viernes": "Bici / caminata rapida Zona 2 (40 min)",
-  "sabado": "Paseo largo aire libre social (60 min)"
-}`}
-              language="json"
-              title="proyecto_1_semana_fisica.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Plan semanal combinado de ejercicio (Zona 2 + Fuerza)"
+            category="Plan físico semanal • Nivel inicial"
+            accentColor="emerald"
+            template={`SEMANA BASE DE SALUD FUNCIONAL (~150 min aeróbico + 2 días fuerza)
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Estimador orientativo de pulso Zona 2 (Fórmula Karvonen simplificada)</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function zona2Orientativa(edad, fcReposo) {
-  const fcMax = 208 - 0.7 * edad;
-  const reserva = fcMax - fcReposo;
-  return { lpmMin: Math.round(fcReposo + reserva * 0.60), lpmMax: Math.round(fcReposo + reserva * 0.70) };
-}
-console.log("Ejemplo 38 años, 60 ppm reposo:", zona2Orientativa(38, 60));`}
-              language="javascript"
-              title="proyecto_2_zona2_pulsaciones.js"
-            />
-          </div>
+• LUNES: Fuerza cuerpo completo (35 min — 5 patrones básicos)
+• MARTES: Caminata rápida, bici o natación en Zona 2 (40 min — ritmo conversacional)
+• MIÉRCOLES: Descanso activo + 10 min de movilidad de cadera y espalda + paseo post-comida
+• JUEVES: Fuerza cuerpo completo (35 min — 5 patrones básicos)
+• VIERNES: Zona 2 moderada (40 min)
+• SÁBADO: Paseo largo al aire libre con familia o amigos (60–70 min — 'Walk & Talk')
+• DOMINGO: Descanso reparador y planificación ligera de la semana`}
+            usageTip="Si una semana viajas o tienes picos laborales, conserva al menos las 2 sesiones cortas de fuerza (incluso de 20 min) y caminatas diarias de 20 min para no perder la inercia."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Checklist JSON de chequeo preventivo médico anual</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "presionArterialEnReposo": "revisada",
-  "perfilLipidicoYApoB": "solicitado en analitica",
-  "glucosaAyunasYHbA1c": "en rango saludable",
-  "revisionDentalYAudicionVision": "anual",
-  "cribadosPorEdadYSexo": "al dia con medico cabecera"
-}`}
-              language="json"
-              title="proyecto_3_chequeo_preventivo.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Hoja personal para calcular y validar tu Zona 2"
+            category="Cálculo práctico • Nivel inicial"
+            accentColor="emerald"
+            template={`MI RANGO ORIENTATIVO DE ZONA 2 (Fórmula de Tanaka + Karvonen)
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Filtro crítico antes de comprar cualquier suplemento</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function aprobarSuplemento({ evidenciaHumanaSolida, deficitOCasoJustificado, aprobadoMedico, selloPureza }) {
-  return evidenciaHumanaSolida && deficitOCasoJustificado && aprobadoMedico && selloPureza;
-}
-console.log("Aprobar suplemento:", aprobarSuplemento({ evidenciaHumanaSolida: true, deficitOCasoJustificado: true, aprobadoMedico: true, selloPureza: true }));`}
-              language="javascript"
-              title="proyecto_4_filtro_suplemento.js"
-            />
-          </div>
+1. Mi edad: _____ años
+2. FC máxima estimada = 208 − (0,7 × edad) = _____ ppm
+3. Mi FC en reposo (al despertar en calma): _____ ppm
+4. Reserva cardíaca = FC máx − FC reposo = _____ ppm
+5. Límite inferior Zona 2 = FC reposo + (Reserva × 0,60) = _____ ppm
+6. Límite superior Zona 2 = FC reposo + (Reserva × 0,70) = _____ ppm
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Protocolo de sueño y luz circadiana en 24 horas</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "07_30": "Despertar consistente + 15 min luz natural exterior",
-  "13_00": "Ultima taza cafeina del dia",
-  "19_30": "Cena ligera equilibrada",
-  "21_30": "Luces calidas bajas + dejar pantallas de trabajo",
-  "22_30": "Dormitorio fresco y oscuro (7.5-8h)"
-}`}
-              language="json"
-              title="proyecto_5_ritmo_24h.json"
-            />
-          </div>
+VALIDACIÓN OBLIGATORIA CON TALK TEST:
+[ ] Puedo hablar en frases cortas de 6–8 palabras con respiración controlada.
+[ ] No podría cantar cómodo, pero tampoco voy jadeando sin aliento.
+[ ] Termino la sesión sintiéndome activado, no agotado.`}
+            usageTip="Recalcula cada 6 meses: cuando mejora tu forma aeróbica, tu frecuencia cardíaca en reposo suele bajar unos latidos y podrás mantener un ritmo más ágil con el mismo esfuerzo."
+          />
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Auditoría trimestral de los 5 pilares de salud funcional</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`const puntuacionPilares = { sueno: 4, fuerza: 3, zona2: 4, nutricion: 4, socialYEstres: 3 }; // 1 a 5
-const suma = Object.values(puntuacionPilares).reduce((a, b) => a + b, 0);
-console.log("Indice adherencia trimestral:", suma + "/25 -> reforzar pilar mas bajo");`}
-              language="javascript"
-              title="proyecto_6_auditoria_5_pilares.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Checklist anual de chequeo preventivo médico"
+            category="Prevención clínica • Nivel intermedio"
+            accentColor="emerald"
+            template={`CHECKLIST ANUAL DE SALUD PREVENTIVA (FECHA: __________)
+
+[ ] Presión arterial en reposo medida en calma (promedio de 3 días): ____ / ____ mmHg
+[ ] Analítica preventiva pautada con médico (perfil lipídico + valorar ApoB, glucosa ayunas, HbA1c, función renal/hepática)
+[ ] Índice cintura-estatura (meta orientativa < 0,50): ____ cm / ____ cm = ____
+[ ] Revisión dental y salud de encías (anual)
+[ ] Revisión de visión y audición (periódica desde mediana edad)
+[ ] Cribados preventivos al día según edad, sexo y antecedentes familiares
+[ ] Calendario de vacunación de adultos revisado con tu médico`}
+            usageTip="Guarda una copia fechada cada año junto a tus PDFs de laboratorio para evaluar tendencias a cinco y diez años."
+          />
+
+          <EditorialTemplateCard
+            title="4. Filtro crítico previo a comprar cualquier suplemento"
+            category="Criterio científico • Nivel intermedio"
+            accentColor="emerald"
+            template={`EVALUACIÓN ANTES DE COMPRAR: [Nombre del suplemento]
+
+1. Evidencia humana sólida: ¿Existen ensayos clínicos en humanos sanos (no solo ratones o células) para este objetivo? → [ ] Sí  [ ] No
+2. Motivo real: ¿Tengo analítica de déficit, dieta específica (ej. B12) o indicación clara? → [ ] Sí  [ ] No
+3. Seguridad médica: ¿Lo he contrastado con mi médico/farmacéutico frente a mi medicación actual? → [ ] Sí  [ ] No
+4. Pureza verificada: ¿Cuenta con certificación independiente (USP, NSF, Informed-Sport) y dosis transparentes? → [ ] Sí  [ ] No
+5. Coste-beneficio: ¿Ya tengo cubiertos mis hábitos del Nivel 1 antes de gastar esto? → [ ] Sí  [ ] No
+
+REGLA: Solo incorporar si las 5 respuestas son "Sí". Reevaluar utilidad a los 60–90 días.`}
+            usageTip="Pasar cada compra por estas cinco preguntas te ahorra cientos de euros al año en frascos innecesarios."
+          />
+
+          <EditorialTemplateCard
+            title="5. Protocolo circadiano de sueño y luz en 24 horas"
+            category="Higiene circadiana • Nivel intermedio"
+            accentColor="emerald"
+            template={`ANCLAS CIRCADIANAS DE UN DÍA TIPO (adapta los horarios a tu jornada)
+
+• 07:15 — Despertar consistente (variación ≤ 45 min los fines de semana) + vaso de agua
+• 07:30 — 10–20 min de luz natural exterior (caminata corta, terraza o ventana abierta)
+• 12:30 — Última taza de café o té con cafeína del día (≥ 9–10 h antes de dormir)
+• 19:30 — Cena equilibrada y ligera (≥ 2,5–3 h antes de acostarse)
+• 21:30 — Luces cálidas bajas, cierre de trabajo y pantallas brillantes en modo descanso
+• 22:30 — Dormitorio fresco (~18–20 °C), oscuridad total y teléfono fuera de la cama (meta 7,5–8 h)`}
+            usageTip="Si trabajas a turnos, prioriza bloquear la luz al dormir tras turno nocturno, cuidar tu hora de corte de cafeína y mantener rutinas de desconexión repetibles."
+          />
+
+          <EditorialTemplateCard
+            title="6. Auditoría trimestral de los 5 pilares de salud funcional"
+            category="Seguimiento trimestral • Nivel avanzado"
+            accentColor="emerald"
+            template={`AUDITORÍA TRIMESTRAL (Puntúa del 1 = descuidado al 5 = bien consolidado)
+
+• Pilar 1 — Fuerza + Zona 2 semanal:                 ___ / 5
+• Pilar 2 — Sueño regular (7–8 h) y luz matinal:     ___ / 5
+• Pilar 3 — Nutrición real (proteína + fibra + AOVE): ___ / 5
+• Pilar 4 — Prevención médica y cero tabaco/alcohol:  ___ / 5
+• Pilar 5 — Estrés regulado y vínculos activos:       ___ / 5
+
+ÍNDICE DE ADHERENCIA TRIMESTRAL: ___ / 25
+→ Pilar con puntuación más baja: ________________________
+→ Un único cambio realista para los próximos 30 días: ________________________
+→ Próxima fecha de revisión (en 90 días): ________________________`}
+            usageTip="Mantener una puntuación estable entre 18 y 23 sobre 25 a lo largo de varios años vale mucho más que sacar 25 durante dos semanas y abandonar."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> Glosario de Longevidad y Salud Funcional (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="emerald" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1160,7 +1518,7 @@ console.log("Indice adherencia trimestral:", suma + "/25 -> reforzar pilar mas b
             </div>
           </section>
 
-          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="biohacking-longevidad" />
 
           <div className="bg-emerald-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

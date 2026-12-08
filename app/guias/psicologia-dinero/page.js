@@ -7,9 +7,13 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +160,7 @@ export default function GuiaPsicologiaDinero() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/psicologia-dinero',
   };
 
@@ -221,47 +225,66 @@ export default function GuiaPsicologiaDinero() {
             <Brain className="w-8 h-8 text-amber-600 shrink-0" /> 1. Por qué el comportamiento financiero pesa más que las fórmulas complejas
           </h2>
           <p>
-            <strong>Introducción:</strong> Conocer la fórmula del interés compuesto o saber qué es un presupuesto toma diez minutos; aplicarlo con constancia durante diez años sin sabotearlo en momentos de euforia o miedo es el verdadero reto financiero.
+            Comprender la fórmula del interés compuesto o saber que conviene gastar menos de lo que ingresas toma diez minutos de lectura. Sin embargo, ejecutar esa regla con serenidad durante diez o veinte años —sin vender por pánico en una recesión ni gastar por euforia tras una buena racha— constituye el verdadero desafío de las finanzas personales. Las personas con carreras brillantes y salarios altos arruinan su estabilidad con la misma frecuencia que cualquiera cuando dejan sus decisiones en manos del impulso.
           </p>
-          <CodeBlock
-            code={`// Comparativa entre constancia simple vs perfeccionismo intermitente (ejemplo orientativo)
-function simularAhorro(aporteMes, rentabilidadAnual, anos, pausasMiedo) {
-  let saldo = 0;
-  for (let m = 1; m <= anos * 12; m++) {
-    const enPanico = pausasMiedo.includes(Math.ceil(m / 12));
-    saldo = saldo * (1 + rentabilidadAnual / 12) + (enPanico ? 0 : aporteMes);
-  }
-  return Math.round(saldo);
-}
-console.log("Constante 10 años:", simularAhorro(250, 0.06, 10, []));
-console.log("Parando años 3 y 7 por miedo:", simularAhorro(250, 0.06, 10, [3, 7]));`}
-            language="javascript"
-            title="conducta_vs_constancia.js"
-            output="Constante 10 años: 40970 | Parando años 3 y 7 por miedo: 33285"
+          <p>
+            La diferencia entre un resultado mediocre y un patrimonio sólido rara vez depende de encontrar un activo secreto que rinda un punto porcentual más; casi siempre depende de evitar pausas emocionales. Si aportas $250 cada mes al 6 % anual durante diez años sin interrupción, acumulas cerca de $40,970. Si el miedo a los titulares te lleva a detener tus aportes únicamente durante los años 3 y 7, tu capital final cae hasta $33,285: pierdes más de $7,600 no por desconocer matemáticas, sino por reaccionar a la ansiedad del momento.
+          </p>
+          <p>
+            La solución práctica no consiste en exigirte fuerza de voluntad diaria, sino en diseñar <strong>arquitectura conductual simple</strong>: automatizar el ahorro al día siguiente de cobrar, reducir el número de decisiones repetitivas y mantener una estructura de cuentas tan clara que funcione igual de bien en tus semanas agotadoras que en tus días más inspirados.
+          </p>
+
+          <ScenarioCompareCard
+            title="Constancia Simple vs. Perfeccionismo Intermitente (10 años, $250/mes al 6 %)"
+            subtitle="El coste real de interrumpir tu plan durante apenas dos años por miedo a noticias o volatilidad"
+            accentColor="amber"
+            scenarios={[
+              {
+                label: "Plan Constante Automatizado",
+                badge: "Sin pausas emocionales",
+                tone: "emerald",
+                metrics: [
+                  { label: "Total aportado", value: "$30,000" },
+                  { label: "Capital final aprox.", value: "$40,970" },
+                  { label: "Decisiones manuales/año", value: "0 (piloto automático)" },
+                ],
+                summary: "Una regla aburrida ejecutada mes a mes deja trabajar al interés compuesto sin interrupciones ni desgaste mental.",
+              },
+              {
+                label: "Pausando Años 3 y 7 por Miedo",
+                badge: "−$7,685 perdidos",
+                tone: "rose",
+                metrics: [
+                  { label: "Total aportado", value: "$24,000" },
+                  { label: "Capital final aprox.", value: "$33,285" },
+                  { label: "Brecha conductual", value: "−$7,685 en 10 años" },
+                ],
+                summary: "Esperar a que 'se aclare el panorama' cuesta no solo las cuotas omitidas, sino todos los intereses futuros que habrían generado.",
+              },
+            ]}
+            takeaway="En finanzas personales, un plan sencillo ejecutado con constancia derrota casi siempre a una estrategia sofisticada abandonada a mitad de camino."
           />
-          <CodeBlock
-            code={`// Regla conductual base:
-// 1. Reduce decisiones diarias repetitivas automatizando el ahorro.
-// 2. Simplifica tus cuentas para no depender de motivacion alta cada mes.`}
-            language="javascript"
-            title="automatizar_conducta.js"
+
+          <MythVsEvidenceCard
+            title="Creer que necesitas estrategias avanzadas antes de dominar hábitos básicos"
+            mythLabel="Trampa de la sofisticación"
+            myth="Estudiar derivados complejos o buscar acciones ganadoras mientras mantienes saldo rotativo al 40 % TAE en tarjeta de crédito y cero fondo de emergencia."
+            consequence="La complejidad técnica no compensa una conducta desordenada en liquidez y deuda; añade estrés y errores evitables."
+            evidenceLabel="Práctica recomendada"
+            evidence="Consolida primero tres automatismos básicos: ahorro programado el día siguiente al cobro, cero deuda de consumo cara y un plan de cuentas sencillo."
+            explanation="Los fundamentos conductuales bien ejecutados explican cerca del 90 % de los resultados financieros cotidianos."
+            source="Economía conductual y diseño de sistemas de ahorro automático — Behavioral Economics Guide."
           />
-          <MistakeCard
-            title="Creer que necesitas leer otro curso complejo antes de corregir hábitos simples de gasto y reserva"
-            language="javascript"
-            wrongCode={`// Buscar estrategias avanzadas de derivados mientras pagas 40% TAE en tarjeta de credito`}
-            errorText="La sofisticación técnica no compensa una conducta desordenada en liquidez y deuda."
-            fixedCode={`// Consolidar automatismos simples: ahorro dia 1, cero deuda cara, plan sencillo`}
-            explanation="Los fundamentos bien ejecutados generan el 90 % de los resultados financieros cotidianos."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Anota las últimas tres decisiones financieras de las que te arrepentiste: ¿faltó información matemática o falló la gestión emocional del momento?"
+              "Anota las últimas tres decisiones financieras de las que te arrepentiste durante el último año.",
+              "Clasifica junto a cada una si falló la información matemática o si falló el estado emocional del momento (impulso nocturno, prisa, miedo o presión social)."
             ]}
-            solutionCode={`// Clasifica cada caso: Impulso nocturno | Miedo a perder | Presión social | Falta de colchón previo.`}
-            language="javascript"
-            solutionExplanation="Nombrar el patrón real muestra exactamente qué barrera ambiental necesitas añadir."
+            solutionText={`Plantilla de autodiagnóstico rápido:\n1. Decisión: ________________ | Disparador real: [ ] Impulso cansado  [ ] Miedo a perder  [ ] Presión social  [ ] Sin colchón previo.\n2. Barrera preventiva: si el disparador fue impulso nocturno → borrar tarjeta guardada y regla 48h; si fue miedo a caídas → bajar ruido y reforzar colchón líquido.`}
+            solutionExplanation="Nombrar el patrón conductual real revela exactamente qué barrera ambiental necesitas instalar."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-01" accentColor="amber" objective="Priorizas sistemas conductuales simples frente a complejidad innecesaria." />
 
@@ -270,43 +293,102 @@ console.log("Parando años 3 y 7 por miedo:", simularAhorro(250, 0.06, 10, [3, 7
             <BookOpen className="w-8 h-8 text-amber-600 shrink-0" /> 2. Tu historia personal con el dinero y los guiones aprendidos en casa
           </h2>
           <p>
-            <strong>Introducción:</strong> Dos personas con exactamente el mismo salario toman decisiones opuestas según el clima económico en que crecieron. Identificar tus <strong>guiones monetarios</strong> heredados te permite conservar los útiles y actualizar los que hoy te frenan.
+            Dos personas con exactamente el mismo salario, edad y ciudad suelen tomar decisiones completamente opuestas con su dinero. Una ahorra de forma compulsiva y siente culpa al pedir un café; la otra gasta todo antes del día veinte y evita abrir la aplicación del banco. Esa diferencia rara vez nace de la aritmética: nace del clima económico y emocional en el que cada una creció.
           </p>
-          <CodeBlock
-            code={`// Inventario rapido de 4 guiones monetarios frecuentes:
-const guiones = {
-  evitacion: "Prefiero no mirar el extracto del banco para no agobiarme",
-  vigilanciaExtrema: "Si gasto un dolar en disfrutar, algo malo va a pasar",
-  estatus: "Si no muestro exito material, nadie me valorara",
-  adoracion: "Cuando gane el doble se resolveran todos mis problemas"
-};
-console.log("Guiones a auditar:", Object.keys(guiones).length);`}
-            language="javascript"
-            title="guiones_monetarios.js"
-            output="Guiones a auditar: 4"
+          <p>
+            La psicología financiera llama a estas creencias automáticas <strong>guiones monetarios</strong> (<em>money scripts</em>). Se forman temprano al escuchar frases repetidas en casa —como "el dinero siempre se acaba", "hablar de dinero es de mala educación" o "quien tiene éxito lo demuestra"— y siguen gobernando tus actos adultos en piloto automático mientras no los pones por escrito para examinarlos con calma.
+          </p>
+          <p>
+            Reconocer tu guion predominante no sirve para buscar culpables en el pasado, sino para separar lo que te fue útil entonces de lo que hoy te frena. Cuando cambias una frase interna rígida ("mirar mis cuentas me genera angustia") por una conducta operativa concreta ("dedicar diez minutos cada viernes a revisar saldos me da control y paz"), el dinero deja de ser una fuente de culpa y se convierte en una herramienta neutra.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-4 font-bold">Guion monetario</th>
+                  <th className="p-4 font-bold">Creencia implícita típica</th>
+                  <th className="p-4 font-bold">Riesgo conductual</th>
+                  <th className="p-4 font-bold">Reencuadre práctico</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Evitación</td>
+                  <td className="p-4 text-slate-700">"Prefiero no mirar el extracto para no agobiarme"</td>
+                  <td className="p-4 text-rose-700">Comisiones, deudas crecientes y fugas invisibles</td>
+                  <td className="p-4 text-slate-700">Revisar 10 min cada viernes devuelve calma y claridad</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Vigilancia extrema</td>
+                  <td className="p-4 text-slate-700">"Si gasto un dólar en disfrutar, algo malo pasará"</td>
+                  <td className="p-4 text-amber-700">Ansiedad crónica incluso con ahorros altos</td>
+                  <td className="p-4 text-slate-700">Crear una partida fija de ocio sin culpa tras ahorrar</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Estatus</td>
+                  <td className="p-4 text-slate-700">"Si no muestro éxito material, nadie me valorará"</td>
+                  <td className="p-4 text-rose-700">Cuotas largas, estrés laboral y ahorro en cero</td>
+                  <td className="p-4 text-slate-700">Medir tranquilidad por meses de autonomía real</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Adoración</td>
+                  <td className="p-4 text-slate-700">"Cuando gane el doble se resolverán todos mis problemas"</td>
+                  <td className="p-4 text-amber-700">Inflar gastos en cada ascenso sin ganar paz</td>
+                  <td className="p-4 text-slate-700">Ordenar hábitos hoy con el ingreso actual</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ProtocolCard
+            title="Auditoría personal de guiones heredados"
+            subtitle="Actualiza en 4 pasos las creencias automáticas que condicionan tus finanzas"
+            duration="15 min"
+            intensity="Reflexión práctica"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Rescata dos frases que escuchabas en casa sobre el dinero",
+                detail: "Anota textualmente las ideas que se repetían sobre ahorrar, gastar, invertir o pedir un aumento.",
+              },
+              {
+                label: "Observa cómo se manifiestan hoy en tu conducta",
+                detail: "Comprueba si evitas mirar cuentas, te da vértigo gastar en ti o compras para aliviar tensiones.",
+              },
+              {
+                label: "Contrasta la creencia con hechos actuales",
+                detail: "Pregúntate si esa regla nació en un contexto antiguo de escasez o riesgo que hoy puedes gestionar con sistemas modernos.",
+              },
+              {
+                label: "Redacta una regla de reemplazo observable",
+                detail: "Cambia etiquetas ('soy malo con los números') por rutinas ('automatizo mi ahorro el día 2 y reviso 15 min al mes').",
+              },
+            ]}
+            note="No necesitas amar las hojas de cálculo para gestionar bien tu dinero; basta reconocer tus automatismos mentales y apoyarte en reglas claras."
           />
-          <CodeBlock
-            code={`// Reemplazo consciente de guion:
-// De: "Mirar mis cuentas da ansiedad" -> A: "Revisar 10 min cada viernes me da control y paz."`}
-            language="javascript"
-            title="reencuadre_practico.js"
+
+          <MythVsEvidenceCard
+            title="Asumir que tu forma actual de tratar el dinero es tu personalidad fija"
+            mythLabel="Etiqueta limitante"
+            myth="Repetirte 'yo siempre he sido un desastre con los números, simplemente no nací para ahorrar' como si fuera un rasgo genético inmutable."
+            consequence="Esa etiqueta otorga permiso inconsciente para no revisar extractos, no negociar comisiones y posponer el ahorro indefinidamente."
+            evidenceLabel="Práctica recomendada"
+            evidence="Trata el manejo del dinero como una habilidad práctica entrenable mediante tres hábitos pequeños automatizados, igual que aprender a conducir o cocinar."
+            explanation="Cuando pasas de una identidad fija a hábitos observables, tus resultados mejoran desde el primer mes sin cambiar tu personalidad."
+            source="Investigación sobre Money Scripts (Brad Klontz) — Psicología financiera aplicada."
           />
-          <MistakeCard
-            title="Asumir que tu forma actual de gastar o temer al dinero es tu personalidad inmutable"
-            language="bash"
-            wrongCode={`# "Yo soy malo con los numeros, siempre he sido un desastre"`}
-            errorText="Esta etiqueta te da permiso inconsciente para no mirar extractos ni automatizar reservas."
-            fixedCode={`# Ver el manejo del dinero como una habilidad entrenable por sistemas pequeños`}
-            explanation="No necesitas amar las finanzas para operar bien; basta respetar tres reglas automáticas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Escribe una frase que escuchabas frecuentemente sobre el dinero en tu infancia y pregúntate si sigue ayudándote hoy."
+              "Escribe una frase concreta que escuchabas a menudo sobre el dinero durante tu infancia o adolescencia.",
+              "Redacta debajo una versión actualizada y equilibrada que guíe tus decisiones de este año."
             ]}
-            solutionCode={`// Ejemplo: "El dinero cuesta mucho ganarlo, mejor gástalo hoy" -> actualizar a equilibrio presente + reserva.`}
-            language="javascript"
-            solutionExplanation="Hacer explícito el guion oculto reduce inmediatamente su fuerza automática."
+            solutionText={`Ejemplo de reencuadre:\n• Guion heredado: "El dinero cuesta mucho ganarlo, mejor gástalo hoy antes de que se vaya."\n• Versión actualizada: "Mi esfuerzo merece tanto disfrute presente dentro de un límite claro como una reserva automática que compre mi tranquilidad futura."`}
+            solutionExplanation="Hacer visible en papel un guion que operaba en silencio reduce de inmediato su influencia automática."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-02" accentColor="amber" objective="Identificas y actualizas guiones emocionales heredados sobre el dinero." />
 
@@ -315,41 +397,94 @@ console.log("Guiones a auditar:", Object.keys(guiones).length);`}
             <AlertTriangle className="w-8 h-8 text-amber-600 shrink-0" /> 3. Aversión a la pérdida y el dolor asimétrico al ver caer una inversión
           </h2>
           <p>
-            <strong>Introducción:</strong> Perder $1,000 produce un malestar psicológico aproximadamente el doble de intenso que la satisfacción de ganar $1,000. Por esa asimetría, revisar cotizaciones cada hora convierte una fluctuación normal en ansiedad continua.
+            Daniel Kahneman y Amos Tversky demostraron una de las leyes más importantes de la psicología humana: el dolor emocional de perder $1,000 es aproximadamente el doble de intenso que la satisfacción de ganar $1,000. Esta <strong>aversión a la pérdida</strong> tuvo sentido evolutivo para protegernos de peligros físicos, pero en el mundo financiero nos juega dos malas pasadas opuestas: nos paraliza en efectivo perdiendo frente a la inflación o nos empuja a vender en pánico durante caídas normales del mercado.
           </p>
-          <CodeBlock
-            code={`// Efecto de frecuencia de revision sobre la percepcion emocional:
-// Mirar cartera 1 vez al dia -> ~47% dias en rojo (sensacion constante de perdida)
-// Mirar cartera 1 vez al trimestre -> ~70%+ trimestres en verde (mucho menos ruido)
-const frecuenciaAnual = { diaria: 252, mensual: 12, trimestral: 4 };
-console.log("Veces que disparas estres al año si miras diario:", frecuenciaAnual.diaria);`}
-            language="javascript"
-            title="frecuencia_revision_estres.js"
-            output="Veces que disparas estres al año si miras diario: 252"
+          <p>
+            Existe un amplificador silencioso de este sesgo llamado <strong>aversión miope a la pérdida</strong>: cuanto más a menudo consultas el saldo de tus inversiones, más veces ves números en rojo y mayor es la ansiedad que sientes, aunque la tendencia de fondo sea perfectamente saludable. En un mercado bursátil diversificado, casi la mitad de los días laborables (~47 %) cierran en negativo; en cambio, si miras tus resultados una vez al trimestre o una vez al año, la proporción de periodos en positivo supera con claridad el 70 %.
+          </p>
+          <p>
+            Reducir la frecuencia con la que consultas cotizaciones no cambia la rentabilidad matemática del activo, pero sí transforma radicalmente tu probabilidad de aguantar el plan sin sabotearlo. Separar el dinero que necesitas en los próximos tres años (siempre líquido y seguro) del capital invertido a largo plazo te permite mirar las fluctuaciones temporales como el precio normal del billete, no como una amenaza a tu sustento.
+          </p>
+
+          <ScenarioCompareCard
+            title="Aversión Miope a la Pérdida: Revisar Cartera a Diario vs. Trimestralmente"
+            subtitle="Exactamente la misma cartera diversificada produce experiencias emocionales opuestas según cuántas veces la miras"
+            accentColor="amber"
+            scenarios={[
+              {
+                label: "Revisión Diaria (App en portada)",
+                badge: "252 disparos de estrés/año",
+                tone: "rose",
+                metrics: [
+                  { label: "Consultas al año", value: "252 días bursátiles" },
+                  { label: "Días en rojo aprox.", value: "~47 % del tiempo" },
+                  { label: "Riesgo de venta emocional", value: "Muy alto" },
+                ],
+                summary: "Como perder duele el doble que ganar, ver caídas casi un día sí y otro no genera agotamiento y decisiones precipitadas.",
+              },
+              {
+                label: "Revisión Trimestral Agendada",
+                badge: "4 chequeos tranquilos/año",
+                tone: "emerald",
+                metrics: [
+                  { label: "Consultas al año", value: "4 revisiones fijas" },
+                  { label: "Trimestres en verde aprox.", value: "≥ 70 % históricos" },
+                  { label: "Calma y adherencia", value: "Muy alta" },
+                ],
+                summary: "Filtras el ruido diario, respetas tu horizonte de 10–20 años y solo actúas si toca rebalancear según tus reglas.",
+              },
+            ]}
+            takeaway="Controlar qué pantallas y notificaciones permites en tu móvil protege tu patrimonio tanto como elegir bajas comisiones."
           />
-          <CodeBlock
-            code={`// Solucion conductual ante aversion a la perdida:
-// 1. Elimina apps de bolsa de la pantalla principal del movil.
-// 2. Define fecha fija trimestral para revisar y rebalancear.`}
-            language="javascript"
-            title="higiene_atencion_cartera.js"
+
+          <ProtocolCard
+            title="Higiene de atención frente a la aversión a la pérdida"
+            subtitle="Reduce el ruido financiero en 10 minutos para proteger tu tranquilidad"
+            duration="10 min"
+            intensity="Ajuste de entorno"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Retira las apps de bolsa o cripto de tu pantalla principal",
+                detail: "Muévelas a una carpeta secundaria o accede únicamente desde el ordenador en tus fechas de revisión.",
+              },
+              {
+                label: "Desactiva alertas push de variaciones de precio",
+                detail: "Conserva únicamente alertas operativas reales: seguridad de acceso, depósitos confirmados o vencimientos.",
+              },
+              {
+                label: "Separa tu colchón líquido de 3–6 meses antes de invertir",
+                detail: "Saber que tu alquiler y comida están cubiertos por meses elimina el miedo a necesitar vender en un mal trimestre.",
+              },
+              {
+                label: "Fija cuatro fechas anuales en tu calendario",
+                detail: "Revisa tu cartera únicamente al cierre de marzo, junio, septiembre y diciembre durante 15 minutos.",
+              },
+            ]}
+            note="El riesgo cero absoluto no existe: o aceptas volatilidad temporal en tu capital de largo plazo o aceptas erosión segura por inflación en efectivo."
           />
-          <MistakeCard
-            title="Dejar el 100 % de ahorros de largo plazo en efectivo perdiendo poder adquisitivo por miedo a caídas temporales"
-            language="javascript"
-            wrongCode={`// 15 años con dinero parado al 0% para "no arriesgar nada" con 3% de inflacion anual`}
-            errorText="$10,000 pierden aproximadamente un 36 % de capacidad de compra real en quince años."
-            fixedCode={`// Separar dinero de corto plazo (liquido seguro) del largo plazo (diversificado acorde a tolerancia)`}
-            explanation="El riesgo cero absoluto no existe: o aceptas volatilidad temporal o aceptas erosión silenciosa por inflación."
+
+          <MythVsEvidenceCard
+            title="Dejar el 100 % de tus ahorros de largo plazo al 0 % para 'no arriesgar nada'"
+            mythLabel="Ilusión de seguridad absoluta"
+            myth="Mantener dinero que no necesitarás en 15 años parado en cuenta corriente al 0 % por miedo a ver una caída temporal del 15 % en bolsa."
+            consequence="Con una inflación media del 3 % anual, $10,000 parados pierden alrededor de un 36 % de su poder adquisitivo real en quince años."
+            evidenceLabel="Práctica recomendada"
+            evidence="Divide el dinero por horizonte temporal: liquidez segura y remunerada para tu fondo de emergencia y metas ≤ 3 años; diversificación acorde a tu tolerancia para horizontes ≥ 10 años."
+            explanation="Evitar por completo la volatilidad visible te condena a la pérdida invisible pero segura del poder de compra."
+            source="Teoría Prospectiva y Aversión Miope a la Pérdida — Kahneman, Tversky y Benartzi & Thaler."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Desactiva durante 30 días todas las notificaciones push de variaciones de precio en bolsa o cripto."
+              "Desactiva hoy durante los próximos 30 días todas las notificaciones de variaciones de precio en apps de inversión, prensa financiera o cripto.",
+              "Anota en tu calendario la próxima fecha fija trimestral en la que revisarás tus ahorros e inversiones con calma."
             ]}
-            solutionCode={`// Deja solo alertas operativas reales (ej. confirmación de depósito bancario o seguridad de acceso).`}
-            language="javascript"
-            solutionExplanation="Menos estímulos diarios reducen drásticamente las decisiones impulsivas."
+            solutionText={`Regla práctica de alertas:\n• Alertas que SÍ dejas activas: seguridad de inicio de sesión, cobros con tarjeta y confirmación de transferencias.\n• Alertas que APAGAS: "El índice bajó 2 % hoy", "Acción X sube 8 %", noticias de última hora sin impacto en tu plan a 15 años.`}
+            solutionExplanation="Eliminar estímulos alarmistas diarios reduce drásticamente la tentación de romper tu estrategia en el peor momento."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-03" accentColor="amber" objective="Mitigas la aversión a la pérdida reduciendo ruido diario y ajustando horizontes." />
 
@@ -358,7 +493,13 @@ console.log("Veces que disparas estres al año si miras diario:", frecuenciaAnua
             <Scale className="w-8 h-8 text-amber-600 shrink-0" /> 4. Ingresos altos frente a patrimonio real: lo visible contra lo invisible
           </h2>
           <p>
-            <strong>Introducción:</strong> El coche de $50,000, el reloj caro y las vacaciones en redes se ven a simple vista. El saldo del fondo de emergencia, la cartera indexada y la tranquilidad de no tener deudas son totalmente invisibles, pero son los únicos que compran libertad de tiempo.
+            Nuestra mente juzga el éxito económico por lo que puede ver a simple vista: un automóvil recién salido del concesionario, un reloj llamativo, una casa amplia o fotografías de hoteles en redes sociales. Sin embargo, todos esos símbolos demuestran únicamente una cosa con certeza: cuánto dinero <em>salió</em> de la cuenta bancaria de esa persona —o cuánta deuda asumió para financiarlo—, no cuánto patrimonio le queda realmente.
+          </p>
+          <p>
+            La <strong>riqueza real es invisible</strong> por definición. Es el salario que decidiste no gastar, el fondo de emergencia que duerme tranquilo en tu cuenta remunerada, la hipoteca que se reduce mes a mes y las participaciones en fondos diversificados que nadie ve cuando caminas por la calle. Y aunque no produce aplausos inmediatos, compra el activo más valioso de todos: libertad para elegir proyectos, rechazar trabajos abusivos y dormir sin presión ante imprevistos.
+          </p>
+          <p>
+            Dos profesionales pueden ganar exactamente $48,000 netos al año durante cinco años y terminar en universos opuestos. Si el perfil A gasta $47,000 manteniendo apariencia alta, acumula apenas $5,000 en cinco años (poco más de un mes de gastos); si el perfil B vive bien con $34,000 y aparta $14,000 al año, acumula $70,000 incluso antes de sumar intereses —más de dos años enteros de autonomía personal—.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -390,31 +531,44 @@ console.log("Veces que disparas estres al año si miras diario:", frecuenciaAnua
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Comparativa de dos sueldos iguales tras 5 años:
-const perfilA = { ingresoAnual: 48000, gastoAnual: 47000, ahorroAnual: 1000 };
-const perfilB = { ingresoAnual: 48000, gastoAnual: 34000, ahorroAnual: 14000 };
-console.log("Colchon acumulado 5 años (sin intereses): A =", perfilA.ahorroAnual * 5, "| B =", perfilB.ahorroAnual * 5);`}
-            language="javascript"
-            title="visible_vs_invisible.js"
-            output="Colchon acumulado 5 años (sin intereses): A = 5000 | B = 70000"
+          <FormulaCard
+            title="Índice de Libertad en Meses de Autonomía"
+            formula="Meses de Autonomía = Liquidez Neta Disponible ÷ Gastos Mensuales Esenciales"
+            variables={[
+              { symbol: "Liquidez Neta", label: "Efectivo y ahorros disponibles sin penalización menos deudas de consumo vencibles." },
+              { symbol: "Gastos Esenciales", label: "Coste mensual real para cubrir techo, alimentación, suministros y compromisos básicos." },
+              { symbol: "Autonomía", label: "Cuántos meses podrías vivir con calma sin recibir ningún ingreso adicional." },
+            ]}
+            example={{
+              title: "Medir tu seguridad real más allá del sueldo bruto",
+              inputs: ["Liquidez neta disponible: $9,000", "Gastos mensuales esenciales: $1,500"],
+              calculation: "Meses de autonomía = $9,000 ÷ $1,500 = 6.0 meses",
+              result: "6 meses completos de autonomía personal y poder de decisión",
+            }}
+            takeaway="Subir tu índice de autonomía bajando costes fijos y acumulando reservas te hace más libre que duplicar tu gasto visible."
+            accentColor="amber"
           />
-          <MistakeCard
-            title="Juzgar la solidez financiera de alguien (o la propia) por el nivel de gasto que exhibe"
-            language="javascript"
-            wrongCode={`// Comparar tu ahorro discreto contra alguien que financia coche y viajes a 48 cuotas`}
-            errorText="Intentas replicar un estilo de vida sostenido a crédito perdiendo tu propia libertad."
-            fixedCode={`// Medir tu avance exclusivamente por tu Patrimonio Neto y meses de gastos cubiertos`}
-            explanation="Gastar dinero para demostrar que tienes dinero es la forma más directa de tener menos dinero."
+
+          <MythVsEvidenceCard
+            title="Medir tu éxito financiero comparando tu gasto visible con el de otros"
+            mythLabel="Espejismo social"
+            myth="Sentirte atrasado al ver conocidos que estrenan coche, móvil y viajes cada año financiándolos en cuotas largas."
+            consequence="Intentas imitar un estilo de vida sostenido a crédito sacrificando tu propia tranquilidad y tus meses de autonomía."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mide tu progreso exclusivamente contra dos indicadores privados: tu Patrimonio Neto anual y tu Índice de Autonomía en meses."
+            explanation="Gastar dinero para demostrar que tienes dinero es la forma más rápida de quedarte sin dinero."
+            source="Principios de riqueza acumulada frente a ingresos altos — Finanzas personales conductuales."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Calcula hoy tu 'índice de libertad en meses': divide tu liquidez neta disponible entre tus gastos mensuales esenciales."
+              "Calcula hoy tu Índice de Libertad en meses dividiendo tu liquidez neta actual entre tus gastos mensuales esenciales.",
+              "Define qué cifra de meses de autonomía quieres alcanzar en los próximos 12 meses."
             ]}
-            solutionCode={`// Ejemplo: $9,000 líquidos / $1,500 gastos esenciales = 6 meses de autonomía personal.`}
-            language="javascript"
-            solutionExplanation="Ese número refleja seguridad real mucho mejor que cualquier cifra de sueldo bruto."
+            solutionText={`Ejemplo guiado:\n• Liquidez neta actual: $4,200 | Gastos esenciales: $1,400/mes → 3.0 meses de autonomía.\n• Meta a 12 meses: llegar a 6.0 meses ($8,400) apartando $350/mes en cuenta remunerada separada.\n• Beneficio tangible: ese número te da capacidad real para negociar mejor salario o cambiar de empleo sin angustia.`}
+            solutionExplanation="Medir libertad en meses de tranquilidad te vacuna contra la comparación superficial con el gasto ajeno."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-04" accentColor="amber" objective="Mides tu salud financiera por patrimonio real y meses de autonomía." />
 
@@ -423,40 +577,63 @@ console.log("Colchon acumulado 5 años (sin intereses): A =", perfilA.ahorroAnua
             <Layers className="w-8 h-8 text-amber-600 shrink-0" /> 5. Consumo posicional y la trampa silenciosa de perseguir estatus material
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando compras algo caro buscando admiración ajena existe una paradoja: los demás observan el objeto imaginándose a sí mismos con él, no pensándote a ti. Disfrutar lo funcional y elegir compras por gusto propio ahorra miles sin sensación de renuncia.
+            Cuando alguien compra un coche de lujo o un bolso costoso buscando respeto y admiración, suele tropezar con lo que los psicólogos llaman la <strong>paradoja del estatus</strong>: los desconocidos que miran el coche casi nunca piensan en lo brillante o admirable que es el conductor; simplemente se imaginan a sí mismos al volante. Pagas decenas de miles de dólares por un reconocimiento ajeno que dura apenas tres segundos.
           </p>
-          <CodeBlock
-            code={`// Test simple antes de compras importantes > $200:
-function testIntencionalidad(gustaSinNadieViendolo, cubreNecesidadReal, noUsaDeuda) {
-  return gustaSinNadieViendolo && cubreNecesidadReal && noUsaDeuda;
-}
-console.log("¿Compra intencional sana?:", testIntencionalidad(true, true, true));`}
-            language="javascript"
-            title="test_compra_estatus.js"
-            output="¿Compra intencional sana?: true"
+          <p>
+            La alternativa no es vivir con privaciones ni renunciar a las cosas buenas, sino practicar el <strong>gasto intencional</strong>: destinar presupuesto generoso a aquello que disfrutas genuinamente en privado (viajar con tu familia, buena comida, libros, deporte o comodidad diaria real) y recortar sin remordimientos todo lo que solo compras por inercia, etiqueta o comparación social.
+          </p>
+          <p>
+            Una prueba sencilla desenmascara casi cualquier compra posicional en diez segundos: <em>"Si estuviera estrictamente prohibido contarle a nadie que lo compré o mostrarlo en redes, ¿seguiría pagando exactamente este precio?"</em>. Combinar esa pregunta con la regla 50/50 en cada ascenso salarial —mitad a calidad de vida genuina, mitad a ahorro automático— detiene en seco el <em>lifestyle creep</em>.
+          </p>
+
+          <ProtocolCard
+            title="Filtro de Intencionalidad antes de compras ≥ $200"
+            subtitle="Pasa cualquier compra discrecional relevante por estos 4 filtros antes de pagar"
+            duration="5 min + 48 h"
+            intensity="Defensa anti-estatus"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Prueba de privacidad absoluta",
+                detail: "Pregúntate si pagarías igual este importe si nadie fuera de tu casa pudiera verlo ni saber jamás que lo compraste.",
+              },
+              {
+                label: "Utilidad funcional y frecuencia de uso",
+                detail: "Estima cuántas veces al mes lo usarás realmente durante el próximo año (divide el precio entre usos estimados).",
+              },
+              {
+                label: "Pago al contado sin tocar metas ni deuda",
+                detail: "Confirma que sale de tu partida de ocio o Sinking Fund sin financiarse a cuotas ni reducir tu ahorro automático.",
+              },
+              {
+                label: "Pausa de enfriamiento de 48 horas",
+                detail: "Deja pasar dos noches; si al tercer día mantiene el mismo sentido para ti, disfrútalo sin culpa.",
+              },
+            ]}
+            note="El objetivo no es gastar cero: es asegurarte de que tu dinero financie tu propia vida y no la expectativa imaginaria de terceros."
           />
-          <CodeBlock
-            code={`// Pregunta filtro:
-// "Si estuviera prohibido contarle a nadie o publicarlo en redes que lo compre, ¿pagaria igual este precio?"`}
-            language="javascript"
-            title="filtro_privacidad_compra.js"
+
+          <MythVsEvidenceCard
+            title="Subir tus costes fijos de prestigio tras cada ascenso o cliente grande"
+            mythLabel="Trampa del lifestyle creep"
+            myth="Conseguir una subida neta de +$500/mes e inmediatamente mudarte a un alquiler +$450 más caro y sumar una cuota de coche de +$250."
+            consequence="Terminas trabajando más horas, con mayor responsabilidad y más asfixia financiera que antes del ascenso."
+            evidenceLabel="Práctica recomendada"
+            evidence="Aplica la regla 50/50 en cada aumento salarial: dedica la mitad a mejorar tu bienestar cotidiano sin atarte a cuotas eternas y envía la otra mitad a ahorro automático."
+            explanation="Capturar la mitad de cada mejora de ingresos dispara tu tranquilidad a largo plazo casi sin percepción de sacrificio."
+            source="Economía del consumo posicional y adaptación hedónica."
           />
-          <MistakeCard
-            title="Aumentar tus costes fijos de prestigio cada vez que consigues un ascenso o cliente grande"
-            language="bash"
-            wrongCode={`# Subir sueldo +$500/mes -> alquilar piso +$450 y pagar cuota coche +$250`}
-            errorText="Terminas trabajando más horas y con más estrés que antes del ascenso."
-            fixedCode={`# Aplicar regla 50/50 en cada subida: mitad mejora calidad de vida, mitad va directo a ahorro automático`}
-            explanation="Conservar parte de cada mejora salarial acelera el patrimonio casi sin sentir sacrificio."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Lista tres cosas en las que sí te encanta gastar conscientemente y tres categorías donde gastas por inercia o comparación y puedes recortar hoy."
+              "Escribe tres categorías en las que te encanta gastar conscientemente porque elevan tu bienestar real.",
+              "Identifica tres categorías donde gastas por inercia, aburrimiento o comparación y decide cuánto recortarás este mes."
             ]}
-            solutionCode={`// Ejemplo: mantener presupuesto para viajes en familia y recortar ropa de marca impulsiva y delivery frecuente.`}
-            language="javascript"
-            solutionExplanation="El ahorro funciona a largo plazo cuando protege tus prioridades genuinas."
+            solutionText={`Ejemplo de gasto intencional:\n• SÍ invierto con alegría en: viajes cortos con familia, ingredientes frescos de calidad y gimnasio/deporte.\n• RECORTO sin pena: ropa comprada por aburrimiento, renovaciones anuales de móvil innecesarias y envíos de comida por cansancio.\n• Destino del ahorro liberado: transferencia automática a libertad futura.`}
+            solutionExplanation="Un plan financiero aguanta décadas cuando protege lo que de verdad amas y poda solo lo que no te aporta valor."
           />
 
           <QuickCheckQuiz
@@ -487,42 +664,43 @@ console.log("¿Compra intencional sana?:", testIntencionalidad(true, true, true)
             <Calculator className="w-8 h-8 text-amber-600 shrink-0" /> 6. Sesgo de presente y descuento hiperbólico: por qué cuesta pensar en el año 20
           </h2>
           <p>
-            <strong>Introducción:</strong> El cerebro percibe a nuestro "yo dentro de veinte años" casi como si fuera un desconocido. Por eso preferimos gastar hoy en algo pequeño que apartar para una tranquilidad enorme dentro de una década.
+            Estudios de neuroimagen han observado un detalle revelador: cuando imaginamos a nuestro "yo dentro de veinte años", el cerebro activa regiones muy parecidas a las que usa al pensar en un completo desconocido. Por culpa de este <strong>sesgo de presente</strong> (o descuento hiperbólico), una gratificación pequeña hoy —un pedido de $100 o una compra menor— nos parece emocionalmente más real y urgente que una tranquilidad financiera enorme dentro de dos décadas.
           </p>
-          <CodeBlock
-            code={`// Visualizar el costo futuro de $100 mensuales orientativos al 6% anual compuesto:
-const pmt = 100, r = 0.06 / 12;
-[10, 20, 30].forEach((anos) => {
-  const n = anos * 12;
-  const fv = Math.round(pmt * ((Math.pow(1 + r, n) - 1) / r));
-  console.log("En " + anos + " años:", fv, "| Aportado:", pmt * n);
-});`}
-            language="javascript"
-            title="descuento_hiperbolico_costo.js"
-            output="En 10 años: 16388 | En 20 años: 46204 | En 30 años: 100452"
+          <p>
+            El precio oculto de esta miopía temporal es gigantesco porque el interés compuesto hace la mayor parte de su trabajo en los últimos años. Destinar apenas $100 mensuales a un 6 % anual orientativo produce unos $16,388 en 10 años, salta hasta $46,204 en 20 años y supera los $100,452 en 30 años (habiendo aportado solo $36,000 de tu bolsillo). Cada año que pospones empezar esperando "ganar más adelante" le roba al futuro precisamente el tramo más productivo de la curva.
+          </p>
+          <p>
+            Para vencer el sesgo de presente funciona mucho mejor construir <strong>puentes cercanos</strong> que depender de metas abstractas a treinta años: combina tu transferencia automática de largo plazo con hitos visibles de 12 meses ("completar mi fondo tranquilidad de este año") y usa el simulador interactivo de abajo para hacer tangible hoy el coste real de la procrastinación y los gastos hormiga.
+          </p>
+
+          <FinanceCalculatorCard
+            mode="compound"
+            title="Simulador del Coste Real de la Procrastinación y Gastos Hormiga"
+            subtitle="Comprueba cuánto capital real pierdes al posponer un aporte modesto ($100/mes) o al dejar escapar pequeños gastos recurrentes durante 10, 20 o 30 años."
+            accentColor="amber"
+            defaults={{ initial: 0, monthly: 100, years: 20, nominalRate: 6, inflation: 2.5, ter: 0.2 }}
           />
-          <CodeBlock
-            code={`// Truco practico contra el sesgo de presente:
-// Negociar contigo metas de 12 meses ("fondo tranquilidad 1 año") en paralelo a aportes automaticos largos.`}
-            language="javascript"
-            title="puente_yo_futuro.js"
+
+          <MythVsEvidenceCard
+            title="Posponer el ahorro diciendo 'empezaré fuerte cuando gane más en cinco años'"
+            mythLabel="Procrastinación costosa"
+            myth="Creer que ahorrar $80 o $100 hoy apenas mueve la aguja y que será mejor esperar a los 40 años para aportar el doble cada mes."
+            consequence="Por el crecimiento exponencial del tiempo, retrasar diez años el inicio obliga a aportar más del doble mensual para alcanzar la misma meta final."
+            evidenceLabel="Práctica recomendada"
+            evidence="Empieza hoy mismo aunque sea con un 5–10 % automático de tu ingreso neto para poner el reloj del interés compuesto y el hábito a trabajar primero."
+            explanation="Un monto modesto iniciado temprano vence en esfuerzo y flexibilidad a grandes aportes tardíos, y prepara el sistema para cuando crezcan tus ingresos."
+            source="Descuento hiperbólico e impacto del horizonte temporal — Behavioral Economics Guide."
           />
-          <MistakeCard
-            title="Posponer el ahorro diciendo 'empezaré fuerte cuando gane más dentro de cinco años'"
-            language="javascript"
-            wrongCode={`// "Cuando tenga 40 ahorraré el doble; hoy prefiero no apartar nada"`}
-            errorText="Por la naturaleza exponencial del tiempo, retrasar diez años exige aportar más del doble mensual para igualar la misma meta."
-            fixedCode={`// Empezar hoy aunque sea con 5-10 % del ingreso para poner el tiempo a trabajar primero`}
-            explanation="Construir el hábito con montos modestos hoy vale oro cuando crecen tus ingresos mañana."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Usa la calculadora de interés compuesto para comparar cuánto cambia acumular durante 25 años frente a empezar 8 años después."
+              "En el simulador interactivo de este capítulo, compara el resultado real de aportar $150/mes durante 25 años frente a esperar 8 años y aportar lo mismo durante 17 años.",
+              "Anota un gasto hormiga concreto de $60–$100/mes que puedas redirigir desde tu próximo cobro."
             ]}
-            solutionCode={`// Abre /herramientas/calculadora-interes-compuesto con tu aporte mensual actual.`}
-            language="javascript"
-            solutionExplanation="Ver la diferencia exacta hace tangible lo que hoy parece lejano."
+            solutionText={`Contraste orientativo al 6 % anual (inflación 2.5 %):\n• 25 años aportando $150/mes: aportas $45,000 y superas los $100,000 nominales.\n• Empezar 8 años tarde (17 años): aportas $30,600 pero el capital final se reduce casi a la mitad (~$52,000).\n• Conclusión: los primeros años son los más valiosos aunque la cuota inicial parezca pequeña.`}
+            solutionExplanation="Hacer visible el efecto del tiempo convierte un sacrificio lejano en una decisión concreta y motivadora hoy."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-06" accentColor="amber" objective="Vences el sesgo de presente con automatismos desde montos tempranos." />
 
@@ -531,40 +709,64 @@ const pmt = 100, r = 0.06 / 12;
             <TrendingUp className="w-8 h-8 text-amber-600 shrink-0" /> 7. Sesgo de recencia y FOMO: comprar euforia tras subidas y vender en pánico
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando un activo sube un 80 % en pocos meses, la historia reciente domina titulares y conversaciones. El <strong>FOMO</strong> empuja a comprar justo cuando el riesgo es mayor y las expectativas ya están infladas.
+            El <strong>sesgo de recencia</strong> lleva a nuestro cerebro a proyectar indefinidamente lo que ocurrió en los últimos meses. Si un sector tecnológico, una acción individual o un token ha subido un 80 % este semestre, empezamos a asumir que seguirá subiendo para siempre; y si la bolsa cae un 20 %, sentimos que jamás volverá a recuperarse. Esa extrapolación del pasado reciente es el motor que alimenta casi todas las burbujas financieras.
           </p>
-          <CodeBlock
-            code={`// El ciclo emocional clasico que destruye rentabilidad del inversor:
-// 1. Subida silenciosa -> escepticismo ("eso es arriesgado")
-// 2. Titulares de prensa y conocidos ganando -> FOMO ("tengo que entrar ya!")
-// 3. Correccion del 30-50% -> panico y venta en minimos ("nunca debí entrar")
-const comportamientoSano = "Aportar la misma cantidad cada mes sin perseguir modas";
-console.log(comportamientoSano);`}
-            language="javascript"
-            title="ciclo_fomo_recencia.js"
+          <p>
+            Cuando a la recencia se suma la conversación constante de conocidos y redes presumiendo ganancias rápidas, aparece el <strong>FOMO</strong> (<em>Fear of Missing Out</em>): una mezcla de ansiedad y prisa por entrar antes de "perder el tren". El ciclo emocional se repite década tras década: escepticismo durante la subida silenciosa, euforia tardía justo cerca de máximos y venta en pánico tras una corrección del 30–50 % jurando no volver a invertir nunca.
+          </p>
+          <p>
+            Neutralizar este ciclo exige una regla tomada en frío: la <strong>pausa obligatoria de 72 horas</strong> ante cualquier supuesta "oportunidad urgente". Ninguna inversión seria y legítima desaparece por leer su documentación completa tres días más tarde. Y si aun así deseas explorar tendencias puntuales por curiosidad, acota ese experimento a un máximo del 5 % de tu capital invertido sin tocar jamás tu núcleo diversificado ni tu fondo de emergencia.
+          </p>
+
+          <ProtocolCard
+            title="Regla Anti-FOMO de 72 Horas ante 'oportunidades urgentes'"
+            subtitle="Activa este freno automático cada vez que sientas prisa por comprar un activo de moda"
+            duration="72 horas"
+            intensity="Freno de euforia"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Declara una pausa obligatoria de 3 días naturales",
+                detail: "Anota el activo y el motivo que te atrajo hoy, cierra el bróker y prohíbete ejecutar la orden antes de 72 horas.",
+                cue: "Si alguien te presiona con 'entra hoy o te quedas fuera', es casi siempre una señal de alerta roja.",
+              },
+              {
+                label: "Lee la documentación real, comisiones y caídas históricas",
+                detail: "Comprueba cómo se comportó ese activo o sector en el último mercado bajista, no solo en los últimos seis meses.",
+              },
+              {
+                label: "Verifica el origen del capital",
+                detail: "Asegúrate de que el dinero NO sale de tu fondo de emergencia, de Sinking Funds ni de dinero necesario en los próximos 5 años.",
+              },
+              {
+                label: "Aplica el límite máximo del 5 % ('caja curiosidad')",
+                detail: "Si tras 72 horas decides seguir adelante, restringe la apuesta a ≤ 5 % de tu cartera invertida dejando intacto el 95 % central.",
+              },
+            ]}
+            note="Aportar la misma cantidad cada mes a tu estrategia diversificada sin perseguir titulares vence históricamente a saltar de moda en moda."
           />
-          <CodeBlock
-            code={`// Regla anti-FOMO de 72 horas para cualquier "oportunidad urgente":
-// Cualquier inversion legitima y seria seguira ahi dentro de 3 dias mientras lees su documentacion completa.`}
-            language="javascript"
-            title="regla_72h_anti_fomo.js"
+
+          <MythVsEvidenceCard
+            title="Romper tu estrategia diversificada para perseguir el activo viral del trimestre"
+            mythLabel="Trampa del FOMO"
+            myth="Retirar dinero de tu fondo de emergencia o vender fondos diversificados para comprar el activo de moda que acaba de subir un 300 %."
+            consequence="Entras cuando las expectativas ya están infladas al máximo y asumes caídas severas con dinero que no podías permitirte perder."
+            evidenceLabel="Práctica recomendada"
+            evidence="Mantén aportes periódicos constantes en tu plan principal y, si deseas explorar sectores específicos, limita la exposición a un máximo del 5 % del capital invertido."
+            explanation="Acotar la curiosidad protege tu estabilidad vital frente a la corrección casi inevitable de toda euforia mediática."
+            source="Estudios de brecha de rentabilidad del inversor (Behavior Gap — Morningstar / DALBAR)."
           />
-          <MistakeCard
-            title="Romper tu estrategia diversificada para meter capital en lo que más subió los últimos 6 meses"
-            language="javascript"
-            wrongCode={`// Sacar el fondo de emergencia para comprar el activo viral que subio 300% este trimestre`}
-            errorText="Comprando euforia ajena asumes la máxima caída posible con dinero que no podías perder."
-            fixedCode={`// Si deseas explorar sectores puntuales, acota maximo 5 % del capital invertido ("caja diversion") y no toques el nucleo`}
-            explanation="Acotar la curiosidad evita que una moda dañe tu estabilidad principal."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Recuerda alguna moda financiera pasada (acciones concretas, tokens, burbujas) que parecía imparable hace 3 años: ¿cómo evolucionó después?"
+              "Recuerda dos modas financieras populares de los últimos cinco años que parecían 'imparables' en titulares y comprueba qué ocurrió después con ellas.",
+              "Escribe esos dos ejemplos en tus notas financieras como recordatorio para la próxima vez que sientas urgencia por entrar tarde en una subida."
             ]}
-            solutionCode={`// Documentar en notas 2 ejemplos históricos te vacuna ante el siguiente titular urgente.`}
-            language="javascript"
-            solutionExplanation="La memoria histórica corta alimenta cada nueva burbuja."
+            solutionText={`Cómo te protege tu diario histórico:\n• Ejemplo tipo: empresas sin beneficios multiplicando su precio en 6 meses o tokens promocionados en redes que perdieron 70–90 % tras el pico de euforia.\n• Regla resultante: cuando todo el mundo habla de un activo en reuniones familiares, el riesgo suele ser máximo, no mínimo.`}
+            solutionExplanation="La memoria financiera colectiva es muy corta; guardar tus propios ejemplos históricos te vacuna ante la siguiente ola de euforia."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-07" accentColor="amber" objective="Detectas euforias recientes y bloqueas el FOMO con regla de espera." />
 
@@ -573,42 +775,59 @@ console.log(comportamientoSano);`}
             <BookOpen className="w-8 h-8 text-amber-600 shrink-0" /> 8. Sesgo de confirmación y efecto manada en redes, grupos y noticias
           </h2>
           <p>
-            <strong>Introducción:</strong> Cuando ya queremos comprar algo caro o entrar en una inversión arriesgada, buscamos inconscientemente videos que nos den la razón e ignoramos las advertencias técnicas. Practicar la objeción contraria (<strong>abogado del diablo</strong>) equilibra el juicio.
+            Cuando en el fondo ya tenemos ganas de hacer una compra cara o de invertir en una idea emocionante, nuestro cerebro deja de actuar como un juez imparcial y se convierte en un abogado defensor. Buscamos vídeos, foros y comentarios que confirmen nuestra tesis e ignoramos o descartamos cualquier advertencia técnica incómoda. A este mecanismo se le conoce como <strong>sesgo de confirmación</strong>, y los algoritmos de redes sociales lo amplifican sirviéndonos sin parar más contenido que nos da la razón.
           </p>
-          <CodeBlock
-            code={`// Ejercicio de "Abogado del Diablo" antes de cualquier decision > $1,000:
-const analisisEquilibrado = {
-  tesisAFavor: ["Argumento 1 con datos", "Argumento 2"],
-  tresMotivosParaQueFalle: ["Riesgo regulatorio", "Sobrevaloracion / iliquidez", "Sobrecoste imprevisto"],
-  planSiSaleMal: "Limite maximo de perdida asumible sin comprometer mi mes a mes"
-};
-console.log("Riesgos identificados antes de actuar:", analisisEquilibrado.tresMotivosParaQueFalle.length);`}
-            language="javascript"
-            title="abogado_del_diablo.js"
-            output="Riesgos identificados antes de actuar: 3"
+          <p>
+            Junto a él opera el <strong>efecto manada</strong> reforzado por el sesgo de supervivencia: en grupos de mensajería y redes sociales la gente publica con orgullo sus aciertos y capturas en verde, pero casi nadie publica las cuatro operaciones perdedoras anteriores ni las comisiones pagadas. Concluir que una estrategia funciona solo porque un grupo numeroso habla bien de ella es confundir popularidad con evidencia.
+          </p>
+          <p>
+            El antídoto más eficaz antes de cualquier decisión superior a $1,000 consiste en ejercer deliberadamente de <strong>abogado del diablo</strong>: obligarte a escribir tres motivos sólidos por los que esa decisión podría salir mal, comprobar qué incentivo económico tiene quien te la recomienda y definir de antemano cuál es la pérdida máxima asumible sin dañar tu estabilidad mensual.
+          </p>
+
+          <EditorialTemplateCard
+            title="Ficha de Abogado del Diablo (antes de decisiones ≥ $1,000)"
+            category="Pensamiento Crítico"
+            accentColor="amber"
+            template={`EVALUACIÓN EQUILIBRADA — DECISIÓN: __________________________
+Importe comprometido: $______  | Fecha: ____ / ____ / 2026
+
+1. TESIS A FAVOR (solo hechos y datos verificables):
+   • Dato 1: ________________________________________________
+   • Dato 2: ________________________________________________
+
+2. TRES MOTIVOS CONCRETOS POR LOS QUE PUEDE FALLAR (obligatorio):
+   • Riesgo 1 (ej. sobrecoste / iliquidez): _________________
+   • Riesgo 2 (ej. comisiones / regulación): ________________
+   • Riesgo 3 (ej. sobrevaloración / error propio): _________
+
+3. AUDITORÍA DE INCENTIVOS:
+   • ¿Cómo gana dinero quien me recomienda esto? (comisión, curso, referido, publicidad): _______________________________
+
+4. PLAN SI SALE MAL:
+   • Si pierdo el 30–50 % o el proyecto falla, ¿afecta a mi alquiler, comida o fondo de emergencia? [ ] Sí (DESCARTAR)  [ ] No`}
+            usageTip="Si no logras escribir al menos tres riesgos concretos y creíbles sobre una inversión o compra importante, es señal inequívoca de que aún no la entiendes lo suficiente para poner tu dinero ahí."
           />
-          <CodeBlock
-            code={`// Cuidado con el efecto manada:
-// Las personas en redes muestran sus aciertos visibles, casi nunca sus 4 perdidas anteriores.`}
-            language="javascript"
-            title="sesgo_supervivencia_redes.js"
+
+          <MythVsEvidenceCard
+            title="Seguir consejos de inversión basados en capturas de pantalla en redes"
+            mythLabel="Conflicto de incentivos"
+            myth="Confiar tu ahorro a recomendaciones de perfiles que muestran capturas diarias de ganancias rápidas y venden acceso a grupos privados o enlaces de referido."
+            consequence="Las capturas pueden editarse en segundos o mostrar una única operación ganadora ocultando nueve pérdidas, mientras el emisor cobra comisiones ganes o pierdas."
+            evidenceLabel="Práctica recomendada"
+            evidence="Prioriza fuentes educativas transparentes que expliquen riesgos reales, comisiones totales, fiscalidad y probabilidades históricas, y pregunta siempre cómo gana dinero quien recomienda."
+            explanation="Alinear incentivos antes de escuchar un consejo elimina la inmensa mayoría de fraudes y malas decisiones por manada."
+            source="Guía de prevención de sesgos y conflictos de interés — CNMV / Finanzas para Todos."
           />
-          <MistakeCard
-            title="Tomar consejos de inversión de alguien cuyo incentivo real es venderte un curso, referido o comisión"
-            language="bash"
-            wrongCode={`# Confiar en capturas de pantalla de ganancias diarias en redes sin auditoria`}
-            errorText="Las capturas pueden editarse en 10 segundos o mostrar solo una operación ganadora ocultando nueve pérdidas."
-            fixedCode={`# Buscar fuentes educativas transparentes que explican riesgos reales, comisiones y probabilidades`}
-            explanation="Siempre pregunta primero: ¿cómo gana dinero quien me recomienda esto?"
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Antes de tu próxima compra o inversión importante, escribe obligatoriamente tres argumentos serios en contra."
+              "Elige una compra importante o decisión de inversión que estés considerando este trimestre y completa la Ficha de Abogado del Diablo escribiendo obligatoriamente tres argumentos serios en contra.",
+              "Anota qué incentivo económico tiene la persona, empresa o canal donde conociste esa opción."
             ]}
-            solutionCode={`// Si no eres capaz de encontrar ningún riesgo en una inversión, aún no la entiendes lo suficiente.`}
-            language="javascript"
-            solutionExplanation="Ver los dos lados de la moneda protege tu capital."
+            solutionText={`Criterio de validación rápida:\n• Si tras escribir los 3 riesgos ves que son manejables y no comprometen tu colchón, la decisión sale fortalecida.\n• Si descubres que desconoces comisiones, liquidez o escenarios adversos, pausa la decisión hasta investigar fuentes independientes.`}
+            solutionExplanation="Obligarte a mirar las dos caras de la moneda desactiva el sesgo de confirmación antes de comprometer capital."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-08" accentColor="amber" objective="Neutralizas sesgo de confirmación y manada buscando argumentos contrarios." />
 
@@ -617,7 +836,13 @@ console.log("Riesgos identificados antes de actuar:", analisisEquilibrado.tresMo
             <Layers className="w-8 h-8 text-amber-600 shrink-0" /> 9. Efecto anclaje, precios psicológicos y contabilidad mental
           </h2>
           <p>
-            <strong>Introducción:</strong> El comercio y la bolsa explotan el <strong>anclaje</strong> ("antes $400, ahora $240") para hacerte sentir que ahorraste $160 cuando en realidad gastaste $240 que quizá no necesitabas. Además, la <strong>contabilidad mental</strong> nos lleva a derrochar pagas extras como si valieran menos que el sueldo normal.
+            El comercio minorista y los mercados financieros explotan a diario el <strong>efecto anclaje</strong>: la tendencia mental a tomar como referencia la primera cifra que vemos aunque sea arbitraria. Cuando una tienda muestra una etiqueta tachada de "antes $400, hoy $240", tu atención queda anclada en los $160 de "ahorro" imaginario y olvida lo único real: que estás gastando $240 en un artículo que quizá ni siquiera planeabas comprar ayer.
+          </p>
+          <p>
+            En inversión ocurre exactamente lo mismo con el precio al que compraste un activo o con su máximo histórico pasado: decirte "esta acción está barata porque hace un año valía $100 y hoy vale $50" ignora por completo si el negocio empeoró de forma permanente. La pregunta correcta nunca mira hacia atrás, sino hacia el presente: <em>"Si hoy tuviera ese efectivo libre en mi cuenta, ¿compraría esto a su precio actual?"</em>.
+          </p>
+          <p>
+            Un sesgo primo del anclaje es la <strong>contabilidad mental</strong>, descrita por Richard Thaler: tratamos un dólar distinto según la etiqueta de origen que le ponemos. Cuidamos con celo cada billete de la nómina mensual, pero malgastamos con facilidad una devolución fiscal, un bono o dinero obtenido vendiendo algo usado como si fuera "dinero gratis". Unificar todo ingreso extraordinario bajo una regla escrita previa —por ejemplo, 70 % a metas/deuda y 30 % a disfrute— devuelve coherencia a cada moneda que entra en casa.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -649,32 +874,44 @@ console.log("Riesgos identificados antes de actuar:", analisisEquilibrado.tresMo
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla uniforme para ingresos extraordinarios (bonus, herencia pequeña, reintegro):
-const ingresoExtra = 1200;
-const reglaAhorroMeta = ingresoExtra * 0.70; // $840 deuda / fondo / inversion
-const reglaDisfrute = ingresoExtra * 0.30;   // $360 disfrute consciente sin culpa
-console.log({ reglaAhorroMeta, reglaDisfrute });`}
-            language="javascript"
-            title="regla_ingresos_extra.js"
-            output="{ reglaAhorroMeta: 840, reglaDisfrute: 360 }"
+          <FormulaCard
+            title="Regla Uniforme 70/30 para Ingresos Extraordinarios"
+            formula="Meta / Deuda = Ingreso Extra × 70 %   |   Disfrute Consciente = Ingreso Extra × 30 %"
+            variables={[
+              { symbol: "Ingreso Extra", label: "Bono laboral, paga doble, devolución de impuestos, venta de artículos o pequeña herencia." },
+              { symbol: "70 % Meta", label: "Se envía el mismo día a liquidar deuda cara, completar colchón o reforzar inversión." },
+              { symbol: "30 % Disfrute", label: "Margen explícito para celebrar conscientemente sin sabotear tu progreso anual." },
+            ]}
+            example={{
+              title: "Aplicar la regla ante un reintegro o bono neto de $1,200",
+              inputs: ["Ingreso extraordinario neto: $1,200"],
+              calculation: "Destino a deuda / fondo / inversión = $1,200 × 70 % = $840\nDestino a disfrute sin culpa = $1,200 × 30 % = $360",
+              result: "$840 fortalecen tu patrimonio + $360 se disfrutan hoy",
+            }}
+            takeaway="Todo dinero tiene exactamente el mismo poder de compra sin importar si llegó por nómina, bono o devolución fiscal."
+            accentColor="amber"
           />
-          <MistakeCard
-            title="Comprar cosas innecesarias solo porque están en Black Friday o rebajas"
-            language="bash"
-            wrongCode={`# "Me ahorré $80 en una chaqueta de $120 que ni necesitaba"`}
-            errorText="No ahorraste $80: tu cuenta bancaria tiene exactamente $120 menos."
-            fixedCode={`# Lista previa cerrada 30 dias antes: solo buscas rebaja de articulos ya planeados`}
-            explanation="El único descuento del 100 % es no comprar lo que no aporta valor real."
+
+          <MythVsEvidenceCard
+            title="Comprar cosas que no necesitabas solo porque están en Black Friday o rebajas"
+            mythLabel="Ahorro ilusorio"
+            myth="Volver a casa satisfecho pensando 'me ahorré $80 en una chaqueta de $120 que tenía un 40 % de descuento' aunque ni la necesitabas."
+            consequence="No ahorraste $80: tu cuenta bancaria tiene exactamente $120 menos y tu armario suma un objeto más con poco uso."
+            evidenceLabel="Práctica recomendada"
+            evidence="Cierra una lista de compras necesarias 30 días antes de las rebajas y busca descuentos exclusivamente en artículos que ya ibas a comprar de todas formas."
+            explanation="El único descuento real del 100 % consiste en no comprar aquello que no aporta valor genuino a tu vida."
+            source="Efecto anclaje y contabilidad mental — Richard Thaler (Misbehaving)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Define hoy por escrito qué porcentaje exacto de cualquier ingreso extra (paga doble, bono, venta usada) irá directo a deuda o inversión."
+              "Define hoy por escrito qué porcentaje exacto (por ejemplo 70/30 o 60/40) aplicarás a cualquier ingreso extraordinario que recibas este año.",
+              "Crea una nota llamada 'Lista cerrada para rebajas' donde solo entren artículos realmente necesarios con al menos 15 días de antelación."
             ]}
-            solutionCode={`// Decidir 70/30 en frío antes de cobrar elimina la contabilidad mental impulsiva.`}
-            language="javascript"
-            solutionExplanation="Tener la regla decidida antes de que entre el dinero evita malgastarlo."
+            solutionText={`Regla escrita anti-contabilidad mental:\n"Cada bono, devolución de impuestos o venta de segunda mano superior a $100 se divide el mismo día del ingreso: 70 % a mi meta financiera prioritaria y 30 % a disfrute libre."`}
+            solutionExplanation="Decidir la proporción en frío antes de ver el dinero en cuenta neutraliza la tentación de gastarlo como si no contara."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-09" accentColor="amber" objective="Reconoces precios ancla y unificas el valor de cada euro ingresado." />
 
@@ -683,43 +920,64 @@ console.log({ reglaAhorroMeta, reglaDisfrute });`}
             <AlertTriangle className="w-8 h-8 text-amber-600 shrink-0" /> 10. Falacia del costo hundido: por qué aguantamos activos o gastos perdedores
           </h2>
           <p>
-            <strong>Introducción:</strong> El ego odia admitir que una compra, negocio o inversión fue un error. Por eso seguimos metiendo dinero o tiempo bueno detrás de dinero malo intentando "empatar", en lugar de preguntar qué haríamos hoy partiendo desde cero con ese efectivo.
+            Nuestro ego detesta admitir en voz alta que una inversión, un proyecto o una compra costosa salió mal. Para evitar ese pequeño golpe emocional, caemos en la <strong>falacia del costo hundido</strong>: seguimos inyectando dinero bueno, meses de tiempo o cuotas adicionales detrás de dinero irrecuperable simplemente por todo lo que ya pusimos en el pasado.
           </p>
-          <CodeBlock
-            code={`// La pregunta definitiva contra la falacia del costo hundido:
-function pruebaPizarraLimpia(valorActualHoy, loVolveriaAComprarHoy) {
-  if (!loVolveriaAComprarHoy) {
-    return "Vender/cancelar hoy y reasignar $" + valorActualHoy + " a tu plan principal";
-  }
-  return "Mantener con conviccion basada en fundamentos actuales";
-}
-console.log(pruebaPizarraLimpia(1800, false));`}
-            language="javascript"
-            title="prueba_pizarra_limpia.js"
-            output="Vender/cancelar hoy y reasignar $1800 a tu plan principal"
+          <p>
+            Esta trampa aparece por todas partes en la vida cotidiana: mantener durante años una acción de una empresa deteriorada esperando "recuperar al menos el precio al que compré", seguir pagando un software o gimnasio que ya no te encaja porque pagaste matrícula, o sostener un negocio secundario ruinoso por orgullo. En todos los casos el mercado ignora por completo tu precio de entrada y tu pasado; solo importa qué rinde mejor tu dinero y tu tiempo desde hoy hacia adelante.
+          </p>
+          <p>
+            Para romper este bloqueo emocional existe un filtro infalible llamado la <strong>Prueba de Pizarra Limpia</strong>: imagina que hoy mismo vendieras o cancelaras esa posición y tuvieras su valor actual ($1,800, por ejemplo) en efectivo sobre la mesa. Si con ese efectivo libre <em>no volverías a comprar exactamente lo mismo hoy</em>, mantenerlo solo por esperar a "empatar" te está costando años de oportunidad.
+          </p>
+
+          <ProtocolCard
+            title="La Prueba de Pizarra Limpia en 4 pasos"
+            subtitle="Aplica este filtro a inversiones estancadas, suscripciones heredadas o proyectos que ya no encajan"
+            duration="15 min"
+            intensity="Desbloqueo racional"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Tapa mentalmente el precio o tiempo invertido en el pasado",
+                detail: "Reconoce que el dinero ya gastado es irrecuperable tomes la decisión que tomes hoy.",
+              },
+              {
+                label: "Anota el valor actual real y el coste futuro de mantenerlo",
+                detail: "Mira cuánto vale hoy el activo (ejemplo: $1,800) o cuántas horas y cuotas adicionales te exigirá seguir dentro.",
+              },
+              {
+                label: "Haz la pregunta decisiva de pizarra limpia",
+                detail: "Si hoy tuvieras esos $1,800 líquidos en tu cuenta, ¿elegirías comprar exactamente esto frente a todas tus demás opciones?",
+                cue: "Si la respuesta honesta es 'no', el único motivo que te retiene es el ego del pasado.",
+              },
+              {
+                label: "Ejecuta una salida ordenada y anota el aprendizaje",
+                detail: "Reasigna el capital a tu plan principal (valorando implicaciones fiscales si aplica) y registra qué regla mejorarás la próxima vez.",
+              },
+            ]}
+            note="Cerrar a tiempo un error no es fracasar: es liberar capital, tiempo y atención mental para opciones más sanas."
           />
-          <CodeBlock
-            code={`// Aplica igual a suscripciones, cursos o proyectos que ya no usas:
-// Haber pagado 1 ano de gimnasio o software no es motivo para perder otros 6 meses mas si encontraste una opcion mejor.`}
-            language="javascript"
-            title="cortar_costos_hundidos.js"
+
+          <MythVsEvidenceCard
+            title="Mantener años un activo hundido solo para no 'materializar la pérdida'"
+            mythLabel="Sesgo de disposición"
+            myth="Repetirte 'mientras no venda no he perdido nada; esperaré a que vuelva al precio que pagué en 2021 para salir sin pérdidas'."
+            consequence="La pérdida de valor ya ocurrió en el mercado; esperar años a empatar en un negocio roto te hace perder el coste de oportunidad de activos sanos."
+            evidenceLabel="Práctica recomendada"
+            evidence="Evalúa toda posición periódicamente con la Prueba de Pizarra Limpia: conserva únicamente aquello que volverías a comprar hoy con fundamentos vigentes."
+            explanation="Mirar hacia adelante en lugar de anclarte a un recibo antiguo permite que tu capital vuelva a crecer cuanto antes."
+            source="Falacia del costo hundido y efecto disposición — Finanzas conductuales."
           />
-          <MistakeCard
-            title="Mantener años una acción hundida o negocio ruinoso solo para no 'materializar la pérdida'"
-            language="javascript"
-            wrongCode={`// "No vendo hasta que vuelva al precio al que compre en 2021"`}
-            errorText="El mercado no sabe ni le importa a qué precio compraste; mientras esperas empatar pierdes años de coste de oportunidad."
-            fixedCode={`// Usar la Prueba de Pizarra Limpia: si hoy tuvieras efectivo, ¿comprarias exactamente esto?`}
-            explanation="Cerrar a tiempo un error libera capital y atención mental para opciones sanas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Revisa tus suscripciones, objetos parados o inversiones heredadas y aplica a cada una la Prueba de Pizarra Limpia."
+              "Revisa tus suscripciones anuales, cursos a medias, objetos acumulados o inversiones heredadas y somete cada uno a la Prueba de Pizarra Limpia.",
+              "Elige un único costo hundido que puedas cerrar, vender o cancelar esta misma semana."
             ]}
-            solutionCode={`// Si la respuesta es "hoy con ese efectivo no lo compraría", planifica su salida ordenada.`}
-            language="javascript"
-            solutionExplanation="Mirar hacia adelante en vez de anclarte en el pasado libera recursos de inmediato."
+            solutionText={`Ejemplo práctico de reasignación:\n• Activo o compromiso revisado: suscripción o posición estancada con valor actual de $600 que ya no elegirías hoy.\n• Decisión: cerrar/vender de forma ordenada y mover los $600 a tu fondo de emergencia o cartera indexada principal.\n• Resultado inmediato: recuperas claridad mental y pones ese recurso a trabajar a tu favor.`}
+            solutionExplanation="Desprenderte de decisiones antiguas que ya no te representan libera tanto dinero como energía mental."
           />
 
           <QuickCheckQuiz
@@ -750,44 +1008,53 @@ console.log(pruebaPizarraLimpia(1800, false));`}
             <ShieldCheck className="w-8 h-8 text-amber-600 shrink-0" /> 11. Definir tu propio 'suficiente' para dejar de mover la línea de meta
           </h2>
           <p>
-            <strong>Introducción:</strong> Sin un objetivo definido de bienestar y suficiencia, cada meta alcanzada se reemplaza automáticamente por la siguiente comparación hacia arriba. Arriesgar lo que ya tienes y necesitas para ganar lo que no necesitas es el error financiero más costoso.
+            La habilidad financiera más difícil de entrenar no es ganar más dinero, sino lograr que la línea de meta deje de desplazarse hacia adelante cada vez que alcanzas un objetivo. Si tus expectativas crecen al mismo ritmo que tus ingresos —comparándote siempre con el siguiente escalón social—, puedes acumular cifras importantes y sentir exactamente la misma insatisfacción que cuando empezabas.
           </p>
-          <CodeBlock
-            code={`// Calculo concreto de tu vida tranquila mensual ("Numero Suficiente"):
-const vidaSuficiente = {
-  viviendaYSuministros: 800,
-  alimentacionYSalud: 450,
-  transporteYObligaciones: 250,
-  ocioViajesYGenerosidad: 400
-};
-const totalMes = Object.values(vidaSuficiente).reduce((a, b) => a + b, 0);
-console.log("Ingreso neto suficiente/mes:", totalMes, "| Al año:", totalMes * 12);`}
-            language="javascript"
-            title="numero_suficiente.js"
-            output="Ingreso neto suficiente/mes: 1900 | Al año: 22800"
+          <p>
+            Definir conscientemente tu propio <strong>"Número Suficiente"</strong> pone fin a esa carrera interminable. Se trata de calcular cuánto dinero neto mensual necesitas realmente para llevar una vida digna, cómoda y plena: vivienda agradable, buena alimentación, salud cubierta, margen para viajar o disfrutar tus aficiones y capacidad de ser generoso con los tuyos, sin lujos vacíos ni privaciones extremas.
+          </p>
+          <p>
+            Conocer esa cifra concreta produce dos efectos liberadores casi de inmediato. Primero, suele ser mucho más alcanzable de lo que imagina la ansiedad sin números. Segundo, te recuerda la regla de oro de la prudencia: <em>jamás arriesgues lo que ya tienes y necesitas para intentar conseguir dinero extra que no necesitas</em>. Una vez cubiertas seguridad, salud y estabilidad, ganar control sobre tu tiempo aporta mucho más bienestar que añadir un cero innecesario.
+          </p>
+
+          <FormulaCard
+            title="Cálculo de tu 'Número Suficiente' Mensual y Anual"
+            formula="Suficiente Mensual = Vivienda y Suministros + Alimentación y Salud + Transporte/Obligaciones + Ocio y Generosidad"
+            variables={[
+              { symbol: "Vivienda", label: "Alquiler o cuota cómoda + suministros y mantenimiento en un entorno tranquilo." },
+              { symbol: "Salud y Comida", label: "Alimentación nutritiva en casa, seguro o prevención médica y bienestar físico." },
+              { symbol: "Ocio y Generosidad", label: "Viajes, aficiones genuinas, regalos y apoyo a seres queridos sin excesos posicionales." },
+            ]}
+            example={{
+              title: "Presupuesto concreto de una vida tranquila y equilibrada",
+              inputs: ["Vivienda y suministros: $800", "Alimentación y salud: $450", "Transporte y obligaciones: $250", "Ocio, viajes y generosidad: $400"],
+              calculation: "Suficiente mensual = $800 + $450 + $250 + $400 = $1,900/mes\nSuficiente anual = $1,900 × 12 = $22,800/año",
+              result: "$1,900 netos/mes ($22,800/año) financian tu vida tranquila",
+            }}
+            takeaway="Cuando conoces el coste real de tu bienestar, dejas de sacrificar salud, tiempo y tranquilidad por metas ajenas."
+            accentColor="amber"
           />
-          <CodeBlock
-            code={`// Principio de suficiencia:
-// A partir de cubrir salud, techo, comida, colchón e inversiones simples, el tiempo libre aporta mucha mas felicidad que lujo extra.`}
-            language="javascript"
-            title="principio_suficiencia.js"
+
+          <MythVsEvidenceCard
+            title="Asumir riesgos extremos después de haber alcanzado estabilidad suficiente"
+            mythLabel="Codicia asimétrica"
+            myth="Apostar ahorros esenciales con apalancamiento o aceptar jornadas agotadoras interminables para intentar doblar rápido un patrimonio que ya te daba tranquilidad."
+            consequence="Si sale mal pierdes años de calma, salud o relaciones por intentar conseguir un excedente marginal que apenas habría mejorado tu día a día."
+            evidenceLabel="Práctica recomendada"
+            evidence="Traza una línea roja no negociable: nunca arriesgues tu colchón básico, tu salud, tu reputación ni tu estabilidad familiar por dinero no indispensable."
+            explanation="Proteger tu suelo de tranquilidad importa siempre infinitamente más que intentar exprimir el último punto de techo."
+            source="Principio de suficiencia y utilidad marginal del ingreso — Psicología económica."
           />
-          <MistakeCard
-            title="Asumir riesgos extremos o jornadas interminables después de haber alcanzado estabilidad suficiente"
-            language="javascript"
-            wrongCode={`// Apostar ahorros esenciales en apalancamiento para intentar doblar rapido`}
-            errorText="Si sale mal pierdes años de tranquilidad por intentar conseguir un excedente marginal que ni cambia tu día a día."
-            fixedCode={`// Nunca arriesgar seguridad vital, reputación ni colchón básico por dinero no indispensable`}
-            explanation="Proteger tu suelo importa siempre más que intentar exprimir el último porcentaje de techo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Calcula el presupuesto mensual real de una vida plenamente tranquila para ti, sin lujos vacíos ni privaciones extremas."
+              "Calcula en papel tu propio 'Número Suficiente' mensual sumando las cuatro categorías anteriores de forma honesta.",
+              "Escribe tres cosas no negociables que nunca sacrificarías por ganar un 20 % adicional (por ejemplo: sueño, tardes con tu familia o tranquilidad sin deudas)."
             ]}
-            solutionCode={`// Verás que esa cifra concreta es mucho más alcanzable de lo que imagina la ansiedad sin números.`}
-            language="javascript"
-            solutionExplanation="Poner techo claro a tus deseos reduce el estrés competitivo al instante."
+            solutionText={`Reflexión orientativa:\n• Al poner cifras reales a una vida plena, descubres si estás persiguiendo dinero por necesidad real o por inercia comparativa.\n• Tus tres líneas rojas actúan como filtro inmediato ante ofertas laborales, negocios o inversiones demasiado arriesgadas.`}
+            solutionExplanation="Definir un techo consciente para tus deseos convierte el estrés competitivo en claridad y foco."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-11" accentColor="amber" objective="Estableces un umbral claro de suficiencia que protege tu tiempo y calma." />
 
@@ -796,41 +1063,84 @@ console.log("Ingreso neto suficiente/mes:", totalMes, "| Al año:", totalMes * 1
             <Scale className="w-8 h-8 text-amber-600 shrink-0" /> 12. Plan razonable frente a plan estrictamente racional: la prueba de la almohada
           </h2>
           <p>
-            <strong>Introducción:</strong> No somos robots de hoja de cálculo. Un plan matemáticamente "óptimo" (como ir 100 % renta variable o exprimir cada euro sin ocio) fracasa si lo abandonas en la primera crisis. Un plan <strong>razonable</strong> que sí mantienes 20 años gana siempre.
+            Los libros técnicos suelen diseñar planes estrictamente racionales como si los seres humanos fuéramos hojas de cálculo sin emociones: invertir el 100 % en renta variable, mantener deuda hipotecaria máxima para arbitrar tipos de interés o recortar cada gasto de ocio al mínimo posible. En teoría esas decisiones maximizan la rentabilidad esperada; en la práctica, fracasan con estrépito en cuanto llega una crisis real y la persona abandona el plan en el peor momento.
           </p>
-          <CodeBlock
-            code={`// La prueba de la almohada:
-// Si tu cartera o deuda te impide dormir bien cuando caen las noticias un 25%, tienes demasiado riesgo.
-// Ejemplo: pasar de 100% Renta Variable a 75% RV + 25% Renta Fija/Liquidez reduce ligeramente retorno teorico,
-// pero multiplica por 3 la probabilidad de mantener el plan durante toda una crisis.`}
-            language="javascript"
-            title="prueba_de_la_almohada.js"
+          <p>
+            Un plan <strong>razonable</strong> acepta una verdad sencilla: somos personas con miedos, familia, días malos y necesidad de dormir tranquilos. Cambiar una cartera del 100 % renta variable a una combinación más serena (por ejemplo 75 % renta variable y 25 % renta fija o liquidez), o amortizar antes una deuda aunque el tipo sea bajo para ganar paz mental, reduce ligeramente el retorno teórico pero multiplica tu probabilidad de mantener el rumbo durante veinte años.
+          </p>
+          <p>
+            Para calibrar tu propio punto de equilibrio antes de que llegue la tormenta aplica la <strong>Prueba de la Almohada</strong>: calcula en dólares o euros reales cuánto bajaría temporalmente tu cartera durante una crisis bursátil severa del −40 % en bolsa. Si mirar esa cifra te quita el sueño hoy en calma, significa que llevas más riesgo del que tu psicología tolera.
+          </p>
+
+          <ScenarioCompareCard
+            title="Plan 'Óptimo' Abandonado en Crisis vs. Plan 'Razonable' Sostenido 20 Años"
+            subtitle="El único rendimiento que cobra tu bolsillo es el del plan que logras aguantar sin vender en pánico"
+            accentColor="amber"
+            scenarios={[
+              {
+                label: "Plan 'Óptimo' 100 % Volátil",
+                badge: "Abandonado en año 4",
+                tone: "rose",
+                metrics: [
+                  { label: "Estrés en crisis (−40 %)", value: "Insoportable" },
+                  { label: "Conducta real", value: "Vende en mínimos por pánico" },
+                  { label: "Resultado real ejemplo", value: "$18,000 (bloqueado años)" },
+                ],
+                summary: "Ganar +1 % teórico sobre el papel no sirve de nada si el miedo te expulsa del mercado justo cuando los precios están rebajados.",
+              },
+              {
+                label: "Plan Razonable (ej. 75 % RV / 25 % RF)",
+                badge: "+$77,000 a favor",
+                tone: "emerald",
+                metrics: [
+                  { label: "Prueba de la almohada", value: "Superada con calma" },
+                  { label: "Conducta real", value: "Mantiene aportes 20 años" },
+                  { label: "Resultado real ejemplo", value: "$95,000 constantes" },
+                ],
+                summary: "Un diseño ligeramente más conservador que te deja dormir bien permite que el interés compuesto trabaje durante dos décadas enteras.",
+              },
+            ]}
+            takeaway="No busques la asignación con mayor rentabilidad histórica en un gráfico; busca la asignación más rentable que seas capaz de sostener en una recesión."
           />
-          <CodeBlock
-            code={`// Comparativa de resultado real tras abandono por estres:
-const planOptimoAbandonadoEnAno4 = 18000; // Vende en minimo por panico
-const planRazonableAguantado20Anos = 95000; // Mas conservador pero constante
-console.log("Diferencia a favor del plan aguantable:", planRazonableAguantado20Anos - planOptimoAbandonadoEnAno4);`}
-            language="javascript"
-            title="razonable_gana_a_optimo.js"
-            output="Diferencia a favor del plan aguantable: 77000"
+
+          <FormulaCard
+            title="Prueba de la Almohada: Caída Temporal Estimada en Crisis"
+            formula="Bajada Temporal Estimada = Cartera Total × (% Renta Variable) × 0.40"
+            variables={[
+              { symbol: "Cartera Total", label: "Valor total actual o futuro previsto de tu capital invertido." },
+              { symbol: "% Renta Variable", label: "Proporción invertida en acciones o ETFs bursátiles (ej. 80 % = 0.80)." },
+              { symbol: "0.40 (−40 %)", label: "Escenario histórico realista de caída bursátil severa temporal en una recesión fuerte." },
+            ]}
+            example={{
+              title: "Simular una crisis severa sobre una cartera de $30,000 al 80 % RV",
+              inputs: ["Cartera total: $30,000", "Renta variable: 80 % ($24,000)", "Caída severa referencia: −40 %"],
+              calculation: "Bajada temporal estimada = $30,000 × 0.80 × 0.40 = $9,600",
+              result: "Verías −$9,600 temporales en pantalla sin que tu plan haya fallado",
+            }}
+            takeaway="Traducir porcentajes abstractos a dinero real te permite ajustar tu porcentaje de liquidez y renta fija antes de que llegue la caída."
+            accentColor="amber"
           />
-          <MistakeCard
-            title="Copiar la cartera agresiva de otra persona solo porque ofrece mayor rentabilidad histórica media"
-            language="bash"
-            wrongCode={`# Imitar asignacion 100% volatil teniendo ingresos inestables e hijos a cargo`}
-            errorText="La primera recesión fuerte coincide con necesidades de liquidez y te obliga a malvender."
-            fixedCode={`# Diseñar una asignacion donde duermas tranquilo incluso ante un -30 % temporal`}
-            explanation="La tolerancia real al riesgo es personal e intransferible."
+
+          <MythVsEvidenceCard
+            title="Copiar la cartera agresiva de otra persona por su mayor rentabilidad media"
+            mythLabel="Riesgo prestado"
+            myth="Replicar una asignación 100 % volátil que viste en internet teniendo ingresos inestables, pocos ahorros líquidos o hijos a cargo."
+            consequence="Cuando coincide una recesión fuerte con un bache laboral, te ves obligado a liquidar inversiones con fuertes pérdidas para pagar facturas."
+            evidenceLabel="Práctica recomendada"
+            evidence="Calibra tu porcentaje de renta variable, renta fija y liquidez según tu propia estabilidad laboral, horizonte y resultado honesto en la Prueba de la Almohada."
+            explanation="La tolerancia real al riesgo es estrictamente personal y cambia según tu etapa de vida."
+            source="Adecuación de perfiles de riesgo y finanzas razonables — Morgan Housel / Economía conductual."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Imagina que el valor de tus inversiones cae un 30 % el próximo trimestre: ¿seguirías aportando tranquilo o sentirías urgencia por vender?"
+              "Aplica la fórmula de la Prueba de la Almohada sobre el importe que tienes o planeas invertir en los próximos 3 años.",
+              "Responde con total honestidad: si vieras esa cifra exacta en negativo durante nueve meses seguidos, ¿seguirías aportando tranquilo o sentirías urgencia por vender?"
             ]}
-            solutionCode={`// Ajusta hoy tu porcentaje en liquidez y renta fija hasta que la respuesta honesta sea 'seguiría tranquilo'.`}
-            language="javascript"
-            solutionExplanation="Calibrar el riesgo en tiempos de calma evita decisiones destructivas en tormenta."
+            solutionText={`Cómo calibrar tu respuesta:\n• Si sientes urgencia por vender → reduce tu peso en renta variable en bloques de 10–15 % (por ejemplo de 80 % a 60–65 %) y refuerza tu colchón líquido hasta que la cifra temporal te resulte soportable.\n• Calibrar en tiempos tranquilos evita errores irreversibles durante una tormenta.`}
+            solutionExplanation="Conocer tu umbral real de dolor financiero antes de invertir es el mejor seguro contra las ventas en pánico."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-12" accentColor="amber" objective="Eliges planes realistas que aguantan tu psicología en ciclos adversos." />
 
@@ -839,35 +1149,64 @@ console.log("Diferencia a favor del plan aguantable:", planRazonableAguantado20A
             <ShieldCheck className="w-8 h-8 text-amber-600 shrink-0" /> 13. Margen de seguridad, riesgo de cola y sobrevivir a errores inevitables
           </h2>
           <p>
-            <strong>Introducción:</strong> La parte más importante de cualquier plan es planificar qué pasa cuando el plan no sale como esperabas. Un <strong>margen de seguridad</strong> amplio (reservas, baja deuda, seguros esenciales, presupuestos holgados) absorbe imprevistos sin romper tu trayectoria.
+            La parte más importante de cualquier plan financiero consiste en planificar qué ocurre cuando el plan no sale como esperabas. Los imprevistos serios rara vez piden turno ni llegan de uno en uno: un despido, una enfermedad familiar o la pérdida de tu cliente principal suelen coincidir precisamente con periodos económicos difíciles. A esos eventos infrecuentes pero de impacto severo se los conoce como <strong>riesgos de cola</strong> (<em>tail risk</em>).
           </p>
-          <CodeBlock
-            code={`// Aplicar margen de seguridad en tus supuestos financieros:
-const estimacionConservadora = {
-  retornoInvertidoCalculo: 0.05,   // En vez de asumir 10% optimista
-  mesesColchonEmergencia: 6,       // En vez de vivir al dia
-  ingresosFreelanceProyectados: 0.75 // Presupuestar sobre 75% de meses buenos
-};
-console.log(estimacionConservadora);`}
-            language="javascript"
-            title="margen_de_seguridad.js"
+          <p>
+            El antídoto de ingeniería frente a la incertidumbre se llama <strong>margen de seguridad</strong>: construir tu vida y tus finanzas con holgura deliberada para poder equivocarte en tus previsiones y seguir completamente a flote. En la práctica significa presupuestar tus ingresos freelance sobre el 75 % de un año bueno en vez del 100 %, calcular planes de largo plazo asumiendo un 5 % conservador en lugar de un 10 % optimista y mantener tus compromisos fijos por debajo del 50–55 % de tu ingreso neto.
+          </p>
+          <p>
+            Sobrevivir sin ser obligado a liquidar tus activos en el peor momento es el verdadero superpoder financiero. Un margen de seguridad amplio —colchón líquido de seis meses, seguros esenciales bien contratados, cero deuda cara y ausencia de puntos únicos de fallo— transforma posibles catástrofes en simples contratiempos manejables.
+          </p>
+
+          <ProtocolCard
+            title="Auditoría de Margen de Seguridad y Puntos Únicos de Fallo"
+            subtitle="Refuerza estos 4 pilares para que ningún imprevisto rompa tu trayectoria"
+            duration="25 min"
+            intensity="Blindaje estructural"
+            accentColor="amber"
+            interactive={true}
+            steps={[
+              {
+                label: "Usa supuestos conservadores en tus cálculos",
+                detail: "Proyecta inversiones con retornos prudentes (5–6 % nominal, ~3–4 % real) e ingresos variables sobre el 75 % de tus meses buenos.",
+              },
+              {
+                label: "Mantén tus gastos fijos esenciales ≤ 50–55 %",
+                detail: "Evita hipotecas, alquileres o cuotas de coche que te obliguen a que todo salga perfecto los 12 meses del año.",
+              },
+              {
+                label: "Blindaje de liquidez y seguros esenciales",
+                detail: "Asegura tu fondo de emergencia de 6 meses y verifica coberturas críticas (salud, hogar, responsabilidad civil o incapacidad según tu caso).",
+              },
+              {
+                label: "Elimina puntos únicos de fallo en tus ingresos",
+                detail: "Si el 90 % de tus ingresos depende de un solo cliente o habilidad obsoleta, prioriza diversificar fuentes antes de asumir nuevas deudas.",
+                cue: "Eliminar riesgos de ruina precede siempre a intentar rascar una décima extra de rentabilidad.",
+              },
+            ]}
+            note="Quien diseña con margen de seguridad rara vez necesita predecir el futuro porque está preparado para varios futuros distintos."
           />
-          <MistakeCard
-            title="Construir un presupuesto y compromisos donde todo debe salir perfecto cada mes para no caer en impago"
-            language="javascript"
-            wrongCode={`// Comprometer el 95 % del salario en hipoteca, cuota coche y colegios sin colchón`}
-            errorText="Una sola avería grave o retraso de pago desata una cascada de intereses de demora."
-            fixedCode={`// Mantener gastos fijos esenciales bajo control (<= 50-55 %) y cero puntos únicos de fallo`}
-            explanation="El margen de seguridad transforma catástrofes potenciales en simples inconvenientes manejables."
+
+          <MythVsEvidenceCard
+            title="Vivir con compromisos fijos que exigen que todo salga perfecto cada mes"
+            mythLabel="Fragilidad financiera"
+            myth="Comprometer el 90–95 % del ingreso familiar entre hipoteca máxima, cuotas de vehículo, colegios y financiación sin mantener reservas líquidas."
+            consequence="Una sola avería costosa, baja médica o retraso en una factura desencadena una cascada de descubiertos, préstamos urgentes y estrés severo."
+            evidenceLabel="Práctica recomendada"
+            evidence="Deja siempre un colchón estructural entre tu capacidad máxima de endeudamiento y tus compromisos fijos reales (≤ 50–55 %), respaldado por 6 meses líquidos."
+            explanation="El margen de seguridad no es dinero desaprovechado: es la estructura que garantiza que puedas mantenerte en el juego el tiempo suficiente para prosperar."
+            source="Principios de margen de seguridad y gestión del riesgo de cola."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Identifica cuál es tu mayor punto único de fallo financiero actual (un solo cliente, ausencia de seguro médico/hogar, cero fondo de emergencia)."
+              "Identifica cuál es hoy tu mayor punto único de fallo financiero (ejemplo: cero fondo de emergencia, depender de un único cliente freelance, ausencia de seguro médico o costes fijos > 70 %).",
+              "Define una acción concreta que ejecutarás en los próximos 30 días para reducir esa vulnerabilidad."
             ]}
-            solutionCode={`// Prioriza resolver ese único punto crítico antes de buscar mayor rentabilidad financiera.`}
-            language="javascript"
-            solutionExplanation="Eliminar riesgos de ruina precede siempre a optimizar rendimientos."
+            solutionText={`Orden de prioridades recomendado:\n1. Si falta colchón → automatizar fondo de emergencia antes de buscar mayor riesgo.\n2. Si los fijos superan 65 % → revisar contratos grandes y evitar nuevas cuotas.\n3. Si dependes de 1 solo cliente → dedicar 3 horas semanales a construir cartera de al menos 3–4 clientes o red profesional activa.`}
+            solutionExplanation="Cerrar tu mayor brecha de fragilidad te aporta mucha más tranquilidad y retorno real que optimizar detalles menores."
           />
           <ChapterCompleteButton guideSlug="psicologia-dinero" chapterId="psi-13" accentColor="amber" objective="Incorporas márgenes amplios ante imprevistos y riesgos de cola." />
 
@@ -876,7 +1215,13 @@ console.log(estimacionConservadora);`}
             <BookOpen className="w-8 h-8 text-amber-600 shrink-0" /> 14. Reglas automáticas, fricción positiva y acuerdos transparentes en pareja
           </h2>
           <p>
-            <strong>Introducción:</strong> Las discusiones de pareja sobre dinero raramente tratan de matemáticas; tratan de seguridad, autonomía y valores distintos. Establecer un sistema de cuentas transparente (modelo de tres cubos: común, ahorro conjunto e individual libre) resuelve la mayoría de roces.
+            El dinero figura entre las principales fuentes de tensión en las relaciones de pareja, pero cuando rascas la superficie descubres que casi ninguna discusión trata realmente de matemáticas. Tratan de emociones profundas y guiones opuestos: para una persona ahorrar significa seguridad frente al miedo; para la otra, gastar en experiencias significa disfrutar el presente y sentirse libre. Cuando cada uno juzga al otro como "tacaño" o "irresponsable", el problema se enquista.
+          </p>
+          <p>
+            El antídoto conductual consiste en sacar la negociación del día a día y reemplazarla por un <strong>sistema operativo transparente y neutro</strong>. Para la mayoría de parejas funciona extraordinariamente bien el <strong>modelo híbrido de tres cuentas</strong>: una cuenta común (aportada de forma proporcional a los ingresos de cada uno) para vivienda, comida y facturas del hogar; una cuenta de ahorro y metas compartidas; y una cuenta individual completamente libre para cada miembro sin necesidad de dar explicaciones por cafés, regalos o aficiones.
+          </p>
+          <p>
+            Completar esa estructura con dos acuerdos simples —una <strong>regla de consulta mutua</strong> para gastos comunes que superen un umbral acordado (por ejemplo $150 o $200) y una charla relajada de veinte minutos cada trimestre tomando un café— convierte un foco de roces en un proyecto compartido que fortalece la confianza.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -908,33 +1253,46 @@ console.log(estimacionConservadora);`}
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Acuerdo practico de pareja modelo "3 Cuentas" (aporte proporcional a ingresos):
-const sueldoA = 2400, sueldoB = 1600, gastosComunes = 2000;
-const total = sueldoA + sueldoB;
-console.log("Aporte A:", Math.round((sueldoA / total) * gastosComunes));
-console.log("Aporte B:", Math.round((sueldoB / total) * gastosComunes));`}
-            language="javascript"
-            title="sistema_pareja_proporcional.js"
-            output="Aporte A: 1200 | Aporte B: 800"
+          <FormulaCard
+            title="Aporte Proporcional Justo en Pareja (Modelo 3 Cuentas)"
+            formula="Aporte Individual = (Ingreso Neto Individual ÷ Ingreso Neto Total Pareja) × Gastos Comunes"
+            variables={[
+              { symbol: "Ingreso Individual", label: "Salario o ingreso neto mensual de cada integrante." },
+              { symbol: "Ingreso Total", label: "Suma de los ingresos netos mensuales de ambos miembros." },
+              { symbol: "Gastos Comunes", label: "Presupuesto mensual compartido de vivienda, comida, suministros y ahorro conjunto." },
+            ]}
+            example={{
+              title: "Reparto equitativo cuando existen ingresos distintos",
+              inputs: ["Ingreso A: $2,400 (60 %)", "Ingreso B: $1,600 (40 %)", "Gastos comunes + ahorro conjunto: $2,000"],
+              calculation: "Aporte A = ($2,400 ÷ $4,000) × $2,000 = $1,200/mes\nAporte B = ($1,600 ÷ $4,000) × $2,000 = $800/mes",
+              result: "A aporta $1,200 y B aporta $800 → ambos conservan el 50 % proporcional de su ingreso",
+            }}
+            takeaway="Aportar de forma proporcional cuando los salarios son distintos evita resentimientos y preserva la autonomía individual de ambos."
+            accentColor="amber"
           />
-          <MistakeCard
-            title="Evitar hablar de dinero en pareja hasta que surge una crisis o deuda oculta"
-            language="bash"
-            wrongCode={`# No acordar metas ni limites mutuos por "no parecer frio"`}
-            errorText="La incertidumbre financiera se acumula y explota en momentos de cansancio."
-            fixedCode={`# Reunion relajada de 20 minutos una vez al trimestre revisando metas comunes y avances`}
-            explanation="Hablar de números en calma con café de por medio convierte un tema tenso en proyecto compartido."
+
+          <MythVsEvidenceCard
+            title="Evitar hablar de dinero en pareja por miedo a parecer frío o materialista"
+            mythLabel="Silencio financiero"
+            myth="Evitar acordar presupuestos, deudas previas o metas compartidas esperando que todo se resuelva solo con buena voluntad."
+            consequence="Las diferencias de expectativas y la incertidumbre se acumulan en silencio hasta estallar en discusiones intensas en momentos de cansancio."
+            evidenceLabel="Práctica recomendada"
+            evidence="Celebra una reunión relajada de 20 minutos una vez al trimestre en un momento tranquilo para revisar metas comunes, saldos y ajustes de presupuesto."
+            explanation="Hablar de números en calma con transparencia convierte el dinero en un aliado de vuestro proyecto de vida en lugar de un tabú."
+            source="Acuerdos financieros saludables en pareja — CFPB / Finanzas para Todos."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Define qué techo de gasto discrecional individual resulta cómodo y acuerda una regla de transparencia para gastos mayores."
+              "Define qué techo de gasto individual libre te resulta cómodo y qué umbral de consulta mutua propondrías para gastos compartidos.",
+              "Si compartes finanzas, calcula hoy el reparto proporcional con tus cifras reales usando la fórmula del capítulo."
             ]}
-            solutionCode={`// Ejemplo: cuenta individual libre de $200/mes sin explicaciones + consultas mutuas para compras > $200.`}
-            language="javascript"
-            solutionExplanation="La autonomía acotada mantiene la armonía mejor que fiscalizarse cada café."
+            solutionText={`Ejemplo de acuerdo operativo claro:\n• Cuenta común: cubre vivienda, suministros, supermercado y metas comunes con aporte proporcional automático el día 2.\n• Cuenta individual libre: cada miembro dispone de su margen mensual sin fiscalizaciones.\n• Regla de consulta: cualquier gasto común ≥ $150 se conversa antes con calma.`}
+            solutionExplanation="Acotar tanto lo compartido como lo libre elimina el 90 % de las discusiones cotidianas por dinero."
           />
+
           <QuickCheckQuiz
             title="Comprobación Nivel 3 — Margen y Acuerdos"
             question="¿Qué ventaja principal ofrece el modelo híbrido de tres cuentas en pareja frente a improvisar cada gasto?"
@@ -963,37 +1321,51 @@ console.log("Aporte B:", Math.round((sueldoB / total) * gastosComunes));`}
             <Wallet className="w-8 h-8 text-amber-600 shrink-0" /> 15. Protocolo personal anti-impulsos y revisión conductual cada trimestre
           </h2>
           <p>
-            <strong>Introducción:</strong> Conocer diez sesgos en abstracto no basta si en momentos cansados vuelves a los viejos hábitos. Escribe en una sola hoja tu <strong>Manifiesto Financiero Personal</strong> con cinco reglas simples y léelo antes de cualquier decisión relevante.
+            Conocer de memoria el nombre de doce sesgos cognitivos no te vuelve inmune a ellos. Incluso economistas premiados y gestores veteranos caen en la aversión a la pérdida, el anclaje o el FOMO cuando deciden cansados, estresados o bajo presión social. La diferencia de quienes protegen su patrimonio durante décadas no es una mente invulnerable, sino contar con <strong>pre-compromisos escritos en frío</strong> que deciden por ellos en los días difíciles.
           </p>
-          <CodeBlock
-            code={`// Manifiesto personal corto (5 reglas para momentos emocionales):
-const manifiesto = [
-  "1. No tomo decisiones mayores de dinero cansado, enfadado o de madrugada.",
-  "2. Regla de 72 horas para toda compra > $100 o nueva inversion.",
-  "3. Mi fondo de emergencia (6 meses) no se toca nunca para especular.",
-  "4. Ahorro e inversion automaticos el dia siguiente al cobro.",
-  "5. Revision tranquila cada 90 dias, ignorando titulares diarios."
-];
-console.log(manifiesto.join("\\n"));`}
-            language="javascript"
-            title="manifiesto_financiero_personal.js"
+          <p>
+            La pieza central de este sistema es tu <strong>Manifiesto Financiero Personal</strong>: una única nota breve con cinco reglas claras que redactas hoy con la cabeza fría y que te comprometes a releer obligatoriamente antes de realizar cualquier compra importante, asumir una deuda o cambiar tu plan de inversión. Actúa como un ancla racional que te recuerda quién eres y qué buscas cuando el ruido externo intenta arrastrarte.
+          </p>
+          <p>
+            Para cerrar el círculo, agenda una <strong>auditoría conductual de 15 minutos cada 90 días</strong>. En ella ignoras por completo las predicciones de prensa diaria y revisas únicamente lo que sí depende de ti: si tu fondo de emergencia sigue intacto, si tus aportes automáticos corrieron sin pausa, cuántas compras impulsivas evitaste con tu lista de espera y si tu "Número Suficiente" sigue alineado con tu momento vital.
+          </p>
+
+          <EditorialTemplateCard
+            title="Manifiesto Financiero Personal (5 Reglas Escritas en Frío)"
+            category="Pre-compromiso Conductual"
+            accentColor="amber"
+            template={`MI MANIFIESTO FINANCIERO PERSONAL (Leer antes de decisiones importantes)
+
+1. ESTADO EMOCIONAL: No tomo decisiones relevantes de dinero cansado, enfadado, eufórico ni de madrugada.
+2. REGLA DE ESPERA: Toda compra discrecional ≥ $100 espera 48 horas; toda nueva inversión espera 72 horas con análisis de riesgos por escrito.
+3. FONDO INTOCABLE: Mi fondo de emergencia (3–6 meses líquidos) no se toca jamás para especular ni perseguir modas.
+4. PILOTO AUTOMÁTICO: Mi ahorro y mis aportes programados se transfieren automáticamente el día siguiente a cada cobro.
+5. HIGIENE DE ATENCIÓN: Reviso mis finanzas y mi cartera una vez al trimestre durante 15 minutos, ignorando titulares diarios.
+
+Firmado en calma el: ____ / ____ / 2026`}
+            usageTip="Fija esta nota al principio de tu aplicación de notas o guárdala en tu escritorio; leer tus propias palabras antes de actuar frena decisiones impulsivas al instante."
           />
-          <MistakeCard
-            title="Creer que tras leer una guía desaparecerán para siempre los sesgos cognitivos"
-            language="javascript"
-            wrongCode={`// Confiar solo en fuerza de voluntad permanente sin reglas escritas ni cuentas separadas`}
-            errorText="Incluso expertos financieros caen en FOMO o aversión a la pérdida cuando operan sin reglas previas."
-            fixedCode={`// Apoyarte en arquitectura permanente: pre-compromisos, automatizacion y lista escrita en frio`}
-            explanation="Los mejores sistemas están diseñados pensando en protegerte en tus peores días, no solo en tus mejores."
+
+          <MythVsEvidenceCard
+            title="Creer que leer sobre sesgos cognitivos los elimina para siempre"
+            mythLabel="Ilusión de control"
+            myth="Confiar únicamente en tu conocimiento teórico y tu fuerza de voluntad futura sin instalar cuentas separadas, automatismos ni reglas escritas."
+            consequence="En momentos de cansancio, caídas bruscas de mercado o presión social, los atajos emocionales rápidos vuelven a imponerse."
+            evidenceLabel="Práctica recomendada"
+            evidence="Apóyate en arquitectura permanente: pre-compromisos escritos, transferencias automáticas, listas de espera y revisiones trimestrales breves."
+            explanation="Los mejores sistemas financieros están diseñados pensando en protegerte en tus peores días, no únicamente en tus días de máxima claridad."
+            source="Pre-compromiso conductual y diseño de decisiones — Behavioral Economics Guide."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Redacta tus propias 5 reglas financieras personales de una página y agenda recordatorios trimestrales en tu calendario."
+              "Copia y personaliza las 5 reglas de tu Manifiesto Financiero Personal en una nota fijada de tu teléfono.",
+              "Crea cuatro eventos recurrentes en tu calendario (marzo, junio, septiembre y diciembre) titulados 'Revisión conductual 15 min'."
             ]}
-            solutionCode={`// Guarda tu manifiesto en notas fijadas y reléelo obligatoriamente antes de comprar o vender activos.`}
-            language="javascript"
-            solutionExplanation="Leer tus propias reglas escritas en calma actúa como ancla racional en momentos de ruido."
+            solutionText={`Check de implementación hoy mismo:\n• Manifiesto guardado y visible en menos de 2 toques desde tu móvil.\n• Notificaciones de precios desactivadas y transferencia automática activa.\n• Próxima cita trimestral agendada para evaluar conducta, margen de seguridad y avance patrimonial.`}
+            solutionExplanation="Convertir esta guía en cinco reglas escritas y cuatro citas anuales cierra la brecha entre entender y actuar."
           />
 
           <QuickCheckQuiz
@@ -1015,115 +1387,119 @@ console.log(manifiesto.join("\\n"));`}
             <Wrench className="w-8 h-8 text-amber-600 shrink-0" /> 6 Protocolos Prácticos de Psicología Financiera
           </h2>
           <p className="text-slate-600 mb-8">
-            Herramientas ejecutables en JavaScript y JSON para cuantificar sesgos, calibrar tu tolerancia al riesgo y diseñar reglas anti-impulsos.
+            Plantillas y protocolos copiables listos para llevar a tu cuaderno, hoja de cálculo o notas del móvil para cuantificar sesgos, calibrar tu tolerancia al riesgo y blindar tus decisiones.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Calculador de compras en horas reales de trabajo neto</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function costoEnHoras(precio, ingresoNetoMes, horasMes = 160) {
-  const tarifaHora = ingresoNetoMes / horasMes;
-  return Number((precio / tarifaHora).toFixed(1));
-}
-console.log("Horas de vida por compra $240:", costoEnHoras(240, 1600));`}
-              language="javascript"
-              title="proyecto_1_horas_vida.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Calculador manual de compras en horas reales de trabajo neto"
+            category="Nivel: Principiante"
+            accentColor="amber"
+            template={`CONVERSOR DE PRECIO A HORAS DE VIDA
+• Ingreso neto mensual en banco: $1,600
+• Horas laborales efectivas al mes: 160 h
+• Valor neto de 1 hora de tu vida: $1,600 ÷ 160 = $10 / hora
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Índice de Libertad Financiera en meses de autonomía</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function mesesLibertad(liquidezNeta, gastoEsencialMes) {
-  return Number((liquidezNeta / gastoEsencialMes).toFixed(1));
-}
-console.log("Meses de autonomia:", mesesLibertad(10800, 1350));`}
-              language="javascript"
-              title="proyecto_2_autonomia_meses.js"
-            />
-          </div>
+EVALUACIÓN DE COMPRA ANTES DE PAGAR:
+• Artículo: ___________________________ | Precio total: $240
+• Equivalente en horas de trabajo: $240 ÷ $10 = 24.0 horas (3 jornadas enteras)
+• Pregunta filtro: ¿Trabajaría tres días completos gratis a cambio de este artículo?
+  [ ] Sí, aporta gran valor real → Planificar
+  [ ] No compensa mi tiempo → Descartar y ahorrar $240`}
+            usageTip="Guarda tu valor neto por hora en la parte superior de tu lista de deseos para hacer la división mental en tres segundos."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Checklist anti-FOMO y anti-anclaje previo a comprar</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "pasaron72Horas": true,
-  "noVieneDePublicidadUrgente": true,
-  "entendimientoRiesgosEscrito": true,
-  "noTocaFondoEmergencia": true,
-  "duermoTranquiloSiCae30pct": true
-}`}
-              language="json"
-              title="proyecto_3_checklist_anti_fomo.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Ficha de Índice de Libertad Financiera en meses de autonomía"
+            category="Nivel: Principiante"
+            accentColor="amber"
+            template={`ÍNDICE PERSONAL DE AUTONOMÍA (Fecha: ____ / ____ / 2026)
+• Liquidez neta disponible (cuentas ahorro + colchón − deudas cortas): $10,800
+• Gastos esenciales mensuales mínimos (vivienda, comida, luz, mínimos): $1,350
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Simulador de caída máxima tolerable (Prueba de la Almohada)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function caidaDolorReal(carteraTotal, pctRentaVariable) {
-  const drawdownSeveroRV = 0.40;
-  return Math.round(carteraTotal * pctRentaVariable * drawdownSeveroRV);
-}
-console.log("Bajada temporal estimada en crisis (80% RV sobre $30k):", caidaDolorReal(30000, 0.80));`}
-              language="javascript"
-              title="proyecto_4_prueba_almohada.js"
-            />
-          </div>
+CÁLCULO:
+Meses de autonomía = $10,800 ÷ $1,350 = 8.0 meses de libertad real
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Regla automática para aumentos salariales e ingresos extra</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function repartirAumento(aumentoNetoMes) {
-  return {
-    ahorroInversionExtra: Number((aumentoNetoMes * 0.5).toFixed(2)),
-    mejoraCalidadVida: Number((aumentoNetoMes * 0.5).toFixed(2))
-  };
-}
-console.log(repartirAumento(400));`}
-              language="javascript"
-              title="proyecto_5_regla_aumentos.js"
-            />
-          </div>
+ESCALA DE REFERENCIA:
+• < 1 mes → Prioridad urgente: crear mini-colchón inmediato
+• 3 meses → Base estable para empleo seguro
+• 6+ meses → Margen sólido para negociar, cambiar o invertir con calma`}
+            usageTip="Recalcula este índice cada trimestre: ver cómo sube de 1 mes a 3 y luego a 6 meses transforma tu relación emocional con el dinero."
+          />
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Manifiesto JSON de revisión conductual trimestral</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "revisionCadaDias": 90,
-  "fondoEmergenciaIntacto": true,
-  "aportesAutomaticosSinInterrupcion": true,
-  "comprasImpulsivasEvitadas": 4,
-  "objetivoSuficienteActualizado": true
-}`}
-              language="json"
-              title="proyecto_6_auditoria_conductual.json"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Checklist anti-FOMO y anti-anclaje previo a comprar o invertir"
+            category="Nivel: Intermedio"
+            accentColor="amber"
+            template={`FILTRO ANTI-FOMO Y ANTI-ANCLAJE (Requiere 5/5 para aprobar)
+
+[ ] Han pasado al menos 72 horas desde que escuché o vi esta oportunidad.
+[ ] La decisión NO nace de una oferta relámpago ni de capturas virales en redes.
+[ ] He escrito 3 riesgos reales y entiendo todas las comisiones implicadas.
+[ ] El importe NO sale del fondo de emergencia ni compromete pagos del próximo año.
+[ ] Dormiría tranquilo si su valor cayera temporalmente un 30–40 %.
+
+Resultado: si falta alguna casilla, posponer o descartar automáticamente.`}
+            usageTip="Imprime o guarda esta lista junto a los datos de acceso de tu bróker para crear una pausa obligatoria antes de cualquier operación."
+          />
+
+          <EditorialTemplateCard
+            title="4. Test de caída máxima tolerable (Prueba de la Almohada)"
+            category="Nivel: Intermedio"
+            accentColor="amber"
+            template={`SIMULACIÓN DE ESTRÉS PERSONAL (PRUEBA DE LA ALMOHADA)
+• Capital total invertido (o previsto a 3 años): $30,000
+• Porcentaje asignado a Renta Variable: 80 % ($24,000)
+• Caída temporal severa de referencia (−40 % en RV): −$9,600
+
+EVALUACIÓN HONESTA:
+Si el próximo año abro mi cuenta y veo $20,400 en vez de $30,000:
+[ ] Seguiría aportando tranquilo y esperaría la recuperación (Asignación válida)
+[ ] Sentiría ansiedad y ganas de vender (Reducir % de RV en −15 % y repetir test)`}
+            usageTip="Vuelve a hacer este test cada vez que tu patrimonio se duplique: ver caer un 30 % sobre $5,000 no se siente igual que sobre $50,000."
+          />
+
+          <EditorialTemplateCard
+            title="5. Regla escrita para aumentos salariales e ingresos extra"
+            category="Nivel: Intermedio"
+            accentColor="amber"
+            template={`ACUERDO CONTRA EL LIFESTYLE CREEP
+Cada vez que reciba un aumento salarial neto o ingreso extraordinario:
+
+• Ejemplo con subida neta mensual de +$400:
+  - 50 % directo a ahorro / inversión automática (+$200/mes)
+  - 50 % a mejora consciente de calidad de vida (+$200/mes, sin cuotas largas)
+
+• Ejemplo con bono puntual o devolución fiscal:
+  - 70 % a amortizar deuda cara, colchón o cartera principal
+  - 30 % a disfrute libre sin culpa
+
+Acción obligatoria: ajustar la transferencia automática el mismo día del primer cobro nuevo.`}
+            usageTip="Actualizar tu transferencia automática antes de gastar el primer salario nuevo evita que el dinero extra se diluya en fijos invisibles."
+          />
+
+          <EditorialTemplateCard
+            title="6. Plantilla de revisión conductual trimestral cada 90 días"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="amber"
+            template={`AUDITORÍA CONDUCTUAL TRIMESTRAL (Trimestre: Q__ / 2026)
+Duración máxima: 15 minutos con café, sin mirar noticias del día.
+
+1. Fondo de emergencia intacto (3–6 meses líquidos): [ ] Sí  [ ] En reposición
+2. Aportes automáticos ejecutados sin interrupción: [ ] 3/3 meses  [ ] Revisar
+3. Compras impulsivas evitadas gracias a regla 48h/72h: ____ compras (~$____)
+4. Frecuencia de consulta de inversiones controlada: [ ] Sí  [ ] Reducir ruido
+5. Mi "Número Suficiente" sigue alineado con mi vida actual: [ ] Sí  [ ] Ajustar
+
+UNA SOLA MEJORA CONDUCTUAL PARA LOS PRÓXIMOS 90 DÍAS:
+__________________________________________________________________`}
+            usageTip="Enfócate siempre en métricas de conducta que sí controlas (aportes, calma, margen) en lugar de obsesionarte con movimientos del mercado que no controlas."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-amber-600 shrink-0" /> Glosario de Psicología del Dinero (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="amber" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1166,7 +1542,7 @@ console.log(repartirAumento(400));`}
             </div>
           </section>
 
-          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="finanzas" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="psicologia-dinero" />
 
           <div className="bg-amber-600 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">

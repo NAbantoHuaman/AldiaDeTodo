@@ -3,9 +3,73 @@
 import { useState } from 'react';
 import { Search, BookA } from 'lucide-react';
 
-export default function GlossarySection({ terms = [] }) {
+const ACCENT_MAP = {
+  emerald: {
+    icon: 'text-emerald-600',
+    inputFocus: 'focus:border-emerald-500',
+    exampleLabel: 'text-emerald-700',
+  },
+  teal: {
+    icon: 'text-teal-600',
+    inputFocus: 'focus:border-teal-500',
+    exampleLabel: 'text-teal-700',
+  },
+  green: {
+    icon: 'text-emerald-600',
+    inputFocus: 'focus:border-emerald-500',
+    exampleLabel: 'text-emerald-700',
+  },
+  blue: {
+    icon: 'text-blue-600',
+    inputFocus: 'focus:border-blue-500',
+    exampleLabel: 'text-blue-700',
+  },
+  indigo: {
+    icon: 'text-indigo-600',
+    inputFocus: 'focus:border-indigo-500',
+    exampleLabel: 'text-indigo-700',
+  },
+  violet: {
+    icon: 'text-violet-600',
+    inputFocus: 'focus:border-violet-500',
+    exampleLabel: 'text-violet-700',
+  },
+  amber: {
+    icon: 'text-amber-600',
+    inputFocus: 'focus:border-amber-500',
+    exampleLabel: 'text-amber-800',
+  },
+  orange: {
+    icon: 'text-orange-600',
+    inputFocus: 'focus:border-orange-500',
+    exampleLabel: 'text-orange-700',
+  },
+  rose: {
+    icon: 'text-rose-600',
+    inputFocus: 'focus:border-rose-500',
+    exampleLabel: 'text-rose-700',
+  },
+  pink: {
+    icon: 'text-pink-600',
+    inputFocus: 'focus:border-pink-500',
+    exampleLabel: 'text-pink-700',
+  },
+  slate: {
+    icon: 'text-slate-600',
+    inputFocus: 'focus:border-slate-500',
+    exampleLabel: 'text-slate-800',
+  },
+};
+
+export default function GlossarySection({
+  terms = [],
+  variant = 'code',
+  accentColor = 'emerald',
+}) {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
+  const theme = ACCENT_MAP[accentColor] || ACCENT_MAP.emerald;
+  const isEditorial = variant === 'editorial';
 
   const filtered = q
     ? terms.filter(
@@ -19,7 +83,7 @@ export default function GlossarySection({ terms = [] }) {
     <div className="not-prose guide-widget my-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div className="flex items-center gap-2 text-sm text-slate-600 font-medium">
-          <BookA className="w-4 h-4 text-emerald-600" />
+          <BookA className={`w-4 h-4 ${theme.icon}`} />
           <span>{filtered.length} términos mostrados</span>
         </div>
 
@@ -31,7 +95,7 @@ export default function GlossarySection({ terms = [] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filtrar término..."
             aria-label="Filtrar término del glosario"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
+            className={`w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none ${theme.inputFocus}`}
           />
         </div>
       </div>
@@ -57,9 +121,18 @@ export default function GlossarySection({ terms = [] }) {
               </div>
               {item.example && (
                 <div className="pt-2.5 border-t border-slate-100">
-                  <code className="block text-xs font-mono bg-slate-950 text-emerald-300 px-3 py-2 rounded-lg overflow-x-auto">
-                    {item.example}
-                  </code>
+                  {isEditorial ? (
+                    <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <span className={`font-bold mr-1.5 ${theme.exampleLabel}`}>
+                        Ejemplo:
+                      </span>
+                      <span>{item.example}</span>
+                    </div>
+                  ) : (
+                    <code className="block text-xs font-mono bg-slate-950 text-emerald-300 px-3 py-2 rounded-lg overflow-x-auto">
+                      {item.example}
+                    </code>
+                  )}
                 </div>
               )}
             </div>

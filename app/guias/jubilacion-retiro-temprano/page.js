@@ -7,12 +7,16 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
+import FinanceCalculatorCard from '@/components/guias/FinanceCalculatorCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import ScenarioCompareCard from '@/components/guias/ScenarioCompareCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
 
 export const metadata = {
   title: "Planificación de Jubilación y Retiro desde Cero: Interés Compuesto y Rentas (2026)",
@@ -221,41 +225,55 @@ export default function GuiaJubilacionRetiroTemprano() {
             <Landmark className="w-8 h-8 text-emerald-600 shrink-0" /> 1. Realidad pensional: por qué depender solo de la pensión pública ya no alcanza
           </h2>
           <p>
-            <strong>Introducción:</strong> El envejecimiento demográfico presiona las tasas de reemplazo de los sistemas públicos de reparto en casi toda Iberoamérica y Europa. Asumir desde hoy una brecha conservadora te devuelve margen de maniobra con años de ventaja.
+            Durante décadas, muchas familias pudieron confiar en que la pensión pública bastaría para sostener un nivel de vida cómodo al llegar a los 65 años. Hoy el mapa demográfico ha cambiado de forma profunda en casi toda Europa e Iberoamérica: vivimos veinte o veinticinco años más tras retirarnos, la natalidad ha descendido y cada vez hay menos trabajadores activos cotizando por cada persona jubilada. Esa ecuación presiona inevitablemente las tasas de reemplazo públicas o retrasa la edad legal de retiro.
           </p>
-          <CodeBlock
-            code={`// Calcular tasa de reemplazo estimada frente al último sueldo neto
-const ultimoSueldoNeto = 2200;
-const pensionPublicaEstimada = 1380;
-const tasaReemplazoPct = (pensionPublicaEstimada / ultimoSueldoNeto) * 100;
-console.log("Cobertura estimada:", tasaReemplazoPct.toFixed(1) + "%");`}
-            language="javascript"
-            title="tasa_reemplazo.js"
-            output="Cobertura estimada: 62.7%"
+          <p>
+            Reconocer esta realidad no busca generar alarma, sino devolverte el control con años de margen. La medida clave para diagnosticar tu situación es la <strong>tasa de reemplazo</strong>: qué porcentaje de tu último salario neto cubrirá aproximadamente tu pensión pública o obligatoria. Si ganas 2,200 EUR netos y tu pensión estimada ronda los 1,380 EUR, tu tasa de reemplazo es del 62.7 %.
+          </p>
+          <p>
+            A partir de ese dato nace la cifra verdaderamente importante de toda la guía: tu <strong>brecha mensual de ingresos</strong>, es decir, la diferencia entre el gasto mensual realista que deseas mantener jubilado y la pensión esperada. Ponerle número concreto desde hoy —aunque falten quince o treinta años— transforma una inquietud abstracta en un plan mensual perfectamente medible y manejable.
+          </p>
+
+          <FormulaCard
+            title="Tasa de reemplazo y brecha mensual pensional"
+            formula="Brecha mensual = Gasto mensual deseado en retiro − Pensión pública estimada"
+            variables={[
+              { symbol: 'Tasa reemplazo', label: '(Pensión estimada ÷ Último salario neto) × 100' },
+              { symbol: 'Gasto deseado', label: 'Presupuesto realista en retiro (habitualmente 75 %–85 % del gasto actual sin hipoteca)' },
+              { symbol: 'Brecha', label: 'Renta mensual extra que deberá aportar tu patrimonio privado' },
+            ]}
+            example={{
+              title: 'Diagnóstico ejemplo con salario neto de 2,200 EUR',
+              inputs: ['Último salario neto: 2,200 EUR', 'Pensión estimada: 1,380 EUR', 'Gasto deseado en retiro: 1,950 EUR'],
+              calculation: 'Tasa de reemplazo = (1,380 ÷ 2,200) × 100 = 62.7 %\nBrecha mensual = 1,950 − 1,380 = 570 EUR/mes → 6,840 EUR/año',
+              result: 'Brecha privada a cubrir: 570 EUR/mes (6,840 EUR/año)',
+            }}
+            takeaway="No necesitas financiar el 100 % de tus gastos con patrimonio privado: solo la brecha que la pensión pública no llegue a cubrir."
+            accentColor="emerald"
           />
-          <CodeBlock
-            code={`// Brecha mensual que debe cubrir tu ahorro privado o renta propia
-const gastoDeseadoRetiro = 1950;
-const brechaMensual = Math.max(0, gastoDeseadoRetiro - pensionPublicaEstimada);
-console.log("Brecha mensual a cubrir:", brechaMensual, "EUR/mes");`}
-            language="javascript"
-            title="brecha_mensual.js"
-            output="Brecha mensual a cubrir: 570 EUR/mes"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Suponer que el día de jubilarte tus gastos bajarán mágicamente al 40 %"
-            language="text"
-            wrongCode={`"En jubilación no necesito casi dinero porque ya no trabajo"`}
-            errorText="Aunque baje transporte o hipoteca, aumentan tiempo libre, cuidado de la salud y mantenimiento del hogar."
-            fixedCode={`// Proyecta entre el 75 % y 85 % de tu gasto actual no hipotecario`}
-            explanation="Una estimación realista evita quedarte corto justo cuando ya no puedes extender tu vida laboral."
+            mythLabel="Supuesto arriesgado"
+            myth="Asumir que «cuando deje de trabajar casi no gastaré dinero» y planificar tu retiro con menos de la mitad de tu presupuesto familiar actual."
+            consequence="Aunque desaparezcan desplazamientos laborales o la cuota de una hipoteca ya pagada, aumentan el ocio en los primeros años activos, los cuidados médicos, los seguros y el mantenimiento del hogar."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Proyectar tu presupuesto base de jubilación entre el 75 % y el 85 % de tu gasto cotidiano actual no hipotecario, revisando la cifra cada año."
+            explanation="Una estimación prudente te deja margen de maniobra para disfrutar la jubilación en lugar de descubrir recortes forzados cuando ya no deseas volver a trabajar."
+            source="OECD Pensions at a Glance / Fidelity Retirement Guidelines"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
-            tasks={["Estima tu gasto mensual actual sin ahorro ni cuota de hipoteca que terminará antes de los 65, y réstale una estimación prudente del 60 % de pensión."]}
-            solutionCode={`// Ejemplo: gasto neto sin hipoteca 1,800 - pensión estimada 1,200 = 600 EUR/mes de brecha (7,200 EUR/año).`}
-            language="javascript"
-            solutionExplanation="Poner cifra concreta a la brecha convierte una preocupación difusa en meta manejable."
+            variant="editorial"
+            tasks={[
+              "Estima tu gasto mensual actual descontando el ahorro mensual y la cuota de hipoteca (si terminará antes de los 65), y réstale una estimación prudente del 60 % de pensión pública sobre tu ingreso."
+            ]}
+            solutionText={`Ejemplo orientativo paso a paso:
+• Gasto cotidiano actual sin hipoteca ni ahorro: 1,800 EUR/mes.
+• Estimación conservadora de pensión pública: 1,200 EUR/mes.
+• Brecha mensual privada: 1,800 − 1,200 = 600 EUR/mes (7,200 EUR/año).`}
+            solutionExplanation="Traducir el retiro a una brecha mensual concreta te permite calcular inmediatamente cuánto capital necesitas construir en el capítulo siguiente."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-01" accentColor="emerald" objective="Dimensionas tu brecha real entre gasto deseado y pensión pública." />
 
@@ -264,67 +282,94 @@ console.log("Brecha mensual a cubrir:", brechaMensual, "EUR/mes");`}
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 2. Calcular tu número objetivo y la brecha mensual real de ingresos
           </h2>
           <p>
-            <strong>Introducción:</strong> Para transformar esa brecha anual en un fondo necesario, divide la renta anual deseada entre tu tasa inicial de retiro conservadora (por ejemplo <code>0.038</code> o <code>0.04</code>), equivalente a multiplicar la brecha anual por 25 a 26 veces.
+            Una vez conocida tu brecha mensual, el segundo paso consiste en convertir ese flujo anual en un <strong>capital objetivo</strong> expresado en poder adquisitivo actual. Para horizontes de jubilación tradicionales de unos 30 años, la referencia histórica más conocida es la <strong>regla del 4 %</strong> (derivada del estudio Trinity y de William Bengen): consiste en multiplicar tu brecha anual por 25 (es decir, dividirla entre 0.04) asumiendo una cartera diversificada de acciones y bonos de bajas comisiones.
           </p>
+          <p>
+            Si tu objetivo incluye un <strong>retiro temprano</strong> —por ejemplo, a los 50 o 55 años, donde tu patrimonio deberá sostenerte durante 40 o 45 años— conviene aplicar un margen de prudencia mayor reduciendo la tasa inicial de retiro al <strong>3.5 % o 3.7 %</strong> (multiplicador de 27 a 28.5 veces la brecha anual). Esa pequeña diferencia en la tasa de partida aumenta sustancialmente la probabilidad histórica de que el fondo sobreviva incluso a décadas difíciles de mercado e inflación.
+          </p>
+          <p>
+            Recuerda contabilizar dentro de esta meta exclusivamente <strong>activos financieros o generadores de renta neta</strong> (fondos indexados, ETFs, planes previsionales, bonos o inmuebles en alquiler neto), dejando fuera el valor de tu vivienda habitual. Tu casa pagada es un pilar extraordinario porque reduce enormemente tu gasto mensual en alquiler, pero no genera efectivo mensual automático salvo que decidas venderla o mudarte. Prueba tus propios números en el simulador de retiro e identifica cuánto necesitarías en cada uno de los 3 Cubos.
+          </p>
+
+          <FinanceCalculatorCard
+            mode="retirement"
+            title="Calculadora de brecha pensional, meta patrimonial y 3 Cubos"
+            subtitle="Introduce tu gasto mensual deseado, tu pensión pública estimada y tu tasa de retiro para obtener tu capital objetivo y su reparto por cubos."
+            accentColor="emerald"
+            defaults={{ desiredMonthly: 2000, publicPension: 1300, withdrawalRate: 4 }}
+          />
+
+          <FormulaCard
+            title="Capital objetivo de retiro: Regla del 4 % vs Retiro temprano (3.5 %)"
+            formula="Capital objetivo = (Brecha mensual × 12) ÷ Tasa inicial de retiro"
+            variables={[
+              { symbol: '4 % (×25)', label: 'Referencia clásica para horizontes de jubilación de ~30 años' },
+              { symbol: '3.5 % (×28.6)', label: 'Margen prudente para retiros tempranos de 40+ años' },
+              { symbol: 'Brecha anual', label: 'Importe anual que debe cubrir tu cartera privada en moneda de hoy' },
+            ]}
+            example={{
+              title: 'Ejemplo para una brecha privada de 570 EUR/mes (6,840 EUR/año)',
+              inputs: ['Brecha mensual: 570 EUR', 'Horizonte 30 años: tasa 4.0 %', 'Retiro temprano 40 años: tasa 3.5 %'],
+              calculation: 'Retiro tradicional (4.0 %): 6,840 ÷ 0.04 = 171,000 EUR\nRetiro temprano (3.5 %): 6,840 ÷ 0.035 ≈ 195,429 EUR',
+              result: 'Meta: 171,000 EUR (estándar) o ~195,400 EUR (retiro temprano)',
+            }}
+            takeaway="Bajar apenas 0.5 puntos la tasa inicial de retiro aporta un colchón de seguridad enorme para horizontes largos."
+            accentColor="emerald"
+          />
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
                 <tr>
                   <th className="px-4 py-3 font-bold">Brecha mensual</th>
                   <th className="px-4 py-3 font-bold">Brecha anual</th>
-                  <th className="px-4 py-3 font-bold">Capital meta (x25)</th>
+                  <th className="px-4 py-3 font-bold">Capital meta 4 % (×25)</th>
+                  <th className="px-4 py-3 font-bold">Capital meta 3.5 % (×28.6)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">400 / mes</td>
                   <td className="px-4 py-3 text-slate-700">4,800 / año</td>
-                  <td className="px-4 py-3 text-slate-600">120,000 (poder de compra hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">120,000 (valor hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">137,143 (valor hoy)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">800 / mes</td>
                   <td className="px-4 py-3 text-slate-700">9,600 / año</td>
-                  <td className="px-4 py-3 text-slate-600">240,000 (poder de compra hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">240,000 (valor hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">274,286 (valor hoy)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">1,500 / mes</td>
                   <td className="px-4 py-3 text-slate-700">18,000 / año</td>
-                  <td className="px-4 py-3 text-slate-600">450,000 (poder de compra hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">450,000 (valor hoy)</td>
+                  <td className="px-4 py-3 text-slate-600">514,286 (valor hoy)</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`function calcularMetaRetiro(brechaMensual, tasaRetiro = 0.04) {
-  const brechaAnual = brechaMensual * 12;
-  return Math.round(brechaAnual / tasaRetiro);
-}
-console.log("Meta para 570/mes:", calcularMetaRetiro(570));`}
-            language="javascript"
-            title="meta_retiro.js"
-            output="Meta para 570/mes: 171000"
-          />
-          <CodeBlock
-            code={`// Ajuste si buscas jubilación temprana (40 años de duración -> usa tasa 3.5 %)
-console.log("Meta retiro temprano 570/mes:", calcularMetaRetiro(570, 0.035));`}
-            language="javascript"
-            title="meta_retiro_temprano.js"
-            output="Meta retiro temprano 570/mes: 195429"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Confundir patrimonio total bruto con capital invertible líquido"
-            language="text"
-            wrongCode={`Sumar el valor de tu vivienda habitual en la regla del 4 %`}
-            errorText="No puedes vender el cuarto de baño cada mes para pagar facturas sin mudarte ni hipotecarla."
-            fixedCode={`// Cuenta solo activos generadores de renta (fondos, bonos, alquileres netos)`}
-            explanation="Tu casa libre de cargas reduce gastos de alquiler futuro, pero no produce efectivo líquido automático."
+            mythLabel="Error de cálculo"
+            myth="Sumar el valor de tasación de tu vivienda habitual dentro del cálculo de la regla del 4 % pensando que ya alcanzaste tu cifra de retiro."
+            consequence="Sobrestimas tu renta mensual disponible porque no puedes vender una habitación cada trimestre para pagar el supermercado o los suministros."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Aplicar la tasa de retiro únicamente sobre tu cartera líquida invertible y rentas netas de alquileres; tu vivienda libre de hipoteca refleja su beneficio reduciendo tu gasto mensual deseado."
+            explanation="Separar patrimonio de uso (vivienda habitual) de patrimonio productor de rentas evita cálculos ficticios de liquidez."
+            source="Trinity Study / Financial Planning Association"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
-            tasks={["Calcula el capital objetivo necesario para cubrir 750 al mes usando la tasa conservadora del 3.7 %."]}
-            solutionCode={`// (750 * 12) / 0.037 = 9,000 / 0.037 ≈ 243,243`}
-            language="javascript"
-            solutionExplanation="Cuanto más largo esperas que dure tu retiro, menor tasa inicial conviene usar."
+            variant="editorial"
+            tasks={[
+              "Calcula el capital objetivo necesario para cubrir una brecha privada de 750 al mes usando una tasa inicial conservadora del 3.7 %."
+            ]}
+            solutionText={`1. Brecha anual = 750 × 12 = 9,000 al año.
+2. Capital objetivo = 9,000 ÷ 0.037 ≈ 243,243 en poder adquisitivo actual.`}
+            solutionExplanation="Cuantos más años esperes disfrutar de tu retiro, más prudente conviene ser con la tasa inicial de extracción."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-02" accentColor="emerald" objective="Conviertes tu brecha mensual en una meta patrimonial tangible." />
 
@@ -333,43 +378,76 @@ console.log("Meta retiro temprano 570/mes:", calcularMetaRetiro(570, 0.035));`}
             <PiggyBank className="w-8 h-8 text-emerald-600 shrink-0" /> 3. La tasa de ahorro importa más que perseguir rentabilidades extremas
           </h2>
           <p>
-            <strong>Introducción:</strong> Buscar acciones milagro para duplicar capital rápido dispara el riesgo de pérdida permanente. En cambio, subir tu <strong>tasa de ahorro</strong> del 10 % al 20 % recorta años enteros de dependencia laboral mientras reduces tu costo de vida necesario al retirarte.
+            Muchos ahorradores dedican horas buscando la acción secreta o el producto exótico que prometa duplicar su dinero en pocos años, asumiendo riesgos innecesarios de pérdida permanente. Sin embargo, las matemáticas de la jubilación muestran una palanca mucho más poderosa y 100 % bajo tu control: tu <strong>tasa de ahorro mensual</strong>. Durante los primeros diez a quince años de acumulación, aumentar el importe que ahorras cada mes tiene un efecto mayor sobre tu patrimonio final que rascar dos puntos extra de rentabilidad arriesgada.
           </p>
-          <CodeBlock
-            code={`// Simular efecto combinado de mayor ahorro mensual durante 22 años al 5 % real anual
-function simular(aporteMensual, anios = 22, tasaRealAnual = 0.05) {
-  const r = tasaRealAnual / 12;
-  const n = anios * 12;
-  return Math.round(aporteMensual * ((Math.pow(1 + r, n) - 1) / r));
-}
-console.log("Con 250/mes:", simular(250), "| Con 450/mes:", simular(450));`}
-            language="javascript"
-            title="impacto_tasa_ahorro.js"
-            output="Con 250/mes: 119752 | Con 450/mes: 215553"
+          <p>
+            Elevar tu tasa de ahorro del 10 % al 20 % de tus ingresos netos produce un doble efecto acelerador casi mágico. Por un lado, inyecta el doble de capital mensual en el motor del interés compuesto. Por otro, demuestra que vives plenamente con un porcentaje menor de tus ingresos, lo que reduce automáticamente el capital objetivo que necesitarás para mantener tu estilo de vida al jubilarte.
+          </p>
+          <p>
+            Para que esa tasa de ahorro sea sostenible sin depender de la fuerza de voluntad al final del mes, aplica el principio de «pagarte primero»: configura una transferencia automática el día 2 tras recibir tu nómina hacia tu cuenta de inversión. Y cada vez que obtengas un aumento salarial o un ingreso extra, aplica la regla 50/50: la mitad mejora tu calidad de vida hoy y la otra mitad sube tu aportación automática del retiro.
+          </p>
+
+          <ScenarioCompareCard
+            title="Impacto de tu tasa de ahorro durante 22 años al 5 % real anual"
+            subtitle="Mismo mercado, mismo plazo y misma rentabilidad real (5 %); cambia únicamente el aporte automático mensual."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: 'Aporte base: 250 / mes',
+                badge: 'Inicio prudente',
+                tone: 'slate',
+                metrics: [
+                  { label: 'Aportado total', value: '66,000' },
+                  { label: 'Capital real 22 años', value: '119,752' },
+                  { label: 'Renta mensual (4 %)', value: '~399 / mes' },
+                ],
+                summary: 'Excelente primer paso que casi duplica el capital aportado en poder adquisitivo real.'
+              },
+              {
+                label: 'Aporte medio: 450 / mes',
+                badge: 'Objetivo equilibrado',
+                tone: 'emerald',
+                metrics: [
+                  { label: 'Aportado total', value: '118,800' },
+                  { label: 'Capital real 22 años', value: '215,553' },
+                  { label: 'Renta mensual (4 %)', value: '~718 / mes' },
+                ],
+                summary: 'Cubre cómodamente una brecha pensional estándar sin necesidad de asumir riesgos especulativos.'
+              },
+              {
+                label: 'Aporte alto: 650 / mes',
+                badge: 'Acelerador retiro',
+                tone: 'indigo',
+                metrics: [
+                  { label: 'Aportado total', value: '171,600' },
+                  { label: 'Capital real 22 años', value: '311,355' },
+                  { label: 'Renta mensual (4 %)', value: '~1,038 / mes' },
+                ],
+                summary: 'Abre la puerta real a adelantar varios años tu jubilación o reducir jornada laboral antes de los 65.'
+              }
+            ]}
+            takeaway="Controlar tu tasa de ahorro aporta resultados previsibles y directos; perseguir rentabilidades milagrosas suele terminar en pérdidas."
           />
-          <CodeBlock
-            code={`// Automatizar transferencia el día 2 tras cobrar evita depender de fuerza de voluntad el día 29
-const ingresoNeto = 2100;
-const porcentajeRetiro = 0.18;
-console.log("Transferencia automática día 2:", Math.round(ingresoNeto * porcentajeRetiro));`}
-            language="javascript"
-            title="pagarse_primero.js"
-            output="Transferencia automática día 2: 378"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Ahorrar únicamente lo que sobra al final de cada mes"
-            language="text"
-            wrongCode={`Esperar al día 30 para ver cuánto quedó en la cuenta corriente`}
-            errorText="El gasto suele expandirse automáticamente hasta ocupar todo el saldo visible."
-            fixedCode={`// Programa débito automático al inicio del mes hacia tu cuenta de inversión`}
-            explanation="Automatizar primero tu ahorro convierte el presupuesto restante en gasto libre sin culpa."
+            mythLabel="Hábito ineficaz"
+            myth="Dejar todo el salario en la cuenta corriente y esperar al día 30 para transferir al plan de jubilación «lo que haya sobrado después de pagar todo»."
+            consequence="El gasto discrecional tiende a expandirse hasta ocupar todo el saldo visible en cuenta (ley de Parkinson financiera), dejando meses enteros sin aportar."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Programar una transferencia automática el día 1 o 2 del mes, nada más cobrar tu salario, y organizar el resto de gastos con el saldo libre resultante."
+            explanation="Automatizar primero tu ahorro elimina la fatiga de decisión mensual y convierte el presupuesto restante en dinero disfrutable sin culpa."
+            source="Richard Thaler & Shlomo Benartzi — Save More Tomorrow (Behavioral Economics)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
-            tasks={["Si recibes un aumento neto de 200 al mes, ¿qué regla sencilla acelera tu retiro sin privarte hoy?"]}
-            solutionCode={`// Regla 50/50: destina 100 al ahorro automático del retiro y 100 a mejorar tu nivel de vida actual.`}
-            language="javascript"
-            solutionExplanation="Evitas la inflación de estilo de vida total manteniendo motivación presente."
+            variant="editorial"
+            tasks={[
+              "Si recibes un aumento neto de 200 al mes en tu trabajo o actividad profesional, ¿qué regla práctica acelera tu plan de jubilación sin sentir que te privas hoy?"
+            ]}
+            solutionText="Aplicar la regla 50/50: destinas automáticamente 100 adicionales cada mes a tu transferencia de inversión para el retiro y disfrutas los otros 100 en mejorar tu calidad de vida actual. Así evitas la inflación total de estilo de vida manteniendo la motivación intacta."
+            solutionExplanation="Incrementar tu tasa de ahorro con dinero nuevo que aún no formaba parte de tus hábitos cotidianos resulta mucho más fácil que recortar gastos ya consolidados."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-03" accentColor="emerald" objective="Priorizas tasa de ahorro constante y aportación automática mensual." />
 
@@ -378,40 +456,60 @@ console.log("Transferencia automática día 2:", Math.round(ingresoNeto * porcen
             <TrendingUp className="w-8 h-8 text-emerald-600 shrink-0" /> 4. Interés compuesto e inflación: distinguir retorno nominal de retorno real
           </h2>
           <p>
-            <strong>Introducción:</strong> Con una inflación media del 3 % anual, mil euros guardados debajo del colchón pierden cerca de la mitad de su poder de compra en 24 años. Evaluar tus inversiones en <strong>términos reales</strong> mantiene tus cuentas conectadas con lo que realmente podrás comprar.
+            Cuando planificas un objetivo a veinte o treinta años, tu adversario más silencioso no es una semana mala en bolsa, sino la <strong>inflación acumulada</strong>. Con una subida media de precios del 3 % anual, 10,000 euros o dólares guardados sin rendimiento en una cuenta corriente equivalen tras 25 años a apenas 4,776 en poder de compra actual: pierden más de la mitad de lo que permiten comprar sin que el saldo bancario baje ni un céntimo.
           </p>
-          <CodeBlock
-            code={`// Fórmula exacta de Fisher para rentabilidad real ajustada por inflación
-function retornoReal(nominal, inflacion) {
-  return (1 + nominal) / (1 + inflacion) - 1;
-}
-console.log("Real si ganas 7.5% con 2.8% inflacion:", (retornoReal(0.075, 0.028) * 100).toFixed(2) + "%");`}
-            language="javascript"
-            title="formula_fisher_real.js"
-            output="Real si ganas 7.5% con 2.8% inflacion: 4.57%"
+          <p>
+            Por esa razón, proyectar tu jubilación con rentabilidades nominales —por ejemplo, un 7.5 % u 8 % anual sin descontar la subida de precios— crea una ilusión numérica peligrosa. Puedes ver un saldo futuro que parece altísimo hoy, pero que dentro de veinticinco años pagará un alquiler y una cesta de la compra mucho más caros. Al trabajar siempre en <strong>términos reales</strong> mediante la fórmula de Fisher, todas tus metas quedan expresadas en moneda constante de hoy.
+          </p>
+          <p>
+            Usa el simulador interactivo siguiente para comprobar la diferencia entre el capital nominal que aparecerá en tu pantalla dentro de 25 años y el <strong>poder adquisitivo real</strong> que realmente tendrá ese dinero una vez descontadas inflación y comisiones anuales (TER).
+          </p>
+
+          <FinanceCalculatorCard
+            mode="compound"
+            title="Proyector de interés compuesto real para jubilación (ajustado por inflación y TER)"
+            subtitle="Ajusta capital inicial, aporte mensual, años hasta tu retiro, inflación esperada y comisión TER para ver tu patrimonio en poder de compra actual."
+            accentColor="emerald"
+            defaults={{ initial: 10000, monthly: 350, years: 25, nominalRate: 7, inflation: 2.5, ter: 0.2 }}
           />
-          <CodeBlock
-            code={`// Poder adquisitivo perdido en 25 años manteniendo efectivo parado al 0 % con 3 % de inflación
-const poderCompra = 10000 / Math.pow(1.03, 25);
-console.log("10,000 hoy valen equivalente real de:", Math.round(poderCompra));`}
-            language="javascript"
-            title="erosion_inflacion.js"
-            output="10,000 hoy valen equivalente real de: 4776"
+
+          <FormulaCard
+            title="Fórmula exacta de Fisher: retorno real frente a retorno nominal"
+            formula="Retorno real = [ (1 + r_nominal) ÷ (1 + inflación) ] − 1"
+            variables={[
+              { symbol: 'r_nominal', label: 'Rentabilidad anual bruta o neta de comisiones antes de inflación' },
+              { symbol: 'inflación', label: 'IPC medio anual esperado durante tu horizonte de retiro' },
+              { symbol: 'Retorno real', label: 'Crecimiento verdadero anual de tu capacidad de compra' },
+            ]}
+            example={{
+              title: 'Ejemplo: cartera al 7.5 % nominal neto con 2.8 % de inflación media',
+              inputs: ['Retorno nominal: 7.5 %', 'Inflación esperada: 2.8 %'],
+              calculation: '(1.075 ÷ 1.028) − 1 = 1.04572 − 1 = 0.04572',
+              result: '4.57 % de rentabilidad real anual',
+            }}
+            takeaway="Una resta rápida (7.5 % − 2.8 % = 4.7 %) ofrece una buena aproximación mental; la fórmula de Fisher entrega la cifra exacta."
+            accentColor="emerald"
           />
-          <MistakeCard
-            title="Celebrar un depósito bancario al 3 % anual cuando la inflación está en el 3.5 %"
-            language="text"
-            wrongCode={`"No pierdo nada porque el saldo bancario sube cada mes"`}
-            errorText="En poder adquisitivo neto tras impuestos estás retrocediendo año tras año."
-            fixedCode={`// Evalúa siempre rentabilidad real después de comisiones e impuestos`}
-            explanation="El dinero en efectivo sirve para emergencias y tranquilidad inmediata, no para multiplicar retiro a 25 años."
+
+          <MythVsEvidenceCard
+            title="Celebrar un depósito al 3 % anual cuando la inflación ronda el 3.5 %"
+            mythLabel="Ilusión monetaria"
+            myth="Mantener ahorros destinados a la jubilación dentro de 25 años en cuentas o depósitos al 3 % pensando que «nunca pierdo dinero porque el saldo siempre sube»."
+            consequence="Después de impuestos sobre los intereses y tras descontar la inflación, tu poder de compra real retrocede silenciosamente cada año."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Evaluar siempre la rentabilidad real neta tras comisiones e impuestos; usar cuentas remuneradas para tu fondo de emergencia y activos productivos diversificados para metas a ≥ 10 años."
+            explanation="Preservar el número nominal en el extracto no equivale a preservar tu calidad de vida futura."
+            source="SEC Investor.gov — Inflation & Purchasing Power Risk"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
-            tasks={["Calcula con la fórmula de Fisher cuál es el retorno real si un bono paga 4.5 % y la inflación anual es del 2.5 %."]}
-            solutionCode={`// (1.045 / 1.025) - 1 = 0.0195 -> 1.95 % real anual antes de impuestos.`}
-            language="javascript"
-            solutionExplanation="Restar mentalmente 4.5 - 2.5 da una buena aproximación rápida (2 %)."
+            variant="editorial"
+            tasks={[
+              "Calcula con la fórmula de Fisher el retorno real anual antes de impuestos de un bono soberano que paga 4.5 % nominal cuando la inflación se sitúa en el 2.5 %."
+            ]}
+            solutionText="Retorno real = (1.045 ÷ 1.025) − 1 = 1.0195 − 1 = 1.95 % real anual antes de impuestos. Como ves, la resta simple (4.5 % − 2.5 % = 2.0 %) sirve como atajo mental rápido muy cercano a la cifra exacta."
+            solutionExplanation="Acostumbrarte a traducir cualquier oferta financiera a retorno real te permite comparar cuentas, bonos y bolsas con un criterio limpio."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-04" accentColor="emerald" objective="Proyectas metas financieras en términos reales descontando inflación." />
 
@@ -420,41 +518,64 @@ console.log("10,000 hoy valen equivalente real de:", Math.round(poderCompra));`}
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 5. Colchón de tranquilidad previo antes de bloquear ahorros para el retiro
           </h2>
           <p>
-            <strong>Introducción:</strong> Nunca inviertas dinero destinado al retiro sin tener antes un <strong>fondo de emergencia</strong> líquido de 3 a 6 meses de gastos y haber eliminado deudas caras de tarjeta de crédito. Quien invierte sin colchón acaba vendiendo en el peor momento ante cualquier reparación urgente.
+            Antes de comprometer un solo euro o dólar en vehículos de jubilación a veinte años —y especialmente en planes previsionales con restricciones de liquidez— necesitas levantar los cimientos defensivos de tu economía doméstica. Invertir para el largo plazo mientras arrastras deuda de tarjeta de crédito al 18 % TAE o con apenas unos cientos de euros en el banco es como intentar llenar un cubo con un agujero grande en el fondo.
           </p>
-          <CodeBlock
-            code={`// Regla de orden financiero previo al ahorro para retiro
-const pasosOrden = [
-  { paso: 1, meta: "Liquidar tarjetas y créditos > 7 % TAE" },
-  { paso: 2, meta: "Fondo de emergencia líquido (4-6 meses gastos esenciales)" },
-  { paso: 3, meta: "Aporte mensual automático para retiro largo plazo" }
-];`}
-            language="javascript"
-            title="prioridad_previa.js"
+          <p>
+            La secuencia más robusta sigue tres escalones claros. Primero, liquidar cualquier deuda cara de consumo (tarjetas revolving, microcréditos o préstamos personales por encima del 7 % TAE), porque cancelarla equivale a obtener una rentabilidad garantizada libre de impuestos igual al interés que dejas de pagar. Segundo, construir un <strong>fondo de emergencia líquido</strong> equivalente a 3–6 meses de tus gastos esenciales (alquiler/hipoteca, alimentación, suministros, salud y transporte) en una cuenta remunerada o fondo monetario accesible en 24–48 horas.
+          </p>
+          <p>
+            Solo cuando esa red de seguridad está completa tiene sentido activar tus aportaciones periódicas a largo plazo. Ese colchón previo cumple además una función psicológica insustituible: si aparece una avería grave, una baja médica o un cambio laboral temporal, cubres el bache con efectivo y jamás te ves forzado a vender tus inversiones de retiro en mitad de una caída bursátil.
+          </p>
+
+          <ProtocolCard
+            title="Escalera de orden financiero previo al ahorro para el retiro"
+            subtitle="Verifica estos 4 escalones antes de bloquear capital en planes de largo plazo."
+            duration="Revisión inicial"
+            intensity="Cimiento obligatorio"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Presupuesto base positivo sin descubierto bancario',
+                detail: 'Confirma que tus ingresos mensuales superan de forma estable tus gastos fijos y variables esenciales.'
+              },
+              {
+                label: 'Liquidar deudas de consumo con interés superior al 7 % TAE',
+                detail: 'Prioriza tarjetas de crédito aplazadas y préstamos personales caros antes de buscar rentabilidad en mercados financieros.'
+              },
+              {
+                label: 'Completar un fondo de emergencia líquido de 3 a 6 meses de gastos esenciales',
+                detail: 'Ejemplo: si tus gastos esenciales suman 1,350 EUR/mes, reúne entre 4,050 y 8,100 EUR en cuenta remunerada o fondo monetario inmediato.',
+                cue: 'Si trabajas como autónomo o tienes dependientes, apunta hacia 6 meses completos.'
+              },
+              {
+                label: 'Activar la transferencia automática mensual hacia tu cartera de retiro',
+                detail: 'Con la retaguardia cubierta, tu capital de largo plazo puede atravesar ciclos bursátiles enteros sin interrupciones forzadas.'
+              }
+            ]}
+            note="Excepción valiosa: si tu empresa iguala tu aporte al plan laboral (employer match), captura ese mínimo gratuito mientras terminas de completar el fondo de emergencia."
           />
-          <CodeBlock
-            code={`// Fondo emergencia necesario para gastos fijos de 1,350/mes (objetivo 5 meses)
-const fondoEmergencia = 1350 * 5;
-console.log("Colchón mínimo en cuenta líquida:", fondoEmergencia);`}
-            language="javascript"
-            title="calculo_colchon.js"
-            output="Colchón mínimo en cuenta líquida: 6750"
+
+          <MythVsEvidenceCard
+            title="Bloquear todo tu ahorro en un plan ilíquido teniendo solo 500 EUR en cuenta"
+            mythLabel="Orden invertido"
+            myth="Aportar 400 EUR mensuales a un plan de pensiones bloqueado hasta la jubilación manteniendo menos de un mes de gastos disponibles en liquidez."
+            consequence="Ante la primera reparación de coche, factura dental o mes sin ingresos, acabas recurriendo a préstamos al 18 % que destruyen varios años de rentabilidad del plan."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Completar primero 3 a 6 meses de liquidez segura en cuenta accesible y activar después las aportaciones regulares de inversión y planes de jubilación."
+            explanation="La liquidez de corto plazo no compite con tu inversión a 25 años: es el escudo que le permite sobrevivir intacta."
+            source="Finanzas para Todos (CNMV / Banco de España) — Fondo de emergencia"
           />
-          <MistakeCard
-            title="Meter todo el ahorro disponible en un plan de pensiones bloqueado hasta los 65 años teniendo solo 500 EUR en banco"
-            language="text"
-            wrongCode={`Liquidez = 500 EUR | Aporte a plan ilíquido = 400 EUR/mes`}
-            errorText="Una avería de coche o gasto médico obliga a pedir préstamos caros al 18 %."
-            fixedCode={`// Completa primero 3-6 meses de liquidez segura y luego activa aportaciones ilíquidas o invertidas`}
-            explanation="La liquidez previa protege tus inversiones de largo plazo contra ventas forzadas."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
-            tasks={["¿Dónde deberías guardar el fondo de emergencia de 6 meses frente al fondo para jubilación dentro de 20 años?"]}
-            solutionCode={`// Emergencia: cuenta remunerada o fondo monetario líquido inmediato.
-// Retiro (20 años): cartera diversificada de largo plazo acorde a tu tolerancia al riesgo.`}
-            language="text"
-            solutionExplanation="Cada objetivo temporal merece un vehículo con liquidez y volatilidad compatibles."
+            variant="editorial"
+            tasks={[
+              "¿En qué vehículo concreto conviene guardar tu fondo de emergencia de 5 meses frente al capital destinado a tu jubilación dentro de 20 años?"
+            ]}
+            solutionText={`• Fondo de emergencia (horizonte inmediato): cuenta bancaria remunerada con garantía de depósitos o fondo monetario de muy corto plazo con liquidez diaria y volatilidad casi nula.
+• Cartera de jubilación (horizonte ≥ 15–20 años): fondos indexados o ETFs globales diversificados combinados con renta fija según tu horizonte y tolerancia al riesgo.`}
+            solutionExplanation="Emparejar cada objetivo temporal con un vehículo de liquidez y volatilidad compatibles previene ventas forzadas."
           />
 
           <QuickCheckQuiz
@@ -485,40 +606,63 @@ console.log("Colchón mínimo en cuenta líquida:", fondoEmergencia);`}
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 6. Cuentas privadas, planes con diferimiento fiscal y fondos indexados globales
           </h2>
           <p>
-            <strong>Introducción:</strong> Aprovecha primero aportaciones empresariales compartidas (<em>employer match</em> si existen en tu empresa) y combina cuentas fiscales ventajosas con fondos o ETFs globales de índice amplio que ofrezcan liquidez y transparencia frente a comisiones ocultas.
+            Una vez definida tu meta y asegurado tu colchón líquido, toca elegir los envases legales donde vivirá tu dinero durante las próximas décadas. El orden de prioridad suele empezar en tu propio lugar de trabajo: si tu empleador ofrece aportación igualada (<em>employer match</em>, como un 401(k) en Estados Unidos o un plan de empleo corporativo en Europa y Latinoamérica), capturar el porcentaje máximo igualado representa una rentabilidad inmediata del 100 % sobre ese tramo que ningún mercado puede superar.
           </p>
-          <CodeBlock
-            code={`// Comparar ventaja de aportación de empresa (match 100 % hasta el 4 % del salario)
-const salarioAnual = 36000;
-const aportePropio = salarioAnual * 0.04;
-const matchEmpresa = aportePropio; // Retorno inmediato garantizado del 100 %
-console.log("Total invertido al año gracias al match:", aportePropio + matchEmpresa);`}
-            language="javascript"
-            title="employer_match.js"
-            output="Total invertido al año gracias al match: 2880"
+          <p>
+            El segundo bloque evalúa cuentas con <strong>ventaja o diferimiento fiscal</strong> frente a cuentas privadas abiertas de inversión. Los planes de pensiones individuales pueden aportar deducciones interesantes hoy si tributas en tramos marginales elevados, pero suelen imponer restricciones de rescate y tributar íntegramente al retirarlos. Por ello, muchos ahorradores combinan el aprovechamiento selectivo de planes fiscales de bajas comisiones con una cartera propia en <strong>fondos indexados globales o ETFs</strong> que mantiene flexibilidad total, transparencia diaria y costes mínimos (TER ≤ 0.25 %).
+          </p>
+          <p>
+            Antes de contratar cualquier vehículo previsional —especialmente seguros de ahorro vinculados (unit-linked) o planes bancarios comercializados en oficina—, solicita siempre el documento oficial de datos fundamentales (KID/DFI) y suma todas las comisiones anuales: gestión, depositaría, costes de póliza y posibles penalizaciones por rescate anticipado. La sencillez y transparencia ganan casi siempre a los envoltorios complejos.
+          </p>
+
+          <ProtocolCard
+            title="Auditoría de vehículos previsionales en 4 pasos"
+            subtitle="Orden práctico para elegir dónde invertir cada euro destinado a tu retiro."
+            duration="15 min"
+            intensity="Selección de vehículos"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Revisar si existe aportación compartida de empresa (employer match)',
+                detail: 'Ejemplo: con salario anual de 36,000 y match 100 % hasta el 4 %, aportar 1,440 añade otros 1,440 gratuitos → 2,880 invertidos al año desde el día uno.'
+              },
+              {
+                label: 'Comparar beneficio fiscal real de planes previsionales en tu país',
+                detail: 'Evalúa si la deducción actual supera el impuesto previsto al rescatar en tu jubilación y comprueba las condiciones de liquidez.'
+              },
+              {
+                label: 'Exigir vehículos indexados amplios con TER ≤ 0.25 % y réplica física',
+                detail: 'Prioriza índices globales amplios (MSCI World, FTSE All-World o ACWI) con gran tamaño de fondo y sin comisiones de entrada ni permanencias.'
+              },
+              {
+                label: 'Complementar con cuenta privada indexada de libre disposición',
+                detail: 'Si aspiras a jubilación temprana antes de la edad legal de rescate de planes públicos/privados, esta cartera puente financiará esos años intermedios.',
+                cue: 'En países como España, los fondos indexados permiten traspasos entre fondos sin tributar plusvalías intermedias.'
+              }
+            ]}
+            note="Nunca firmes un producto de ahorro a 20 años basándote solo en un folleto comercial; verifica siempre el coste total anual en el documento oficial."
           />
-          <CodeBlock
-            code={`// Criterios básicos al evaluar cualquier fondo indexado para largo plazo:
-// 1) Índice amplio diversificado (ej. MSCI World / ACWI / FTSE All-World)
-// 2) TER <= 0.25 % anual
-// 3) Replicación física y tamaño sólido del fondo`}
-            language="javascript"
-            title="criterios_fondo.js"
+
+          <MythVsEvidenceCard
+            title="Contratar productos bancarios complejos con permanencias de 10 años y comisiones ocultas"
+            mythLabel="Trampa comercial"
+            myth="Firmar seguros vinculados opacos o planes bancarios «recomendados» en sucursal sin revisar la tabla de penalizaciones por rescate ni la suma total de gastos anuales."
+            consequence="Las comisiones iniciales, de póliza y de gestión interna del 2 %+ consumen los primeros tres a cinco años completos de rentabilidad."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Exigir siempre el documento KID/DFI oficial, verificar que no existen penalizaciones de salida y elegir fondos o planes indexados transparentes con comisiones bajas."
+            explanation="La transparencia de costos totales es el filtro defensivo más eficaz para proteger décadas de ahorro."
+            source="CNMV / EIOPA — Cost and Past Performance Reports"
           />
-          <MistakeCard
-            title="Contratar productos bancarios complejos con permanencias de 10 años y penalizaciones por rescate"
-            language="text"
-            wrongCode={`Firmar seguros vinculados opacos sin leer la tabla de rescate ni el TER real`}
-            errorText="Muchas comisiones iniciales y de póliza comen los primeros 3 a 5 años de rentabilidad."
-            fixedCode={`// Exige siempre el documento de datos fundamentales (KID/DFI) y suma todas las comisiones anuales`}
-            explanation="La transparencia de costos totales es tu primer filtro defensivo."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
-            tasks={["Tu empresa iguala hasta un 3 % de tu salario si aportas un 3 % al plan de empleo corporativo. ¿Qué harías antes de invertir por tu cuenta fuera?"]}
-            solutionCode={`// Capturar primero el 3 % completo para no dejar dinero de compensación sobre la mesa; luego invertir excedentes en cuenta propia indexada.`}
-            language="text"
-            solutionExplanation="Ningún mercado ofrece de partida un retorno garantizado instantáneo como el match laboral."
+            variant="editorial"
+            tasks={[
+              "Tu empresa iguala al 100 % tus aportaciones hasta un 3 % de tu salario bruto dentro de un plan de empleo corporativo con comisiones razonables. ¿Qué conviene hacer antes de invertir excedentes en tu bróker privado?"
+            ]}
+            solutionText="Aportar primero el 3 % completo al plan corporativo para capturar el 100 % de la igualación salarial —de lo contrario renuncias voluntariamente a parte de tu propia remuneración— y dirigir después el resto de tu ahorro mensual hacia tu cartera indexada personal."
+            solutionExplanation="El employer match ofrece una ganancia inmediata y segura que multiplica tu base de capitalización desde el primer mes."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-06" accentColor="emerald" objective="Seleccionas vehículos transparentes y priorizas ventajas laborales reales." />
 
@@ -527,8 +671,15 @@ console.log("Total invertido al año gracias al match:", aportePropio + matchEmp
             <TrendingUp className="w-8 h-8 text-emerald-600 shrink-0" /> 7. Renta variable frente a renta fija según décadas faltantes hasta el retiro
           </h2>
           <p>
-            <strong>Introducción:</strong> La renta variable aporta el motor de crecimiento real por encima de la inflación, mientras la renta fija de calidad amortigua las caídas para que puedas dormir tranquilo durante recesiones sin vender por pánico.
+            Diseñar una cartera para la jubilación consiste en equilibrar dos fuerzas opuestas: el riesgo de volatilidad a corto plazo (caídas bursátiles) y el riesgo de longevidad e inflación a largo plazo (quedarte sin poder de compra a los 85 años). La <strong>renta variable global</strong> aporta el motor histórico de crecimiento real por encima de la inflación, mientras la <strong>renta fija de calidad</strong> (bonos soberanos y deuda de corta/media duración) modera los vaivenes para que nunca abandones tu estrategia.
           </p>
+          <p>
+            La proporción adecuada evoluciona a lo largo de tu vida. Cuando te faltan entre 20 y 35 años para retirarte, cuentas con décadas para atravesar varias recesiones y aprovechar cada caída con nuevas aportaciones; mezclas de 80/20 o 75/25 suelen encajar bien si toleras retrocesos temporales de -25 % a -30 %. Al acercarte a la franja de 10 a 19 años antes del retiro, ir reforzando la renta fija hacia 65/35 o 60/40 protege el capital acumulado.
+          </p>
+          <p>
+            Un error igual de grave que asumir demasiado riesgo es caer en el extremo opuesto y pasar toda tu cartera al 100 % efectivo el día de tu jubilación. Si te retiras a los 65 y vives hasta los 90 o 95, tu dinero todavía tiene un horizonte de veinticinco a treinta años de inversión: mantener una porción moderada en activos reales y renta variable (por ejemplo entre 45 % y 60 %) resulta vital para que tus rentas sigan el ritmo de los precios.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
@@ -552,41 +703,73 @@ console.log("Total invertido al año gracias al match:", aportePropio + matchEmp
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">0 a 9 años / Retiro</td>
                   <td className="px-4 py-3 text-slate-700">45–60 % Renta Variable / 40–55 % Renta Fija + Efectivo</td>
-                  <td className="px-4 py-3 text-slate-600">Proteger rentas inmediatas sin frenar del todo la lucha contra inflación</td>
+                  <td className="px-4 py-3 text-slate-600">Proteger rentas inmediatas sin frenar la defensa frente a inflación</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Calcular caída aproximada de cartera en un desplome severo bursátil (-35 %)
-function caidaEstimada(pctRentaVariable) {
-  return (pctRentaVariable * -0.35).toFixed(1) + "%";
-}
-console.log("Cartera 80/20:", caidaEstimada(0.8), "| Cartera 50/50:", caidaEstimada(0.5));`}
-            language="javascript"
-            title="test_tolerancia_caida.js"
-            output="Cartera 80/20: -28.0% | Cartera 50/50: -17.5%"
+
+          <ScenarioCompareCard
+            title="Caída temporal estimada en un desplome severo de bolsa (-35 %)"
+            subtitle="Cómo reacciona cada asignación orientativa (asumiendo renta fija de corta/media duración estable) sobre un patrimonio de 100,000."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: 'Cartera 80/20',
+                badge: 'Etapa joven',
+                tone: 'emerald',
+                metrics: [
+                  { label: 'Caída porcentual', value: '-28.0 %' },
+                  { label: 'Retroceso temporal', value: '-28,000' },
+                  { label: 'Potencial real', value: 'Alto a 25+ años' },
+                ],
+                summary: 'Requiere estómago firme para seguir aportando sin dudar durante crisis profundas.'
+              },
+              {
+                label: 'Cartera 60/40',
+                badge: 'Transición / Equilibrio',
+                tone: 'indigo',
+                metrics: [
+                  { label: 'Caída porcentual', value: '-21.0 %' },
+                  { label: 'Retroceso temporal', value: '-21,000' },
+                  { label: 'Potencial real', value: 'Moderado-Alto' },
+                ],
+                summary: 'El clásico equilibrio histórico para combinar crecimiento real y serenidad.'
+              },
+              {
+                label: 'Cartera 40/60',
+                badge: 'Cerca del retiro',
+                tone: 'slate',
+                metrics: [
+                  { label: 'Caída porcentual', value: '-14.0 %' },
+                  { label: 'Retroceso temporal', value: '-14,000' },
+                  { label: 'Estabilidad', value: 'Prioritaria' },
+                ],
+                summary: 'Recorta a la mitad el golpe bursátil manteniendo todavía motor parcial contra inflación.'
+              }
+            ]}
+            takeaway="Antes de fijar tu porcentaje en bolsa, pregúntate con honestidad si dormirías tranquilo viendo esa cifra concreta en negativo."
           />
-          <CodeBlock
-            code={`// Pregunta honesta antes de elegir peso en bolsa:
-// ¿Dormirías tranquilo viendo caer temporalmente tu saldo en esa magnitud sin vender?`}
-            language="javascript"
-            title="filtro_psicologico.js"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Pasar toda la cartera a 100 % liquidez al jubilarse a los 65 años"
-            language="text"
-            wrongCode={`"Ya me jubilé, vendo todo a cuenta corriente porque no quiero riesgos"`}
-            errorText="Si vives hasta los 90 años, 25 años de inflación pulverizan dinero sin rendimiento real."
-            fixedCode={`// Conserva parte en activos reales / renta variable moderada dentro de tu retiro`}
-            explanation="El riesgo de la jubilación no es solo la bolsa: también es quedarte sin poder de compra a los 82 años."
+            mythLabel="Exceso de cautela contraproducente"
+            myth="Liquidar todas tus inversiones al efectivo el primer mes de jubilación pensando que «a partir de ahora ya no puedo asumir ningún riesgo»."
+            consequence="Si vives hasta los 90 años, veinticinco años de inflación pulverizan el poder adquisitivo de un capital que no genera rendimiento real."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Conservar los primeros años de gasto en efectivo y bonos cortos, pero mantener una fracción relevante (40 %–60 %) en renta variable global diversificada para defender tus rentas a 25 años."
+            explanation="En jubilación existen dos riesgos simultáneos: la volatilidad de corto plazo y la erosión silenciosa por longevidad e inflación."
+            source="Vanguard — Investing in Retirement & Longevity Risk"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
-            tasks={["Con una cartera valorada en 100,000 en mezcla 70 % renta variable / 30 % renta fija, ¿qué importe máximo de caída bursátil temporal deberías tolerar serenamente si cae un 30 % la bolsa?"]}
-            solutionCode={`// 70,000 * 30 % = ~21,000 de retroceso temporal en la pata variable.`}
-            language="javascript"
-            solutionExplanation="Traducir porcentajes a moneda real te revela tu verdadera tolerancia al riesgo."
+            variant="editorial"
+            tasks={[
+              "Con una cartera valorada en 100,000 invertida en una mezcla 70 % renta variable / 30 % renta fija, ¿qué retroceso temporal aproximado deberías tolerar con calma si las bolsas mundiales caen un -30 %?"
+            ]}
+            solutionText="La parte en renta variable son 70,000; una caída del -30 % equivale a -21,000 temporales en esa pata (un -21 % sobre tu cartera total si los bonos permanecen planos). Si ver caer tu saldo de 100,000 a 79,000 te haría vender, conviene aumentar hoy tu colchón en renta fija hacia 60/40 o 50/50."
+            solutionExplanation="Traducir porcentajes abstractos a dinero real te revela tu verdadera tolerancia emocional antes de una crisis."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-07" accentColor="emerald" objective="Ajustas la proporción entre renta variable y fija a tu horizonte y tolerancia." />
 
@@ -595,38 +778,59 @@ console.log("Cartera 80/20:", caidaEstimada(0.8), "| Cartera 50/50:", caidaEstim
             <Clock className="w-8 h-8 text-emerald-600 shrink-0" /> 8. Aportaciones automáticas periódicas (DCA) frente al miedo a máximos históricos
           </h2>
           <p>
-            <strong>Introducción:</strong> Aportar la misma cantidad cada mes convierte las bajadas temporales del mercado en rebajas automáticas donde tu cuota compra más participaciones, eliminando la parálisis por análisis ante noticias diarias.
+            Uno de los obstáculos psicológicos más frecuentes al construir un patrimonio para la jubilación es ver los índices bursátiles cerca de máximos históricos y decidir «esperar un par de meses a que corrijan». Lo que casi nadie percibe es que, en mercados que crecen con la economía mundial a lo largo de décadas, los máximos históricos son un evento frecuente y normal, no una señal automática de desplome inminente.
           </p>
-          <CodeBlock
-            code={`// DCA automático sobre 3 meses con fluctuación de precio de participación
-const aportes = [300, 300, 300];
-const precios = [100, 80, 110];
-const participacionesTotales = aportes.reduce((acc, a, i) => acc + a / precios[i], 0);
-console.log("Participaciones acumuladas:", participacionesTotales.toFixed(2));`}
-            language="javascript"
-            title="simulacion_dca.js"
-            output="Participaciones acumuladas: 8.48"
+          <p>
+            Las <strong>aportaciones automáticas periódicas (DCA, Dollar-Cost Averaging)</strong> desactivan por completo la parálisis por análisis. Cuando aportas una cifra fija —por ejemplo, 300 EUR cada día 2 del mes— suceden dos cosas muy beneficiosas: en meses alcistas tu patrimonio crece, y en meses bajistas esa misma cuota compra automáticamente más participaciones a precio rebajado. Con precios sucesivos de 100, 80 y 110, tres aportes de 300 compran 3.00, 3.75 y 2.73 participaciones (9.48 en total), rebajando tu coste medio y potenciando tu saldo en cuanto el ciclo se normaliza.
+          </p>
+          <p>
+            Mirado con perspectiva de veinte o veinticinco años, sufrir correcciones bursátiles durante tus primeros cinco o diez años de ahorro no es una tragedia, sino una oportunidad extraordinaria: tu patrimonio acumulado previo es todavía pequeño mientras estás comprando miles de participaciones baratas que capitalizarán durante décadas.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de aportación automática DCA a prueba de titulares"
+            subtitle="Configura tu sistema una vez y deja que trabaje en segundo plano cada mes."
+            duration="10 min (una sola vez)"
+            intensity="Automatización mensual"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Programar transferencia periódica fija el día 2 tras cobrar',
+                detail: 'Desvincula el aporte de tu estado de ánimo o de las noticias económicas de esa semana.'
+              },
+              {
+                label: 'Activar compra periódica o recordatorio fijo en horario de mercado',
+                detail: 'Usa planes de inversión periódicos sin coste mínimo alto o agrupa bimestralmente para mantener la comisión de compra ≤ 0.5 %.'
+              },
+              {
+                label: 'Aplicar la regla de silencio informativo diario',
+                detail: 'Desactiva alertas de cotizaciones en el móvil; tu horizonte se mide en décadas, no en titulares intradía.',
+                cue: 'Si un mes cae la bolsa un -15 %, tu transferencia compra automáticamente más participaciones.'
+              }
+            ]}
+            note="Solo se pausa una aportación DCA por cambios reales en tu empleo o emergencias familiares, nunca por pronósticos de prensa."
           />
-          <CodeBlock
-            code={`// Coste medio por participación obtenido gracias al DCA: 900 / 8.48 = 106.13
-// Compraste 3.75 participaciones en el mes de rebaja (80) vs 2.72 en el mes caro (110).`}
-            language="javascript"
-            title="efecto_rebajas.js"
+
+          <MythVsEvidenceCard
+            title="Pausar las aportaciones mensuales cada vez que la prensa anuncia «posible recesión»"
+            mythLabel="Error de conducta"
+            myth="Apagar la orden mensual cuando la bolsa empieza a caer y reactivarla meses después cuando los titulares vuelven a ser optimistas tras un rebote del +25 %."
+            consequence="Te pierdes precisamente los meses de compra barata que elevan el rendimiento compuesto de los próximos quince años."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Mantener la transferencia mensual automática sin interrupciones a través de ciclos alcistas y bajistas, revisando únicamente una vez al año."
+            explanation="En un plan DCA a 20–25 años, las caídas tempranas benefician al comprador constante que sigue acumulando participaciones."
+            source="Bogleheads Wiki — Dollar-Cost Averaging & Stay the Course"
           />
-          <MistakeCard
-            title="Pausar las aportaciones mensuales cada vez que los titulares anuncian 'posible recesión'"
-            language="text"
-            wrongCode={`Apagar la orden mensual cuando cae la bolsa y reactivarla tras subir un 25 %`}
-            errorText="Pierdes precisamente los mejores meses de compra barata que elevan el retorno compuesto final."
-            fixedCode={`// Automatiza transferencia + orden de compra y revisa una sola vez al año`}
-            explanation="En inversiones periódicas a 20 años, las correcciones tempranas favorecen al ahorrador constante."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
-            tasks={["¿Por qué las caídas en los primeros 5 años de un plan DCA a 25 años benefician al inversor que sigue aportando?"]}
-            solutionCode={`// Porque tu patrimonio previo aún es pequeño mientras acumulas más participaciones baratas cada mes para décadas futuras.`}
-            language="text"
-            solutionExplanation="El momento ideal para caídas bursátiles es durante la fase joven de acumulación."
+            variant="editorial"
+            tasks={[
+              "¿Por qué una caída bursátil del -20 % durante los primeros 4 años de un plan de jubilación a 25 años beneficia al ahorrador que mantiene intactas sus aportaciones mensuales?"
+            ]}
+            solutionText="Porque al principio de tu plan el capital acumulado todavía es pequeño, de modo que la pérdida en papel es reducida mientras cada nueva cuota mensual compra un 25 % más de participaciones al mismo desembolso. Esas participaciones extra compradas en descuento compondrán durante los siguientes 20 años."
+            solutionExplanation="Cambiar la mirada de «qué vale hoy mi cartera» a «cuántas participaciones de empresas productivas estoy acumulando» te aporta una calma enorme."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-08" accentColor="emerald" objective="Sostienes aportaciones periódicas ignorando el ruido informativo diario." />
 
@@ -635,13 +839,21 @@ console.log("Participaciones acumuladas:", participacionesTotales.toFixed(2));`}
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 9. El peso silencioso de las comisiones: por qué un 1.8 % anual recorta tu retiro
           </h2>
           <p>
-            <strong>Introducción:</strong> No controlas qué hará la bolsa el próximo año, pero sí controlas exactamente cuánto pagas en comisiones de gestión y custodia. Reducir gastos del 1.8 % al 0.2 % se queda íntegramente compuesto dentro de tu patrimonio.
+            Nadie puede garantizarte qué rentabilidad ofrecerán las bolsas mundiales en la próxima década, pero sí existe una variable que puedes controlar al céntimo desde el primer día: <strong>las comisiones recurrentes que pagas cada año</strong>. A diferencia de una pequeña tarifa puntual de compraventa, la comisión anual total (TER + custodia) se descuenta todos los años sobre el 100 % de tu patrimonio acumulado, tanto en los años buenos como en los años negativos.
           </p>
+          <p>
+            Al principio, un 1.80 % anual frente a un 0.20 % parece poca cosa sobre 5,000 EUR (80 EUR al año). Pero cuando llevas quince o veinticinco años ahorrando y tu fondo supera los 150,000 o 200,000 EUR, ese 1.60 % extra de peaje anual equivale a miles de euros que salen de tu bolsillo cada año y que además dejan de generar interés compuesto para el resto de tu jubilación.
+          </p>
+          <p>
+            Las cifras de la tabla y la comparativa siguientes lo ilustran con claridad: con el mismo esfuerzo de 350/mes durante 25 años y la misma cartera antes de gastos (6 % anual), pasar de un vehículo indexado al 0.20 % a un fondo tradicional caro al 1.80 % recorta más de <strong>50,400</strong> de tu capital final —más de una quinta parte de todo tu esfuerzo de un cuarto de siglo.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
                 <tr>
                   <th className="px-4 py-3 font-bold">Comisión anual (TER)</th>
+                  <th className="px-4 py-3 font-bold">Tasa neta anual</th>
                   <th className="px-4 py-3 font-bold">Capital tras 25 años (350/mes)</th>
                   <th className="px-4 py-3 font-bold">Capital cedido en costes</th>
                 </tr>
@@ -649,52 +861,87 @@ console.log("Participaciones acumuladas:", participacionesTotales.toFixed(2));`}
               <tbody className="divide-y divide-slate-200 bg-white">
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">0.20 % (Indexado bajo coste)</td>
+                  <td className="px-4 py-3 text-slate-700">5.80 %</td>
                   <td className="px-4 py-3 text-slate-700">235,483</td>
                   <td className="px-4 py-3 text-slate-600">Referencia base</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">1.00 % (Gestión moderada)</td>
+                  <td className="px-4 py-3 text-slate-700">5.00 %</td>
                   <td className="px-4 py-3 text-slate-700">208,650</td>
                   <td className="px-4 py-3 text-slate-600">-26,833</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">1.80 % (Fondo tradicional caro)</td>
+                  <td className="px-4 py-3 text-slate-700">4.20 %</td>
                   <td className="px-4 py-3 text-slate-700">185,081</td>
                   <td className="px-4 py-3 text-slate-600">-50,402</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Comparación idéntica a 25 años aportando 350/mes al 6 % bruto antes de comisiones
-function capitalFinal(aporte, anios, tasaNeta) {
-  const r = tasaNeta / 12, n = anios * 12;
-  return Math.round(aporte * ((Math.pow(1 + r, n) - 1) / r));
-}
-console.log("Comisión 0.2%:", capitalFinal(350, 25, 0.058), "| Comisión 1.8%:", capitalFinal(350, 25, 0.042));`}
-            language="javascript"
-            title="erosion_comisiones.js"
-            output="Comisión 0.2%: 235483 | Comisión 1.8%: 185081"
+
+          <ScenarioCompareCard
+            title="Efecto compuesto de las comisiones en tu pensión privada a 25 años"
+            subtitle="Aportación idéntica de 350/mes (105,000 aportados) sobre una rentabilidad bruta idéntica del 6.0 % anual."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: 'Indexado (0.20 % TER)',
+                badge: 'Óptimo',
+                tone: 'emerald',
+                metrics: [
+                  { label: 'Capital final', value: '235,483' },
+                  { label: 'Renta 4 % mensual', value: '785 / mes' },
+                  { label: 'Fuga en costes', value: 'Mínima' },
+                ],
+                summary: 'Retienes el máximo fruto del interés compuesto para financiar tus años de retiro.'
+              },
+              {
+                label: 'Coste medio (1.00 % TER)',
+                badge: 'Mejorable',
+                tone: 'amber',
+                metrics: [
+                  { label: 'Capital final', value: '208,650' },
+                  { label: 'Renta 4 % mensual', value: '695 / mes' },
+                  { label: 'Fuga en costes', value: '-26,833' },
+                ],
+                summary: 'Pierdes unos 90 al mes de pensión privada vitalicia solo por una diferencia del 0.8 %.'
+              },
+              {
+                label: 'Tradicional (1.80 % TER)',
+                badge: 'Muy caro',
+                tone: 'rose',
+                metrics: [
+                  { label: 'Capital final', value: '185,081' },
+                  { label: 'Renta 4 % mensual', value: '617 / mes' },
+                  { label: 'Fuga en costes', value: '-50,402' },
+                ],
+                summary: 'Cedes más de 50,000 y 168 mensuales de renta futura sin recibir mayor seguridad a cambio.'
+              }
+            ]}
+            takeaway="Auditar el TER de tus fondos o planes actuales suele ser el aumento de pensión futura más seguro y rápido que existe."
           />
-          <CodeBlock
-            code={`// Diferencia acumulada por elegir vehículo caro: más de 50,000 perdidos solo en comisiones`}
-            language="javascript"
-            title="costo_comision.js"
-          />
-          <MistakeCard
+
+          <MythVsEvidenceCard
             title="Fijarse solo en la comisión de compra-venta ignorando el TER anual interno"
-            language="text"
-            wrongCode={`"Mi banco no me cobra comisión al aportar" (TER oculto del fondo: 2.1 % anual)`}
-            errorText="Una comisión recurrente del 2.1 % anual sobre todo el saldo es muchísimo más cara que 2 EUR puntuales."
-            fixedCode={`// Evalúa siempre el coste total recurrente (TER + comisión de custodia del bróker)`}
-            explanation="A largo plazo, las comisiones recurrentes mandan mucho más que el coste puntual de entrada."
+            mythLabel="Trampa de visibilidad"
+            myth="Elegir el fondo de la sucursal bancaria porque «no me cobran comisión al suscribir cada mes», pasando por alto que el fondo descuenta un 2.1 % anual interno en su valor liquidativo."
+            consequence="El coste recurrente del 2.1 % anual sobre todo el saldo acumulado resulta decenas de veces más caro que pagar una tarifa pequeña puntual."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Sumar siempre el coste total recurrente (TER del fondo + depositaría + custodia del bróker) buscando un total ≤ 0.30 % anual para carteras indexadas."
+            explanation="El TER se descuenta automáticamente cada día dentro del precio del fondo; no llega en una factura aparte, pero frena tu saldo sin descanso."
+            source="SEC Investor.gov — How Fees and Expenses Affect Your Investment Portfolio"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
-            tasks={["Revisa el último resumen anual o ficha DFI de un producto financiero actual y anota su porcentaje exacto de gastos corrientes anuales."]}
-            solutionCode={`// Meta saludable de mercado indexado global: <= 0.30 % total anual; por encima de 1.0 % merece auditar alternativas equivalentes.`}
-            language="text"
-            solutionExplanation="Auditar comisiones suele producir el mayor aumento de rentabilidad garantizada sin riesgo extra."
+            variant="editorial"
+            tasks={[
+              "Revisa hoy el último informe anual o la ficha DFI/KID de cualquier plan de pensiones o fondo que poseas y anota su porcentaje exacto de gastos corrientes anuales."
+            ]}
+            solutionText="Criterio de evaluación rápido: ≤ 0.30 % total anual es excelente para gestión indexada global; entre 0.31 % y 0.70 % es aceptable si incluye gestión automatizada (roboadvisor); por encima de 1.00 % merece comparar alternativas indexadas equivalentes y valorar un traspaso sin peaje fiscal si tu normativa lo permite."
+            solutionExplanation="Recortar un 1.2 % de comisiones anuales produce una mejora directa, permanente y libre de riesgo sobre tu pensión futura."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-09" accentColor="emerald" objective="Evalúas el coste total anual y eliminas fricciones innecesarias." />
 
@@ -703,37 +950,62 @@ console.log("Comisión 0.2%:", capitalFinal(350, 25, 0.058), "| Comisión 1.8%:"
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 10. Rebalanceo disciplinado anual: mantener el riesgo bajo control sin predecir mercados
           </h2>
           <p>
-            <strong>Introducción:</strong> Si tras un gran año bursátil tu cartera 70/30 pasó a ser 80/20, asumes más riesgo del previsto justo antes de una corrección. Rebalancear cada 12 meses —o usando tus nuevas aportaciones— te obliga mecánicamente a comprar lo barato y recortar excesos.
+            A lo largo de varios años alcistas, la renta variable suele crecer más deprisa que la renta fija, haciendo que una cartera diseñada como 70/30 derive de forma natural hacia un 80/20 o incluso 84/16. Si no corriges esa deriva, llegas a la siguiente recesión con bastante más riesgo del que habías aceptado inicialmente. El <strong>rebalanceo anual</strong> devuelve tus pesos a la mezcla prevista sin necesidad de adivinar cuándo llegará la próxima crisis.
           </p>
-          <CodeBlock
-            code={`// Rebalanceo sin vender (ideal cuando sigues en fase de acumulación): dirige el nuevo aporte al rezagado
-const metaRV = 0.70, totalActual = 50000, rvActual = 37500;
-const nuevoAporte = 1000;
-const objetivoRV = (totalActual + nuevoAporte) * metaRV;
-console.log("Diferencia RV:", Math.round(objetivoRV - rvActual), "→ aporta todo a Renta Fija este mes");`}
-            language="javascript"
-            title="rebalanceo_con_aportes.js"
-            output="Diferencia RV: -1800 → aporta todo a Renta Fija este mes"
+          <p>
+            Durante la etapa de acumulación tienes una ventaja enorme: en lugar de vender participaciones con ganancias —lo que podría disparar impuestos en muchos países—, puedes <strong>rebalancear con tus nuevas aportaciones mensuales</strong>. Si tu cartera de 50,000 tiene 37,500 en renta variable (75 %) frente a tu meta del 70 %, simplemente diriges tus próximos aportes íntegramente a renta fija hasta restaurar el equilibrio.
+          </p>
+          <p>
+            Cuando el patrimonio crece y los aportes nuevos no bastan para cerrar una brecha amplia, fija una única revisión al año combinada con una banda de tolerancia de ±5 puntos porcentuales. Si tu país ofrece traspasos exentos entre fondos indexados o cuentas previsionales con diferimiento fiscal, podrás ajustar el exceso con cero peaje tributario.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de rebalanceo anual sin ventas innecesarias"
+            subtitle="Procedimiento limpio en 4 pasos para mantener alineado el riesgo de tu cartera de jubilación."
+            duration="15 min / año"
+            intensity="1 vez al año"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Comprobar los pesos actuales frente a tu objetivo (ej. 70/30)',
+                detail: 'Divide el saldo de cada bloque entre el total de tu cartera de retiro en una fecha fija del año.'
+              },
+              {
+                label: 'Aplicar la banda de ±5 puntos porcentuales',
+                detail: 'Si tu desviación está dentro de ±4.9 puntos, no ejecutes ventas: evita fricción y continúa tu plan normal.'
+              },
+              {
+                label: 'Dirigir las nuevas aportaciones al bloque infraponderado',
+                detail: 'Si la bolsa subió mucho, aporta a renta fija; si la bolsa cayó con fuerza, dirige tus cuotas a renta variable barata.'
+              },
+              {
+                label: 'Ejecutar traspaso o ajuste solo por el exceso restante',
+                detail: 'Prioriza traspasos exentos o ajustes dentro de cuentas con diferimiento fiscal antes de vender con plusvalías en cuenta gravada.'
+              }
+            ]}
+            note="El rebalanceo disciplina tus emociones: te obliga a reducir peso en lo que está eufórico y a reforzar lo que está temporalmente castigado."
           />
-          <CodeBlock
-            code={`// Banda recomendada de tolerancia para no operar de más: ±5 puntos porcentuales anuales`}
-            language="javascript"
-            title="banda_rebalanceo.js"
+
+          <MythVsEvidenceCard
+            title="Rebalancear cada semana pagando comisiones e impuestos innecesarios"
+            mythLabel="Hiperactividad costosa"
+            myth="Entrar todos los viernes a mover dinero entre fondos por pequeñas oscilaciones del 1 % para mantener el porcentaje exacto al decimal."
+            consequence="Multiplicas costes operativos, spreads y tributación por plusvalías sin obtener mejora real en el riesgo de tu retiro."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Realizar una revisión única anual en fecha fija o cuando algún activo se desvíe ≥ 5 puntos porcentuales de su peso objetivo."
+            explanation="La revisión anual logra el mejor equilibrio práctico entre control del riesgo, paz mental y eficiencia fiscal."
+            source="Vanguard Research — Portfolio Rebalancing Frequency Analysis"
           />
-          <MistakeCard
-            title="Rebalancear cada semana pagando comisiones e impuestos en ventas innecesarias"
-            language="text"
-            wrongCode={`Ajustar pesos todos los viernes con cada oscilación del 1 %`}
-            errorText="Generas peajes fiscales y fricción operativa sin mejora real."
-            fixedCode={`// Haz revisión única anual en fecha fija o usando traspasos exentos si tu jurisdicción lo permite`}
-            explanation="Una vez al año ofrece el mejor equilibrio entre control de riesgo y eficiencia fiscal."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
-            tasks={["Tu cartera objetivo es 60/40 y hoy suma 100,000 con 52,000 en RV y 48,000 en RF tras una caída bursátil. ¿Qué movimiento devuelve la mezcla 60/40?"]}
-            solutionCode={`// Mover o traspasar 8,000 desde Renta Fija hacia Renta Variable (quedando en 60,000 / 40,000).`}
-            language="javascript"
-            solutionExplanation="Ese movimiento automático te hace comprar acciones tras una rebaja sin dudar emocionalmente."
+            variant="editorial"
+            tasks={[
+              "Tu cartera objetivo es 60 % renta variable / 40 % renta fija y hoy suma 100,000 distribuidos en 52,000 en acciones y 48,000 en bonos tras un año bajista. ¿Qué ajuste exacto restaura la mezcla 60/40?"
+            ]}
+            solutionText="Debes mover o traspasar 8,000 desde tu bloque de Renta Fija hacia tu bloque de Renta Variable, dejando la cartera en 60,000 (60 %) y 40,000 (40 %). Así aprovechas los precios rebajados de la bolsa de forma puramente mecánica."
+            solutionExplanation="Ese ajuste anual captura el rebote posterior sin exigir valentía ni predicciones macroeconómicas."
           />
 
           <QuickCheckQuiz
@@ -764,31 +1036,63 @@ console.log("Diferencia RV:", Math.round(objetivoRV - rvActual), "→ aporta tod
             <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" /> 11. Estrategia de transición (Glidepath) en los 5 años previos a retirarte
           </h2>
           <p>
-            <strong>Introducción:</strong> La zona de mayor vulnerabilidad patrimonial va desde 5 años antes hasta 5 años después de tu fecha de jubilación. Un <strong>Glidepath</strong> gradual reduce el peso de renta variable paso a paso antes de colgar la oficina para proteger tu fecha meta.
+            En planificación del retiro existe una ventana especialmente delicada conocida como la «zona de peligro patrimonial»: comprende los cinco años anteriores y los cinco años posteriores a tu fecha de jubilación. En ese momento tu patrimonio se encuentra cerca de su tamaño máximo, de modo que una caída fuerte de los mercados tiene un impacto monetario enorme y ya no te quedan veinticinco años de salario laboral para reponerla.
           </p>
-          <CodeBlock
-            code={`// Reducción progresiva del peso en acciones 5 años antes del retiro (de 75 % a 55 %)
-for (let faltan = 5; faltan >= 0; faltan--) {
-  const rv = 55 + faltan * 4;
-  console.log(\`Faltan \${faltan} años -> RV \${rv}% / RF + Liquidez \${100 - rv}%\`);
-}`}
-            language="javascript"
-            title="glidepath_5_anios.js"
+          <p>
+            Para atravesar esa frontera con suavidad se utiliza un <strong>Glidepath (senda de aterrizaje gradual)</strong>. En lugar de llegar al último mes de trabajo con un 80 % o 90 % en bolsa y jugarte la fecha de retiro a cara o cruz, comienzas cuatro o cinco años antes a reducir el peso de la renta variable de forma escalonada —por ejemplo, unos 4 puntos porcentuales por año desde 75 % hasta 55 %— mientras llenas tu colchón de liquidez y bonos cortos.
+          </p>
+          <p>
+            La manera más elegante de ejecutar ese aterrizaje es utilizar tus últimos años de mayores ingresos laborales: en lugar de vender acciones con fuertes ganancias acumuladas, rediriges tus aportaciones nuevas, pagas extras y bonos directamente a construir los Cubos 1 y 2 de liquidez y renta fija. Así reduces volatilidad paso a paso y minimizas impuestos al mismo tiempo.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo Glidepath: aterrizaje suave en 5 años hacia tu retiro"
+            subtitle="Ejemplo de transición escalonada desde 75 % RV / 25 % RF hasta 55 % RV / 45 % RF + liquidez."
+            duration="5 años previos"
+            intensity="Ajuste anual gradual"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Año -5: Auditoría real de fecha objetivo y brecha actualizada (75 % RV / 25 % RF)',
+                detail: 'Recalcula tu pensión estimada oficial y comprueba si tu patrimonio previsto cubre tu meta con margen.'
+              },
+              {
+                label: 'Año -4 y Año -3: Redirigir nuevos aportes hacia renta fija corta (71 % → 67 % RV)',
+                detail: 'Empieza a llenar el Cubo 2 (bonos gubernamentales de alta calidad 1–5 años) usando tu flujo salarial sin malvender acciones.'
+              },
+              {
+                label: 'Año -2: Comenzar a construir el Cubo 1 de efectivo líquido (63 % RV)',
+                detail: 'Reserva el primer año completo de tu brecha anual en cuentas remuneradas o letras del Tesoro a corto plazo.'
+              },
+              {
+                label: 'Año -1 y Fecha de retiro: Completar 2 años líquidos y fijar cartera inicial (59 % → 55 % RV)',
+                detail: 'Llegas al día uno de jubilación con 24 meses de gastos cubiertos en liquidez y 3–4 años adicionales en bonos estables.',
+                cue: 'Si en el año -2 hay una caída fuerte, tu flexibilidad de 12–24 meses te evita vender en el mínimo.'
+              }
+            ]}
+            note="Ajusta los porcentajes finales a tu propia pensión garantizada: quien cubre el 80 % de sus gastos con pensión pública puede tolerar más RV en el resto."
           />
-          <MistakeCard
-            title="Esperar literalmente al último mes de trabajo para bajar de 90 % acciones a 50 % acciones"
-            language="text"
-            wrongCode={`"Vendo mitad de mis acciones la semana que cumplo 65 años"`}
-            errorText="Si justo ese trimestre estalla una crisis bursátil, vendes con fuerte descuento."
-            fixedCode={`// Inicia la transición gradual 4-5 años antes de tu fecha prevista`}
-            explanation="Escalonar los ajustes reduce la exposición a la suerte de un único año."
+
+          <MythVsEvidenceCard
+            title="Esperar al último mes de trabajo para bajar de 90 % acciones a 50 % acciones"
+            mythLabel="Aterrizaje brusco"
+            myth="Mantener casi toda la cartera en renta variable hasta la semana exacta en que cumples 65 años pensando «ese día vendo la mitad y paso a bonos»."
+            consequence="Si justo en ese trimestre ocurre una crisis financiera, te ves atrapado entre vender con un descuento fuerte o retrasar tu jubilación varios años."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Iniciar la transición Glidepath 4 a 5 años antes de tu fecha prevista, escalonando ajustes anuales y priorizando el desvío de nuevos aportes."
+            explanation="Repartir la transición en cinco ejercicios diluye por completo la dependencia de la suerte de un único año bursátil."
+            source="Wade Pfau — Retirement Planning Guidebook (Glidepath & Sequence Risk)"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
-            tasks={["Faltan 3 años para tu jubilación y tienes 80 % en renta variable. ¿Cómo diseñarías la transición hacia 60 %?"]}
-            solutionCode={`// Reducir ~6.5 puntos por año redirigiendo nuevas aportaciones + aportes de primas a renta fija corta y liquidez.`}
-            language="text"
-            solutionExplanation="Usar tus últimos aportes laborales para llenar renta fija evita pagar impuestos por ventas."
+            variant="editorial"
+            tasks={[
+              "Te faltan 3 años para jubilarte y tu cartera actual está en 80 % renta variable / 20 % renta fija. ¿Cómo diseñarías el paso gradual hacia una mezcla 60/40?"
+            ]}
+            solutionText="Reducir aproximadamente 6.5–7 puntos porcentuales de renta variable por año (80 % → 73 % → 66 % → 60 %) dirigiendo el 100 % de tus últimos aportes salariales y primas a construir el Cubo 1 de efectivo y el Cubo 2 de renta fija corta, complementando solo la parte que falte mediante traspasos o rebalanceos anuales."
+            solutionExplanation="Usar tus últimos flujos de nómina para llenar la pata defensiva suaviza tanto la volatilidad como la factura fiscal."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-11" accentColor="emerald" objective="Planificas el aterrizaje suave de riesgo cinco años antes del retiro." />
 
@@ -797,14 +1101,22 @@ for (let faltan = 5; faltan >= 0; faltan--) {
             <Layers className="w-8 h-8 text-emerald-600 shrink-0" /> 12. Riesgo de secuencia de retornos y cómo evitar vender acciones en un desplome
           </h2>
           <p>
-            <strong>Introducción:</strong> Durante el retiro, dos personas con idéntico retorno promedio de 30 años pueden obtener desenlaces opuestos si una sufre caídas fuertes al principio mientras retira efectivo mensualmente. Construir un <strong>colchón de liquidez (cubo 1 + cubo 2)</strong> bloquea ese riesgo.
+            Durante la etapa de ahorro, el orden en que llegan los años buenos y los años malos importa relativamente poco si mantienes tu dinero invertido. Sin embargo, el día que comienzas a <strong>retirar efectivo mensualmente para vivir</strong>, el orden de las rentabilidades se vuelve decisivo. A este fenómeno se le llama <strong>riesgo de secuencia de retornos</strong>: dos jubilados con idéntica rentabilidad promedio a 30 años pueden obtener resultados opuestos si uno sufre un -25 % en sus dos primeros años mientras liquida participaciones cada mes.
           </p>
+          <p>
+            ¿Por qué es tan dañino vender renta variable durante un desplome? Porque para obtener los mismos 1,000 EUR mensuales debes vender muchas más participaciones a precio bajo; cuando el mercado rebota dos años después, esas participaciones ya no están en tu cuenta y nunca participan en la recuperación.
+          </p>
+          <p>
+            La defensa práctica más clara y tranquilizadora es la <strong>Estrategia de los 3 Cubos (Buckets)</strong>. El <strong>Cubo 1</strong> guarda 1 a 2 años de tus retiros netos en efectivo remunerado o letras muy cortas; el <strong>Cubo 2</strong> aloja de 3 a 4 años adicionales en bonos soberanos de alta calidad; y el <strong>Cubo 3</strong> mantiene el resto en renta variable global para vencer a la inflación a largo plazo. Si llega un crash bursátil, vives con total calma de los Cubos 1 y 2 durante años y dejas que el Cubo 3 se recupere sin vender ni una sola acción barata.
+          </p>
+
           <div className="not-prose overflow-x-auto my-6 rounded-2xl border border-slate-200">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900 text-white">
                 <tr>
                   <th className="px-4 py-3 font-bold">Cubo patrimonial</th>
                   <th className="px-4 py-3 font-bold">Horizonte cubierto</th>
+                  <th className="px-4 py-3 font-bold">Ejemplo (250k / retiro 10k año)</th>
                   <th className="px-4 py-3 font-bold">Instrumento típico</th>
                 </tr>
               </thead>
@@ -812,45 +1124,47 @@ for (let faltan = 5; faltan >= 0; faltan--) {
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Cubo 1 (Liquidez)</td>
                   <td className="px-4 py-3 text-slate-700">1 a 2 años de retiros</td>
+                  <td className="px-4 py-3 text-slate-700">20,000</td>
                   <td className="px-4 py-3 text-slate-600">Cuenta remunerada, monetario o letras cortas</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Cubo 2 (Estabilidad)</td>
                   <td className="px-4 py-3 text-slate-700">Años 3 a 6 de retiros</td>
+                  <td className="px-4 py-3 text-slate-700">40,000</td>
                   <td className="px-4 py-3 text-slate-600">Renta fija gubernamental de alta calidad</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-slate-900">Cubo 3 (Crecimiento)</td>
                   <td className="px-4 py-3 text-slate-700">Más de 7 años</td>
+                  <td className="px-4 py-3 text-slate-700">190,000</td>
                   <td className="px-4 py-3 text-slate-600">Renta variable global indexada de bajas comisiones</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <CodeBlock
-            code={`// Estructura de 3 cubos para 250,000 con retiro anual de 10,000
-const cubos = {
-  cubo1_efectivo_2_anios: 20000,   // Cubre 24 meses de gasto sin tocar mercado
-  cubo2_bonos_cortos_4_anios: 40000, // Rellena cubo 1 en años adversos
-  cubo3_renta_variable_global: 190000 // Motor de crecimiento contra inflación
-};`}
-            language="javascript"
-            title="arquitectura_3_cubos.js"
+
+          <MythVsEvidenceCard
+            title="Sacar el gasto mensual vendiendo acciones en mitad de un crash bursátil"
+            mythLabel="Error en fase de rentas"
+            myth="Liquidar cada mes de forma ciega participaciones de tu fondo de renta variable cuando cotiza un -28 % por debajo de máximos para pagar facturas corrientes."
+            consequence="Cristalizas pérdidas irreversibles reduciendo permanentemente el número de títulos que generarían la recuperación futura."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Retirar tus gastos mensuales del Cubo 1 (efectivo) o Cubo 2 (bonos cortos) durante los años bajistas, y rellenar esos cubos desde el Cubo 3 únicamente tras años positivos."
+            explanation="Comprar entre 5 y 6 años de margen mediante los Cubos 1 y 2 neutraliza históricamente la mayoría de mercados bajistas severos."
+            source="Morningstar — Bucket Approach to Retirement Income"
           />
-          <MistakeCard
-            title="Sacar el gasto mensual vendiendo proporcionalmente cada fondo incluso en mitad de un crash"
-            language="text"
-            wrongCode={`Liquidar participaciones de renta variable cuando está -28 % abajo para pagar alquiler`}
-            errorText="Cristalizas pérdidas permanentes reduciendo las participaciones que luego subirían."
-            fixedCode={`// Gasta del Cubo 1 (efectivo) o Cubo 2 (bonos) y repón desde Cubo 3 solo cuando haya subidas`}
-            explanation="El tiempo que compra el cubo de liquidez permite que la bolsa se recupere."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
-            tasks={["Con retiros necesarios de 900 al mes sobre pensión, ¿cuánto dinero debería vivir en tu Cubo 1 de efectivo para cubrir 2 años completos?"]}
-            solutionCode={`// 900 * 24 meses = 21,600 EUR/USD en cuenta monetaria o letras muy cortas.`}
-            language="javascript"
-            solutionExplanation="Dos años de visibilidad financiera apagan casi por completo la ansiedad ante caídas."
+            variant="editorial"
+            tasks={[
+              "Si tu brecha mensual sobre la pensión pública es de 900 al mes, ¿cuánto dinero debería alojarse en tu Cubo 1 (2 años) y en tu Cubo 2 (4 años) al comenzar tu retiro?"
+            ]}
+            solutionText={`• Retiro anual necesario = 900 × 12 = 10,800 al año.
+• Cubo 1 (2 años en liquidez inmediata) = 10,800 × 2 = 21,600.
+• Cubo 2 (4 años en renta fija corta/media de alta calidad) = 10,800 × 4 = 43,200.
+• Total defensivo = 64,800 (6 años enteros sin necesidad de vender acciones en caídas).`}
+            solutionExplanation="Saber que tienes seis años de gastos cubiertos fuera de la bolsa apaga la ansiedad frente a cualquier titular financiero."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-12" accentColor="emerald" objective="Blinda tus primeros años jubilado mediante arquitectura de cubos." />
 
@@ -859,35 +1173,52 @@ const cubos = {
             <Calculator className="w-8 h-8 text-emerald-600 shrink-0" /> 13. Tasa segura de retiro (regla del 4 % ajustada y retiro flexible por cubos)
           </h2>
           <p>
-            <strong>Introducción:</strong> La regla del 4 % nació como prueba histórica rígida; en la vida real puedes hacerla mucho más segura adoptando <strong>reglas de retiro dinámicas</strong> (<em>Guardrails</em>): congelas el ajuste por inflación en años negativos severos y disfrutas extras moderados cuando tu cartera crece holgadamente.
+            La famosa regla del 4 % nació como un experimento histórico deliberadamente rígido: asumía que el jubilado sacaba exactamente un 4 % inicial y subía esa cifra cada año con la inflación sin cambiar jamás un solo euro de gasto, aunque acabara de estallar una crisis bursátil histórica. En la vida real casi ninguna familia funciona como un robot ciego: todos distinguimos entre gastos fijos innegociables (vivienda, comida, salud) y gastos discrecionales flexibles (viajes largos, reformas estéticas o cambio de coche).
           </p>
-          <CodeBlock
-            code={`// Cálculo de retiro flexible con bandas superior e inferior (Guardrails)
-function retiroAnualFlexible(capitalActual, retiroBase, bandaMin = 0.032, bandaMax = 0.05) {
-  const tasaActual = retiroBase / capitalActual;
-  if (tasaActual > bandaMax) return Math.round(retiroBase * 0.9); // Recorte temporal -10 %
-  if (tasaActual < bandaMin) return Math.round(retiroBase * 1.08); // Bonus +8 %
-  return retiroBase;
-}
-console.log("Retiro sugerido:", retiroAnualFlexible(210000, 10000));`}
-            language="javascript"
-            title="retiro_guardrails.js"
-            output="Retiro sugerido: 10000"
+          <p>
+            Incorporar una flexibilidad modesta mediante <strong>reglas de retiro dinámicas o Guardrails</strong> (barandillas, popularizadas por Jonathan Guyton y William Klinger) eleva enormemente la durabilidad de tu patrimonio. El principio es muy sencillo: defines una banda saludable alrededor de tu tasa objetivo (por ejemplo, entre 3.2 % y 5.0 %). Si una caída bursátil empuja tu tasa actual por encima del 5.0 %, simplemente congelas la subida por inflación ese año o recortas temporalmente un 5 %–10 % de ocio discrecional; si varios años alcistas reducen tu tasa por debajo del 3.2 %, puedes permitirte un extra moderado.
+          </p>
+          <p>
+            Para quienes valoran una certidumbre absoluta sobre los gastos básicos ante longevidad extrema (vivir hasta los 95 o 100 años), combinar tu pensión pública con una cartera de cubos —y en ciertos perfiles estudiar parcialmente una renta vitalicia transparente— crea un piso vital garantizado que libera el resto del capital para disfrutarlo con serenidad.
+          </p>
+
+          <FormulaCard
+            title="Regla de retiro dinámico por bandas (Guardrails)"
+            formula="Tasa actual de retiro = Retiro anual previsto ÷ Patrimonio actual de la cartera"
+            variables={[
+              { symbol: 'Banda normal', label: 'Entre 3.2 % y 5.0 % → mantienes tu retiro base ajustado por inflación' },
+              { symbol: 'Alerta superior (> 5.0 %)', label: 'Congelas el ajuste de IPC o aplicas recorte temporal del 5 %–10 % en gasto opcional' },
+              { symbol: 'Bonanza (< 3.2 %)', label: 'Puedes aumentar tu retiro un +5 % a +8 % para disfrutar la holgura acumulada' },
+            ]}
+            example={{
+              title: 'Evaluación anual con retiro base de 10,000 sobre distintos saldos',
+              inputs: ['Retiro base anual: 10,000', 'Caso A saldo: 210,000', 'Caso B saldo tras crisis: 185,000'],
+              calculation: 'Caso A: 10,000 ÷ 210,000 = 4.76 % (dentro de banda → mantienes 10,000)\nCaso B: 10,000 ÷ 185,000 = 5.41 % (> 5.0 % → ajustas temporalmente a 9,000)',
+              result: 'Ajustar apenas 1,000/año en años críticos blinda el fondo para décadas',
+            }}
+            takeaway="Una pequeña flexibilidad en gastos opcionales durante malos años protege tu patrimonio mucho mejor que bajar drásticamente tu nivel de vida de partida."
+            accentColor="emerald"
           />
-          <MistakeCard
-            title="Aplicar mecánicamente el retiro fijo del 4 % aumentando siempre inflación tras una caída de -25 %"
-            language="text"
-            wrongCode={`"La regla dice que debo subirme 4 % por IPC aunque mi cartera bajó un cuarto"`}
-            errorText="Acelera innecesariamente el desgaste del fondo en malas rachas iniciales."
-            fixedCode={`// Congela solo 1 o 2 años la subida de IPC cuando el mercado retrocede`}
-            explanation="Una flexibilidad mínima del 5-10 % en gasto discrecional aumenta enormemente la longevidad de tu fondo."
+
+          <MythVsEvidenceCard
+            title="Aplicar mecánicamente el 4 % subiendo inflación incluso tras un -25 % bursátil"
+            mythLabel="Rigidez innecesaria"
+            myth="Exigirte subir tu retiro anual un +4 % por IPC en mitad de un año en que tu cartera ha caído un cuarto de su valor «porque lo dice la regla»."
+            consequence="Aceleras innecesariamente la extracción de capital justo en el tramo más vulnerable de la curva."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Adoptar reglas flexibles (Guardrails): congelar uno o dos años la subida por inflación o pausar gastos discrecionales grandes cuando los mercados cierran muy en negativo."
+            explanation="Estudios de simulación Monte Carlo demuestran que pausar el ajuste de inflación en años rojos aumenta drásticamente la tasa de éxito a 35–40 años."
+            source="Guyton & Klinger — Decision Rules and Maximum Initial Withdrawal Rates"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
-            tasks={["Nombra dos gastos discrecionales fáciles de pausar temporalmente si un año bursátil cierra con caída fuerte."]}
-            solutionCode={`// Ejemplo: aplazar un viaje internacional grande o retrasar el cambio de vehículo 12 meses.`}
-            language="text"
-            solutionExplanation="Los gastos fijos básicos se mantienen intactos; ajustas solo lo opcional."
+            variant="editorial"
+            tasks={[
+              "Anota dos partidas de gasto discrecional de tu estilo de vida que podrías aplazar temporalmente 12 meses sin afectar tu bienestar básico si un año bursátil cierra con caída fuerte."
+            ]}
+            solutionText="Ejemplos prácticos habituales: (1) posponer un viaje internacional costoso sustituyéndolo ese año por escapadas locales, y (2) retrasar un año la renovación de coche, tecnología o mejoras estéticas del hogar. Los gastos fijos de vivienda, comida, energía y salud permanecen siempre intactos."
+            solutionExplanation="Identificar de antemano tus válvulas de flexibilidad elimina el estrés y convierte cualquier ajuste en una decisión ya prevista."
           />
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-13" accentColor="emerald" objective="Aplicas tasas de retiro flexibles superiores a modelos rígidos." />
 
@@ -896,30 +1227,65 @@ console.log("Retiro sugerido:", retiroAnualFlexible(210000, 10000));`}
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> 14. Fiscalidad de rescates y errores comunes que disparan impuestos al jubilarte
           </h2>
           <p>
-            <strong>Introducción:</strong> El mismo euro retirado puede pagar el doble de impuestos según de qué cuenta salga y en qué orden lo rescates. Planificar el orden de consumo (liquidez/cuentas gravadas solo por plusvalía vs planes que tributan íntegros como renta general) ahorra miles de euros legales.
+            Después de veinticinco años construyendo pacientemente tu patrimonio, el orden y la forma en que retiras el dinero pueden cambiar tu factura fiscal en miles o decenas de miles de euros de forma completamente legal. No todos los vehículos tributan igual al salir: mientras los fondos de inversión o ETFs suelen gravar únicamente la <strong>plusvalía</strong> generada (el resto es devolución de tu propio capital ya tributado), los planes de pensiones tradicionales con deducción en entrada suelen tributar al 100 % como <strong>renta general o del trabajo</strong> dentro de tramos progresivos.
           </p>
-          <CodeBlock
-            code={`// Principio general educativo al ordenar rescates (verificar ley fiscal local vigente):
-// Comparar rescate en forma de renta anual escalonada vs rescate único en capital total
-const rescateTotal = 80000; // Suele saltar a tramos marginales elevados
-const rescateEscalonadoAnual = 80000 / 10; // Mantiene base imponible en tramos moderados`}
-            language="javascript"
-            title="simulacion_tramos.js"
+          <p>
+            El error más costoso al llegar a la jubilación consiste en rescatar todo el plan de pensiones de golpe en un único año calendario —y peor aún, el mismo año en que todavía cobraste diez u once meses de sueldo laboral o una indemnización de salida. Al sumar ambos ingresos en la misma declaración anual, gran parte de tus ahorros salta directamente a los tramos marginales más altos del impuesto sobre la renta.
+          </p>
+          <p>
+            Planificar con un asesor fiscal local antes de ejecutar el primer reembolso te permite combinar fuentes de forma inteligente: esperar al mes de enero del primer ejercicio completo ya sin nómina, rescatar planes en forma de renta anual escalonada para permanecer en tramos bajos y combinar esos retiros con ventas parciales de fondos indexados o liquidez del Cubo 1 según convenga cada año.
+          </p>
+
+          <ScenarioCompareCard
+            title="Rescate único en capital vs rescate escalonado anual (ejemplo ilustrativo)"
+            subtitle="Diferencia conceptual sobre un plan de 80,000 que tributa en escala progresiva de renta general (verificar tramos exactos de tu país)."
+            accentColor="emerald"
+            scenarios={[
+              {
+                label: 'Rescate único de golpe',
+                badge: 'Alto impacto fiscal',
+                tone: 'rose',
+                metrics: [
+                  { label: 'Importe declarado año 1', value: '80,000 + pensión/nómina' },
+                  { label: 'Efecto en escala', value: 'Salto a tramos máximos' },
+                  { label: 'Capital que sigue invertido', value: '0 tras impuestos' },
+                ],
+                summary: 'Concentrar décadas de ahorro en un solo ejercicio dispara el tipo efectivo y frena el diferimiento.'
+              },
+              {
+                label: 'Rescate escalonado (10 años)',
+                badge: 'Planificación eficiente',
+                tone: 'emerald',
+                metrics: [
+                  { label: 'Importe declarado / año', value: '8,000 / año sin nómina' },
+                  { label: 'Efecto en escala', value: 'Tramos moderados' },
+                  { label: 'Capital remanente', value: 'Sigue componiendo' },
+                ],
+                summary: 'Mantiene la base imponible anual suavizada y deja trabajando el resto del capital durante años.'
+              }
+            ]}
+            takeaway="Antes de firmar la solicitud de rescate de cualquier plan previsional, simula dos o tres calendarios de cobro con la normativa vigente de tu país."
           />
-          <MistakeCard
-            title="Vender fondos o rescatar planes enteros el mismo año en que todavía recibes sueldo laboral"
-            language="text"
-            wrongCode={`Cobrar indemnización o último año de sueldo + rescatar plan de pensiones el mismo diciembre`}
-            errorText="Ambos ingresos se suman en la declaración anual elevando tu tipo marginal."
-            fixedCode={`// Inicia rescates en enero del primer año fiscal COMPLETO ya sin ingresos salariales`}
-            explanation="Esperar unas semanas al cambio de año calendario reduce notablemente la factura tributaria."
+
+          <MythVsEvidenceCard
+            title="Rescatar planes enteros el mismo año en que todavía recibes sueldo laboral"
+            mythLabel="Error tributario frecuente"
+            myth="Jubilarte en octubre o noviembre y ordenar el rescate del plan de pensiones en diciembre de ese mismo año «para dejar todo cerrado antes de fin de año»."
+            consequence="El rescate se suma íntegramente sobre casi todo tu salario anual laboral, elevando innecesariamente el tipo impositivo marginal aplicado a tus ahorros."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Cubrir esos dos o tres primeros meses de transición con el efectivo de tu Cubo 1 e iniciar los rescates escalonados en enero del primer año fiscal completo sin salario."
+            explanation="Esperar apenas unas semanas al cambio de año natural puede ahorrarte miles de euros legales en una sola decisión."
+            source="Finanzas para Todos — Guía de fiscalidad en el rescate de planes de pensiones"
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
-            tasks={["Si te jubilas en octubre de 2026, ¿qué mes conviene habitualmente empezar a rescatar un plan que tributa como renta del trabajo?"]}
-            solutionCode={`// Enero de 2027, cuando tu salario laboral de 2026 ya salió de la base imponible anual.`}
-            language="text"
-            solutionExplanation="Tirar del colchón líquido los primeros 2-3 meses evita solapar nómina y rescate."
+            variant="editorial"
+            tasks={[
+              "Si dejas tu empleo en octubre de 2026 y tienes un plan que tributa como renta ordinaria progresiva junto a un Cubo 1 en liquidez, ¿en qué mes suele convenir empezar a rescatar ese plan?"
+            ]}
+            solutionText="En enero de 2027, una vez iniciado tu primer año fiscal completo sin ingresos salariales de nómina. Durante noviembre y diciembre de 2026 cubres tus gastos con tu Cubo 1 de efectivo, evitando que el rescate se apile encima de diez meses de sueldo."
+            solutionExplanation="Coordinar la fecha del calendario fiscal con tu Cubo 1 es una de las optimizaciones legales más simples y rentables del retiro."
           />
 
           <QuickCheckQuiz
@@ -941,7 +1307,7 @@ const rescateEscalonadoAnual = 80000 / 10; // Mantiene base imponible en tramos 
             <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">Nivel 4</span>
             <div>
               <h3 className="text-base font-black text-slate-900 font-outfit m-0">Gobernanza Familiar y Modelos</h3>
-              <p className="text-xs text-slate-600 m-0">Capítulo 15 + 6 scripts calculadores para probar tus propios números.</p>
+              <p className="text-xs text-slate-600 m-0">Capítulo 15 + 6 hojas prácticas y modelos editoriales para tu retiro.</p>
             </div>
           </div>
 
@@ -950,30 +1316,85 @@ const rescateEscalonadoAnual = 80000 / 10; // Mantiene base imponible en tramos 
             <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 15. Plan vital de revisión anual y adaptación a salud, familia e imprevistos
           </h2>
           <p>
-            <strong>Introducción:</strong> Tu plan de retiro es un documento vivo de una sola página: una vez al año dedicas 45 minutos a actualizar saldo real, recalcular brecha con tu gasto actual, revisar beneficiarios legales de tus cuentas y ajustar aportes si cambiaron tus ingresos o familia.
+            Un plan de jubilación no es una escultura rígida tallada en piedra a los 35 años, sino un mapa sencillo de una sola página que evoluciona contigo. A lo largo de dos o tres décadas cambiarán tus ingresos, tu situación familiar, los gastos de salud, el saldo de tu vivienda o la normativa fiscal. Intentar monitorizar la cartera todos los días agota y genera errores, pero olvidarse de ella durante diez años también deja desajustes evitables.
           </p>
-          <CodeBlock
-            code={`// Agenda anual única (ej. primer domingo de noviembre):
-// 1. Actualizar patrimonio neto líquido y pensión estimada
-// 2. Comprobar desviación RV/RF y rebalancear si > 5 %
-// 3. Ajustar aporte automático por inflación o subida salarial`}
-            language="javascript"
-            title="ritual_anual_retiro.js"
+          <p>
+            La cadencia óptima es una <strong>revisión anual única de 45 minutos</strong> en una fecha fija del calendario —por ejemplo, el primer domingo de noviembre o enero. En esa sesión tranquila actualizas tu patrimonio neto líquido, comparas tu gasto actual con tu brecha estimada, verificas si toca rebalanceo o ajuste de Glidepath y adaptas tu transferencia mensual automática a la inflación o a tu último aumento salarial.
+          </p>
+          <p>
+            Cuidar a tu familia incluye también un gesto de responsabilidad frecuentemente olvidado: mantener ordenado un <strong>inventario patrimonial y mapa de beneficiarios</strong> (qué entidades, cuentas, seguros y fondos existen, sus números de contacto y quién figura como beneficiario, sin guardar jamás contraseñas en texto plano en la nube). Si algún día ocurre una emergencia médica o un imprevisto grave, esa hoja clara ahorra meses de trámites dolorosos a quienes más quieres.
+          </p>
+
+          <ProtocolCard
+            title="Ritual anual de revisión del retiro y gobernanza familiar (45 min)"
+            subtitle="Agenda fija una vez al año para mantener tu estrategia viva, ordenada y sin estrés."
+            duration="45 min / año"
+            intensity="Revisión anual"
+            accentColor="emerald"
+            interactive={true}
+            steps={[
+              {
+                label: 'Actualizar tu patrimonio neto real y tu estimación de pensión pública',
+                detail: 'Suma cuentas líquidas + inversiones de retiro − deudas pendientes y comprueba tu progreso hacia la meta.'
+              },
+              {
+                label: 'Revisar pesos RV / RF y aplicar rebalanceo o paso de Glidepath',
+                detail: 'Si la desviación supera ±5 puntos o estás a ≤ 5 años del retiro, ejecuta el ajuste anual correspondiente.'
+              },
+              {
+                label: 'Actualizar tu aporte automático mensual (IPC o regla 50/50)',
+                detail: 'Ajusta el débito del día 2 si tus ingresos crecieron durante el año y verifica que tus comisiones TER siguen bajas.'
+              },
+              {
+                label: 'Revisar beneficiarios legales, seguros e inventario familiar',
+                detail: 'Comprueba que tu pareja o persona de confianza sabe dónde se guarda el mapa de entidades y testamento actualizado.'
+              }
+            ]}
+            note="Dedicar 45 minutos conscientes una vez al año te permite olvidar el ruido financiero los otros 364 días."
           />
-          <MistakeCard
-            title="Olvidar actualizar beneficiarios o dejar todas las contraseñas financieras sin mapa claro para tu pareja/familia"
-            language="text"
-            wrongCode={`Cuentas dispersas sin inventario documental accesible ante emergencias médicas`}
-            errorText="Bloquea trámites esenciales para tus seres queridos en momentos delicados."
-            fixedCode={`// Mantén un inventario actualizado de entidades, cuentas y beneficiarios (sin claves en claro en la nube)`}
-            explanation="Cuidar a quienes quieres incluye ordenar la legibilidad de tu patrimonio."
+
+          <EditorialTemplateCard
+            title="Inventario patrimonial familiar y mapa de beneficiarios (sin claves en claro)"
+            category="Gobernanza familiar"
+            accentColor="emerald"
+            template={`INVENTARIO PATRIMONIAL Y MAPA DE EMERGENCIA FAMILIAR
+Última actualización: [dd/mm/aaaa] — Custodia física: [Carpeta en casa / Caja de seguridad]
+
+1. CUENTAS BANCARIAS Y FONDO DE EMERGENCIA
+- Banco / Entidad: ___________________ | Uso: Cuenta corriente / Fondo emergencia
+- Titulares / Autorizados: ___________________________________________
+
+2. CARTERA DE INVERSIÓN Y PLANES DE JUBILACIÓN
+- Bróker / Gestora 1: ________________ | Tipo: Fondos indexados / ETFs
+- Plan de empleo / pensiones: ________ | Beneficiarios designados: __________
+- Mezcla objetivo actual: ____ % RV / ____ % RF | Regla crisis: No vender en pánico
+
+3. SEGUROS, HIPOTECA Y CONTACTOS CLAVE
+- Seguro de vida / hogar / salud (póliza y teléfono): _________________
+- Asesor fiscal / gestor de confianza: _______________________________
+- Gestor de contraseñas y acceso de emergencia: [Indicar método seguro, NUNCA escribir claves aquí]`}
+            usageTip="Imprime esta hoja actualizada una vez al año y guárdala junto a tus documentos legales importantes informando a tu persona de confianza."
           />
+
+          <MythVsEvidenceCard
+            title="Dejar cuentas y beneficiarios dispersos sin mapa claro para tu familia"
+            mythLabel="Descuido silencioso"
+            myth="Mantener cuentas en varios brókeres, planes de empleo antiguos y seguros sin actualizar beneficiarios ni dejar un inventario legible para tu pareja o familia."
+            consequence="Ante una enfermedad súbita o fallecimiento, tus seres queridos pueden enfrentarse a bloqueos administrativos, pólizas desconocidas o beneficiarios desactualizados de hace diez años."
+            evidenceLabel="Evidencia y práctica recomendada"
+            evidence="Actualizar una vez al año un inventario documental de entidades y beneficiarios en formato seguro (sin contraseñas en texto claro en la nube) y revisar tu testamento tras cambios familiares."
+            explanation="La buena planificación patrimonial protege tanto tus años de jubilación como la tranquilidad operativa de tu entorno cercano."
+            source="Finanzas para Todos — Organización patrimonial y planificación sucesoria"
+          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
-            tasks={["Redacta en 3 líneas la regla personal de inversión para tu yo futuro antes de la próxima crisis bursátil."]}
-            solutionCode={`// "Mis aportes mensuales son automáticos hasta los 60. No vendo ante caídas de mercado; reviso pesos una vez al año y respeto mi colchón de 6 meses."`}
-            language="text"
-            solutionExplanation="Una política escrita previamente previene decisiones impulsivas en momentos de pánico."
+            variant="editorial"
+            tasks={[
+              "Redacta en 3 líneas tu regla personal de compromiso financiero para releerla antes de la próxima crisis bursátil."
+            ]}
+            solutionText="Ejemplo de regla personal en 3 líneas: «Mis aportaciones mensuales al retiro son automáticas el día 2 de cada mes hasta mis 60 años. No vendo renta variable ante caídas ni titulares alarmistas porque mi fondo de emergencia de 6 meses cubre cualquier imprevisto. Reviso mis pesos y comisiones únicamente una vez al año en noviembre»."
+            solutionExplanation="Una promesa escrita en frío frena decisiones precipitadas en los momentos de mayor tensión emocional."
           />
 
           <QuickCheckQuiz
@@ -991,86 +1412,126 @@ const rescateEscalonadoAnual = 80000 / 10; // Mantiene base imponible en tramos 
           <ChapterCompleteButton guideSlug="jubilacion-retiro-temprano" chapterId="jub-15" accentColor="emerald" objective="Consolidaste un sistema claro, realista y revisable anualmente." />
 
           {/* SECCIÓN 6 MODELOS */}
-          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-8 border-b-2 border-emerald-100 pb-4 flex items-center gap-3">
-            <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Calculadoras y Modelos Cuantitativos en JavaScript
+          <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-6 border-b-2 border-emerald-100 pb-4 flex items-center gap-3">
+            <Rocket className="w-8 h-8 text-emerald-600 shrink-0" /> 6 Hojas de Trabajo y Modelos Prácticos de Planificación del Retiro
           </h2>
+          <p>
+            Copia y completa estas seis hojas prácticas en tu libreta o gestor de notas para aterrizar tus propios números de jubilación, auditar comisiones y preparar tu transición hacia los tres cubos sin complicaciones técnicas.
+          </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">1. Calculadora de brecha mensual neta</h3>
-            <CodeBlock
-              code={`const gastoRetiro = 2000, pensionEstimada = 1320;
-const brecha = Math.max(0, gastoRetiro - pensionEstimada);
-console.log("Brecha:", brecha, "-> Fondo 4%:", brecha * 12 * 25);`}
-              language="javascript"
-              title="proyecto_1_brecha_y_meta.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Hoja de cálculo de brecha mensual neta y capital objetivo"
+            category="Nivel: Principiante"
+            accentColor="emerald"
+            template={`MI BRECHA MENSUAL Y META PATRIMONIAL (EN MONEDA DE HOY)
+- Gasto mensual estimado en jubilación (sin hipoteca ya pagada): _________
+- Pensión pública / obligatoria estimada prudente:               _________
+- Brecha mensual a cubrir con patrimonio privado:                _________
+- Brecha anual (Brecha mensual × 12):                            _________
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">2. Proyector real ajustado por inflación</h3>
-            <CodeBlock
-              code={`function proyectarReal(actual, aporteMes, anios, nominal = 0.07, inflacion = 0.025) {
-  const real = (1 + nominal) / (1 + inflacion) - 1;
-  const rm = real / 12, meses = anios * 12;
-  return Math.round(actual * Math.pow(1 + rm, meses) + aporteMes * ((Math.pow(1 + rm, meses) - 1) / rm));
-}
-console.log("Capital real 25 años:", proyectarReal(10000, 350, 25));`}
-              language="javascript"
-              title="proyecto_2_proyector_real.js"
-            />
-          </div>
+Capital objetivo:
+• Retiro tradicional 30 años (Brecha anual × 25 → tasa 4.0 %):   _________
+• Retiro temprano 40+ años (Brecha anual × 28.6 → tasa 3.5 %):   _________`}
+            usageTip="Revisa esta hoja en el simulador del Capítulo 2 y actualízala cada año con los datos actualizados de tu seguridad social o fondo previsional."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">3. Detector de impacto de comisiones</h3>
-            <CodeBlock
-              code={`const bruto = 0.065;
-console.log("Diferencia 25 años (0.2% vs 1.75%):",
-  proyectarReal(0, 300, 25, bruto - 0.002) - proyectarReal(0, 300, 25, bruto - 0.0175));`}
-              language="javascript"
-              title="proyecto_3_impacto_ter.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Hoja de proyección real ajustada por inflación (Fisher)"
+            category="Nivel: Principiante"
+            accentColor="emerald"
+            template={`PROYECCIÓN EN PODER ADQUISITIVO REAL
+- Patrimonio invertible actual:      _________
+- Aporte mensual automático:         _________
+- Años hasta mi retiro deseado:      _________
+- Rentabilidad nominal esperada:     _____ % (ej. 7.0 %)
+- Inflación media esperada:          _____ % (ej. 2.5 %)
+- Comisión anual total (TER):        _____ % (meta ≤ 0.25 %)
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">4. Generador de tabla Glidepath</h3>
-            <CodeBlock
-              code={`const glidepath = Array.from({ length: 6 }, (_, i) => ({
-  aniosFaltantes: 5 - i, rvPct: 75 - i * 4, rfPct: 25 + i * 4
-}));
-console.table(glidepath);`}
-              language="javascript"
-              title="proyecto_4_tabla_glidepath.js"
-            />
-          </div>
+Cálculo de retorno real aproximado:
+• Retorno real ≈ (Nominal − TER) − Inflación = _____ % real anual
+• Capital estimado en moneda de hoy (ver simulador Cap. 4): _________
+• Brecha que falta para alcanzar mi meta:                   _________`}
+            usageTip="Usa siempre escenarios prudentes (4 %–5 % real en carteras con mayoría de renta variable) para evitar sorpresas desagradables."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">5. Asignador de los 3 Cubos del Retiro</h3>
-            <CodeBlock
-              code={`function asignarCubos(capital, retiroAnual) {
-  const cubo1 = retiroAnual * 2, cubo2 = retiroAnual * 4;
-  return { cubo1, cubo2, cubo3: Math.max(0, capital - cubo1 - cubo2) };
-}
-console.log(asignarCubos(240000, 9600));`}
-              language="javascript"
-              title="proyecto_5_asignador_cubos.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="3. Auditoría de impacto de comisiones anuales (TER)"
+            category="Nivel: Intermedio"
+            accentColor="emerald"
+            template={`AUDITORÍA DE COMISIONES EN MIS PRODUCTOS DE RETIRO
+Producto 1: _______________________ | Saldo: ________ | TER total: ____ %
+Producto 2: _______________________ | Saldo: ________ | TER total: ____ %
+Comisión anual media ponderada actual: _____ %
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="text-xl font-black text-slate-900 font-outfit mb-3">6. Regla de aumento salarial 50/50</h3>
-            <CodeBlock
-              code={`const subidaNeta = 240;
-console.log({ paraAhorroRetiro: subidaNeta * 0.5, paraCalidadVidaHoy: subidaNeta * 0.5 });`}
-              language="javascript"
-              title="proyecto_6_regla_subida_salarial.js"
-            />
-          </div>
+Referencia a 25 años (350/mes al 6 % bruto):
+• Con 0.20 % anual → ~235,483
+• Con 1.00 % anual → ~208,650 (-26,833 perdidos)
+• Con 1.80 % anual → ~185,081 (-50,402 perdidos)
+
+Plan de ahorro en costes:
+[ ] Sustituir / traspasar productos > 1.00 % hacia índices globales ≤ 0.25 %.`}
+            usageTip="Antes de cambiar de producto, verifica siempre si existe mecanismo de traspaso sin peaje fiscal en tu país."
+          />
+
+          <EditorialTemplateCard
+            title="4. Planificador de transición Glidepath a 5 años"
+            category="Nivel: Intermedio"
+            accentColor="emerald"
+            template={`CALENDARIO GLIDEPATH — 5 AÑOS PREVIOS AL RETIRO
+Fecha objetivo de retiro: [Mes / Año]
+- Faltan 5 años ([20__]): 75 % Renta Variable / 25 % Renta Fija + Liquidez
+- Faltan 4 años ([20__]): 71 % Renta Variable / 29 % Renta Fija + Liquidez
+- Faltan 3 años ([20__]): 67 % Renta Variable / 33 % Renta Fija + Liquidez
+- Faltan 2 años ([20__]): 63 % Renta Variable / 37 % Renta Fija + Liquidez
+- Falta 1 año  ([20__]): 59 % Renta Variable / 41 % Renta Fija + Liquidez
+- Año de retiro ([20__]): 55 % Renta Variable / 45 % Renta Fija + Liquidez
+
+Método prioritario: dirigir aportes salariales y bonos a llenar Cubos 1 y 2 antes de vender renta variable.`}
+            usageTip="Adapta los porcentajes de partida y llegada a tu tolerancia personal y al porcentaje de gasto que ya cubre tu pensión pública."
+          />
+
+          <EditorialTemplateCard
+            title="5. Distribuidor práctico de los 3 Cubos del Retiro"
+            category="Nivel: Intermedio-Avanzado"
+            accentColor="emerald"
+            template={`ARQUITECTURA DE MIS 3 CUBOS AL INICIAR EL RETIRO
+Patrimonio total invertible al retirarme: ____________
+Retiro anual neto necesario (Brecha × 12): ___________
+
+• CUBO 1 — Liquidez inmediata (2 años de retiros):
+  Importe = Retiro anual × 2 = ____________
+  Vehículo: Cuenta remunerada / Fondo monetario / Letras cortas.
+
+• CUBO 2 — Estabilidad (4 años de retiros):
+  Importe = Retiro anual × 4 = ____________
+  Vehículo: Renta fija gubernamental de alta calidad (1–5 años).
+
+• CUBO 3 — Crecimiento frente a inflación (Resto del capital):
+  Importe = Total − Cubo 1 − Cubo 2 = ____________
+  Vehículo: Fondos o ETFs globales indexados de bajas comisiones.`}
+            usageTip="En años positivos de bolsa repón el Cubo 1 desde las ganancias del Cubo 3; en años negativos gasta tranquilamente del Cubo 1 y 2 sin vender acciones."
+          />
+
+          <EditorialTemplateCard
+            title="6. Hoja de aplicación de la regla 50/50 ante subidas salariales"
+            category="Nivel: Principiante"
+            accentColor="emerald"
+            template={`PROTOCOLO DE AUMENTO DE INGRESOS (REGLA 50/50)
+Fecha del aumento / nuevo ingreso: [dd/mm/aaaa]
+- Incremento neto mensual recibido:               _________
+- 50 % directo a subir mi aporte automático día 2: _________
+- 50 % destinado a mejorar mi calidad de vida hoy: _________
+
+Nuevo aporte mensual total al retiro:             _________
+Nueva tasa de ahorro sobre mi salario neto:       _____ %`}
+            usageTip="Ejecuta el cambio en tu transferencia bancaria el mismo día que recibas la primera nómina con el aumento, antes de acostumbrarte al ingreso extra."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-emerald-600 shrink-0" /> Glosario Financiero de Jubilación y Rentas (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="emerald" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">

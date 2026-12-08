@@ -7,9 +7,12 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedGuides from '@/components/RelatedGuides';
 import AuthorBox from '@/components/AuthorBox';
-import CodeBlock from '@/components/guias/CodeBlock';
 import { GuideProgressIndex, ChapterCompleteButton } from '@/components/guias/GuideProgress';
-import MistakeCard from '@/components/guias/MistakeCard';
+import ProtocolCard from '@/components/guias/ProtocolCard';
+import FormulaCard from '@/components/guias/FormulaCard';
+import EditorialTemplateCard from '@/components/guias/EditorialTemplateCard';
+import MythVsEvidenceCard from '@/components/guias/MythVsEvidenceCard';
+import RoutineTimerCard from '@/components/guias/RoutineTimerCard';
 import ExerciseBox from '@/components/guias/ExerciseBox';
 import QuickCheckQuiz from '@/components/guias/QuickCheckQuiz';
 import GlossarySection from '@/components/guias/GlossarySection';
@@ -156,7 +159,7 @@ export default function GuiaOptimizacionSueno() {
     author: { '@type': 'Person', name: 'Néstor Abanto Huamán' },
     publisher: { '@type': 'Organization', name: 'AldiaDeTodo' },
     datePublished: '2026-03-27',
-    dateModified: '2026-12-06',
+    dateModified: '2026-12-07',
     mainEntityOfPage: 'https://aldiadetodo.com/guias/optimizacion-sueno',
   };
 
@@ -221,40 +224,64 @@ export default function GuiaOptimizacionSueno() {
             <Clock className="w-8 h-8 text-slate-700 shrink-0" /> 1. Dos motores del sueño: presión de adenosina y reloj circadiano SCN
           </h2>
           <p>
-            <strong>Introducción:</strong> El sueño humano está gobernado por dos sistemas independientes que deben alinearse: el <strong>Proceso S</strong> (presión química de adenosina que sube cada hora que pasas despierto) y el <strong>Proceso C</strong> (tu reloj circadiano de 24 horas sincronizado por luz solar).
+            El descanso humano no depende de un botón único que se enciende al meterse bajo las sábanas, sino de la sincronización precisa entre dos mecanismos biológicos independientes descritos en el modelo clásico de Borbély. El primero es el <strong>Proceso S</strong> o presión homeostática del sueño: desde el primer minuto en que abres los ojos por la mañana, las neuronas queman energía y liberan gradualmente <strong>adenosina</strong> como subproducto metabólico. Cuantas más horas seguidas pasas despierto (habitualmente entre 15 y 17 horas), mayor cantidad de adenosina se acumula en sus receptores cerebrales, generando esa sensación física pesada e inconfundible de somnolencia.
           </p>
-          <CodeBlock
-            code={`// Modelo de dos procesos del sueno (Borbely):
-const horasDespierto = 16; // Acumulacion suficiente de adenosina (Proceso S)
-const relojCircadiano = "Oscuridad + bajada termica nocturna (Proceso C)";
-const suenoReparadorFacil = horasDespierto >= 15 && relojCircadiano.includes("Oscuridad");
-console.log("Ventana optima de sueno abierta:", suenoReparadorFacil);`}
-            language="javascript"
-            title="modelo_dos_procesos.js"
-            output="Ventana optima de sueno abierta: true"
+          <p>
+            El segundo motor es el <strong>Proceso C</strong>, dirigido por el núcleo supraquiasmático (SCN) del hipotálamo, un reloj maestro de aproximadamente 24 horas que opera incluso si no hubieras dormido nada la noche anterior. Este reloj coordina la curva diaria de cortisol matinal, la temperatura corporal central y la liberación nocturna de melatonina endógena. Cuando ambos procesos convergen —alta presión de adenosina acumulada y fase nocturna de descenso térmico y oscuridad—, la puerta del sueño se abre de manera natural y la latencia para conciliar suele situarse entre 10 y 20 minutos.
+          </p>
+          <p>
+            Comprender esta doble mecánica explica por qué tantas personas se sienten exhaustas a las once de la noche pero incapaces de dormir al acostarse. Si durante la tarde vaciaste parte de la adenosina con una siesta larga de noventa minutos, o si bloqueaste sus receptores con un café tardío, tu reloj circadiano anuncia la noche pero la presión química resulta insuficiente. Al contrario, si luchas contra el primer bostezo bajo luces blancas intensas hasta la una de la madrugada, atraviesas una ventana paradójica de alerta que vuelve a dificultar la conciliación.
+          </p>
+
+          <ProtocolCard
+            title="Cómo alinear los dos motores (Proceso S + Proceso C)"
+            subtitle="Cuatro condiciones diarias para abrir la ventana natural de sueño sin forzarte"
+            duration="Ciclo 24 h"
+            intensity="Base fisiológica"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Acumular vigilia continua suficiente (15–16 horas)",
+                detail: "Evita fragmentar la presión de adenosina con cabezadas largas de tarde o quedarte en la cama horas extra tras despertar.",
+                cue: "La adenosina se limpia durante la noche y se acumula de forma lineal mientras estás activo."
+              },
+              {
+                label: "Anclar el reloj maestro con luz exterior temprano",
+                detail: "Recibir luz natural al aire libre en la primera hora tras levantarte pone en marcha la cuenta regresiva hormonal de ~14–16 horas hacia la melatonina nocturna."
+              },
+              {
+                label: "Respetar la primera oleada vespertina de somnolencia",
+                detail: "Cuando aparezcan párpados pesados, bostezos tranquilos y leve sensación de frescor en manos o pies dentro de tu horario habitual, inicia el paso a la cama.",
+                cue: "Ignorar esa ventana frente a pantallas brillantes suele reactivar un segundo impulso de vigilia."
+              },
+              {
+                label: "Sostener oscuridad y calma en el tramo final",
+                detail: "Bajar la intensidad lumínica 60–90 minutos antes de apagar la luz permite que el núcleo supraquiasmático confirme que llegó el descanso."
+              }
+            ]}
+            note="Dormir bien no se consigue haciendo esfuerzo voluntario en la cama; se construye eliminando obstáculos para que la adenosina y el reloj circadiano coincidan."
           />
-          <CodeBlock
-            code={`// Por que te cuesta dormir aunque estes agotado tras una siesta larga tarde o cafe tarde:
-// El reloj circadiano pide dormir, pero bajaste o bloqueaste artificialmente la presion de adenosina.`}
-            language="javascript"
-            title="desalineacion_sc_sueno.js"
+
+          <MythVsEvidenceCard
+            title="Forzar la vigilia bajo luces brillantes esperando caer rendido"
+            mythLabel="Error habitual"
+            myth="Quedarse mirando series, redes o trabajo con luces blancas encendidas hasta las 02:00 pensando que el agotamiento extremo hará que te duermas en dos segundos."
+            consequence="Al pasar de largo la ventana natural de las 22:30–23:30 bajo luz intensa, se suprime la señal de melatonina y aparece una falsa sensación de despeje que retrasa aún más el inicio del sueño."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Preparar un entorno cálido y tenue una hora antes de tu horario objetivo y acudir a la cama al detectar las primeras señales serenas de somnolencia."
+            explanation="Cuando el Proceso S y el Proceso C actúan en sintonía, el cuerpo transita al sueño ligero sin lucha mental y con menor probabilidad de microdespertares."
+            source="Modelo de Dos Procesos de Regulación del Sueño (Borbély et al.) y guías educativas de la American Academy of Sleep Medicine (AASM)."
           />
-          <MistakeCard
-            title="Quedarse despierto con luces brillantes hasta las 02:00 esperando 'caer rendido' mientras miras pantallas"
-            language="javascript"
-            wrongCode={`// Ignorar primera oleada natural de sueno a las 22:45 con luz blanca encendida`}
-            errorText="Superada esa ventana, la señal circadiana entra en fase de alerta dificultando conciliar horas después."
-            fixedCode={`// Preparar entorno oscuro/calido al detectar el primer bostezo tranquilo dentro de tu horario habitual`}
-            explanation="Acostarte sincronizado con tu bajada nocturna acorta la latencia a menos de veinte minutos."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 1"
+            variant="editorial"
             tasks={[
-              "Registra durante tres días a qué hora exacta aparece tu primera señal clara de somnolencia vespertina natural sin pantallas brillantes delante."
+              "Registra durante tres noches consecutivas a qué hora exacta aparece tu primera señal física clara de somnolencia vespertina (bostezos, pesadez ocular, descenso de atención) cuando no tienes una pantalla brillante a treinta centímetros del rostro."
             ]}
-            solutionCode={`// Acostarte 15 minutos antes de esa ventana natural mejora casi de inmediato la facilidad para dormir.`}
-            language="javascript"
-            solutionExplanation="Trabajar con tu biología en vez de contra ella ahorra horas de frustración en la cama."
+            solutionText={`Anota la hora durante tres días seguidos (por ejemplo: 22:40, 22:50 y 22:35) y fija tu objetivo de estar ya en la cama con la luz apagada unos 10–15 minutos antes de esa franja.`}
+            solutionExplanation="Identificar tu ventana biológica real evita dos errores opuestos: acostarte demasiado pronto sin sueño acumulado o dejar pasar la oleada natural hasta desvelarte."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-01" accentColor="slate" objective="Comprendes la interacción entre presión de adenosina y reloj circadiano." />
 
@@ -263,39 +290,67 @@ console.log("Ventana optima de sueno abierta:", suenoReparadorFacil);`}
             <Layers className="w-8 h-8 text-slate-700 shrink-0" /> 2. Fases NREM profundo y sueño REM: qué repara exactamente cada fase
           </h2>
           <p>
-            <strong>Introducción:</strong> Dormir no es un estado plano apagado: alternamos ciclos de ~90 minutos entre sueño ligero (N1/N2), sueño profundo de ondas lentas (N3, concentrado en la primera mitad de la noche) y sueño REM (predominante hacia el amanecer). Recortar dos horas por dormir tarde o madrugar de golpe amputa desproporcionadamente el REM matinal.
+            Durante décadas se pensó que dormir era simplemente apagar la conciencia unas horas, como quien desconecta un aparato. La polisomnografía clínica demostró lo contrario: el cerebro atraviesa cada noche entre cuatro y seis ciclos estructurados de unos 90 minutos que alternan <strong>sueño ligero (N1 y N2)</strong>, <strong>sueño profundo de ondas lentas (N3)</strong> y <strong>sueño REM</strong> (movimiento rápido ocular). Cada etapa cumple tareas biológicas insustituibles que no pueden intercambiarse entre sí.
           </p>
-          <CodeBlock
-            code={`// Distribucion tipica a lo largo de 8 horas (ciclos ~90 min):
-const noche8h = {
-  primeras4Horas: "Predomina Sueño NREM Profundo (reparacion fisica, sistema glinfatico)",
-  ultimas4Horas:  "Predomina Sueño REM (memoria compleja, regulacion emocional, creatividad)"
-};
-console.log("Si duermes 6h en vez de 8h pierdes ~25% tiempo total pero ~50-60% de tu Sueño REM final.");`}
-            language="javascript"
-            title="distribucion_nrem_rem.js"
+          <p>
+            Lo más relevante para tu agenda diaria es que la proporción de fases cambia drásticamente a lo largo de la noche. En las primeras tres o cuatro horas predomina el <strong>sueño NREM profundo (N3)</strong>, momento en que se libera la mayor parte de la hormona de crecimiento nocturna, se reparan tejidos musculares, se consolida la memoria declarativa y se intensifica la actividad del <strong>sistema glinfático</strong> que retira metabolitos acumulados durante la vigilia. En cambio, durante las últimas dos o tres horas de la madrugada los bloques de <strong>sueño REM</strong> se alargan de forma notable, afinando la regulación emocional, la creatividad asociativa y el aprendizaje procedimental complejo.
+          </p>
+          <p>
+            Esta asimetría temporal explica por qué recortar el descanso de ocho horas a seis no equivale simplemente a perder un 25 % de sueño uniforme. Al cortar el último cuarto de la noche por madrugar de golpe tras acostarte tarde, puedes perder entre el 40 % y el 60 % de tu sueño REM total. Por eso las personas con restricción crónica de sueño suelen notar antes irritabilidad, menor tolerancia a la frustración, olvidos tontos y peores decisiones emocionales que una fatiga muscular evidente.
+          </p>
+
+          <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-4 font-bold">Fase nocturna</th>
+                  <th className="p-4 font-bold">Momento dominante</th>
+                  <th className="p-4 font-bold">Función biológica principal</th>
+                  <th className="p-4 font-bold">Qué la perjudica más</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">NREM ligero (N1–N2)</td>
+                  <td className="p-4 text-slate-700">Distribuido toda la noche (~50 %)</td>
+                  <td className="p-4 text-slate-700">Transición, husos de sueño y consolidación motora</td>
+                  <td className="p-4 text-slate-700">Ruido intermitente, notificaciones y calor excesivo</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">NREM profundo (N3)</td>
+                  <td className="p-4 text-slate-700">Primera mitad de la noche (~15–20 %)</td>
+                  <td className="p-4 text-slate-700">Reparación tisular, inmunidad y limpieza glinfática</td>
+                  <td className="p-4 text-slate-700">Cafeína tardía, cenas copiosas y horarios muy tardíos</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-slate-900">Sueño REM</td>
+                  <td className="p-4 text-slate-700">Último tercio de madrugada (~20–25 %)</td>
+                  <td className="p-4 text-slate-700">Regulación emocional, memoria compleja y plasticidad</td>
+                  <td className="p-4 text-slate-700">Dormir ≤ 6 horas, alcohol nocturno y despertares precoces</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <MythVsEvidenceCard
+            title="Creer que seis horas de sueño rinden igual que siete horas y media"
+            mythLabel="Mito extendido"
+            myth="Acostarse a las 02:00 y levantarse a las 08:00 entre semana convencido de que con café fuerte tu rendimiento emocional y cognitivo se mantiene intacto."
+            consequence="El recorte recae de manera desproporcionada sobre los ciclos finales ricos en sueño REM, disparando reactividad emocional, peor juicio bajo presión y acumulación silenciosa de deuda de sueño."
+            evidenceLabel="Evidencia clínica"
+            evidence="Proteger una oportunidad real de descanso de 7.5 a 8.5 horas en cama (ajustada a tu necesidad biológica entre 7 y 9 horas de sueño efectivo)."
+            explanation="El cerebro necesita completar tanto los bloques tempranos de ondas lentas como los bloques largos de sueño REM del amanecer; la sensación subjetiva de acostumbrarse a dormir poco suele ocultar un deterioro objetivo en pruebas de vigilancia."
+            source="Consenso conjunto de la American Academy of Sleep Medicine (AASM) y Sleep Research Society sobre duración recomendada del sueño en adultos."
           />
-          <CodeBlock
-            code={`// Despertar justo al final de un ciclo (~7.5h o ~9h) se siente mucho mas ligero que cortar a mitad de NREM profundo.`}
-            language="javascript"
-            title="ciclos_90_minutos.js"
-          />
-          <MistakeCard
-            title="Creer que dormir de 02:00 a 08:00 (6 horas) da exactamente la misma calidad emocional que dormir 7.5–8 horas"
-            language="bash"
-            wrongCode={`# Recortar sistematicamente las dos ultimas horas de madrugada entre semana`}
-            errorText="Aunque sobrevivas con café, el déficit acumulado de sueño REM dispara irritabilidad y menor regulación emocional."
-            fixedCode={`# Proteger un bloque realista en cama de 7.5 a 8.5 horas segun necesidad personal`}
-            explanation="La arquitectura nocturna completa requiere su último tercio de madrugada."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 2"
+            variant="editorial"
             tasks={[
-              "Cuenta hacia atrás 8 horas desde tu hora fija de despertador para definir exactamente a qué hora debes estar ya con la luz apagada."
+              "Calcula hacia atrás 8 horas y 15 minutos desde tu hora habitual de despertador para definir exactamente a qué hora debes estar ya con la luz apagada (contemplando 15 minutos normales de latencia)."
             ]}
-            solutionCode={`// Ejemplo: despertador 07:00 -> en cama listo 22:45 -> luz apagada 23:00 (incluyendo 15 min latencia normal).`}
-            language="javascript"
-            solutionExplanation="Hacer la resta hacia atrás suele revelar que nos acostamos 45 minutos más tarde de lo que creíamos."
+            solutionText={`Ejemplo práctico:\n• Hora fija de despertador: 07:00\n• Bloque de sueño objetivo: 7 h 45 min – 8 h\n• Margen natural de latencia: 15 minutos\n• Hora límite para apagar la luz: 22:45 (en cama tranquilo a las 22:35)`}
+            solutionExplanation="Hacer la cuenta atrás en papel suele destapar un desfase de 45 a 60 minutos entre las horas que creemos dormir y las horas reales que concedemos a nuestro cerebro."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-02" accentColor="slate" objective="Proteges ciclos completos evitando amputar sueño REM matinal." />
 
@@ -304,40 +359,53 @@ console.log("Si duermes 6h en vez de 8h pierdes ~25% tiempo total pero ~50-60% d
             <Calculator className="w-8 h-8 text-slate-700 shrink-0" /> 3. Cafeína, vida media real y por qué el alcohol fragmenta el descanso
           </h2>
           <p>
-            <strong>Introducción:</strong> La cafeína no crea energía mágica; aparca temporalmente en los receptores de adenosina impidiendo que notes el sueño acumulado, con una vida media de unas 5–7 horas. Y aunque digas "yo tomo café a las 18:00 y me duermo igual", estudios polisomnográficos muestran reducción medible de sueño profundo.
+            Pocas parejas de sustancias alteran tanto la arquitectura nocturna cotidiana como la cafeína de media tarde y la copa nocturna de alcohol. La cafeína no fabrica energía nueva: actúa como antagonista competitivo ocupando los receptores de adenosina en el cerebro para que no percibas el cansancio acumulado. Mientras la cafeína sigue circulando, la adenosina continúa acumulándose en segundo plano y, cuando el estimulante se despeja, llega el clásico bajón brusco. Su <strong>vida media promedio en adultos sanos ronda entre 5 y 7 horas</strong>, aunque varía según genética hepática (enzima CYP1A2), embarazo o anticonceptivos hormonales.
           </p>
-          <CodeBlock
-            code={`// Decaimiento exponencial aproximado de cafeina en sangre (vida media = 6 horas):
-function cafeinaRestanteMg(mgInicial, horasTranscurridas, vidaMediaH = 6) {
-  return Math.round(mgInicial * Math.pow(0.5, horasTranscurridas / vidaMediaH));
-}
-console.log("Cafe 16:00 (160mg) -> a las 22:00 quedan:", cafeinaRestanteMg(160, 6), "mg (~1 espresso activo)");`}
-            language="javascript"
-            title="vida_media_cafeina.js"
-            output="Cafe 16:00 (160mg) -> a las 22:00 quedan: 80 mg (~1 espresso activo)"
+          <p>
+            Muchas personas aseguran sin dudar que un espresso a las cinco o seis de la tarde no les afecta porque logran quedarse dormidas igualmente. Sin embargo, los estudios controlados con polisomnografía muestran una realidad distinta: incluso cuando la persona consigue conciliar por fatiga acumulada, la cafeína residual reduce de forma medible la profundidad de las ondas lentas (N3) y aumenta los microdespertares superficiales. El resultado es levantarse con sensación de sueño poco reparador y buscar más café a la mañana siguiente, cerrando un círculo perfecto de dependencia.
+          </p>
+          <p>
+            El alcohol produce una trampa opuesta igual de engañosa. Al actuar como depresor del sistema nervioso central, puede acelerar la pérdida inicial de conciencia y dar la falsa impresión de que ayuda a relajarse. Pero conforme el hígado lo metaboliza durante la segunda mitad de la noche aparece un efecto rebote simpático: sube la frecuencia cardíaca en reposo, aumenta la fragmentación con despertares a las 3 o 4 de la madrugada, se relaja en exceso la musculatura faríngea (agravando ronquidos y apneas) y se suprime de forma marcada el sueño REM.
+          </p>
+
+          <FormulaCard
+            title="Cafeína residual activa a la hora de acostarte"
+            formula="Cafeína activa (mg) = Dosis inicial × 0.5 ^ (Horas transcurridas / Vida media)"
+            accentColor="slate"
+            variables={[
+              { symbol: "Dosis inicial", label: "Miligramos ingeridos (espresso ~75–90 mg, café filtrado ~120–160 mg, bebida energética ~80–160 mg)" },
+              { symbol: "Horas", label: "Tiempo transcurrido desde la última toma hasta apagar la luz" },
+              { symbol: "Vida media", label: "Promedio habitual de 5 a 7 horas (usamos 6 h como referencia conservadora)" },
+              { symbol: "Toque de queda", label: "Corte práctico 8 a 10 horas antes de acostarte (ej. última taza ≤ 13:00–14:00)" }
+            ]}
+            example={{
+              title: "Comparativa de un café filtrado de 160 mg tomando a las 16:00 vs. a las 10:00 (acostarse 22:00)",
+              inputs: ["Dosis = 160 mg", "Vida media = 6 horas", "Hora de dormir = 22:00"],
+              calculation: "Café a las 16:00 (6 h transcurridas): 160 × 0.5^(6/6) = 80 mg activos al acostarte (equivalente a un espresso recién tomado).\nCafé a las 10:00 (12 h transcurridas): 160 × 0.5^(12/6) = 40 mg residuales (reducción del 75 %).",
+              result: "Adelantar tu última toma a ≤ 13:30–14:00 protege el sueño profundo NREM."
+            }}
+            takeaway="Recuerda contar también fuentes ocultas de cafeína por la tarde: té negro, té verde, matcha, mate, refrescos de cola y tabletas de chocolate negro de alto porcentaje de cacao."
           />
-          <CodeBlock
-            code={`// Regla practica de toque de queda para cafeina (cafe, te negro/verde, bebidas cola, chocolate negro alto):
-// Fijar hora corte 8 a 10 horas antes de ir a dormir (ej. ultima taza <= 13:00-14:00).`}
-            language="javascript"
-            title="corte_cafeina_diario.js"
+
+          <MythVsEvidenceCard
+            title="Usar una copa nocturna de vino o licor como relajante para dormir mejor"
+            mythLabel="Mito frecuente"
+            myth="Tomar una o dos copas de vino después de cenar para desconectar del estrés diario y caer dormido más rápido."
+            consequence="Aunque acorta unos minutos la sedación inicial, fragmenta la segunda mitad de la noche con despertares, deshidratación, pulsaciones elevadas y supresión directa del sueño REM."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Sustituir el ritual de sobremesa nocturna por una infusión tibia sin teína (manzanilla, tila, melisa o rooibos) y, si consumes alcohol ocasionalmente, finalizarlo al menos 3–4 horas antes de acostarte acompañado de agua."
+            explanation="La sedación farmacológica no equivale a sueño fisiológico restaurador; eliminar el alcohol nocturno durante una sola semana suele reflejarse de inmediato en un pulso en reposo más bajo y mayor claridad matinal."
+            source="Revisiones clínicas sobre alcohol y arquitectura del sueño (Ebrahim et al., Alcoholism: Clinical and Experimental Research; NIH/NHLBI)."
           />
-          <MistakeCard
-            title="Usar una copa nocturna de alcohol como 'relajante para dormir mejor'"
-            language="bash"
-            wrongCode={`# Tomar 2 copas de vino a las 22:00 para "caer rapido en la cama"`}
-            errorText="Seda el inicio pero bloquea fase REM y despierta con sed, microdespertares y taquicardia hacia las 3–4 AM."
-            fixedCode={`# Sustituir ritual nocturno por infusion sin teina (manzanilla, tila, roiboos) y dejar alcohol minimo 3-4h antes`}
-            explanation="El descanso real sin alcohol deja una claridad matinal completamente distinta."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 3"
+            variant="editorial"
             tasks={[
-              "Adelanta durante siete días tu última taza de café o té con teína a antes de las 13:30–14:00 y registra cómo cambia la calidad de tu despertar."
+              "Adelanta durante siete días consecutivos tu última taza de café, té con teína o mate a antes de las 13:30–14:00 y registra cada mañana en una escala del 1 al 5 cuán despejado despiertas."
             ]}
-            solutionCode={`// Si te apetece sabor a café por la tarde, cambia a descafeinado de buena calidad o infusión tibia.`}
-            language="javascript"
-            solutionExplanation="Mantener el ritual cálido sin estimulante conserva el hábito agradable sin pagar factura nocturna."
+            solutionText={`Si echas de menos el gesto reconfortante de una bebida caliente a media tarde, mantén el ritual exacto cambiando únicamente el contenido: un café descafeinado de proceso al agua, achicoria o una infusión aromática sin teína.`}
+            solutionExplanation="Conservar la señal agradable de pausa vespertina sin introducir estimulante evita sensación de privación y permite evaluar con objetividad cuánto mejora tu descanso profundo."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-03" accentColor="slate" objective="Gestionas vida media de cafeína y evitas fragmentación por alcohol." />
 
@@ -346,7 +414,13 @@ console.log("Cafe 16:00 (160mg) -> a las 22:00 quedan:", cafeinaRestanteMg(160, 
             <Sun className="w-8 h-8 text-slate-700 shrink-0" /> 4. Luz natural matinal frente a iluminación artificial intensa nocturna
           </h2>
           <p>
-            <strong>Introducción:</strong> Nuestros ojos tienen células receptoras específicas (ipRGCs) conectadas directo al reloj maestro cerebral. Ver diez a veinte minutos de luz natural exterior por la mañana dispara la señal diurna y pone en marcha el temporizador interno para liberar melatonina catorce horas después; en cambio, focos LED blancos de techo a las 22:30 confunden al reloj creyendo que sigue siendo mediodía.
+            La luz es el sincronizador externo (<em>zeitgeber</em>) más potente de toda la biología humana. En la retina no solo existen conos y bastones para formar imágenes: también alberga células ganglionares intrínsecamente fotosensibles (ipRGCs) conectadas por una vía neural directa con el núcleo supraquiasmático. Estas células responden sobre todo a la intensidad global de luz y a las longitudes de onda de espectro azul-cian, enviando una señal inequívoca de día o de noche que ajusta el reloj interno.
+          </p>
+          <p>
+            En entornos modernos solemos invertir exactamente la curva lumínica para la que evolucionó nuestro sistema nervioso. Pasamos las mañanas en interiores iluminados a apenas 300–500 lux —una penumbra biológica comparada con los 10,000 a 50,000 lux de una calle a cielo abierto, incluso en días nublados— y, al anochecer, encendemos focos LED blancos de techo justo encima de la cabeza mientras miramos pantallas a brillo máximo a pocos centímetros de los ojos.
+          </p>
+          <p>
+            Corregir este contraste no requiere dispositivos costosos ni gafas exóticas. Salir entre diez y veinte minutos al exterior durante la primera hora tras despertar (sin mirar jamás al sol directo y sin gafas oscuras si es seguro hacerlo) eleva la alerta matinal de forma saludable y programa el inicio de la secreción de melatonina unas 14 a 16 horas más tarde. Por la noche, bajar la luz a lámparas cálidas de mesa situadas por debajo de la línea de los ojos (≤ 2700 K) devuelve al cerebro una señal limpia de oscuridad progresiva.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -367,40 +441,65 @@ console.log("Cafe 16:00 (160mg) -> a las 22:00 quedan:", cafeinaRestanteMg(160, 
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Oficina interior día</td>
                   <td className="p-4 text-slate-700">Ventana + iluminación interior (300–500 lux)</td>
-                  <td className="p-4 text-slate-700">Mucho más débil; conviene pausa exterior mediodía</td>
+                  <td className="p-4 text-slate-700">Mucho más débil; conviene pausa exterior al mediodía</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Noche (21:30–acostarse)</td>
                   <td className="p-4 text-rose-700 font-semibold">Focos LED altos blancos + pantalla a brillo 100 %</td>
-                  <td className="p-4 text-slate-700">Retrasa salida de melatonina y conciliar sueño</td>
+                  <td className="p-4 text-slate-700">Retrasa salida de melatonina y conciliación del sueño</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Rutina luminica 24h optima sin comprar gafas raras:
-// 07:30-08:30 -> 15 min exterior (balcon, paseo perro o camino al bus, sin gafas oscuras ni mirar al sol directo).
-// 21:30-23:00 -> Apagar luces blancas de techo; encender 1-2 lamparas bajas calidas (<2700K) + modo nocturno pantallas.`}
-            language="javascript"
-            title="higiene_luminica_24h.js"
+          <ProtocolCard
+            title="Línea temporal de higiene lumínica 24 horas"
+            subtitle="Máximo contraste saludable entre claridad diurna y penumbra cálida nocturna"
+            duration="Todo el día"
+            intensity="Esfuerzo bajo"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Primera hora al despertar → 10–20 min de luz exterior",
+                detail: "Sal a caminar, asómate al balcón o desayuna junto a una ventana abierta. En días cubiertos alarga el bloque a 20–25 minutos porque la nube filtra parte de la intensidad.",
+                cue: "Los cristales de casa o del coche filtran parte del espectro útil; el exterior directo siempre rinde más."
+              },
+              {
+                label: "Mediodía → Pausa breve al aire libre (5–10 min)",
+                detail: "Refuerza la amplitud de la señal diurna y amortigua la sensibilidad ocular a la luz artificial inevitable de la tarde-noche."
+              },
+              {
+                label: "2 horas antes de acostarte → Apaga focos blancos de techo",
+                detail: "Sustituye la iluminación cenital fría por una o dos lámparas bajas con bombillas cálidas (2200 K–2700 K) y activa el filtro nocturno automático en pantallas."
+              },
+              {
+                label: "Al acostarte → Oscuridad real en el dormitorio",
+                detail: "Baja persianas, usa cortinas opacas o antifaz cómodo y tapa pilotos LED de cargadores o televisores que fragmentan el sueño ligero."
+              }
+            ]}
+            note="La luz vista en las horas de la tarde-noche retrasa el reloj biológico; la luz recibida al comienzo de la mañana lo adelanta y estabiliza."
           />
-          <MistakeCard
-            title="Trabajar encerrado en casa hasta las 18:00 con persianas bajadas y encender focos blancos potentes a las 22:00"
-            language="bash"
-            wrongCode={`# Pasar el dia en penumbra interior y la noche bajo luz fria intensa de techo y movil`}
-            errorText="Inviertes exactamente la curva de contraste entre día y noche que el cerebro necesita para dormir."
-            fixedCode={`# Maximo contraste sano: mucha luz natural de dia, penumbra calida tranquila de noche`}
-            explanation="Aun en días muy nublados, la luz exterior supera por diez o veinte veces cualquier lámpara de oficina."
+
+          <MythVsEvidenceCard
+            title="Trabajar todo el día en penumbra y encender luz blanca intensa de noche"
+            mythLabel="Error frecuente"
+            myth="Pasar ocho horas en casa con persianas semicerradas para evitar reflejos en el monitor y, tras cenar, iluminar toda la vivienda con plafones LED fríos hasta medianoche."
+            consequence="Aplanas la diferencia entre el día y la noche: el cerebro recibe señales débiles para activarse por la mañana y señales engañosas de vigilia justo cuando quieres dormir."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Aumentar la exposición a luz natural al despertar y al mediodía, y transformar el hogar en un espacio cálido y tenue después de cenar."
+            explanation="El reloj circadiano responde al contraste relativo entre luz diurna y oscuridad nocturna; incluso en días muy nublados, la claridad exterior supera en diez o veinte veces cualquier lámpara doméstica."
+            source="Investigación cronobiológica sobre células ipRGCs y fotorecepción circadiana (NIH/NIGMS; Consensus Recommendations for Daytime, Evening, and Nighttime Indoor Light Exposure, PLOS Biology)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 4"
+            variant="editorial"
             tasks={[
-              "Prepara desde hoy una luz auxiliar cálida tenue en tu salón o dormitorio para encenderla tras cenar apagando por completo las luces frías de techo."
+              "Prepara hoy una única fuente de luz auxiliar cálida (2200 K–2700 K) en tu salón o dormitorio y pruébala esta noche apagando por completo las luces blancas de techo noventa minutos antes de acostarte."
             ]}
-            solutionCode={`// Una bombilla cálida de mesilla (2200K–2700K) indica biológicamente al cuerpo que llegó la noche.`}
-            language="javascript"
-            solutionExplanation="Cambiar altura e intensidad de la luz en casa se nota desde la primera noche."
+            solutionText={`Coloca una lámpara de sobremesa o pie por debajo de la altura de tus ojos con bombilla cálida de baja potencia. Programa además el modo cálido automático del móvil y el portátil para que se active cada día al atardecer.`}
+            solutionExplanation="Modificar la altura, el color y la intensidad de la luz en casa es uno de los gestos de menor esfuerzo y mayor impacto inmediato en la somnolencia natural nocturna."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-04" accentColor="slate" objective="Creas contraste lumínico claro entre mañana brillante y noche cálida tenue." />
 
@@ -409,42 +508,67 @@ console.log("Cafe 16:00 (160mg) -> a las 22:00 quedan:", cafeinaRestanteMg(160, 
             <Thermometer className="w-8 h-8 text-slate-700 shrink-0" /> 5. Termorregulación corporal, frescor del dormitorio y ducha templada
           </h2>
           <p>
-            <strong>Introducción:</strong> Para conciliar y mantener el sueño profundo, la temperatura central del cuerpo debe descender aproximadamente un grado Celsius. Dormir en habitaciones calurosas por encima de 23–24 °C fragmenta la noche; tomar una ducha tibia-caliente 60 minutos antes ayuda porque al salir dilatas vasos periféricos disipando calor interno más rápido.
+            Junto con la luz, la temperatura corporal central es la gran palanca física que controla la entrada y continuidad del sueño. Para iniciar las fases profundas de ondas lentas, el núcleo del cuerpo necesita descender aproximadamente entre 0.8 °C y 1 °C respecto a su pico vespertino. Este descenso no ocurre por arte de magia: el organismo redirige sangre hacia manos, pies y rostro (vasodilatación periférica) para irradiar calor hacia el ambiente.
           </p>
-          <CodeBlock
-            code={`// Parametros fisicos optimos del dormitorio:
-const dormitorioIdeal = {
-  temperaturaAmbienteC: "18 a 20 °C",
-  oscuridad: "Persianas bajadas / antifaz comodo (evitar LEDs standby brillantes)",
-  ruido: "Silencio o ruido blanco estable constante si hay trafico exterior",
-  ropaCama: "Algodon o lino transpirable (evitar exceso de tejidos sinteticos que atrapan calor)"
-};
-console.log(dormitorioIdeal);`}
-            language="javascript"
-            title="entorno_dormitorio_optimo.js"
+          <p>
+            Cuando el dormitorio supera los 23–24 °C o cuando el colchón y la ropa de cama sintética atrapan el calor corporal, ese mecanismo de disipación queda bloqueado. El resultado habitual son vueltas constantes, sudoración ligera y despertares en torno a las dos o tres de la madrugada, justo cuando el sueño profundo debería consolidarse. Un entorno fresco y bien ventilado situado entre <strong>18 °C y 20 °C</strong> permite que el cuerpo ceda calor con facilidad mientras una manta transpirable mantiene el confort.
+          </p>
+          <p>
+            Aquí aparece el llamado efecto paradójico del agua templada: tomar una ducha o baño tibio-caliente entre 45 y 90 minutos antes de acostarte no calienta el núcleo al meterte en la cama, sino lo contrario. El agua templada dilata los vasos sanguíneos de la piel y las extremidades; al salir hacia una habitación más fresca, el calor interno se evacúa con mayor rapidez, acelerando la caída térmica que dispara la somnolencia. Algo similar sucede con unos calcetines ligeros si sueles acostarte con los pies helados, porque el frío extremo contrae los vasos y frena esa disipación.
+          </p>
+
+          <ProtocolCard
+            title="Auditoría física del dormitorio y descenso térmico"
+            subtitle="Cinco ajustes ambientales de alto impacto para sostener sueño continuo"
+            duration="10 min de preparación"
+            intensity="Aplicación diaria"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Ventilar y enfriar la habitación hacia 18–20 °C",
+                detail: "Abre la ventana diez minutos antes de dormir para renovar el aire y bajar la carga térmica acumulada del día."
+              },
+              {
+                label: "Ducha templada 60 minutos antes de apagar la luz",
+                detail: "Un baño o ducha tibia de 5–10 minutos favorece la vasodilatación periférica y acelera el descenso de temperatura central al entrar en la cama.",
+                cue: "Evita agua excesivamente ardiente justo 5 minutos antes de acostarte si notas que te activa el pulso."
+              },
+              {
+                label: "Elegir textiles transpirables por capas",
+                detail: "Prioriza sábanas de algodón, percal o lino frente a rellenos plásticos poco respirables; poder sacar un pie o retirar una capa regula el microclima sin despertarte."
+              },
+              {
+                label: "Controlar ruido impredecible",
+                detail: "Si vives en una calle con tráfico irregular o vecinos ruidosos, un ventilador suave o sonido blanco/rosa constante enmascara picos súbitos que provocan microdespertares."
+              },
+              {
+                label: "Oscuridad limpia y cero estímulos visuales",
+                detail: "Retira relojes luminosos de tu línea de visión directa y cubre indicadores LED brillantes."
+              }
+            ]}
+            note="Un metaanálisis publicado en Sleep Medicine Reviews halló que un baño o ducha templada 1–2 horas antes de acostarse reduce significativamente la latencia del sueño y mejora su eficiencia."
           />
-          <CodeBlock
-            code={`// Efecto paradojico de ducha tibia 45-60 min antes de dormir:
-// Calienta manos/pies -> vasodilatacion periferica -> baja mas rapido la temperatura del nucleo al entrar a cama fresca.`}
-            language="javascript"
-            title="efecto_ducha_templada.js"
+
+          <MythVsEvidenceCard
+            title="Dormir con calefacción alta todo el invierno para entrar en calor"
+            mythLabel="Error habitual"
+            myth="Mantener el radiador encendido a 23–24 °C durante toda la noche junto con un edredón muy grueso para sentirse abrigado."
+            consequence="El sobrecalentamiento impide la bajada de temperatura central, reseca las vías respiratorias, dispara la sudoración nocturna y fragmenta los ciclos profundos."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Mantener el aire de la habitación fresco (18–20 °C), usar un edredón transpirable de algodón y, si los pies están fríos, calentarlos brevemente con ducha tibia o calcetines finos."
+            explanation="El cerebro descansa mucho mejor respirando aire fresco mientras el cuerpo permanece confortablemente templado bajo ropa de cama respirable."
+            source="Haghayegh et al. (Sleep Medicine Reviews, 2019) sobre calentamiento pasivo corporal antes del sueño y recomendaciones ambientales de la National Sleep Foundation."
           />
-          <MistakeCard
-            title="Poner la calefacción alta en el dormitorio todo el invierno 'para estar bien calentito'"
-            language="bash"
-            wrongCode={`# Dormitorio a 24 °C con edredon grueso -> sudoracion y despertares a las 03:00`}
-            errorText="Impide el descenso térmico fisiológico necesario para sostener fases profundas."
-            fixedCode={`# Habitación fresca (~18-19 °C) con buen edredon respirable que permita sacar un pie si hace calor`}
-            explanation="Es más sano aire fresco en la cara y manta cómoda en el cuerpo que calefacción reseca nocturna."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 5"
+            variant="editorial"
             tasks={[
-              "Ventila tu dormitorio diez minutos antes de dormir, tapa cualquier piloto LED molesto y ajusta calefacción o ventilación hacia los 18–20 °C."
+              "Esta noche ventila tu dormitorio diez minutos antes de acostarte, revisa qué pilotos LED o fuentes de luz parásita quedan visibles con la luz apagada y ajusta la temperatura o ropa de cama hacia un entorno más fresco."
             ]}
-            solutionCode={`// Si tienes pies fríos que impiden conciliar, usa calcetines ligeros suaves para facilitar vasodilatación inicial.`}
-            language="javascript"
-            solutionExplanation="Manos y pies templados dentro de habitación fresca aceleran quedarse dormido."
+            solutionText={`Si compartes cama y cada persona tiene preferencia térmica diferente, usar dos edredones individuales o capas separadas evita despertares mutuos por calor o frío.`}
+            solutionExplanation="Pequeñas mejoras físicas en el dormitorio trabajan a tu favor cada noche de forma automática sin consumir fuerza de voluntad."
           />
 
           <QuickCheckQuiz
@@ -475,40 +599,53 @@ console.log(dormitorioIdeal);`}
             <Clock className="w-8 h-8 text-slate-700 shrink-0" /> 6. Cronotipos personales y regularidad al despertar sin jet lag social
           </h2>
           <p>
-            <strong>Introducción:</strong> No todo el mundo está diseñado genéticamente para levantarse a las 05:30 ni acostarse a las 21:30. Conocer si eres más bien alondra, intermedio o búho te permite elegir horarios realistas, mientras proteges la regla más poderosa de todas: mantener fija la hora de despertar dentro de ±45 minutos todos los días.
+            No todas las personas tienen el mismo horario biológico de fábrica. La cronobiología clasifica el <strong>cronotipo</strong> en un espectro continuo que va desde perfiles claramente matutinos (alondras), pasando por la gran mayoría de perfiles intermedios, hasta perfiles vespertinos (búhos). Esta tendencia posee un componente genético real y además evoluciona con la edad: durante la adolescencia el reloj biológico se retrasa de manera natural entre una y dos horas, mientras que a partir de los cincuenta años suele adelantarse ligeramente.
           </p>
-          <CodeBlock
-            code={`// Calculo del Jet Lag Social semanal (ideal <= 60 minutos de diferencia):
-const despertarSemanaMin = 7 * 60;      // 07:00
-const despertarFindeMin = 10 * 60 + 30; // 10:30
-const jetLagSocialMin = despertarFindeMin - despertarSemanaMin;
-console.log("Desfase circadiano semanal:", jetLagSocialMin, "min (equivale a viajar 3.5 husos horarios cada lunes)");`}
-            language="javascript"
-            title="jet_lag_social.js"
-            output="Desfase circadiano semanal: 210 min (equivale a viajar 3.5 husos horarios cada lunes)"
+          <p>
+            Más importante aún que la hora exacta en el reloj es la <strong>regularidad del despertar</strong>. Cuando de lunes a viernes suenas la alarma a las 06:30 pero sábado y domingo duermes hasta las 10:30, provocas un fenómeno conocido como <strong>jet lag social</strong>. Para tu hipotálamo equivale fisiológicamente a volar cada viernes por la noche tres o cuatro husos horarios hacia el oeste y volar de regreso cada domingo por la noche, razón por la cual millones de personas sufren insomnio precisamente el domingo y arrastran pesadez hasta el miércoles.
+          </p>
+          <p>
+            ¿Qué hacer si el sábado te acostaste tarde en una cena o celebración? En lugar de dormir hasta mediodía desconfigurando toda la semana, funciona mucho mejor levantarte como máximo entre 45 y 60 minutos después de tu hora ancla, exponerte pronto a la luz solar y, si sientes cansancio al mediodía, incluir una siesta breve de 20 minutos antes de las 15:00. Así recuperas energía sin romper el anclaje circadiano.
+          </p>
+
+          <FormulaCard
+            title="Cálculo práctico de tu Jet Lag Social semanal"
+            formula="Jet Lag Social (min) = | Punto medio de sueño en fin de semana − Punto medio laboral |"
+            accentColor="slate"
+            variables={[
+              { symbol: "Punto medio", label: "Hora exacta a mitad de camino entre dormirte y despertar (ej. 23:00 a 07:00 → 03:00)" },
+              { symbol: "Zona saludable", label: "Desfase ≤ 45–60 minutos entre días laborables y días libres" },
+              { symbol: "Zona de riesgo", label: "Desfase ≥ 120 minutos: fatiga de lunes, insomnio de domingo y peor regulación metabólica" },
+              { symbol: "Ancla clave", label: "Hora fija de despertar (±30–45 min los 7 días de la semana)" }
+            ]}
+            example={{
+              title: "Ejemplo típico de desfase de fin de semana",
+              inputs: ["L–V: 23:30 → 06:30 (punto medio 03:00)", "S–D: 02:00 → 10:30 (punto medio 06:15)"],
+              calculation: "Diferencia entre 06:15 y 03:00 = 3 horas y 15 minutos (195 minutos de desfase semanal).\nEquivale a cruzar tres zonas horarias cada viernes y regresar cada lunes.",
+              result: "Desfase de 195 min → Ajustar despertar de fin de semana a ≤ 07:30."
+            }}
+            takeaway="No puedes obligar directamente a tu cerebro a quedarse dormido a una hora fija, pero sí puedes controlar cuándo te levantas y ves luz: esa decisión arrastra todo el ciclo."
           />
-          <CodeBlock
-            code={`// Si te acostaste tarde el sabado:
-// Mejor levantarte max 45-60 min mas tarde el domingo, recibir luz solar y hacer siesta corta 20 min a mediodia que dormir hasta las 12:00.`}
-            language="javascript"
-            title="recuperacion_fin_semana.js"
+
+          <MythVsEvidenceCard
+            title="Forzar madrugones extremos a las 05:00 siendo cronotipo tardío"
+            mythLabel="Mito de productividad"
+            myth="Copiar rutinas ajenas levantándote a las 05:00 mientras por obligaciones familiares o biología sigues acostándote a medianoche."
+            consequence="Dormir cinco horas diarias genera un déficit cognitivo acumulativo que destruye justo la concentración y disciplina que buscabas ganar."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Elegir una franja realista de 7.5 a 8 horas de descanso compatible con tu cronotipo y tu jornada, manteniendo constante la hora de despertar los siete días."
+            explanation="La ciencia del sueño demuestra de forma consistente que la regularidad y la suficiencia horaria predicen mejor salud y rendimiento que la hora concreta en que sale el sol."
+            source="Roenneberg et al. (Current Biology / Chronobiology International) sobre cronotipos y jet lag social."
           />
-          <MistakeCard
-            title="Intentar forzar madrugones extremos a las 05:00 siendo cronotipo tardío mientras te acuestas a medianoche"
-            language="bash"
-            wrongCode={`# Club de las 05:00 durmiendo 5 horas -> agotamiento cronico en 10 dias`}
-            errorText="La productividad matinal sin horas de sueño es un préstamo caro con intereses diarios en salud y foco."
-            fixedCode={`# Ajustar tus 7.5-8h dentro de la ventana mas compatible con tu biologia y jornada`}
-            explanation="Importa mucho más dormir suficiente con regularidad que copiar la hora exacta de despertar de otra persona."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 6"
+            variant="editorial"
             tasks={[
-              "Define una hora ancla única de despertador para toda la semana permitiendo máximo 45 minutos de variación sábado y domingo."
+              "Define hoy una hora ancla única de despertador para toda la semana permitiendo una variación máxima de 45 minutos entre días laborables y fin de semana."
             ]}
-            solutionCode={`// Mantener el despertar estable durante 14 días corrige el insomnio de los domingos por la noche.`}
-            language="javascript"
-            solutionExplanation="El despertador constante ancla todo el sistema mejor que intentar forzarte a dormir antes."
+            solutionText={`Ejemplo realista:\n• Lunes a viernes: despertador 07:00\n• Sábado y domingo: despertar máximo 07:45 + luz natural matinal\n• Si el sábado te acuestas muy tarde: mantén la salida a la luz y añade una siesta de 20 min a las 14:00.`}
+            solutionExplanation="Estabilizar el despertar durante dos semanas suele corregir el insomnio clásico del domingo por la noche sin necesidad de pastillas."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-06" accentColor="slate" objective="Respetas tu cronotipo evitando desfases circadianos los fines de semana." />
 
@@ -517,41 +654,63 @@ console.log("Desfase circadiano semanal:", jetLagSocialMin, "min (equivale a via
             <Activity className="w-8 h-8 text-slate-700 shrink-0" /> 7. Cenas, hidratación y momento óptimo del ejercicio físico
           </h2>
           <p>
-            <strong>Introducción:</strong> El ejercicio regular mejora profundamente la calidad y continuidad del sueño, pero entrenar a máxima intensidad a las 22:00 mantiene adrenalina y temperatura altas demasiado cerca de acostarte. Lo mismo ocurre con cenas copiosas grasas o beber medio litro de agua justo antes de apagar la luz.
+            El reloj maestro cerebral no trabaja aislado: el hígado, el páncreas y el sistema digestivo cuentan con relojes periféricos sensibles al horario de las comidas. Acostarse inmediatamente después de una cena muy copiosa, rica en grasas pesadas o picante eleva la termogénesis digestiva, mantiene alta la frecuencia cardíaca nocturna y favorece el reflujo gastroesofágico al adoptar posición horizontal. Dejar una separación habitual de <strong>2.5 a 3 horas entre la última comida principal y el momento de apagar la luz</strong> facilita el descenso térmico y mejora la continuidad del descanso.
           </p>
-          <CodeBlock
-            code={`// Ventanas horarias recomendadas de deporte y cena respecto a hora de dormir (ej. 23:00):
-const ventanaTarde = {
-  deporteIntensoLimite: "19:30-20:00 (terminar >= 3h antes de dormir)",
-  cenaLigeraLimite: "20:00-20:30 (2.5-3h antes de acostarse)",
-  hidratacionNoche: "Beber fuerte de dia; sorbos ligeros la ultima hora para reducir idas al bano"
-};
-console.log(ventanaTarde);`}
-            language="javascript"
-            title="horarios_cena_y_deporte.js"
+          <p>
+            Al mismo tiempo, acostarse con hambre aguda tampoco ayuda porque el aumento de cortisol y grelina mantiene el cerebro en estado de búsqueda y vigilancia. Si por horarios de trabajo cenas muy temprano y notas vacío real antes de dormir, un bocado pequeño, ligero y fácil de digerir (como un yogur natural o medio plátano) evita la incomodidad sin sobrecargar el estómago. Con la hidratación sucede algo parecido: conviene concentrar alrededor del 80 % de los líquidos entre el despertar y media tarde, reservando solo sorbos pequeños en la última hora para reducir las visitas nocturnas al baño (nicturia).
+          </p>
+          <p>
+            Respecto al ejercicio físico, la evidencia es rotunda: entrenar de forma regular aumenta la proporción de sueño profundo, reduce el estrés basal y acorta la latencia para conciliar. El único matiz práctico está en el horario de las sesiones muy intensas (series al límite, partidos nocturnos o levantamientos pesados). Terminar un entrenamiento extenuante menos de dos o tres horas antes de dormir mantiene elevadas la adrenalina y la temperatura central; si tu agenda solo permite entrenar a última hora, cerrar con cinco minutos de respiración lenta, estiramientos suaves y ducha templada ayuda a bajar revoluciones con rapidez.
+          </p>
+
+          <ProtocolCard
+            title="Ventanas vespertinas de deporte, cena e hidratación"
+            subtitle="Referencia práctica para una hora objetivo de acostarse a las 23:00 (adapta a tu horario)"
+            duration="Últimas 4 horas del día"
+            intensity="Ajuste de horarios"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "≥ 3 horas antes (≤ 19:30–20:00) → Cerrar ejercicio intenso",
+                detail: "Da margen para que el pulso basal, el cortisol agudo y la temperatura muscular vuelvan a niveles de reposo.",
+                cue: "Caminar suave, yoga restaurativo o movilidad ligera sí encajan bien incluso 60 minutos antes de dormir."
+              },
+              {
+                label: "2.5–3 horas antes (≤ 20:00–20:30) → Cena completa pero ligera",
+                detail: "Prioriza proteína magra, verduras cocinadas suaves y carbohidratos complejos moderados, evitando frituras pesadas o exceso de picante."
+              },
+              {
+                label: "Durante el día → 80 % de la hidratación diaria",
+                detail: "Bebe bien en mañana y tarde; en los últimos 60–90 minutos limita los líquidos a sorbos ligeros para no interrumpir los ciclos profundos."
+              },
+              {
+                label: "Plan B si entrenas tarde puntualmente",
+                detail: "Baja el volumen de los últimos 10 minutos, toma una ducha templada al llegar a casa y opta por una cena rápida de digestión sencilla."
+              }
+            ]}
+            note="La regularidad del horario de comidas también actúa como señal circadiana para los relojes periféricos digestivos."
           />
-          <CodeBlock
-            code={`// Si solo puedes entrenar a las 20:30-21:00:
-// Termina con ducha templada fresca, estiramiento suave de 5 min y cena ligera facil de digerir.`}
-            language="javascript"
-            title="adaptacion_entreno_tarde.js"
+
+          <MythVsEvidenceCard
+            title="Compensar la falta de agua del día bebiendo grandes infusiones a las 22:30"
+            mythLabel="Error habitual"
+            myth="Pasar la jornada laboral casi sin beber agua y tomarse dos tazas grandes de infusión o medio litro de agua justo antes de meterse en la cama."
+            consequence="La nicturia nocturna fragmenta la arquitectura del sueño con una o dos idas al baño y, si enciendes luces blancas del pasillo al levantarte, dificulta retomar el descanso."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Hidratarse de forma constante desde la mañana hasta media tarde y dejar un vaso pequeño en la mesilla únicamente para humedecer la garganta si aparece sed."
+            explanation="Reducir la carga de volumen vesical en los últimos 90 minutos protege la continuidad de los ciclos NREM profundos y REM."
+            source="Recomendaciones de higiene del sueño de la American Academy of Sleep Medicine (AASM) y guías clínicas sobre nicturia conductual."
           />
-          <MistakeCard
-            title="Beber un litro de infusión o agua justo antes de dormir interrumpiendo el sueño dos veces por la noche"
-            language="bash"
-            wrongCode={`# Pasar el dia casi sin beber y tomar 2 tazas grandes a las 22:30`}
-            errorText="La nicturia frecuente fragmenta tus ciclos profundos aunque vuelvas a dormir."
-            fixedCode={`# Cubrir el 80% de hidratacion entre el despertar y media tarde`}
-            explanation="Hidratarte bien temprano evita visitas nocturnas innecesarias al baño."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 7"
+            variant="editorial"
             tasks={[
-              "Revisa tus últimos tres días: ¿cenaste muy tarde o tomaste mucho líquido nocturno antes de acostarte?"
+              "Revisa tus últimos tres días: anota a qué hora terminaste de cenar, si entrenaste muy tarde y cuántas veces te levantaste al baño por la noche."
             ]}
-            solutionCode={`// Adelanta la cena 45–60 minutos esta semana y deja un vaso pequeño de agua en la mesilla solo por si tienes sed.`}
-            language="javascript"
-            solutionExplanation="Digerir antes de acostarse baja pulsaciones nocturnas en reposo."
+            solutionText={`Prueba durante esta semana un único ajuste medible: adelanta la cena 45 minutos y deja tu última taza completa de bebida al menos 90 minutos antes de apagar la luz.`}
+            solutionExplanation="Observar la diferencia en tu pulso matinal y en la ausencia de interrupciones confirma en pocos días cuánto pesa la digestión tardía."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-07" accentColor="slate" objective="Coordinas horarios de comida, hidratación y deporte para no interferir con la noche." />
 
@@ -560,41 +719,91 @@ console.log(ventanaTarde);`}
             <ShieldCheck className="w-8 h-8 text-slate-700 shrink-0" /> 8. Protocolo práctico 3-2-1 para aterrizar el cerebro cada noche
           </h2>
           <p>
-            <strong>Introducción:</strong> No puedes pasar de responder mensajes estresantes a las 22:55 a dormir profundamente a las 23:00. La regla sencilla <strong>3-2-1</strong> crea una transición progresiva que señala al sistema nervioso que el día terminó con seguridad.
+            El sistema nervioso humano no funciona como un interruptor instantáneo: es más parecido a un avión que necesita descender progresivamente antes de tocar pista. Resulta biológicamente irreal pretender responder correos tensos, discutir finanzas o consumir vídeos acelerados hasta las 22:55 y esperar que a las 23:00 el cerebro entre de golpe en sueño reparador. El <strong>protocolo nocturno 3-2-1</strong> traduce la higiene del sueño en una secuencia sencilla de recordar sin rigidez excesiva.
           </p>
-          <CodeBlock
-            code={`// Regla nocturna 3-2-1 aplicada a acostarse a las 23:00:
-const protocolo321 = {
-  menos3Horas_20_00: "Ultima comida principal (ligera) + fin de cafeina ya cumplido horas antes",
-  menos2Horas_21_00: "Fin de trabajo, correos tensos, finanzas y descarga mental en libreta",
-  menos1Hora_22_00:  "Pantallas fuera de dormitorio, luz calida baja, ducha tibia o lectura suave en papel"
-};
-console.log(protocolo321);`}
-            language="javascript"
-            title="protocolo_321_nocturno.js"
+          <p>
+            El bloque de <strong>3 horas antes</strong> marca el cierre de las comidas pesadas y el alcohol, con la cafeína ya cortada desde primera hora de la tarde. El bloque de <strong>2 horas antes</strong> cierra el trabajo intelectual exigente, las tareas pendientes y las conversaciones tensas: dedicar cinco minutos a escribir en papel los asuntos de mañana libera la memoria de trabajo y evita que la mente los repase en bucle al apagar la luz. Finalmente, la <strong>última hora antes de dormir</strong> se reserva para luz cálida baja, actividades analógicas tranquilas y ausencia total de pantallas en el dormitorio.
+          </p>
+          <p>
+            Esta pista de aterrizaje no necesita ser perfecta los 365 días del año para producir cambios notables. Cuando repites señales estables de cierre cinco o seis noches por semana —la misma lámpara cálida, el teléfono cargando fuera de la habitación, unos minutos de lectura ligera o respiración calmada—, el cerebro aprende por asociación condicionada a iniciar el descenso fisiológico mucho antes de apoyar la cabeza en la almohada.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo nocturno 3-2-1 paso a paso"
+            subtitle="Transición progresiva de alerta diurna a calma parasimpática (ejemplo para dormir a las 23:00)"
+            duration="3 horas previas"
+            intensity="Hábito ancla"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "−3 horas (20:00) → Fin de comidas copiosas y alcohol",
+                detail: "Termina la cena principal ligera y reduce la ingesta abundante de líquidos para llegar a la cama con digestión avanzada."
+              },
+              {
+                label: "−2 horas (21:00) → Cierre laboral y descarga en papel",
+                detail: "Apaga el correo de trabajo, cierra cuentas o tareas exigentes y anota en una libreta las 3 prioridades concretas de mañana.",
+                cue: "Cerrar la libreta envía la señal cognitiva de que lo importante ya está guardado hasta mañana."
+              },
+              {
+                label: "−1 hora (22:00) → Luz cálida baja y desconexión de pantallas",
+                detail: "Deja el teléfono cargando fuera del dormitorio, apaga focos blancos de techo y dedica 30–45 minutos a ducha templada, estiramiento suave o lectura en papel."
+              },
+              {
+                label: "Hora objetivo (23:00) → Cama exclusivamente para descansar",
+                detail: "Acuéstate cuando aparezca somnolencia serena, sin llevar debates ni notificaciones al colchón."
+              }
+            ]}
+            note="Si una noche puntual necesitas usar pantalla tarde, reduce daños bajando el brillo al mínimo, activando filtro cálido y evitando noticias o redes sociales."
           />
-          <CodeBlock
-            code={`// Opcion anti-estres si necesitas pantalla hasta tarde puntual:
-// Baja brillo minimo + activa filtro calido + consume contenido relajado (nunca noticias ni discusiones).`}
-            language="javascript"
-            title="reduccion_danos_pantalla.js"
+
+          <RoutineTimerCard
+            title="Ritual guiado de aterrizaje nocturno (12 minutos)"
+            subtitle="Úsalo justo antes de entrar a la cama para cerrar el día y activar el freno parasimpático"
+            accentColor="slate"
+            items={[
+              {
+                name: "Cierre de pantallas y luz cálida",
+                durationSeconds: 120,
+                cue: "Deja el móvil cargando fuera del dormitorio, activa tu despertador simple y deja solo una lámpara cálida tenue."
+              },
+              {
+                name: "Descarga breve en libreta",
+                durationSeconds: 180,
+                cue: "Escribe en tres líneas lo único que requiere tu atención mañana y cierra físicamente la libreta."
+              },
+              {
+                name: "Descompresión de hombros y cuello",
+                durationSeconds: 180,
+                cue: "Suelta la mandíbula, baja los hombros y realiza movilidad lenta de cuello y espalda sin forzar."
+              },
+              {
+                name: "Respiración nasal lenta 4–6",
+                durationSeconds: 240,
+                cue: "Inhala suave por la nariz en 4 segundos y exhala largo y silencioso en 6 segundos para reducir la frecuencia cardíaca."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Abrir el correo laboral o redes sociales en la cama 'para echar un último vistazo'"
-            language="bash"
-            wrongCode={`# Leer un problema urgente del trabajo a las 22:50 bajo las sabanas`}
-            errorText="Reactiva adrenalina y rumiación mental justo sobre el colchón, condicionando el cerebro a estar alerta en cama."
-            fixedCode={`# Regla estricta: cero telefonos ni portatiles dentro de la cama`}
-            explanation="El colchón debe ser territorio exclusivo de calma y descanso."
+
+          <MythVsEvidenceCard
+            title="Echar un último vistazo al correo o redes bajo las sábanas"
+            mythLabel="Error frecuente"
+            myth="Revisar mensajes de trabajo, noticias de última hora o vídeos cortos en la cama diez minutos antes de intentar dormir."
+            consequence="El estímulo emocional (alertas, comparaciones o urgencias laborales) pesa incluso más que la luz azul: dispara cortisol y condiciona al cerebro a asociar el colchón con vigilancia."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Establecer la regla física de cargar el teléfono fuera del dormitorio y usar un despertador tradicional económico en la mesilla."
+            explanation="Eliminar la fricción de la tentación nocturna protege la cama como territorio exclusivo de calma y recorta el tiempo perdido en pantalla sin esfuerzo diario."
+            source="Guías de higiene conductual del sueño (NIH/NHLBI y SleepEducation / AASM)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 8"
+            variant="editorial"
             tasks={[
-              "Deja hoy tu teléfono cargando fuera del dormitorio (en el salón o pasillo) usando un despertador simple de mesa."
+              "Deja hoy tu teléfono cargando en otra habitación (salón o pasillo) y prepara un despertador de mesa sencillo para mañana."
             ]}
-            solutionCode={`// Si temes urgencias reales de familiares, activa el modo 'No molestar' permitiendo únicamente llamadas de tus favoritos.`}
-            language="javascript"
-            solutionExplanation="Ese único cambio elimina el 90 % del tiempo perdido en pantalla nocturna."
+            solutionText={`Si necesitas estar localizable ante emergencias reales de familiares cercanos, activa el modo «No molestar» dejando únicamente las llamadas repetidas de dos o tres contactos favoritos y deja el volumen audible desde el pasillo.`}
+            solutionExplanation="Separar físicamente el teléfono de la almohada suele devolver entre 30 y 50 minutos extra de sueño real desde la primera semana."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-08" accentColor="slate" objective="Aplicas el protocolo 3-2-1 para aterrizar el sistema nervioso cada noche." />
 
@@ -603,36 +812,34 @@ console.log(protocolo321);`}
             <BookOpen className="w-8 h-8 text-slate-700 shrink-0" /> 9. Siestas estratégicas cortas frente a siestas largas contraproducentes
           </h2>
           <p>
-            <strong>Introducción:</strong> Tras el almuerzo ocurre una bajada circadiana normal de alerta. Una siesta corta de 15–20 minutos recarga concentración sin entrar en sueño profundo; en cambio, dormir 90 minutos a las 17:30 vacía demasiada adenosina y retrasa el sueño nocturno hasta las dos de la madrugada.
+            Alrededor de siete u ocho horas después de despertar ocurre una caída circadiana fisiológica de la alerta conocida como bajón posprandial. Muchas personas atribuyen esa somnolencia únicamente al almuerzo, pero aparece incluso cuando se come muy ligero o en ayunas porque forma parte del ritmo biológico humano. Gestionar bien esa franja determina si la tarde resulta productiva o si terminas boicoteando el sueño de esa misma noche.
           </p>
-          <CodeBlock
-            code={`// Reglas de la siesta util (Power Nap) vs cuando evitarla:
-function evaluarSiesta(tieneInsomnioNocturno, horaActual, minutosPrevistos) {
-  if (tieneInsomnioNocturno) return "Evitar siesta hoy para acumular presion de sueno nocturna";
-  if (horaActual <= 15 && minutosPrevistos <= 25) return "Siesta optima sin inercia";
-  return "Demasiado tarde o larga -> riesgo de dormir mal hoy";
-}
-console.log(evaluarSiesta(false, 14, 20));`}
-            language="javascript"
-            title="evaluador_siesta_segura.js"
-            output="Siesta optima sin inercia"
+          <p>
+            Una <strong>siesta estratégica breve (power nap)</strong> de 15 a 25 minutos antes de las 15:00 mantiene al cerebro en sueño ligero (N1–N2), despeja parcialmente el cansancio atencional y mejora la memoria de trabajo sin provocar la pesadez mental llamada <strong>inercia del sueño</strong>. Por el contrario, dormir entre 45 y 90 minutos a las cinco de la tarde te sumerge en ondas lentas profundas, provoca torpeza cognitiva al despertar y vacía gran parte de la presión de adenosina que necesitarías para dormirte a las once.
+          </p>
+          <p>
+            Existe una regla de oro clínica muy clara: si actualmente sufres dificultades para conciliar el sueño o despertares prolongados de madrugada, conviene <strong>pausar por completo las siestas durante dos o tres semanas</strong>. En esas etapas, proteger la acumulación intacta de adenosina durante el día es tu mejor aliado para consolidar la noche; si necesitas un respiro a mediodía, diez o quince minutos de descanso profundo sin dormir (relajación guiada sentado o respiración tranquila con ojos cerrados) recuperan foco sin restar sueño nocturno.
+          </p>
+
+          <MythVsEvidenceCard
+            title="Compensar una mala noche con siestas de hora y media por la tarde"
+            mythLabel="Trampa habitual"
+            myth="Dormir de 17:00 a 18:30 tras haber descansado poco la noche anterior y sorprenderse después por estar completamente desvelado a la una de la madrugada."
+            consequence="Se instala un círculo vicioso persistente: duermes mal por la noche porque descargas la presión homeostática de sueño a media tarde, y al día siguiente vuelves a necesitar siesta larga."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Si duermes bien de noche, limita la siesta a ≤ 20–25 minutos antes de las 15:00. Si estás atravesando insomnio nocturno, evita la siesta y utiliza 15 minutos de pausa tranquila despierto o un paseo breve al sol."
+            explanation="Respetar la presión de adenosina permite que el cuerpo corrija por sí mismo una noche corta durmiendo de manera más profunda y compacta la noche siguiente."
+            source="Principios conductuales de restricción diurna en TCC-I (Perlis et al.) y literatura sobre inercia del sueño (NASA / AASM)."
           />
-          <MistakeCard
-            title="Echarte siestas de hora y media por la tarde cuando ya sufres dificultades para dormir por la noche"
-            language="bash"
-            wrongCode={`# Dormir de 17:00 a 18:30 y luego sorprenderte por estar despierto a la 01:00`}
-            errorText="Perpetúas un círculo vicioso donde duermes mal de noche porque descargas presión de sueño de tarde."
-            fixedCode={`# Si tuviste mala noche y necesitas descansar, limita a 20 min maximo antes de las 15:00 o practica descanso despierto NSDR 15 min`}
-            explanation="El descanso profundo sin dormir (NSDR/relajación guiada de 15 min) recupera foco sin gastar adenosina."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 9"
+            variant="editorial"
             tasks={[
-              "Si haces siesta, pon alarma fija a 23 minutos (incluyendo ~5 min para conciliar) y nunca después de las 15:00."
+              "Si acostumbras a echar siesta y duermes bien por la noche, pon una alarma fija a 23 minutos (dando ~5 minutos de margen para conciliar) y nunca después de las 15:00; si tienes insomnio nocturno, pruébalo sin siesta durante siete días."
             ]}
-            solutionCode={`// Despertar antes de los 25 min evita la pesadez de inercia del sueño profundo.`}
-            language="javascript"
-            solutionExplanation="Una siesta breve deja mente despejada en minutos."
+            solutionText={`Regla rápida de decisión diaria:\n• ¿Tienes insomnio nocturno actual? → Evita la siesta y opta por 15 min de relajación despierto.\n• ¿Duermes bien y son ≤ 15:00? → Siesta breve de 15–20 min en sillón o sofá con alarma.\n• ¿Son > 15:30? → Mejor un paseo corto de 10 minutos con luz natural y agua fresca.`}
+            solutionExplanation="Despertar antes de cruzar hacia fase N3 evita la desorientación y conserva intacta tu facilidad para dormir por la noche."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-09" accentColor="slate" objective="Usas siestas cortas estratégicas o las pausas cuando necesitas consolidar noche." />
 
@@ -641,7 +848,13 @@ console.log(evaluarSiesta(false, 14, 20));`}
             <Moon className="w-8 h-8 text-slate-700 shrink-0" /> 10. Qué hacer cuando despiertas a las 3 AM (control de estímulos TCC-I)
           </h2>
           <p>
-            <strong>Introducción:</strong> Despertar brevemente una o dos veces entre ciclos es biológicamente normal; el problema aparece cuando miras el reloj ("solo quedan 3 horas, mañana seré un zombi") disparando ansiedad que te desvela por completo. El <strong>control de estímulos</strong> de la TCC-I resuelve ese bucle.
+            Uno de los mayores alivios al estudiar medicina del sueño es descubrir que <strong>despertar brevemente una o dos veces entre ciclos de 90 minutos es completamente normal</strong>. Nuestros antepasados y los adultos sanos actuales presentan microdespertares breves al cambiar de postura o cerrar un ciclo REM; la mayoría ni siquiera se recuerda a la mañana siguiente si no se enciende una respuesta emocional de alarma.
+          </p>
+          <p>
+            El insomnio de mantenimiento se dispara cuando al abrir los ojos miras el reloj luminoso, calculas cuántas horas faltan para la alarma y empiezas a anticipar un día desastroso. Esa evaluación catastrófica libera adrenalina y activa la corteza prefrontal, transformando un despertar inocuo de dos minutos en dos horas de vueltas bajo las sábanas. Si esto se repite durante semanas, el cerebro aprende un reflejo condicionado perjudicial: asocia la cama con frustración, cálculos mentales y vigilia forzada.
+          </p>
+          <p>
+            La <strong>Terapia Cognitivo-Conductual para el Insomnio (TCC-I)</strong> —tratamiento clínico de primera línea recomendado por las principales sociedades médicas internacionales por encima de los hipnóticos a largo plazo— corta ese reflejo mediante el <strong>control de estímulos</strong>. Si percibes subjetivamente (sin mirar el reloj) que llevas más de 20–25 minutos muy despierto e inquieto, sales de la cama sin enfado, te sientas en otra estancia con luz cálida mínima a leer algo tranquilo en papel y regresas únicamente cuando reaparece la somnolencia real.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -657,56 +870,93 @@ console.log(evaluarSiesta(false, 14, 20));`}
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Despertar breve tranquilo</td>
                   <td className="p-4 text-slate-700">Mirar la hora exacta y calcular cuánto falta</td>
-                  <td className="p-4 text-emerald-700 font-semibold">Girar reloj/móvil oculto y volver a relajarte</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Mantener reloj oculto, exhalar despacio y descansar</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Desvelado &gt; 20–25 min inquieto</td>
                   <td className="p-4 text-slate-700">Dar vueltas furioso en cama dos horas</td>
-                  <td className="p-4 text-emerald-700 font-semibold">Salir a sillón con luz cálida tenue y leer suave sin pantallas</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Salir a sillón con luz cálida tenue y leer papel suave</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Tras mala noche aislada</td>
-                  <td className="p-4 text-slate-700">Dormir hasta tarde o beber café tarde</td>
-                  <td className="p-4 text-emerald-700 font-semibold">Levantar a hora habitual y mantener rutina normal</td>
+                  <td className="p-4 text-slate-700">Dormir hasta tarde o beber café a media tarde</td>
+                  <td className="p-4 text-emerald-700 font-semibold">Levantar a hora habitual y sostener rutina normal</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Regla de los 20 minutos aproximados (sin mirar reloj!):
-// Si sientes que llevas ~20+ min despierto con mente activa: sal suavemente de cama -> luz muy tenue -> lee algo tranquilo -> vuelve solo al sentir sueno.`}
-            language="javascript"
-            title="control_estimulos_3am.js"
+          <ProtocolCard
+            title="Protocolo TCC-I ante insomnio de madrugada (3 AM)"
+            subtitle="Secuencia calmada para romper la asociación entre cama y frustración"
+            duration="15–25 min si es necesario"
+            intensity="Suave y sin prisa"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Paso 1: Prohibición absoluta de mirar el reloj",
+                detail: "Saber si son las 02:47 o las 04:12 no te ayuda en absoluto y dispara cálculos ansiosos sobre el día siguiente."
+              },
+              {
+                label: "Paso 2: Tres minutos de respiración con exhalación larga",
+                detail: "Si estás sereno, mantén ojos cerrados, suelta mandíbula y realiza exhalaciones lentas sin obligarte a dormir.",
+                cue: "Descansar tranquilo en calma sigue ofreciendo reposo físico aunque tardes unos minutos en retomar el sueño."
+              },
+              {
+                label: "Paso 3: Salida tranquila si supera ~20–25 minutos de inquietud",
+                detail: "Si aparece frustración o mente acelerada, levántate sin encender luces blancas ni pantallas, abrígate ligero y siéntate en un sillón con luz cálida mínima."
+              },
+              {
+                label: "Paso 4: Lectura suave en papel y regreso solo con somnolencia",
+                detail: "Lee un libro ameno y nada tenso hasta notar pesadez de párpados; solo entonces vuelve a la cama. Si vuelve a ocurrir, repite con naturalidad."
+              }
+            ]}
+            note="El objetivo de levantarte no es castigarte ni forzarte a caer dormido en cinco minutos, sino reeducar a tu cerebro para que la cama sea siempre señal automática de calma."
           />
 
-          <CodeBlock
-            code={`// Regla de tolerancia a errores de medicion
-const tolerarMalScore = {
-  siDormisteBienYAppMarcaMal: "confia en tu energia diurna",
-  siAppMarcaMalYTeObsesionas: "quita la puntuacion 7 dias"
-};
-console.log(tolerarMalScore.siAppMarcaMalYTeObsesionas);`}
-            language="javascript"
-            title="antidoto_ortosomnia.js"
-            output="quita la puntuacion 7 dias"
+          <RoutineTimerCard
+            title="Respiración reguladora para conciliar o retomar el sueño"
+            subtitle="Práctica breve de 4 minutos para desacelerar el pulso y soltar tensión física"
+            accentColor="slate"
+            items={[
+              {
+                name: "Escaneo y descarga muscular",
+                durationSeconds: 60,
+                cue: "Relaja conscientemente frente, párpados, mandíbula, hombros y manos apoyadas sobre el colchón."
+              },
+              {
+                name: "Respiración 4–6 (ciclo base)",
+                durationSeconds: 120,
+                cue: "Inhala suave por la nariz contando 4 segundos y deja salir el aire despacio durante 6 segundos sin pausas forzadas."
+              },
+              {
+                name: "Atención pasiva en el apoyo corporal",
+                durationSeconds: 60,
+                cue: "Observa el peso del cuerpo sobre la almohada y las sábanas; si cruza un pensamiento, déjalo pasar sin debatirlo."
+              }
+            ]}
           />
-          <MistakeCard
-            title="Mirar la pantalla del teléfono a las 03:20 de la madrugada para ver la hora o revisar mensajes"
-            language="bash"
-            wrongCode={`# Encender brillo del movil directo a los ojos en mitad de la noche`}
-            errorText="La luz azul-blanca corta de golpe la señal nocturna y leer notificaciones activa preocupación laboral."
-            fixedCode={`# Mantener relojes ocultos fuera de vista directa y prohibir pantallas hasta la alarma matinal`}
-            explanation="No mirar la hora cuando despiertas quita presión psicológica instantáneamente."
+
+          <MythVsEvidenceCard
+            title="Mirar el teléfono a las 03:20 para ver la hora o distraerte"
+            mythLabel="Error frecuente"
+            myth="Desbloquear el móvil en mitad de la noche para comprobar cuántos minutos faltan para la alarma o leer mensajes mientras vuelve el sueño."
+            consequence="El destello luminoso directo a la retina frena la señal nocturna y cualquier noticia o correo pendiente reactiva la rumiación laboral."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Mantener los relojes fuera del campo visual directo, prohibir pantallas hasta la alarma matinal y usar lectura tenue en papel si necesitas levantarte."
+            explanation="Quitar el contador de tiempo de la madrugada reduce de golpe la presión psicológica por dormir, paradójicamente facilitando que el sueño regrese antes."
+            source="Guía de práctica clínica de la AASM y el American College of Physicians (ACP) sobre TCC-I como primera línea para el insomnio crónico."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 10"
+            variant="editorial"
             tasks={[
-              "Prepara junto a tu sillón del salón un libro en papel ligero y una lámpara tenue cálida por si alguna noche necesitas aplicar la salida tranquila de 15 minutos."
+              "Prepara hoy mismo un pequeño rincón tranquilo fuera de la cama (sillón, manta ligera, lámpara cálida de baja intensidad y un libro en papel ameno) por si alguna madrugada necesitas aplicar el control de estímulos."
             ]}
-            solutionCode={`// Elige un libro ameno pero nada estresante (evita suspenses adictivos o temas laborales).`}
-            language="javascript"
-            solutionExplanation="Tener todo preparado en calma evita improvisar o ceder a encender la televisión."
+            solutionText={`Elige un libro interesante pero sereno —biografía tranquila, ensayo ligero o ficción pausada— evitando thrillers adictivos, informes laborales o cualquier pantalla iluminada.`}
+            solutionExplanation="Dejar el espacio listo a plena luz del día evita tomar malas decisiones a las tres de la madrugada cuando la fuerza de voluntad está al mínimo."
           />
 
           <QuickCheckQuiz
@@ -737,36 +987,63 @@ console.log(tolerarMalScore.siAppMarcaMalYTeObsesionas);`}
             <Sun className="w-8 h-8 text-slate-700 shrink-0" /> 11. Trabajo a turnos, viajes largos y mitigación práctica de jet lag
           </h2>
           <p>
-            <strong>Introducción:</strong> Si trabajas por turnos rotativos o viajas entre continentes, tus horarios biológicos sufren estrés extra. Proteger el sueño diurno con oscuridad total (cortinas opacas o antifaz, tapones cómodos), gafas oscuras al salir del turno de noche y ajustar luz/comidas al horario destino acelera la adaptación.
+            No todo el mundo puede disfrutar un horario estable de nueve a seis. Quienes trabajan en turnos nocturnos, sanidad, logística, seguridad o viajan con frecuencia cruzando husos horarios enfrentan un desajuste directo entre su reloj biológico interno y el calendario social. Aunque es imposible eliminar por completo esa fricción, las estrategias cronobiológicas bien aplicadas reducen drásticamente el desgaste acumulado y protegen la salud metabólica y cardiovascular.
           </p>
-          <CodeBlock
-            code={`// Medidas practicas para turnos nocturnos:
-const proteccionTurnos = [
-  "Gafas de sol oscuras en el trayecto de vuelta a casa tras turno de noche para evitar pico de luz solar",
-  "Dormitorio totalmente oscuro, fresco y silencioso para bloque continuo diurno",
-  "Rotacion de turnos idealmente hacia adelante (manana -> tarde -> noche), mas facil para el cuerpo que atrasar"
-];
-console.log("Medidas turno:", proteccionTurnos.length);`}
-            language="javascript"
-            title="mitigacion_turnos_nocturnos.js"
-            output="Medidas turno: 3"
+          <p>
+            En el trabajo a turnos nocturnos, el mayor saboteador ocurre justo al terminar la guardia: conducir o caminar de vuelta a casa a las 07:30 bajo plena luz solar envía al hipotálamo la señal de despertar minutos antes de meterte en la cama. Usar gafas de sol oscuras envolventes en ese trayecto, llegar a un dormitorio completamente a oscuras, fresco y silencioso, y concentrar el sueño diurno en un bloque protegido continuo mejora de forma tangible la recuperación. Cuando existe margen para organizar rotaciones, girar los turnos hacia adelante (mañana → tarde → noche) resulta más tolerable para el reloj humano que retrocederlos.
+          </p>
+          <p>
+            En viajes intercontinentales que cruzan tres o más husos horarios, el cuerpo reajusta el reloj interno a un ritmo aproximado de una hora por día (algo más rápido viajando hacia el oeste que hacia el este). La forma más eficaz de acelerar la adaptación consiste en sincronizar de inmediato tres señales al horario local de destino: exposición estratégica a luz solar, horarios de comidas y una rutina nocturna estable, evitando siestas largas el primer día que mantengan el cuerpo anclado al país de origen.
+          </p>
+
+          <ProtocolCard
+            title="Protocolo de protección para turnos nocturnos y viajes largos"
+            subtitle="Medidas prácticas para reducir el desajuste circadiano cuando el horario cambia"
+            duration="Durante guardias o viajes"
+            intensity="Reducción de desgaste"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Al salir del turno de noche → Gafas oscuras en el regreso",
+                detail: "Filtra la luz solar matinal en el trayecto a casa para no suprimir la ventana de sueño diurno inmediatamente antes de acostarte."
+              },
+              {
+                label: "Blindar el dormitorio diurno (oscuridad + silencio + frescor)",
+                detail: "Combina cortinas opacas o antifaz 3D ergonómico, tapones cómodos o ruido blanco constante y aviso claro a convivientes.",
+                cue: "Silencia notificaciones y deja la habitación en torno a 18–20 °C aunque fuera haga sol."
+              },
+              {
+                label: "Gestionar cafeína solo en la primera mitad del turno",
+                detail: "Corta estimulantes 5–6 horas antes de la hora prevista para dormir al terminar la guardia."
+              },
+              {
+                label: "En viajes largos → Sincroniza luz y comidas al horario destino",
+                detail: "Ajusta tu reloj al embarcar, hidrátate bien en vuelo, evita alcohol en cabina y busca luz natural local el primer día aguantando hasta una hora nocturna razonable."
+              }
+            ]}
+            note="Ante turnos nocturnos crónicos con fatiga persistente o riesgo conduciendo al regreso, consulta con medicina laboral o un especialista en trastornos del sueño por trabajo a turnos."
           />
-          <MistakeCard
-            title="Viajar cruzando cinco husos horarios y quedarte encerrado en el hotel el primer día"
-            language="bash"
-            wrongCode={`# Tomar siesta de 4 horas nada mas aterrizar de dia en el pais destino`}
-            errorText="Mantiene tu reloj biológico anclado al país de origen durante días enteros."
-            fixedCode={`# Exponerte a luz solar del destino, hidratarte bien y aguantar hasta horario local nocturno razonable`}
-            explanation="La luz solar y los horarios locales de comida sincronizan el jet lag el doble de rápido."
+
+          <MythVsEvidenceCard
+            title="Encerrarse a dormir cuatro horas nada más aterrizar en un país lejano"
+            mythLabel="Error habitual en viajes"
+            myth="Llegar a mediodía tras un vuelo de larga distancia y tumbarse en la habitación del hotel con las cortinas cerradas hasta las seis de la tarde."
+            consequence="El reloj biológico se queda anclado al huso horario de origen y el jet lag se prolonga durante casi toda la semana del viaje."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Salir a caminar al aire libre bajo la luz solar del destino, comer ligero en horario local y, si el agotamiento es extremo, limitar el descanso diurno a ≤ 20–30 minutos."
+            explanation="La combinación de luz natural exterior y horarios locales de ingesta reajusta tanto el reloj central como los relojes digestivos periféricos mucho más rápido."
+            source="Guías clínicas de la AASM sobre trastornos circadianos por desfase horario y trabajo a turnos (Shift Work Disorder)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 11"
+            variant="editorial"
             tasks={[
-              "Si viajas o haces guardias ocasionales, arma un pequeño kit portátil de descanso (antifaz opaco ergonómico y tapones cómodos)."
+              "Si haces guardias o viajas varios días al año, arma un kit portátil fijo de descanso dentro de tu mochila habitual (antifaz opaco cómodo que no presione párpados y tapones suaves reutilizables)."
             ]}
-            solutionCode={`// Un antifaz 3D que no presiona párpados cuesta poco y salva el sueño en habitaciones luminosas de hotel.`}
-            language="javascript"
-            solutionExplanation="Controlar luz y ruido donde vayas protege la recuperación."
+            solutionText={`Añade una pequeña cinta opaca negra para tapar pilotos LED molestos en habitaciones de hotel y revisa previamente hacia qué lado viajas para planificar tus horas de exposición solar.`}
+            solutionExplanation="Tener tu entorno mínimo controlado en cualquier lugar quita fricción y protege tu descanso en los días de mayor exigencia logística."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-11" accentColor="slate" objective="Mitigas desajustes en viajes largos o turnos laborales rotativos." />
 
@@ -775,7 +1052,13 @@ console.log("Medidas turno:", proteccionTurnos.length);`}
             <ShieldCheck className="w-8 h-8 text-slate-700 shrink-0" /> 12. Suplementos para dormir bajo lupa: melatonina, magnesio y límites reales
           </h2>
           <p>
-            <strong>Introducción:</strong> Ningún suplemento compensa un dormitorio caluroso, café a las seis de la tarde o mirar pantallas hasta medianoche. La melatonina tiene uso real acotado para desfase horario o adelantar fase; otros compuestos como magnesio o glicina tienen evidencia modesta y deben consultarse con un profesional si tomas medicación.
+            El mercado de suplementos para el descanso mueve miles de millones cada año prometiendo noches perfectas en una cápsula. Conviene mirar esa oferta con rigor y serenidad: <strong>ningún compuesto sustituye la higiene circadiana ni corrige un dormitorio caluroso, cafeína tardía o insomnio condicionado</strong>. Usar ayudas externas sin revisar primero los fundamentos suele producir un alivio breve seguido de frustración y gasto continuo.
+          </p>
+          <p>
+            La <strong>melatonina</strong> es el ejemplo más malinterpretado. No es una vitamina ni un somnífero potente que noquea al cerebro, sino una hormona cronobiótica que señala oscuridad. Tiene utilidad respaldada en dosis bajas (0.5 a 3 mg según indicación profesional) para ajustar desfase horario en viajes largos o trastornos específicos de retraso de fase. En cambio, tomar dosis comerciales elevadas de 5 a 10 mg cada noche durante meses rara vez resuelve el insomnio crónico y, además, análisis independientes han encontrado variaciones considerables entre la dosis declarada en etiqueta y el contenido real en varios productos sin control farmacéutico estricto.
+          </p>
+          <p>
+            Otros compuestos populares como el <strong>magnesio</strong> (en formas bien toleradas como bisglicinato o citrato) o la <strong>glicina</strong> cuentan con evidencia modesta como apoyo ligero, sobre todo cuando existe ingesta dietética baja previa, pero sus efectos son sutiles y requieren cautela ante insuficiencia renal o medicación concomitante. Por su parte, los antihistamínicos de venta libre o los somníferos sin supervisión generan sedación artificial, tolerancia rápida, resaca diurna e insomnio de rebote al retirarlos.
           </p>
 
           <div className="not-prose overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm">
@@ -791,56 +1074,41 @@ console.log("Medidas turno:", proteccionTurnos.length);`}
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Melatonina (dosis bajas)</td>
                   <td className="p-4 text-slate-700">Útil en jet lag o desfase horario puntual</td>
-                  <td className="p-4 text-slate-700">Es hormona; no usar dosis altas crónicas sin pauta</td>
+                  <td className="p-4 text-slate-700">Es hormona; consultar médico si superas 2 semanas seguidas</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Magnesio / Glicina</td>
-                  <td className="p-4 text-slate-700">Apoyo ligero sobre todo si hay ingesta baja previa</td>
+                  <td className="p-4 text-slate-700">Apoyo ligero, sobre todo ante ingesta dietética baja</td>
                   <td className="p-4 text-slate-700">Vigilar función renal e interacciones médicas</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Somníferos / Antihistamínicos OTC</td>
                   <td className="p-4 text-rose-700 font-semibold">Sedación artificial, no sueño fisiológico óptimo</td>
-                  <td className="p-4 text-slate-700">Tolerancia, somnolencia diurna y dependencia</td>
+                  <td className="p-4 text-slate-700">Tolerancia, somnolencia diurna, riesgo de caídas y rebote</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <CodeBlock
-            code={`// Orden correcto antes de gastar en suplementos para dormir:
-// 1. Horario despertar fijo -> 2. Luz manana + oscuridad noche -> 3. Corte cafeina -> 4. Frescor cama -> 5. Consulta medica si falla.`}
-            language="javascript"
-            title="orden_antes_suplementos.js"
+          <MythVsEvidenceCard
+            title="Automedicarse pastillas o dosis altas de melatonina durante meses"
+            mythLabel="Error de riesgo"
+            myth="Subir progresivamente la dosis de gominolas de melatonina (5–10 mg) o antihistamínicos sedantes cada noche sin cambiar hábitos ni consultar al médico."
+            consequence="Altera la arquitectura natural del sueño, puede interactuar con antidepresivos o anticoagulantes, genera somnolencia residual al conducir y empeora el insomnio al intentar dejarlos."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Seguir el orden correcto: 1) despertar fijo y luz matinal, 2) corte de cafeína y dormitorio fresco, 3) protocolo 3-2-1 y TCC-I, y 4) valoración médica antes de usar suplementos o fármacos de forma prolongada."
+            explanation="Los ensayos clínicos comparativos confirman que la TCC-I iguala a corto plazo y supera claramente a la medicación hipnótica en resultados sostenidos a seis y doce meses."
+            source="Guía clínica de la AASM para el tratamiento farmacológico y conductual del insomnio crónico; estudio de variabilidad en suplementos de melatonina (JAMA / Journal of Clinical Sleep Medicine)."
           />
 
-          <CodeBlock
-            code={`// Criterio de seguridad farmacologica
-const advertenciaSuplementos = {
-  melatoninaCronica: "consultar medico si superas 2 semanas seguidas",
-  interacciones: "verificar con antidepresivos o anticoagulantes"
-};
-console.log(advertenciaSuplementos.interacciones);`}
-            language="javascript"
-            title="criterio_seguridad_suplementos.js"
-            output="verificar con antidepresivos o anticoagulantes"
-          />
-          <MistakeCard
-            title="Automedicarse pastillas para dormir o dosis de 10 mg de melatonina durante meses sin abordar hábitos"
-            language="bash"
-            wrongCode={`# Subir cada mes dosis de somniferos sin supervision ni cambios de higiene nocturna`}
-            errorText="Altera la arquitectura natural del sueño y puede causar insomnio de rebote al dejarlos."
-            fixedCode={`# Priorizar TCC-I e higiene circadiana; cualquier farmaco o suplemento prolongado bajo guia medica`}
-            explanation="La TCC-I supera a la medicación en mantenimiento a largo plazo del sueño."
-          />
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 12"
+            variant="editorial"
             tasks={[
-              "Si utilizas alguna ayuda ocasional para dormir, revisa su etiqueta de dosificación real y coméntala en tu próxima revisión médica."
+              "Si utilizas actualmente algún suplemento o producto herbal para dormir, lee la etiqueta completa de ingredientes y dosis real y anótalo para revisarlo en tu próxima consulta médica."
             ]}
-            solutionCode={`// Muchos productos herbales mezclados contienen dosis variables o interactúan con fármacos habituales.`}
-            language="javascript"
-            solutionExplanation="Transparencia con tu médico previene interacciones evitables."
+            solutionText={`Verifica dos puntos clave en cualquier etiqueta: si mezcla varios compuestos sedantes a la vez y si existe posible interacción con tu medicación habitual (especialmente antidepresivos, ansiolíticos, anticoagulantes o fármacos para la presión).`}
+            solutionExplanation="La transparencia con tu médico de cabecera o farmacéutico previene interacciones evitables y ahorra meses de pruebas a ciegas."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-12" accentColor="slate" objective="Evalúas suplementos con criterio crítico priorizando higiene y TCC-I." />
 
@@ -849,46 +1117,53 @@ console.log(advertenciaSuplementos.interacciones);`}
             <Activity className="w-8 h-8 text-slate-700 shrink-0" /> 13. Anillos y relojes de sueño sin caer en ortosomnia ni ansiedad por datos
           </h2>
           <p>
-            <strong>Introducción:</strong> Los dispositivos de muñeca y anillos son estupendos para mostrar si tu horario promedio cambió esta semana o cómo sube tu pulso en reposo tras cenar tarde o beber alcohol. Sin embargo, mirar la "nota del sueño" cada mañana a las 07:00 puede generar efecto nocebo ("saqué un 62, hoy rendiré fatal") aunque hayas dormido bien.
+            Los relojes inteligentes, pulseras y anillos biométricos han democratizado la observación de nuestros hábitos nocturnos. Bien utilizados, aportan información valiosa sobre tendencias amplias de 7 a 14 días: muestran si tu horario de acostarte se está deslizando hacia la madrugada, cómo se eleva tu frecuencia cardíaca nocturna tras cenar muy tarde o beber alcohol, o cuánto mejora tu regularidad cuando estabilizas el despertador.
           </p>
-          <CodeBlock
-            code={`// Uso sano de tecnologia rastreadora sin ortosomnia:
-// 1. Mira promedios de 7-14 dias (hora dormir, pulso reposo), NO juzgues tu dia por 1 cifra matinal.
-// 2. Pregunta primero como te sientes al despertar antes de abrir la app.
-// 3. Si medir te genera ansiedad al acostarte -> quitate el dispositivo durante 2 semanas.`}
-            language="javascript"
-            title="uso_sano_wearables.js"
+          <p>
+            El problema aparece cuando los datos pasan de ser una brújula orientativa a convertirse en un examen diario. En 2017 la literatura clínica acuñó el término <strong>ortosomnia</strong> para describir la obsesión perfeccionista por conseguir puntuaciones ideales en aplicaciones de sueño. Como los sensores de muñeca o dedo estiman las fases NREM profundo y REM indirectamente a partir de movimiento y pulso —sin medir ondas cerebrales mediante electroencefalograma—, su precisión noche a noche frente a una polisomnografía tiene un margen notable de error.
+          </p>
+          <p>
+            Mirar a las 07:05 de la mañana una puntuación de «62/100» puede disparar un potente efecto nocebo: incluso habiendo dormido razonablemente bien, te convences de que el día será terrible, aumenta tu tensión anticipatoria y esa misma noche te cuesta más conciliar por miedo a volver a sacar mala nota. Cuando quieras una métrica sobria y clínicamente útil sin ruido tecnológico, basta un diario breve en papel calculando tu <strong>Eficiencia del Sueño</strong> semanal y observando tu energía real al mediodía.
+          </p>
+
+          <FormulaCard
+            title="Eficiencia del Sueño real (métrica clínica TCC-I)"
+            formula="Eficiencia del Sueño (%) = (Horas dormidas estimadas ÷ Horas totales en cama) × 100"
+            accentColor="slate"
+            variables={[
+              { symbol: "Horas dormidas", label: "Tiempo real estimado de sueño (descontando latencia inicial y despertares largos)" },
+              { symbol: "Horas en cama", label: "Tiempo total desde que apagas la luz hasta que te levantas definitivamente" },
+              { symbol: "Objetivo sano", label: "Generalmente ≥ 85 % de media semanal (pasar demasiado tiempo despierto en cama la reduce)" },
+              { symbol: "Brújula real", label: "Combina este porcentaje con tu energía, ánimo y concentración diurna sin obsesionarte" }
+            ]}
+            example={{
+              title: "Comparativa entre pasar 8 h vs. 9.5 h en cama durmiendo 7.2 h reales",
+              inputs: ["Sueño real estimado = 7.2 horas", "Escenario A: 8.0 h en cama", "Escenario B: 9.5 h en cama"],
+              calculation: "Escenario A: (7.2 ÷ 8.0) × 100 = 90 % de eficiencia (sueño compacto y consolidado).\nEscenario B: (7.2 ÷ 9.5) × 100 = 76 % de eficiencia (demasiado tiempo dando vueltas despierto en cama).",
+              result: "90 % vs. 76 % → Ajustar el tiempo en cama consolida el descanso."
+            }}
+            takeaway="Si tu aplicación o reloj te genera estrés al despertar o miedo al acostarte, quítatelo durante 7 a 14 días y evalúa tu descanso únicamente por cómo te sientes durante el día."
           />
 
-          <CodeBlock
-            code={`// Metrica minima viable sin reloj
-const diarioPapel = [
-  "hora_cama",
-  "minutos_despierto_aprox",
-  "hora_despertar",
-  "energia_al_mediodia_1_a_5"
-];
-console.log("Variables suficientes:", diarioPapel.length);`}
-            language="javascript"
-            title="diario_minimo_sin_wearable.js"
-            output="Variables suficientes: 4"
+          <MythVsEvidenceCard
+            title="Confiar ciegamente en la nota matinal de fases de un reloj inteligente"
+            mythLabel="Error frecuente (Ortosomnia)"
+            myth="Abrir la aplicación del sueño cada mañana antes siquiera de levantarte y angustiarte porque marcó 25 minutos menos de sueño profundo que ayer."
+            consequence="El efecto nocebo empeora tu energía subjetiva durante el día y genera ansiedad de desempeño al acostarte la noche siguiente, deteriorando precisamente el sueño que querías mejorar."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Preguntarte primero cómo te sientes de energía y ánimo antes de mirar cualquier dato, revisar solo tendencias semanales de regularidad y descansar del rastreador si notas preocupación."
+            explanation="Ningún algoritmo de consumo reemplaza la evaluación clínica ni tu propia vitalidad diurna como indicador principal de recuperación."
+            source="Baron et al. (Journal of Clinical Sleep Medicine, 2017), definición clínica de ortosomnia y estudios de validación de dispositivos portátiles."
           />
-          <MistakeCard
-            title="Observar el gráfico minuto a minuto cada mañana creyendo al 100 % su estimación de REM o profundo"
-            language="bash"
-            wrongCode={`# Angustiarte porque la app marco 20 min menos de sueno profundo que ayer`}
-            errorText="Los sensores de pulso y movimiento estiman fases de forma indirecta con margen de imprecisión diaria."
-            fixedCode={`# Usar solo la tendencia semanal de regularidad horaria y sensacion real diurna de energia`}
-            explanation="La brújula real es cómo te sientes de energía, ánimo y foco durante el día."
-          />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 13"
+            variant="editorial"
             tasks={[
-              "Si usas reloj inteligente de sueño, prueba a no abrir su aplicación durante tres días seguidos evaluando primero tu energía subjetiva matinal."
+              "Si utilizas reloj o anillo de sueño, realiza una prueba de tres días sin abrir la aplicación por la mañana: anota primero tu energía subjetiva al mediodía (1 a 5) y consulta el promedio semanal solo el domingo."
             ]}
-            solutionCode={`// Comprobarás que muchas mañanas con energía excelente reciben puntuaciones arbitrariamente mediocres en pantalla.`}
-            language="javascript"
-            solutionExplanation="Recuperar confianza en tus sensaciones internas quita estrés innecesario."
+            solutionText={`Cuatro variables mínimas en papel que bastan sin tecnología:\n1. Hora de apagar la luz.\n2. Minutos aproximados despierto en cama (sin mirar el reloj).\n3. Hora real de levantarte.\n4. Energía diurna al mediodía (escala 1–5).`}
+            solutionExplanation="Comprobarás con rapidez que muchas mañanas con excelente claridad mental reciben puntuaciones arbitrariamente mediocres en una pantalla."
           />
           <ChapterCompleteButton guideSlug="optimizacion-sueno" chapterId="sue-13" accentColor="slate" objective="Aprovechas tendencias objetivas sin caer en ansiedad por métricas diarias." />
 
@@ -897,37 +1172,63 @@ console.log("Variables suficientes:", diarioPapel.length);`}
             <ShieldCheck className="w-8 h-8 text-slate-700 shrink-0" /> 14. Trastornos frecuentes que requieren consulta médica: apnea e insomnio
           </h2>
           <p>
-            <strong>Introducción:</strong> A veces puedes tener dormitorio perfecto, cero cafeína y horario impecable y aun así despertar exhausto con dolor de cabeza o somnolencia diurna severa. Descartar trastornos médicos tratables como la apnea obstructiva del sueño o piernas inquietas con tu médico cambia literalmente la salud cardiovascular y vital.
+            La higiene del sueño es extraordinariamente útil para hábitos desordenados, pero tiene un límite clínico claro que conviene respetar. Puedes tener un dormitorio a 19 °C, cero cafeína después de mediodía, luces cálidas y horarios milimétricos y, aun así, despertar cada mañana con cefalea, sequedad bucal intensa o una somnolencia que te vence al volante. Cuando eso sucede, insistir solo en infusiones o cambios de almohada retrasa el diagnóstico de un problema médico tratable.
           </p>
-          <CodeBlock
-            code={`// Banderas rojas claras para pedir cita medica (no posponer):
-const banderasRojas = [
-  "Ronquidos intensos con pausas respiratorias o jadeos observados por pareja",
-  "Despertar con boca muy seca, cefalea matinal o somnolencia grave conduciendo",
-  "Insomnio >= 3 noches/semana durante >= 3 meses pese a buena higiene",
-  "Hormigueo o necesidad irresistible de mover piernas al descansar por la noche"
-];
-console.log("Banderas rojas clinicas:", banderasRojas.length);`}
-            language="javascript"
-            title="banderas_rojas_sueno.js"
-            output="Banderas rojas clinicas: 4"
+          <p>
+            Uno de los trastornos más infradiagnosticados es la <strong>apnea obstructiva del sueño (AOS)</strong>, en la que la vía aérea superior se colapsa de forma repetida durante la noche provocando microdespertares constantes y bajadas intermitentes de oxígeno. Aunque suele asociarse a ronquidos fuertes con pausas respiratorias o jadeos observados por la pareja, también afecta a personas sin sobrepeso y a muchas mujeres, manifestándose a veces como fatiga crónica, despertares frecuentes o hipertensión resistente al tratamiento.
+          </p>
+          <p>
+            Otros cuadros que merecen valoración profesional directa son el <strong>insomnio crónico</strong> (dificultad para conciliar o mantener el sueño ≥ 3 noches por semana durante ≥ 3 meses con repercusión diurna), el <strong>síndrome de piernas inquietas</strong> (necesidad irresistible de mover las piernas acompañada de hormigueo al reposar por la noche, a menudo vinculado a ferritina baja) y las parasomnias con conductas físicas bruscas durante el sueño. Un diario sencillo de siete días llevado a consulta agiliza muchísimo la evaluación médica.
+          </p>
+
+          <ProtocolCard
+            title="Banderas rojas clínicas para pedir cita médica sin demora"
+            subtitle="Señales objetivas que justifican valoración en atención primaria o unidad del sueño"
+            duration="Revisión preventiva"
+            intensity="Prioridad clínica"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Ronquidos intensos con pausas respiratorias o jadeos",
+                detail: "Especialmente si alguien que convive contigo observa silencios seguidos de resoplidos o sensación de ahogo nocturno."
+              },
+              {
+                label: "Somnolencia diurna severa o microsueños peligrosos",
+                detail: "Quedarte dormido involuntariamente conduciendo, en reuniones o leyendo a media mañana pese a pasar 7–8 horas en cama.",
+                cue: "Acompañada a menudo de boca muy seca, cefalea matinal o hipertensión arterial difícil de controlar."
+              },
+              {
+                label: "Insomnio persistente ≥ 3 noches/semana durante ≥ 3 meses",
+                detail: "Requiere descartar causas médicas o anímicas asociadas y acceder a TCC-I estructurada con profesional acreditado."
+              },
+              {
+                label: "Inquietud u hormigueo en piernas al anochecer",
+                detail: "Necesidad imperiosa de mover las extremidades en reposo que alivia momentáneamente al caminar; el médico suele evaluar ferritina sérica y otros factores."
+              }
+            ]}
+            note="Los estudios diagnósticos actuales (incluida la poligrafía respiratoria domiciliaria o polisomnografía) son indoloros y abren la puerta a tratamientos altamente eficaces."
           />
-          <MistakeCard
-            title="Normalizar ronquidos muy fuertes con ahogos nocturnos o fatiga extrema durante años como 'cosas de la edad'"
-            language="bash"
-            wrongCode={`# Ignorar pausas respiratorias nocturnas avisadas por familiares`}
-            errorText="La apnea obstructiva no tratada eleva significativamente hipertensión, riesgo cardiovascular y accidentes."
-            fixedCode={`# Solicitar valoracion medica y polisomnografia / estudio domiciliario si existen sintomas`}
-            explanation="Los tratamientos actuales de apnea mejoran radicalmente energía, ánimo y presión arterial."
+
+          <MythVsEvidenceCard
+            title="Normalizar ronquidos con pausas respiratorias como simples cosas de la edad"
+            mythLabel="Error de riesgo"
+            myth="Reírse de ronquidos muy fuertes con ahogos nocturnos o asumir durante años que despertar exhausto y con dolor de cabeza es inevitable."
+            consequence="La apnea obstructiva del sueño no tratada multiplica el riesgo de hipertensión, arritmias, resistencia a la insulina, accidentes de tráfico y deterioro cognitivo."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Solicitar valoración médica ante cualquiera de las banderas rojas anteriores para realizar un estudio del sueño y valorar terapias específicas (como CPAP, dispositivos de avance mandibular o abordaje médico integral)."
+            explanation="Tratar adecuadamente una apnea moderada o severa suele producir una mejora espectacular en la energía diurna, el estado de ánimo y los parámetros cardiovasculares."
+            source="NIH National Heart, Lung, and Blood Institute (NHLBI) y guías clínicas de la AASM sobre apnea obstructiva del sueño."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 14"
+            variant="editorial"
             tasks={[
-              "Revisa las cuatro banderas rojas anteriores (y pregunta a quien convive contigo si nota ronquidos o pausas) para actuar con prevención médica si aplica."
+              "Revisa las cuatro banderas rojas de este capítulo y, si convives con alguien, pregúntale hoy con naturalidad si ha notado ronquidos fuertes, pausas de respiración o movimientos bruscos mientras duermes."
             ]}
-            solutionCode={`// Anota durante 7 días síntomas concretos (hora dormir, despertares, fatiga diurna) para llevar datos claros a consulta.`}
-            language="javascript"
-            solutionExplanation="Un diario breve de 7 días agiliza muchísimo el diagnóstico médico."
+            solutionText={`Si identificas alguna señal clínica, registra durante 7 días cuatro datos básicos (hora de acostarte, despertares aproximados, hora de levantarte y síntomas diurnos como fatiga o cefalea) y lleva esa hoja a tu médico de cabecera.`}
+            solutionExplanation="Acudir a consulta con una semana de observaciones concretas acelera la derivación y permite distinguir rápidamente entre higiene del sueño y trastorno médico."
           />
 
           <QuickCheckQuiz
@@ -958,35 +1259,63 @@ console.log("Banderas rojas clinicas:", banderasRojas.length);`}
             <Moon className="w-8 h-8 text-slate-700 shrink-0" /> 15. Plan de reinicio de sueño en 14 días paso a paso
           </h2>
           <p>
-            <strong>Introducción:</strong> El sistema circadiano responde con rapidez notable en apenas dos semanas de consistencia. Aplica este plan progresivo de 14 días sin buscar perfección absoluta: con cumplirlo seis de cada siete días verás mejoras claras al despertar.
+            Intentar cambiar quince hábitos el mismo lunes suele fracasar el jueves por saturación. La buena noticia de la cronobiología es que el reloj circadiano responde con rapidez notable cuando aplicas unos pocos pilares en orden escalonado durante dos semanas. Este plan de 14 días está diseñado para integrarse en una vida real con trabajo, familia e imprevistos: no persigue la perfección absoluta, sino cumplir la estructura al menos seis de cada siete días.
           </p>
-          <CodeBlock
-            code={`// Secuencia progresiva de 14 dias:
-const plan14Dias = {
-  dias_01_04: "Fijar alarma unica de despertar (+-30 min) + 15 min luz exterior manana + corte cafeina 14:00",
-  dias_05_09: "Anadir dormitorio fresco (18-20 °C) + cero movil en cama + luces calidas tenues 21:30",
-  dias_10_14: "Aplicar protocolo 3-2-1 completo + regla salida tranquila 20 min si hay desvelo nocturno"
-};
-console.log(plan14Dias);`}
-            language="javascript"
-            title="plan_reinicio_14_dias.js"
+          <p>
+            Durante los <strong>días 1 al 4</strong> nos centramos exclusivamente en los tres anclajes diurnos de mayor retorno biológico: fijar una hora única de despertador (±30–45 minutos), exponerte a 15 minutos de luz exterior temprana y adelantar el corte de cafeína a antes de las 13:30–14:00. En los <strong>días 5 al 9</strong> optimizamos el entorno nocturno: dormitorio fresco a 18–20 °C, iluminación cálida tras la cena y teléfono cargando fuera de la cama.
+          </p>
+          <p>
+            Por último, en los <strong>días 10 al 14</strong> consolidas el protocolo completo 3-2-1, incorporas la descarga mental breve en libreta y aplicas con tranquilidad la regla de los 20 minutos de control de estímulos si aparece algún despertar de madrugada. Al concluir la segunda semana, compara tu claridad mental, tu paciencia emocional y tu facilidad para conciliar frente a tu punto de partida: esos beneficios palpables son el mejor incentivo para mantener el sistema todo el año.
+          </p>
+
+          <ProtocolCard
+            title="Hoja de ruta de reinicio circadiano en 14 días"
+            subtitle="Construye tu nueva arquitectura de descanso en tres bloques progresivos"
+            duration="14 días"
+            intensity="Progresivo y sostenible"
+            accentColor="slate"
+            interactive={true}
+            steps={[
+              {
+                label: "Días 1–4: Anclaje diurno (despertar + luz + cafeína)",
+                detail: "Fija una hora constante de alarma toda la semana, sal 15 minutos al exterior en la primera hora y corta cafeína 8–10 horas antes de acostarte.",
+                cue: "No intentes todavía perfeccionar toda la noche; asienta primero estos tres pilares de día."
+              },
+              {
+                label: "Días 5–9: Entorno físico y limpieza lumínica nocturna",
+                detail: "Ajusta el dormitorio hacia 18–20 °C, cambia a lámparas cálidas bajas a partir de las 21:30 y saca el teléfono móvil de la mesilla de noche."
+              },
+              {
+                label: "Días 10–14: Protocolo 3-2-1 completo y control de estímulos",
+                detail: "Integra cena ligera ≥ 2.5–3 h antes, descarga breve en papel a las −2 h y salida tranquila a lectura tenue si algún desvelo supera 20–25 minutos."
+              },
+              {
+                label: "Día 14: Revisión y ajuste realista a largo plazo",
+                detail: "Evalúa tu energía diurna semanal (1–5) y conserva los tres hábitos que mayor mejora concreta te hayan aportado."
+              }
+            ]}
+            note="Si una noche aislada de celebración, viaje o imprevisto familiar sale mal, simplemente retoma tu hora de despertar y la luz matinal al día siguiente sin compensar con siestas largas."
           />
-          <MistakeCard
-            title="Abandonar todo el plan tras una noche mala puntual de fiesta o viaje"
-            language="bash"
-            wrongCode={`# "Dormi fatal el jueves -> todo el plan fallo" -> dormir hasta las 12:00 el viernes`}
-            errorText="Una sola noche corta aislada no arruina nada si mantienes el ancla circadiana al día siguiente."
-            fixedCode={`# Volver simplemente a levantarte cerca de tu hora ancla y salir al sol por la manana`}
-            explanation="La presión de adenosina extra acumulada ese día te ayudará a dormir profundo la noche siguiente."
+
+          <MythVsEvidenceCard
+            title="Abandonar todo el plan tras una mala noche puntual"
+            mythLabel="Trampa de todo o nada"
+            myth="Pensar «dormí fatal el jueves, este plan no funciona conmigo», cancelar la rutina y quedarse en la cama hasta mediodía el fin de semana."
+            consequence="Una sola noche corta aislada apenas altera tu biología, pero la reacción compensatoria posterior (dormir hasta tarde y tomar café a las seis) sí desajusta toda la semana siguiente."
+            evidenceLabel="Práctica basada en evidencia"
+            evidence="Aceptar con calma la noche imperfecta, levantarte cerca de tu hora ancla habitual, recibir luz solar matinal y confiar en la presión extra de adenosina para dormir profundo la noche siguiente."
+            explanation="El sueño es un sistema autorregulador resiliente: cuando no interfieres intentando compensarlo a la fuerza, el cuerpo recupera automáticamente mayor profundidad en la siguiente noche."
+            source="Principios conductuales de consolidación del sueño (AASM / TCC-I)."
           />
+
           <ExerciseBox
             title="Ejercicios prácticos — Capítulo 15"
+            variant="editorial"
             tasks={[
-              "Arranca mañana mismo los tres pilares de los Días 1–4 (despertador fijo, luz matinal exterior y corte de cafeína temprano)."
+              "Comprométete mañana mismo con los tres primeros pasos de los Días 1–4 (hora de despertar estable, 15 minutos de luz natural exterior y corte temprano de cafeína) y anota tu nivel basal de energía hoy para compararlo el día 14."
             ]}
-            solutionCode={`// Evalúa tu claridad mental y facilidad para conciliar el día 14 comparando contra tu semana previa.`}
-            language="javascript"
-            solutionExplanation="Los resultados rápidos en energía diurna refuerzan el hábito sin esfuerzo."
+            solutionText={`Escribe en tu calendario o libreta la fecha exacta de hoy (Día 1) y la fecha dentro de dos semanas (Día 14) con tu puntuación inicial de energía diurna (1–5) y latencia aproximada.`}
+            solutionExplanation="Tener una fotografía honesta del punto de partida te permite percibir avances graduales que de otro modo pasarían desapercibidos."
           />
 
           <QuickCheckQuiz
@@ -1005,119 +1334,145 @@ console.log(plan14Dias);`}
 
           {/* PROYECTOS */}
           <h2 id="proyectos" className="text-3xl font-black text-slate-950 font-outfit mt-20 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-slate-700 shrink-0" /> 6 Planes y Calculadoras para Tu Descanso
+            <Wrench className="w-8 h-8 text-slate-700 shrink-0" /> 6 Planes y Plantillas Prácticas para Tu Descanso
           </h2>
           <p className="text-slate-600 mb-8">
-            Herramientas en JavaScript y JSON para calcular hora de corte de cafeína, ventana 3-2-1, eficiencia del sueño y rutina nocturna.
+            Plantillas editoriales listas para copiar en tu libreta, notas o calendario y aplicar desde esta noche: cálculo de horario 3-2-1, ventana de cafeína, auditoría del dormitorio, eficiencia semanal, tarjeta de madrugada y diario de 14 días.
           </p>
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">1. Calculadora de horario ideal de acostarse y protocolo 3-2-1</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function planNoche(horaDespertar, horasObjetivo = 8) {
-  const apagarLuz = (horaDespertar - horasObjetivo + 24) % 24;
-  return { apagarLuz, menos3hCena: (apagarLuz - 3 + 24) % 24, menos1hPantallas: (apagarLuz - 1 + 24) % 24 };
-}
-console.log("Para despertar a las 07:00:", planNoche(7, 8));`}
-              language="javascript"
-              title="proyecto_1_horario_321.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="1. Planilla de horario nocturno y protocolo 3-2-1"
+            category="Planificación diaria"
+            accentColor="slate"
+            template={`HORARIO PERSONAL DE DESCANSO (Protocolo 3-2-1)
+--------------------------------------------------
+• Hora fija de despertar (7 días, ±30–45 min): ____:____
+• Bloque de sueño objetivo (7.5 – 8.5 h): ____ horas
+• Hora objetivo para apagar la luz: ____:____
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">2. Simulador de vida media de cafeína hasta medianoche</h3>
-              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Nivel: Principiante</span>
-            </div>
-            <CodeBlock
-              code={`function cafeinaALas23h(horaToma, mgDosis) {
-  const horas = Math.max(0, 23 - horaToma);
-  return Math.round(mgDosis * Math.pow(0.5, horas / 6)) + " mg activos a las 23:00";
-}
-console.log("Cafe 09:00:", cafeinaALas23h(9, 140), "| Cafe 17:00:", cafeinaALas23h(17, 140));`}
-              language="javascript"
-              title="proyecto_2_simulador_cafeina.js"
-            />
-          </div>
+CUENTA ATRÁS NOCTURNA
+• −9 h (corte de cafeína y té con teína): ____:____
+• −3 h (fin de cena principal y alcohol): ____:____
+• −2 h (cierre laboral + descarga en libreta): ____:____
+• −1 h (móvil fuera del dormitorio + luz cálida ≤ 2700 K): ____:____
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">3. Checklist JSON de auditoría del dormitorio</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "temperatura18a20C": true,
-  "oscuridadTotalOLedTapados": true,
-  "movilCargandoFueraDeCama": true,
-  "ropaCamaTranspirable": true,
-  "relojOcultoDeVistaDirecta": true
-}`}
-              language="json"
-              title="proyecto_3_auditoria_dormitorio.json"
-            />
-          </div>
+SEÑAL DE ANCLAJE MATINAL
+• 15 minutos de luz exterior antes de las: ____:____`}
+            usageTip="Rellena primero tu hora fija de despertar y calcula el resto hacia atrás; pega esta nota en tu escritorio o calendario durante las primeras dos semanas."
+          />
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">4. Calculador de Eficiencia del Sueño semanal (métrica TCC-I)</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`function eficienciaSueno(horasDormidasReales, horasEnCama) {
-  const pct = Math.round((horasDormidasReales / horasEnCama) * 100);
-  return { eficienciaPct: pct + "%", saludableMayor85: pct >= 85 };
-}
-console.log(eficienciaSueno(7.2, 8.0));`}
-              language="javascript"
-              title="proyecto_4_eficiencia_sueno.js"
-            />
-          </div>
+          <EditorialTemplateCard
+            title="2. Registro de corte de cafeína y respuesta nocturna (7 días)"
+            category="Experimento de 1 semana"
+            accentColor="slate"
+            template={`AUDITORÍA DE CAFEÍNA — 7 DÍAS
+--------------------------------------------------
+Meta semanal: última toma con cafeína ≤ 13:30–14:00 (8–10 h antes de dormir)
+Alternativa vespertina elegida: [Descafeinado / Rooibos / Manzanilla / Agua tibia]
 
-          <div className="not-prose mb-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">5. Tarjeta de protocolo ante despertar a las 3 AM</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Nivel: Intermedio</span>
-            </div>
-            <CodeBlock
-              code={`{
-  "paso1": "NO mirar la hora ni encender pantalla de movil",
-  "paso2": "Hacer 4 ciclos lentos de exhalacion larga (4-6 seg)",
-  "paso3": "Si sigues inquieto >20-25 min, salir a luz tenue y leer papel tranquilo",
-  "paso4": "Volver a la cama solo cuando regresen bostezos y sueno"
-}`}
-              language="json"
-              title="proyecto_5_tarjeta_3am.json"
-            />
-          </div>
+Día 1 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 2 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 3 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 4 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 5 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 6 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
+Día 7 | Última cafeína: __:__ | Latencia aprox.: ___ min | Despertar (1–5): ___
 
-          <div className="not-prose mb-12 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xl font-black text-slate-900 font-outfit m-0">6. Registro diario sencillo de 14 días (Diario del Sueño)</h3>
-              <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-bold">Nivel: Intermedio-Avanzado</span>
-            </div>
-            <CodeBlock
-              code={`const diaEjemplo = {
-  horaDespertar: "07:05",
-  luzMananaMin: 15,
-  ultimaCafeina: "12:30",
-  apagarLuz: "23:00",
-  energiaDiurna1a5: 4
-};
-console.log("Registro listo:", diaEjemplo);`}
-              language="javascript"
-              title="proyecto_6_diario_sueno_14d.js"
-            />
-          </div>
+Conclusión del día 7: ¿Qué cambió en tu facilidad para conciliar y en tu claridad matinal?`}
+            usageTip="Incluye en el registro también té negro, té verde, matcha, mate, refrescos de cola y chocolate negro por la tarde para no pasar por alto estimulantes ocultos."
+          />
+
+          <EditorialTemplateCard
+            title="3. Lista de auditoría física del dormitorio"
+            category="Entorno de descanso"
+            accentColor="slate"
+            template={`CHECKLIST DEL DORMITORIO REPARADOR
+--------------------------------------------------
+[ ] Temperatura fresca y ventilada (objetivo 18–20 °C)
+[ ] Oscuridad real (persianas, cortinas opacas o antifaz cómodo)
+[ ] Pilotos LED de cargadores, regletas o pantallas tapados
+[ ] Teléfono móvil cargando fuera del dormitorio + despertador simple
+[ ] Relojes luminosos ocultos fuera de la línea de visión directa
+[ ] Ropa de cama transpirable por capas (algodón o lino)
+[ ] Control de ruido estable si hay tráfico exterior (tapones o sonido neutro)
+[ ] Lámpara cálida de mesilla (≤ 2700 K) para la última hora del día
+
+Un ajuste físico concreto que aplicaré hoy mismo:
+→ __________________________________________________`}
+            usageTip="Revisa esta lista una vez al comienzo de cada cambio de estación (invierno y verano), cuando la temperatura y las horas de amanecer varían más."
+          />
+
+          <EditorialTemplateCard
+            title="4. Hoja de cálculo manual de Eficiencia del Sueño semanal (TCC-I)"
+            category="Seguimiento objetivo"
+            accentColor="slate"
+            template={`CÁLCULO SEMANAL DE EFICIENCIA DEL SUEÑO
+--------------------------------------------------
+Fórmula: Eficiencia (%) = (Horas dormidas estimadas ÷ Horas totales en cama) × 100
+Referencia saludable habitual: ≥ 85 %
+
+Semana del ___/___ al ___/___:
+• Promedio de horas en cama (luz apagada → levantarse): ____ h
+• Promedio estimado de sueño real: ____ h
+• Eficiencia semanal resultante: ____ %
+• Energía media al mediodía (escala 1–5): ____ / 5
+
+Interpretación práctica:
+• ≥ 85 % y buena energía diurna → Mantén tu horario actual estable.
+• < 85 % (mucho tiempo despierto en cama) → Retrasa 15–20 min la entrada a cama y aplica control de estímulos.`}
+            usageTip="Calcula siempre el promedio de 7 días completos y nunca juzgues tu descanso por una única noche aislada."
+          />
+
+          <EditorialTemplateCard
+            title="5. Tarjeta de protocolo sereno ante despertar a las 3 AM"
+            category="Control de estímulos TCC-I"
+            accentColor="slate"
+            template={`TARJETA DE CALMA PARA MADRUGADAS (3 AM)
+--------------------------------------------------
+1. NO mirar la hora ni encender la pantalla del teléfono.
+2. Recordar: «Despertar brevemente entre ciclos es biológicamente normal».
+3. Soltar mandíbula y hombros; realizar 6–8 respiraciones suaves (inhalo 4 s → exhalo 6 s).
+4. Si notas inquietud durante más de ~20–25 minutos:
+   • Levántate con calma hacia otra habitación.
+   • Enciende solo una luz cálida muy tenue.
+   • Lee unas páginas de un libro tranquilo en papel (cero pantallas, cero trabajo).
+5. Vuelve a la cama únicamente cuando reaparezcan los bostezos y la pesadez de párpados.
+6. Al día siguiente: levántate cerca de tu hora ancla y recibe luz natural matinal.`}
+            usageTip="Copia o imprime esta tarjeta y déjala junto al libro de tu sillón para seguir el protocolo en piloto automático sin tener que pensar a las tres de la madrugada."
+          />
+
+          <EditorialTemplateCard
+            title="6. Diario del Sueño estructurado de 14 días"
+            category="Plan de reinicio"
+            accentColor="slate"
+            template={`DIARIO DEL SUEÑO — REINICIO 14 DÍAS
+--------------------------------------------------
+Fecha: ___/___/2026 | Día del plan (1–14): ___
+
+MAÑANA
+• Hora real de despertar: ____:____
+• Minutos de luz natural exterior en la primera hora: ____ min
+• Sensación al despertar (1 agotado → 5 despejado): ___ / 5
+
+TARDE Y NOCHE
+• Hora de última cafeína: ____:____
+• Siesta (No / Sí, duración y hora): ___________________
+• Hora de última cena principal: ____:____
+• ¿Móvil fuera del dormitorio y luz cálida 1 h antes? [ Sí / No ]
+• Hora aproximada al apagar la luz: ____:____
+
+BALANCE DEL DÍA
+• Energía y claridad al mediodía (1–5): ___ / 5
+• Nota breve (estrés, deporte tardío, alcohol o despertar nocturno):
+  _____________________________________________________`}
+            usageTip="Dedica solo 60 segundos por la mañana y 60 segundos antes de apagar la luz; si necesitas consultar con un médico del sueño, llevar dos semanas completas de este diario ahorra tiempo diagnóstico."
+          />
 
           {/* GLOSARIO */}
           <h2 id="glosario" className="text-3xl font-black text-slate-950 font-outfit mt-16 mb-4 border-b-2 border-slate-100 pb-4 flex items-center gap-3">
             <BookOpen className="w-8 h-8 text-slate-700 shrink-0" /> Glosario de Arquitectura del Sueño (18 Términos)
           </h2>
-          <GlossarySection terms={glossaryTerms} />
+          <GlossarySection terms={glossaryTerms} variant="editorial" accentColor="slate" />
 
           {/* FAQ */}
           <h2 id="faq" className="mt-20 pt-12 border-t border-slate-200 flex items-center gap-3">
@@ -1159,7 +1514,7 @@ console.log("Registro listo:", diaEjemplo);`}
             </div>
           </section>
 
-          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="Diciembre 2026" />
+          <AuthorBox category="bienestar" datePublished="2026" dateReviewed="2026-12-07" />
           <RelatedGuides currentSlug="optimizacion-sueno" />
 
           <div className="bg-slate-900 rounded-[40px] p-10 md:p-14 mt-16 text-white relative shadow-2xl overflow-hidden">
